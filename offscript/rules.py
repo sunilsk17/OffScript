@@ -27,7 +27,8 @@ KINDS = {
     "word": "The feeling as an ordinary word, with no marks",
 }
 WORDS = {  # the feeling as people write it in each language
-    "angry": {"hi-IN": "गुस्सा", "ta-IN": "கோபம்", "kn-IN": "ಕೋಪ"},
+    "angry": {"hi-IN": "गुस्सा", "ta-IN": "கோபம்", "kn-IN": "ಕೋಪ", "te-IN": "కోపం", "ml-IN": "ദേഷ്യം", "mr-IN": "राग", "bn-IN": "রাগ",
+              "gu-IN": "ગુસ્સો", "pa-IN": "ਗੁੱਸਾ", "od-IN": "ରାଗ"},
     "sad": {"hi-IN": "दुखी", "ta-IN": "சோகம்", "kn-IN": "ದುಃಖ"},
     "happy": {"hi-IN": "खुश", "ta-IN": "மகிழ்ச்சி", "kn-IN": "ಸಂತೋಷ"},
 }

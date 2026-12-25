@@ -6,7 +6,7 @@ async function start(base, pyodideBase) {
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
   const files = ["__init__", "agent", "audio", "budget", "checks", "config", "explore", "facts", "fake", "ideas", "lab", "languages", "lines",
-    "messages", "pack", "prove", "report", "review", "rules", "sarvam", "selftest", "shield", "stats", "variants"].map(name => `offscript/${name}.py`);
+    "messages", "pack", "prove", "report", "review", "rules", "sarvam", "selftest", "shield", "stats", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
   files.push("live/bridge.py", "lines/proof.json", "lines/messages.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
   await Promise.all(files.map(async file => {
@@ -39,7 +39,7 @@ onmessage = async ({ data }) => {
     if (data.type === "proof_setup") tell(agent.proof_setup(data.settings, data.language, data.practice));
     if (data.type === "lock") tell(agent.lock_rule(data.practice, data.key, data.settings, data.language, data.feeling, data.changes, data.stays, data.lines, data.approved_by, data.limit));
     if (data.type === "prove") agent.run_proof(tell);
-    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.hidden, data.limit, tell);
+    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.goal, data.hidden, data.limit, tell);
     if (data.type === "loop_again") agent.loop_again(data.index, data.repaired, tell);
     if (data.type === "loop_pack") tell(agent.loop_pack(data.index));
     if (data.type === "loop_sounds") tell(agent.loop_sounds(data.names));

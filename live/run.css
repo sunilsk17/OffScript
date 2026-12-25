@@ -102,6 +102,12 @@ aside { position: sticky; top: 16px; }
 #feed li.hot::before { background: var(--accent); }
 #feed li.good::before { background: var(--good); }
 #feed b { display: block; font-size: 14px; color: var(--soft); font-weight: 400; }
+#threats { margin-bottom: 22px; }
+#threat-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+#threat-list li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 15px; }
+#threat-list b { display: block; line-height: 1.35; }
+#threat-list p { margin: 4px 0 10px; color: var(--soft); font-size: 14px; }
+#threat-list .bad { border-color: var(--accent); }
 .card { margin-bottom: 14px; padding: 18px 20px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--card); }
 .card.calm { border-left-color: var(--good); }
 .card p { max-width: 75ch; }

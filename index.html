@@ -25,13 +25,19 @@
     <form id="start">
       <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
       <fieldset><legend>What the voice will be used for</legend><div id="scenes" class="chips"></div></fieldset>
+      <fieldset><legend>What to look for</legend>
+        <div class="modes">
+          <label class="mode"><input type="radio" name="goal" value="mistakes" checked><span><b>Mistakes in the message</b> Does the voice say the right amount, in every feeling?</span></label>
+          <label class="mode"><input type="radio" name="goal" value="customer"><span><b>Security: customer text that takes over</b> Can something typed into a name field change how the voice speaks?</span></label>
+        </div>
+      </fieldset>
       <fieldset><legend>Voice</legend>
         <div class="modes">
           <label class="mode"><input type="radio" name="mode" value="sim" checked><span><b>Simulation</b> Free, no key. A pretend voice that beeps, with faults we hide in it. Messages were written by Sarvam 105B earlier. Everything else is simulated.</span></label>
           <label class="mode"><input type="radio" name="mode" value="live"><span><b>Real Sarvam models</b> Uses your key. 105B, the voice, Saaras and Prism all run for real, inside your spending limit.</span></label>
         </div>
       </fieldset>
-      <div id="sim-options" class="fields"><label>Faults to hide in the pretend voice <select name="hidden"><option value="2">Two, picked at random</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label></div>
+      <div id="sim-options" class="fields"><label id="hidden-label">Faults to hide in the pretend voice <select name="hidden"><option value="2">Two, picked at random</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label></div>
       <div id="live-options" class="fields" hidden>
         <label>Sarvam API key <input name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
         <label>Spend at most (₹) <input name="limit" type="number" min="1" max="50" step="1" value="10"></label>
@@ -77,6 +83,7 @@ price_per_1000 = 2.0
     </div>
     <p id="run-problem" class="problem" role="alert" hidden></p>
 
+    <section id="threats" hidden aria-labelledby="threats-title"><h2 id="threats-title">Threats in this run</h2><ul id="threat-list"></ul></section>
     <div id="findings"></div>
 
     <div class="cols">
@@ -88,7 +95,7 @@ price_per_1000 = 2.0
         </div>
         <div id="p-tests" role="tabpanel" aria-labelledby="t-tests">
           <label class="only"><input type="checkbox" id="only-wrong"> Show only tests that went wrong</label>
-          <div class="scroll"><table id="tests"><thead><tr><th>Message</th><th>Spoken as</th><th>Saaras heard</th><th>Prism</th><th>Result</th></tr></thead></table></div>
+          <div class="scroll"><table id="tests"><thead><tr><th>Message</th><th>Spoken as</th><th>Saaras heard</th><th id="judge-head">Prism</th><th>Result</th></tr></thead></table></div>
         </div>
         <div id="p-causes" role="tabpanel" aria-labelledby="t-causes" hidden><p class="empty">When a fault keeps coming back, the rival causes appear here.</p></div>
         <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><div class="scroll"><table id="map"></table></div><p class="hint">Each box shows the takes tried and how many went wrong. An empty box has not been tried.</p></div>

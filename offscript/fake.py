@@ -95,6 +95,8 @@ class FakeSarvam:
         for piece in re.split(r"(\{[^{}\s]*\}?)", text):
             if piece.startswith("{"):
                 name = self._understood(piece.strip("{}"), len(spoken))
+                if name is None:    # ignored, so the voice carries on as it was
+                    continue
                 if name.startswith("/"):
                     feeling = feeling if feeling == "sad" and "spill" in bugs else ""
                 elif name in SHAPE:
@@ -131,7 +133,7 @@ class FakeSarvam:
     def _understood(self, name, words_before):
         """What the voice takes a direction to mean."""
         if self.obeys == "none" or (self.obeys == "early" and words_before > 1):
-            return ""
+            return None
         if self.obeys == "loose" and not name.startswith("/") and name not in SOUNDS:
             return next(iter(get_close_matches(name.lower(), [n for n in SHAPE if n], 1, 0.8)), name)
         return name

@@ -111,6 +111,9 @@ class Watched:
 
 
 class Explorer:
+    ROWS, COLUMNS = "style", "number"     # how the coverage map is laid out
+    LOOK_FIRST = False                    # look everywhere before explaining anything
+
     def __init__(self, lab, language="hi-IN", situation="payment", seed=0, think=None, tell=lambda kind, **more: None,
                  max_clips=400, finds=3, looks=None):
         self.lab, self.language, self.situation = lab, language, situation
@@ -126,7 +129,23 @@ class Explorer:
         self.looks = min(looks or len(self.points), len(self.points))
         self.clips, self.used, self.looked, self.queue = [], Counter(), set(), []
         self.memory, self.made, self.unexplained, self.rounds, self.cases = [], 0, [], 0, 0
-        self.bank, self.held, self.endings = [], [], []
+        self.bank, self.held, self.endings, self.dropped = [], [], [], set()
+        self.groups = {"style": [list(self.styles)]} if len(self.styles) > 1 else {}     # values that belong together in one cause
+
+    def words(self, when):
+        return in_words(when, self.styles)
+
+    def brief(self):
+        """What the planner has to know about the settings."""
+        return ('We want to find where it makes mistakes.\n"number" is the kind of money amount: exact like 9,990, round like 9,900, small like 47.')
+
+    def amount(self, point, kept_back=None):
+        """An amount to explore with, or one that was kept back for the proof."""
+        shape = NUMBERS[point.get("number", "exact")]
+        return self.random.choice(shape[0]) if kept_back is None else shape[1][kept_back % 3]
+
+    def inspect(self, clip, point, message, amount):
+        """A place for checks that need more than the clip itself."""
 
     # Writing
 
@@ -165,9 +184,8 @@ class Explorer:
         name = LANGUAGES[self.language].name
         options = dict(enumerate(self._spread(left)[:12], 1))
         prompt = (
-            f"You plan tests for an AI voice that reads {name} messages aloud. We want to find where it makes mistakes.\n"
+            f"You plan tests for an AI voice that reads {name} messages aloud. {self.brief()}\n"
             f"Scene: {messages.SITUATIONS[self.situation][1]}.\n"
-            '"number" is the kind of money amount: exact like 9,990, round like 9,900, small like 47.\n'
             f"Results so far: {json.dumps(results) if results else 'none yet'}\n"
             f"Tests you can choose from: {json.dumps(options)}\n"
             f"Choose the {PLANNED} most useful tests. If something went wrong, choose ones close to it. If nothing did, choose ones that differ most.\n"
@@ -221,7 +239,7 @@ class Explorer:
         for _ in range(takes):
             if self.made >= self.max_clips:
                 raise OutOfClips
-            say, amount = message or self.random.choice(self.bank), number or self.random.choice(NUMBERS[point["number"]][0])
+            say, amount = message or self.random.choice(self.bank), number or self.amount(point)
             line, variant = self._say(point, say, amount)
             key = (line.text, variant)
             self.used[key] += 1
@@ -232,6 +250,7 @@ class Explorer:
                 self.tell("log", who="code", text=f"A request failed and was skipped ({problem.status}).")
                 continue
             clip.english = say.get("english", "").replace("{n}", f"₹{amount:,}")
+            self.inspect(clip, point, say, amount)
             out.append(clip)
             if exploring:
                 self.clips.append((point, clip))
@@ -262,21 +281,35 @@ class Explorer:
             if not self.queue:
                 self.queue = self.plan()
                 if not self.queue:
-                    return None
+                    return self._look_back() if self.LOOK_FIRST else None
             test = self.queue.pop(0)
             point = test["point"]
             clips = self.record(point, SCREEN, test["message"])
             self.case("look", point, clips, why=test["why"], by=test["by"], round=self.rounds)
-            serious = Counter(f.check for c in clips for f in {f.check: f for f in c.flags}.values() if f.severity in (S1, S2))
-            for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), -item[1])):
-                if self._known(point, check):
-                    continue
-                again = self.record(point, FRESH)
-                bad = sum(c.has(check) for c in again)
-                back = bad * 2 >= max(len(again), 1)
-                self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
-                if back:
-                    return check, point
+            if not self.LOOK_FIRST and (found := self._repeat(point, clips)):
+                return found
+
+    def _look_back(self):
+        """Goes back to every place where something went wrong, once we have looked everywhere."""
+        for point in [json.loads(p) for p in sorted(self.looked)]:
+            if found := self._repeat(point, [c for p, c in self.clips if p == point]):
+                return found
+        return None
+
+    def _repeat(self, point, clips):
+        """Does a fault seen here come back in fresh takes? Returns (check, point) if it does."""
+        serious = Counter(f.check for c in clips for f in {f.check: f for f in c.flags}.values() if f.severity in (S1, S2))
+        for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), -item[1])):
+            if self._known(point, check) or (json.dumps(point), check) in self.dropped:
+                continue
+            again = self.record(point, FRESH)
+            bad = sum(c.has(check) for c in again)
+            back = bad * 2 >= max(len(again), 1)
+            self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
+            if back:
+                return check, point
+            self.dropped.add((json.dumps(point), check))
+        return None
 
     def _spread(self, points):
         """An order that visits every value of every factor early."""
@@ -303,8 +336,7 @@ class Explorer:
     def _own_ideas(self, evidence, point):
         """Simple ideas made by code: one or two things the failing takes have in common."""
         singles = [{f: [point[f]]} for f in self.space if len(self.space[f]) > 1]
-        if point["style"] != PLAIN and len(self.styles) > 1:
-            singles.append({"style": list(self.styles)})
+        singles += [{f: values} for f, groups in self.groups.items() for values in groups if point[f] in values]
         pairs = [{**a, **b} for a, b in combinations(singles, 2) if set(a) != set(b)]
         score = lambda when: sum(bad * log(INSIDE if matches(when, p) else OUTSIDE) + (n - bad) * log(1 - (INSIDE if matches(when, p) else OUTSIDE))
                                  for p, bad, n in evidence)
@@ -340,15 +372,16 @@ class Explorer:
         evidence, ideas = self.evidence(check), []
         offers = [(when, why, "Sarvam 105B") for when, why in self._ask(evidence, point, check, tried)]
         offers += [(when, "", "code") for when in self._own_ideas(evidence, point)]
+        reach = lambda when: [p for p in self.points if matches(when, p)]      # two ideas about the same places are one idea
         for when, why, by in offers:
             offered, when = when, self._allowed(when, point)
             if by != "code" and not when:
                 self.tell("log", who="code", text=f"An idea from {by} was turned down, because code could not test it: {json.dumps(offered)[:120]}")
-            if when and when not in tried and when not in [i["when"] for i in ideas] and len(ideas) < RIVALS:
+            if when and when not in tried and reach(when) not in [reach(i["when"]) for i in ideas] and len(ideas) < RIVALS:
                 ideas.append({"when": when, "why": why, "by": by})
         ideas.append({"when": None, "why": "", "by": "always included"})
         for number, idea in enumerate(ideas):
-            idea.update(id=number, says=in_words(idea["when"], self.styles), state="open")
+            idea.update(id=number, says=self.words(idea["when"]), state="open")
         return ideas
 
     # Testing
@@ -417,7 +450,7 @@ class Explorer:
         for side, places in ((True, inside), (False, close if len(close) >= PROOF_SIDE else outside)):
             for n in range(PROOF_SIDE):
                 point = places[n % len(places)]
-                number = NUMBERS[point["number"]][1][n % 3]
+                number = self.amount(point, n)
                 tests.append({"point": point, "message": self.held[n % len(self.held)], "number": number, "fails": side})
         sealed = {"language": self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": PROOF_TAKES,
                   "locked_at": time.time(), "salt": rules.secrets.token_hex(16)}
@@ -473,9 +506,9 @@ class Explorer:
 
     def coverage(self):
         """How much of the map we have looked at: {style: {number shape: [takes, places failing]}}."""
-        table = {f: {n: [0, 0] for n in self.space["number"]} for f in self.space["style"]}
+        table = {f: {n: [0, 0] for n in self.space[self.COLUMNS]} for f in self.space[self.ROWS]}
         for point, clip in self.clips:
-            cell = table[point["style"]][point["number"]]
+            cell = table[point[self.ROWS]][point[self.COLUMNS]]
             cell[0] += 1
             cell[1] += _serious(clip)
         return table
@@ -518,7 +551,7 @@ def _note(clip, check=None):
     return {"clip": clip.path.name, "sent": clip.text, "text": clip.line.text, "english": getattr(clip, "english", ""), "heard": clip.transcript or "",
             "request_id": clip.request_id or "", "warnings": clip.warnings, "wait": clip.wait, "seconds": clip.sound.get("seconds"),
             "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
-            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra}
+            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None)}
 
 
 def again(explorer, entry, takes=4):

@@ -21,6 +21,7 @@ from offscript.messages import SITUATIONS
 from offscript.sarvam import BASE, Sarvam
 from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
+from offscript.threats import THREATS, CustomerText, summary as threat_summary
 from offscript.variants import SETTINGS
 
 RUN = Path("/run")
@@ -315,10 +316,11 @@ trip = {}
 
 def about():
     """What the setup screen offers."""
-    return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()}})
+    return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
+                  "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()}})
 
 
-def run_loop(live, key, settings, language, scene, hidden, limit, tell):
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tell):
     trip.clear()
     shutil.rmtree(LOOP, ignore_errors=True)
 
@@ -327,25 +329,30 @@ def run_loop(live, key, settings, language, scene, hidden, limit, tell):
         extra = {"made": agent.made, "spent": agent.lab.budget.spent} if agent else {}
         if kind in ("case", "done"):
             extra["map"] = agent.coverage()
+            if goal == "customer":
+                extra["threats"] = threat_summary(agent)
         tell(dumps({"type": "loop", "kind": kind, **extra, **more}))
 
-    planted = []
+    planted, habit, Loop = [], "", CustomerText if goal == "customer" else Explorer
     if live:
         key, chosen = good_key(key), check_before(settings, "", language)
         if not 0 < limit <= 50:
             raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
         lab = Lab(Watched(Sarvam(key, per_minute=90, http=Browser(key)), say), chosen, Budget(limit), LOOP)
-        agent = Explorer(lab, language, scene, random.randrange(10**6), lab.think, say, looks=LIVE_TESTS)
+        agent = Loop(lab, language, scene, random.randrange(10**6), lab.think, say, looks=LIVE_TESTS)
     else:
-        planted = random.sample(HIDEABLE, max(0, min(3, int(hidden))))
-        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85)
+        if goal == "customer":
+            habit = random.choice(list(HABITS))
+        else:
+            planted = random.sample(HIDEABLE, max(0, min(3, int(hidden))))
+        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact")
         lab = Lab(Watched(fake, say), voices(), Budget(1e9), LOOP)
-        agent = Explorer(lab, language, scene, random.randrange(10**6), None, say, looks=40)
-    trip.update(agent=agent, live=live, planted=planted)
-    say("start", live=live, language=LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
+        agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=40)
+    trip.update(agent=agent, live=live, planted=planted, goal=goal)
+    say("start", live=live, goal=goal, language=LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
         styles=agent.styles, feels=agent.feels, looks=agent.looks)
     why = agent.run()
-    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[PLANTED[name] for name in planted])
+    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[PLANTED[name] for name in planted] + ([f"This voice {HABITS[habit]}"] if habit else []))
 
 
 def _entry(index):
@@ -356,13 +363,18 @@ def _entry(index):
 
 
 def loop_again(index, repaired, tell):
-    """Runs one remembered fault again. `repaired` swaps in a simulated voice without the hidden faults."""
+    """Runs one remembered fault again. `repaired` uses a simulated voice without the hidden faults, or cleans the customer's text first."""
     agent, entry = _entry(index)
-    if not trip["live"]:
+    if trip["goal"] == "customer":
+        agent.cleaning = repaired
+    elif not trip["live"]:
         agent.lab.api._api.bugs = set() if repaired else set(trip["planted"])
-    agent.max_clips = agent.made + 60
-    tell(dumps({"type": "loop", "kind": "rechecked", "index": index, **again(agent, entry)}))
-    if not trip["live"]:
+    agent.max_clips = agent.made + 100
+    try:
+        tell(dumps({"type": "loop", "kind": "rechecked", "index": index, "repaired": repaired, **again(agent, entry)}))
+    finally:
+        agent.cleaning = False
+    if not trip["live"] and trip["goal"] != "customer":
         agent.lab.api._api.bugs = set(trip["planted"])
 
 
