@@ -7,7 +7,7 @@ import pytest
 
 from offscript import checks, facts
 from offscript.languages import COUNTED, GLUED, LANGUAGES, SPELLINGS
-from offscript.lines import load
+from offscript.lines import Fact, Line, load
 
 LINES = load(sorted(Path("lines").glob("*.jsonl")))
 SPOKEN = {  # one row for each value, one column for each language, the way people say it
@@ -81,3 +81,49 @@ def test_a_lost_not_is_always_noticed(line):
 def test_codes(language, code, heard, expected):
     line = next(x for x in LINES if x.language == language and any(f.value == code for f in x.facts))
     assert {r.key: r.status for r in facts.check(line, heard)}["code"] == expected
+
+
+# Wrong amounts in Indian number words are caught by code, without asking Prism
+
+AMOUNTS = [(line, fact, reading) for line in LINES for fact in line.facts for reading in fact.readings
+           if fact.kind == "number" and "₹" in fact.written and line.language != "en-IN" and len(reading.split()) > 1
+           and facts.numbers(reading) == [float(fact.value)] and not any(n.sure for n in facts.heard_numbers(reading))]
+
+
+def amount(line, fact, said):
+    return next(r for r in facts.check(line, line.text.replace(fact.written, said)) if r.key == fact.key)
+
+
+def without_the_small_part(reading):
+    """'nineteen thousand ninety rupees' without the 'ninety', or None if it is all one word."""
+    words = reading.split()
+    small = [i for i, word in enumerate(words) if facts.numbers(word) and 0 < facts.numbers(word)[0] < 100 and i and facts.is_number_word(words[i - 1])]
+    return " ".join(words[:small[-1]] + words[small[-1] + 1:]) if small else None
+
+
+def test_every_indian_language_has_an_amount_to_test():
+    assert {line.language for line, _, reading in AMOUNTS if without_the_small_part(reading)} == set(LANGUAGES) - {"en-IN"}
+
+
+def test_an_amount_that_lost_its_last_part_has_changed():
+    for line, fact, reading in AMOUNTS:
+        if said := without_the_small_part(reading):
+            result = amount(line, fact, said)
+            assert (result.status, result.by) == ("changed", "code") and float(result.heard) < float(fact.value), said
+
+
+def test_a_misspelt_amount_is_never_called_wrong():
+    """Drop or double any letter. A recogniser's slip must go to Prism, not become a bug."""
+    for line, fact, reading in AMOUNTS:
+        words = reading.split()
+        for at, word in enumerate(words):
+            for i in range(len(word)):
+                for slip in (word[:i] + word[i + 1:], word[:i] + word[i] + word[i:]):
+                    said = " ".join(words[:at] + [slip] + words[at + 1:])
+                    assert amount(line, fact, said).status != "changed", said
+
+
+@pytest.mark.parametrize("said", ["सात", "साठे सात", "सात अज्ञात"])
+def test_a_number_beside_something_unread_is_not_certain(said):
+    line = Line("x", "hi-IN", "सिरप 7.5 दीजिए", (Fact("dose", "number", "7.5", (), "7.5"),))
+    assert facts.check(line, f"सिरप {said} दीजिए")[0].status == "unclear"

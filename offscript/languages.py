@@ -171,3 +171,5 @@ BORROWED = """தவுசண்ட் தௌசண்ட் தவுசன்�
     থাউজেন্ড থাউজ্যান্ড হান্ড্রেড থাউজেণ্ড થાઉઝન્ડ થાઉસન્ડ હંડ્રેડ ਥਾਊਜ਼ੰਡ ਥਾਉਜ਼ੈਂਡ ਹੰਡਰਡ ਹੰਡਰੈੱਡ ଥାଉଜେଣ୍ଡ ହଣ୍ଡ୍ରେଡ"""
 NINE_OR_NOT = "নয়"   # Bengali: nine, or "is not"
 RUPEES = "টাকা"
+# How the word after an amount starts when it is money. The last one is a piece of "rupees" that sometimes gets split off.
+MONEY = "रुप रूप ரூப ருப ರೂಪ ರುಪ రూప రుప രൂപ രുപ റുപ টাকা রুপ রূপ રૂપ રુપ ਰੁਪ ਰੂਪ ଟଙ୍କା ରୁପ ରୂପ rupee ಪೀಸ್"

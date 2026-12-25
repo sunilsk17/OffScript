@@ -98,6 +98,7 @@ BORROWED = set(map(bare, _words(languages.BORROWED)))
 COUNTED = _counted_table()
 LONGEST_COUNTED = max(map(len, COUNTED))
 NINE_OR_NOT, RUPEES = bare(plain(languages.NINE_OR_NOT)), plain(languages.RUPEES)
+MONEY = tuple(_words(languages.MONEY))
 ADDS = ("add", "whole")  # parts that add to a number. A whole one, such as उन्नीस, does not take a smaller one after it
 NUMERIC = ("digits", *ADDS, "times")
 
@@ -371,7 +372,24 @@ def _number(fact, line, hay, hearings):
         times = sum(_same(value, v) for v in script)
         if sum(_same(value, v) for v in others[:index + 1]) > times if times else not any(_same(value, v) for v in allowed):
             return Result(fact.key, "changed", _show(value))
+    for number in hearings[0]:
+        if number.value is None or number.sure or any(_same(number.value, v) for v in script + allowed):
+            continue
+        if _read_whole(number, want, hay.split(), set(plain(line.text).split()), hearings[0]):
+            return Result(fact.key, "changed", _show(number.value))
     return Result(fact.key, "unclear")
+
+
+def _read_whole(number, want, words, script, heard):
+    """Is this Indian number all there is? If a word beside it is not one we know, it may be more of the number."""
+    if any(n is not number and n.at <= number.last and n.last >= number.at for n in heard):
+        return False  # two numbers in one word is a spelling we do not know
+    if want % 1 and number.value == want // 1 or number.value > 10 * want:
+        return False  # a misspelt "half", or a letter too many that reads as "hundred"
+    known = lambda word: word.startswith(MONEY) or word in script and not is_number_word(word)
+    before, after = words[:number.at][-1:], words[number.last + 1:][:1]
+    lost_its_end = any(number.value == want // unit * unit for unit in (100, 1000, 10**5, 10**7))   # 8,700 for 8,750
+    return all(map(known, after)) and (lost_its_end or all(map(known, before)))
 
 
 def _digits(fact, line, hay, hearings):
