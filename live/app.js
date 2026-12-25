@@ -99,7 +99,7 @@ function tick(bug) {
   }
 }
 
-const noFeelings = model => `That is our main test, but ${/bulbul:v4-flash$/.test(model) ? "Bulbul v4 Flash takes no stage directions" : "the voice settings list no stage directions"}, so the agent cannot ask for an angry or sad voice.`;
+const noFeelings = model => `That is our main test, but ${/bulbul:v4-flash$/.test(model) ? "Bulbul v4 Flash takes no stage directions" : "the voice settings list no stage directions"}, so the agents cannot ask for an angry or sad voice.`;
 const HOW_TO_ADD = "Do you have a model that takes them? Open Voice settings, put it in, and write its directions under [voices.new.feelings].";
 
 const many = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -158,8 +158,8 @@ function practiceVerdict(data) {
   if (data.accepted.includes("unknown voice")) caught.add("contract");
   const imagined = run.found.filter(found => !found.weak && !found.about_apps && !found.bugs.some(bug => run.bugs.includes(bug))).length;
   const right = run.bugs.filter(bug => caught.has(bug)).length;
-  if (run.bugs.length) headline(`The agent caught ${right} of the ${many(run.bugs.length, "fault")} you hid`);
-  else headline(imagined ? `You hid nothing, but the agent reported ${many(imagined, "problem")}` : "You hid nothing, and the agent found no fault in the voice");
+  if (run.bugs.length) headline(`The agents caught ${right} of the ${many(run.bugs.length, "fault")} you hid`);
+  else headline(imagined ? `You hid nothing, but the agents reported ${many(imagined, "problem")}` : "You hid nothing, and the agents found no fault in the voice");
   if (run.bugs.length && imagined) warn(`It also reported ${many(imagined, "problem")} you did not hide.`);
 }
 
@@ -378,7 +378,7 @@ function tidy() {
   }
   parts.push(text.slice(from));
   $("exposed").replaceChildren(...parts);
-  if (run || !Object.keys(planted).length) $("cleaned").textContent = "The agent is busy. This updates when it finishes.";
+  if (run || !Object.keys(planted).length) $("cleaned").textContent = "The agents are busy. This updates when they finish.";
   else worker.postMessage({ type: "clean", text });
 }
 $("dirty").oninput = tidy;

@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An agent that hunts for bugs in expressive AI voices. Break a voice yourself and see if it notices.">
+<meta name="description" content="Three agents that hunt for bugs in expressive AI voices. Break a voice yourself and see if they notice.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai; base-uri 'none'; form-action 'none'">
 <title>OffScript: does an emotional voice still say the right words?</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -11,8 +11,8 @@
 <header>
   <p class="brand">OffScript</p>
   <h1>We gave a voice feelings. Does it still say the right words?</h1>
-  <p class="lead">OffScript is an agent that finds bugs in expressive voices such as Bulbul. It asks for the same line angry, sad and whispered, compares each with the plain take, and reports only problems that come back in fresh recordings.</p>
-  <p class="uses">Uses three Sarvam products: <b>Bulbul</b> speaks, <b>Saaras v4</b> listens, <b>Sarvam Prism</b> judges the meaning.</p>
+  <p class="lead">OffScript sends three agents after bugs in expressive voices such as Bulbul. One picks the test, one says the line angry, sad or whispered next to a plain take, and one judges. They report only problems that come back in fresh recordings.</p>
+  <p class="uses">On this page <b>Bulbul</b> speaks, <b>Saaras v4</b> listens and <b>Sarvam Prism</b> judges the meaning. In the full tool, <b>Sarvam 105B</b> also writes new test lines.</p>
 </header>
 
 <nav role="tablist" aria-label="What to try">
@@ -23,8 +23,8 @@
 
 <main>
   <section id="practice" role="tabpanel" aria-labelledby="tab-practice">
-    <h2>Break a voice. See if the agent notices.</h2>
-    <p class="wide">Pick the faults to hide. The agent is not told which. No key needed: this is a practice voice that speaks in tones, not a real model. Pick none to see if the agent invents problems.</p>
+    <h2>Break a voice. See if the agents notice.</h2>
+    <p class="wide">Pick the faults to hide. The agents are not told which. No key needed: this is a practice voice that speaks in tones, not a real model. Pick none to see if the agents invent problems.</p>
     <form id="faults"><div id="switches" class="switches"></div>
       <button class="go" type="submit" disabled>Loading, this can take a moment…</button>
     </form>
@@ -57,7 +57,7 @@ price_per_1000 = 2.0
 # angry = ["{angry}", "{/angry}"]</textarea></label>
       <p class="hint">Speaker names come from <a href="https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/voices">Sarvam's public voice list</a>.</p></details>
       <p id="before" class="before" role="status" hidden></p>
-      <p class="hint">The agent adds up estimated prices as it goes and stops before your limit. You can listen to every clip and save them all. They stay in this tab only, so save them before you close it.</p>
+      <p class="hint">The agents add up estimated prices as they go and stop before your limit. You can listen to every clip and save them all. They stay in this tab only, so save them before you close it.</p>
       <button class="go" type="submit" disabled>Loading, this can take a moment…</button>
     </form>
   </section>
@@ -85,7 +85,7 @@ price_per_1000 = 2.0
     </details>
     <div id="found" hidden>
       <h3>What it found</h3>
-      <p>Each card is one problem. "Failed 8 of 10 fresh takes" means the agent recorded the line 10 more times only to check its suspicion, and 8 had the problem. The plain line is the comparison.</p>
+      <p>Each card is one problem. "Failed 8 of 10 fresh takes" means the agents recorded the line 10 more times only to check a suspicion, and 8 had the problem. The plain line is the comparison.</p>
     </div>
     <div id="findings"></div>
     <div id="for-apps" hidden>

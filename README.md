@@ -6,7 +6,7 @@
 
 [![Three bugs are hidden in a practice voice. The agents record hundreds of clips, check each suspicion again, and catch all three.](docs/demo.gif)](https://sunilsk17.github.io/OffScript/)
 
-**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: hide some bugs, press start, and see if the agents catch them. It takes about a minute and needs no key.
+**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: hide some bugs, press start, and see if the agents catch them. It takes one to three minutes and needs no key.
 
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in English, Tamil, Kannada and Hindi.
 
