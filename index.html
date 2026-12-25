@@ -2,212 +2,106 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Three agents that hunt for bugs in expressive AI voices. Break a voice yourself and see if they notice.">
+<meta name="description" content="An agent loop that tests expressive AI voices in Indian languages. Sarvam 105B plans, Saaras listens, Prism judges, and people decide.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai; base-uri 'none'; form-action 'none'">
-<title>OffScript: does an emotional voice still say the right words?</title>
+<title>OffScript: an agent that tests Indian-language voices</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="live/style.css">
+<link rel="stylesheet" href="live/run.css">
 <body>
-<header>
-  <p class="brand">OffScript</p>
-  <h1>We gave a voice feelings. Does it still say the right words?</h1>
-  <p class="lead">OffScript sends three agents after bugs in expressive voices such as Bulbul. One picks the test, one says the line angry, sad or whispered next to a plain take, and one judges. They report only problems that come back in fresh recordings.</p>
-  <p class="uses">On this page <b>Bulbul</b> speaks, <b>Saaras v4</b> listens and <b>Sarvam Prism</b> judges the meaning. In the full tool, <b>Sarvam 105B</b> also writes new test lines.</p>
+<header class="bar">
+  <a class="brand" href="./">OffScript</a>
+  <nav>
+    <button type="button" id="new-run" hidden>New run</button>
+    <button type="button" id="open-run">Open a saved run</button>
+    <input type="file" id="run-file" accept=".json,application/json" hidden>
+    <a href="tools.html">Other tools</a>
+  </nav>
 </header>
 
-<nav role="tablist" aria-label="What to try">
-  <button role="tab" id="tab-practice" aria-controls="practice" aria-selected="true">Free demo</button>
-  <button role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore</button>
-  <button role="tab" id="tab-real" aria-controls="real" aria-selected="false" tabindex="-1">Sarvam voice</button>
-  <button role="tab" id="tab-predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
-  <button role="tab" id="tab-people" aria-controls="people" aria-selected="false" tabindex="-1">Listening test</button>
-  <button role="tab" id="tab-clean" aria-controls="clean" aria-selected="false" tabindex="-1">Clean text</button>
-</nav>
-
 <main>
-  <section id="practice" role="tabpanel" aria-labelledby="tab-practice">
-    <h2>Break a voice. See if the agents notice.</h2>
-    <p class="wide">Pick the faults to hide. The agents are not told which. No key needed: this is a practice voice that speaks in tones, not a real model. Pick none to see if the agents invent problems.</p>
-    <form id="faults"><div id="switches" class="switches"></div>
-      <button class="go" type="submit" disabled>Loading, this can take a moment…</button>
-    </form>
-  </section>
-
-  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
-    <h2>Let the agent work out what breaks the voice</h2>
-    <p class="wide">It looks around until something goes wrong, comes up with rival ideas about why, and runs the test that tells them apart. The idea that survives has to predict new messages before we record them.</p>
-    <form id="trip">
-      <div class="row two">
-        <label>Voice <select name="voice"><option value="practice">Practice voice (free)</option><option value="real">Sarvam voice (your key, English)</option></select></label>
-        <label id="faults-label">Faults we hide in it, picked at random <select name="faults"><option value="two">Two</option><option value="one">One</option><option value="three">Three</option><option value="none">None. Will it invent one?</option></select></label>
-      </div>
-      <p id="trip-note" class="before fine"></p>
-      <button class="do" type="submit" id="explore-go" disabled>Loading, this can take a moment…</button>
-      <button class="quiet" type="button" id="explore-stop" hidden>Stop</button>
-    </form>
-    <p id="trip-problem" class="before stop" role="alert" hidden></p>
-    <div id="trip-live" hidden>
-      <ol id="strip" class="strip" aria-label="Where the agent is"></ol>
-      <p id="trip-now" class="verdict" role="status"></p>
-      <div id="learned"></div>
-      <div id="again-box" hidden>
-        <h3>Check them again</h3>
-        <p>Every rule that held is kept as a test. Run them after each new version of the voice.</p>
-        <button type="button" class="quiet" id="again-same">Check this voice again</button>
-        <button type="button" class="quiet" id="again-fixed">Check a repaired voice</button>
-        <button type="button" class="quiet" id="save-memory">Save what it learned</button>
-        <div id="again-rows"></div>
-      </div>
-      <h3>The ideas</h3>
-      <p class="hint">The bar shows how much each idea is worth after the tests so far. Wrong ideas stay on the page.</p>
-      <div id="ideas"></div>
-      <h3>Where it has looked</h3>
-      <div class="scroll"><table id="map" class="map"></table></div>
-      <p class="hint">Orange: some takes went wrong. Green: tried, nothing wrong yet. Empty: not tried.</p>
-      <details id="trail-box"><summary>Every test, with its clips</summary><ol id="trail" class="trail"></ol></details>
-    </div>
-  </section>
-
-  <section id="real" role="tabpanel" aria-labelledby="tab-real" hidden>
-    <h2>Run it on a Sarvam voice with your own key</h2>
-    <p class="safe"><b>Your key stays in this browser tab.</b> It is sent only to api.sarvam.ai, with each request. This page has no server, saves nothing, and forgets the key when you close the tab.</p>
-    <form id="settings" autocomplete="off">
-      <div class="row">
-        <label>Sarvam API key <input name="key" type="text" class="secret" required autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
-        <label>Spend at most (₹) <input name="limit" type="number" min="1" max="50" step="1" value="5" required></label>
-        <label>Language <select name="language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="ta-IN">Tamil</option><option value="kn-IN">Kannada</option></select></label>
-      </div>
-      <label>Your lines, one per row (leave empty to use ours) <textarea name="text" rows="3" placeholder="Your EMI of ₹9,990 is due on 3 January."></textarea></label>
-      <details id="voice-settings"><summary>Voice settings: Bulbul v4 Flash. Open to test another model or speaker.</summary>
-      <label>Model, speakers and price <textarea name="voice" rows="16" spellcheck="false" class="code">[voices.new]
+  <section id="setup">
+    <h1>Find what an Indian-language AI voice gets wrong</h1>
+    <p class="lead">One loop does the work. Sarvam 105B plans the tests, the voice speaks them, Saaras writes down what it hears, and Prism and code judge it. When something fails, the agent works out why.</p>
+    <form id="start">
+      <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
+      <fieldset><legend>What the voice will be used for</legend><div id="scenes" class="chips"></div></fieldset>
+      <fieldset><legend>Voice</legend>
+        <div class="modes">
+          <label class="mode"><input type="radio" name="mode" value="sim" checked><span><b>Simulation</b> Free, no key. A pretend voice that beeps, with faults we hide in it. Messages were written by Sarvam 105B earlier. Everything else is simulated.</span></label>
+          <label class="mode"><input type="radio" name="mode" value="live"><span><b>Real Sarvam models</b> Uses your key. 105B, the voice, Saaras and Prism all run for real, inside your spending limit.</span></label>
+        </div>
+      </fieldset>
+      <div id="sim-options" class="fields"><label>Faults to hide in the pretend voice <select name="hidden"><option value="2">Two, picked at random</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label></div>
+      <div id="live-options" class="fields" hidden>
+        <label>Sarvam API key <input name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
+        <label>Spend at most (₹) <input name="limit" type="number" min="1" max="50" step="1" value="10"></label>
+        <p class="note wide"><b>Your key stays in this tab.</b> It goes only to api.sarvam.ai. This page has no server and saves nothing.</p>
+        <details class="wide"><summary>Voice settings: Bulbul v4 Flash. It takes no feelings, so the agent varies speed and pitch instead</summary>
+          <label>Model, speakers and price <textarea name="voice" rows="14" spellcheck="false" class="code">[voices.new]
 model = "bulbul:v4-flash"
 max_chars = 2500
 price_per_1000 = 2.0
 
 [voices.new.speakers]
-"en-IN" = ["simran_en_customer"]
-"hi-IN" = ["aparna_hi_customer"]
-"ta-IN" = ["nila_ta_customer"]
-"kn-IN" = ["sahana_kn_customer"]
+"en-IN" = ["simran_en_customer", "ishita_en_customer"]
+"hi-IN" = ["aparna_hi_customer", "ritu_hi_customer_warm"]
+"ta-IN" = ["nila_ta_customer", "arun_ta_customer"]
+"kn-IN" = ["sahana_kn_customer", "darshan_kn_customer"]
+"te-IN" = ["bindu_te_customer", "srinath_te_customer"]
+"ml-IN" = ["sreejith_ml_customer", "anagha_ml_companion"]
+"mr-IN" = ["nilesh_mr_conversation", "ishita_mr_conversational"]
+"bn-IN" = ["roopa_bn_conversational", "arnab_bn_conversation"]
+"gu-IN" = ["pooja_gu_customer", "bhavik_gu_conversation"]
+"pa-IN" = ["anand_pa_customer", "harpreet_pa_narration"]
+"od-IN" = ["ipsita_or_customer", "ashis_or_customer"]
 
-# If the model takes stage directions, write them its way, without the # signs:
+# If the model takes feelings, write them its way, without the # signs:
 # [voices.new.feelings]
-# angry = ["{angry}", "{/angry}"]</textarea></label>
-      <p class="hint">Speaker names come from <a href="https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/voices">Sarvam's public voice list</a>.</p></details>
-      <p id="before" class="before" role="status" hidden></p>
-      <p class="hint">The agents add up estimated prices as they go and stop before your limit. You can listen to every clip and save them all. They stay in this tab only, so save them before you close it.</p>
-      <button class="go" type="submit" disabled>Loading, this can take a moment…</button>
-    </form>
-  </section>
-
-  <section id="predict" role="tabpanel" aria-labelledby="tab-predict" hidden>
-    <h2>Can you say what will happen before the voice speaks?</h2>
-    <p class="wide">Apps put customers' names into messages. If a name holds a stage direction, it may change how the whole message sounds. Say which kinds of text will do that, lock your answer, and then see if you were right.</p>
-    <form id="proof">
-      <div class="row">
-        <label>Voice <select name="voice"><option value="practice">Practice voice (free)</option><option value="real">Sarvam voice (your key)</option></select></label>
-        <label>Language <select name="language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="ta-IN">Tamil</option></select></label>
-        <label>Feeling <select name="feeling"></select></label>
+# angry = ["{angry}", "{/angry}"]</textarea></label></details>
       </div>
-      <p id="proof-note" class="before" role="status"></p>
-      <h3>1. Predict</h3>
-      <div id="kinds" class="kinds"></div>
-      <details><summary>The 8 lines, and who approved them</summary>
-        <label>One line per row, with the customer's name in curly brackets <textarea name="lines" rows="9" spellcheck="false"></textarea></label>
-        <label>Approved by (a native speaker's name) <input name="approved" type="text" maxlength="60" autocomplete="off"></label>
-      </details>
-      <button class="do" type="submit" id="lock" disabled>Loading, this can take a moment…</button>
-      <button type="button" class="quiet" id="again" hidden>Start over</button>
+      <button type="submit" id="go" class="main" disabled>Loading, this can take a moment…</button>
+      <p id="setup-problem" class="problem" role="alert" hidden></p>
     </form>
-    <div id="locked" hidden>
-      <h3>2. Locked</h3>
-      <p>Your prediction is sealed. This fingerprint changes if even one letter of it does, so you can publish it now and prove later that you said it first.</p>
-      <p class="result code" id="fingerprint"></p>
-      <button type="button" class="do" id="prove">Record and score</button>
-      <button type="button" class="quiet" id="save-rule">Save the locked rule</button>
-      <p id="proof-progress" role="status"></p>
-      <progress id="proof-bar" max="1" value="0" hidden aria-label="Clips recorded"></progress>
-    </div>
-    <p id="proof-problem" class="before stop" role="alert" hidden></p>
-    <div id="proof-result" hidden>
-      <h3>3. Result</h3>
-      <p id="verdict" class="verdict"></p>
-      <p id="verdict-why" class="wide"></p>
-      <div class="scroll"><table id="proof-rows"><thead><tr><th>What the name field held</th><th>You said</th><th>Voice changed</th><th></th></tr></thead><tbody></tbody></table></div>
-      <button type="button" class="quiet" id="save-proof">Save the proof</button>
-      <button type="button" class="quiet" id="to-people">Ask people to listen</button>
-    </div>
   </section>
 
-  <section id="people" role="tabpanel" aria-labelledby="tab-people" hidden>
-    <h2>Do people hear it too?</h2>
-    <p class="wide">A computer can measure a change. Only people can say if it matters. They listen wherever they are, on a phone or a laptop, and nobody tells them what we suspect.</p>
-    <p class="safe"><b>Clips are never uploaded to this site.</b> You send each listener one file, and they send one back. Clips from an early access voice need its owner's okay before you share them.</p>
-    <h3>1. Make the test</h3>
-    <p>It uses the clips from your last proof on this page: up to 10 changed and plain pairs, and 3 pairs where nothing changed.</p>
-    <details><summary>Add pairs with a known answer, to check the listeners (recommended)</summary>
-      <p>Ask a teammate to record the same 10 sentences twice, once calm and once upset. Choose the files in the same order. That teammate should not take the test.</p>
-      <div class="row two"><label>Calm recordings <input type="file" id="calm" accept="audio/*" multiple></label><label>Upset recordings <input type="file" id="upset" accept="audio/*" multiple></label></div>
-    </details>
-    <button type="button" class="do" id="make-pack" disabled>Finish a proof first</button>
-    <div id="pack-ready" hidden>
-      <h3>2. Send it</h3>
-      <ol class="steps">
-        <li><button type="button" class="quiet" id="save-pack">Save the listening file</button> Send this to each listener.</li>
-        <li>Send them this link too: <a id="listen-link" href="listen.html">listen.html</a></li>
-        <li><button type="button" class="quiet" id="save-key">Save the answer key</button> Keep this one. Never send it to a listener.</li>
-      </ol>
+  <section id="run" hidden>
+    <div class="head">
+      <div><h1 id="run-title"></h1><p id="now" role="status"></p></div>
+      <div class="head-side"><p id="meter"></p><button type="button" id="stop">Stop</button><button type="button" id="save-run" hidden>Save this run</button></div>
     </div>
-    <h3>3. See what they heard</h3>
-    <p>Choose the answer key and the votes files that came back. Results stay hidden until two people have finished.</p>
-    <div class="row two"><label>Answer key <input type="file" id="key-file" accept=".json,application/json"></label><label>Votes files <input type="file" id="vote-files" accept=".json,application/json" multiple></label></div>
-    <button type="button" class="do" id="show-votes" disabled>Show the results</button>
-    <p id="people-problem" class="before stop" role="alert" hidden></p>
-    <div id="heard" hidden><p id="heard-verdict" class="verdict"></p><p id="heard-why" class="wide"></p>
-      <div class="scroll"><table id="heard-rows"><thead><tr><th>Listener</th><th>Heard the change</th><th>Heard one that was not there</th><th>Known answers right</th></tr></thead><tbody></tbody></table></div></div>
-  </section>
 
-  <section id="clean" role="tabpanel" aria-labelledby="tab-clean" hidden>
-    <h2>Text can look normal and still trip a voice</h2>
-    <p>Names, notes and messages from customers can hide invisible characters, digits from another script, or stage directions that change how a voice speaks. Clean them first, so the voice says what a person sees. Nothing you type here leaves your browser.</p>
-    <label>Customer text <textarea id="dirty" rows="3"></textarea></label>
-    <h3>What is hiding in it</h3>
-    <p id="exposed" class="result" aria-live="polite"></p>
-    <h3>After cleaning</h3>
-    <p id="cleaned" class="result" aria-live="polite">Getting ready…</p>
-  </section>
-
-  <section id="hunt" hidden aria-label="Results">
-    <div class="status"><p id="headline" role="status"></p><button id="stop" type="button">Stop</button></div>
-    <p id="but" class="before" hidden></p>
-    <ul id="caught" class="caught"></ul>
-    <dl id="summary" class="summary" hidden></dl>
-    <details id="steps" open><summary>See every step</summary><ol id="feed" class="feed" aria-label="Every step"></ol></details>
-    <details id="listen" hidden><summary id="clip-count">Listen to all clips</summary>
-      <p>Clips in orange are part of a problem below.</p>
-      <div id="clips" class="clips"></div>
-      <button id="save-clips" type="button">Save all clips (zip)</button>
-    </details>
-    <div id="found" hidden>
-      <h3>What it found</h3>
-      <p>Each card is one problem. "Failed 8 of 10 fresh takes" means the agents recorded the line 10 more times only to check a suspicion, and 8 had the problem. The plain line is the comparison.</p>
+    <div class="loop" aria-label="The agent loop">
+      <ol id="loop"></ol>
+      <p class="back"><span id="round">Round 1</span><i id="back"></i></p>
+      <ol id="dig" class="dig"></ol>
     </div>
+    <p id="run-problem" class="problem" role="alert" hidden></p>
+
     <div id="findings"></div>
-    <div id="for-apps" hidden>
-      <h3>For apps to fix</h3>
-      <p>The voice did what it was told, but the text came from a customer. Clean it first, as in the last tab.</p>
-      <div id="app-findings"></div>
+
+    <div class="cols">
+      <div class="work">
+        <div class="tabs" role="tablist" aria-label="Details">
+          <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="true">Tests <span id="n-tests">0</span></button>
+          <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes">0</span></button>
+          <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
+        </div>
+        <div id="p-tests" role="tabpanel" aria-labelledby="t-tests">
+          <label class="only"><input type="checkbox" id="only-wrong"> Show only tests that went wrong</label>
+          <div class="scroll"><table id="tests"><thead><tr><th>Message</th><th>Spoken as</th><th>Saaras heard</th><th>Prism</th><th>Result</th></tr></thead></table></div>
+        </div>
+        <div id="p-causes" role="tabpanel" aria-labelledby="t-causes" hidden><p class="empty">When a fault keeps coming back, the rival causes appear here.</p></div>
+        <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><div class="scroll"><table id="map"></table></div><p class="hint">Each box shows the takes tried and how many went wrong. An empty box has not been tried.</p></div>
+      </div>
+      <aside><h2>What the agent decided</h2><ol id="feed"></ol></aside>
     </div>
-    <button id="save" type="button" hidden>Save the full report</button>
   </section>
 </main>
 
-<footer>
-  <p>A machine finding is a reason to listen, not a verdict. A native speaker should confirm each one before it is called a bug.</p>
-  <p><a href="https://github.com/sunilsk17/OffScript">Code and method</a>. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product.</p>
-</footer>
-<script src="live/app.js"></script>
-<script src="live/proof.js"></script>
-<script src="live/explore.js"></script>
+<dialog id="trace" aria-labelledby="trace-title"><div class="trace-top"><h2 id="trace-title"></h2><button type="button" id="close-trace">Close</button></div><div id="trace-body"></div></dialog>
+
+<footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Messages written by Sarvam 105B still need a native speaker's approval.</p>
+<p>Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
+<script src="live/run.js"></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 """Correct speech must pass, however it is said. A wrong amount, dose or code must not."""
 
+from pathlib import Path
+
 import pytest
 
 from offscript import facts
@@ -148,9 +150,9 @@ def test_written_form_and_cutting():
     assert line("en-IN", "In 15 days take 5 ml.", ("a", "number", "5", ["five"])).spelled_out().text == "In 15 days take five ml."
 
 
-@pytest.mark.parametrize("name", ["english", "tamil", "kannada", "hindi"])
-def test_every_accepted_reading_is_kept(name):
-    for one in load([f"lines/{name}.jsonl"]):
+@pytest.mark.parametrize("path", sorted(Path("lines").glob("*.jsonl")), ids=lambda path: path.stem)
+def test_every_accepted_reading_is_kept(path):
+    for one in load([path]):
         for fact in one.facts:
             for reading in fact.readings:
                 heard = one.text.replace(fact.written, reading, 1) if one.text.count(fact.written) == 1 else None

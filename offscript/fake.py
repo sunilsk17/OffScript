@@ -14,6 +14,7 @@ import numpy as np
 from . import audio
 from .config import Voice
 from .facts import plain
+from .languages import LANGUAGES
 from .sarvam import ApiError
 
 RATE = 24000
@@ -22,7 +23,7 @@ SHAPE = {  # feeling: (loudness in dB, pitch)
 }
 FEELINGS = {name: (f"{{{name}}}", f"{{/{name}}}") for name in SHAPE if name}
 SOUNDS = {"laugh": "{laugh}", "sigh": "{sigh}"}
-SPEAKERS = {code: ["asha", "ravi"] for code in ("en-IN", "hi-IN", "ta-IN", "kn-IN")}
+SPEAKERS = {code: ["asha", "ravi"] for code in LANGUAGES}
 
 PLANTED = {
     "digits": "Angry speech often rounds off the last two digits of a number",

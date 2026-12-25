@@ -94,7 +94,7 @@ The first two run on their own. The third needs a person to start it, because on
 
 **What "agentic" means here.** The system picks its next test from earlier results, digs into what looks wrong, finds the cause, and decides when to stop. Those choices are made by plain code, not by a language model. So a practice run can be repeated exactly, and no AI marks its own work.
 
-**The explorer goes further.** Sarvam 105B suggests rival causes for a fault, and code runs the test that best tells them apart. The model sees counts only, never transcripts, and it never decides. If its answer is not usable, code suggests simple causes instead.
+**The agent loop goes further.** Sarvam 105B writes the messages, plans each round of tests from the results so far, and suggests rival causes for a fault. Code checks every plan and runs the test that best tells the causes apart. The model sees counts only, never transcripts, and it never decides. If its answer is not usable, code plans instead.
 
 ---
 
@@ -116,7 +116,7 @@ A result can only move up one level at a time, and the report always says which 
 | Decision | AI | Code | People |
 |---|---|---|---|
 | Suggest new test lines | Sarvam 105B | Checks the format | **Approve the wording** |
-| Pick the next test | | **Yes** | Can add their own, and it runs first (to build) |
+| Pick the next test | Sarvam 105B plans, in the agent loop | **Checks every plan, and picks alone elsewhere** | Can add their own, and it runs first (to build) |
 | Write down what was said | Saaras v4 | | |
 | Judge whether the meaning changed | Sarvam Prism, as a hint | | |
 | Say a fault repeats | | **Yes** | |

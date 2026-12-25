@@ -8,16 +8,18 @@ from itertools import zip_longest
 
 from . import checks, ideas, stats
 from .budget import OutOfBudget
+from .languages import LANGUAGES
 from .lines import Fact, Line
 from .report import wrong
 from .sarvam import ApiError, NoAccess
-from .variants import MOVES, NO_WORDS, SENTENCE_END, SETTINGS, SHORT_WORDS, Variant, between_words, every, without_words
+from .variants import MOVES, NO_WORDS, SENTENCE_END, SETTINGS, Variant, between_words, every, without_words
 
 FRESH = 1000        # take numbers from here on are never used for screening
 SHRINK = 2000
 FINAL = 3000
 SERIOUS = (checks.S1, checks.S2)
 OPINIONS = {"extra words", "different meaning"}   # one misheard word can cause these, so alone they prove little
+MISHEARD = 0.03   # how often we allow the listener to get a word wrong
 NO_MOVE = ("setting ignored:", "question sounds")     # we asked for a change and heard none
 AGAINST_PLAIN = checks.NEEDS_PLAIN | {"customer text changed the voice", "feeling does not stop"}   # only exist next to a plain take
 ON_ITS_OWN = "fails on the plain line"
@@ -72,6 +74,7 @@ class Finding:
     holds: bool = None    # still stands after allowing for how many things we tested
     known: bool = False
     detail: str = ""
+    meaning: str = ""     # the line in English, for the report
     compared: list = field(default_factory=list)   # (label, failed, takes)
     smallest: str = ""
     smallest_line: object = None
@@ -146,8 +149,8 @@ class Agent:
         out = []
         for language in dict.fromkeys(line.language for line in self.lines):
             out.append((Line(f"nothing-{language}", language, NO_WORDS, checked=True), without_words(voice)))
-            if language in SHORT_WORDS and voice.sounds:
-                text = SHORT_WORDS[language]
+            if language in LANGUAGES and voice.sounds:
+                text = LANGUAGES[language].short
                 words = [w.rstrip(".।") for w in SENTENCE_END.split(text)]
                 facts = tuple(Fact(f"word '{w}'", "keep", w, (), w) for w in words)
                 out.append((Line(f"words-{language}", language, text, facts, checked=language == "en-IN"), between_words(voice)))
@@ -196,7 +199,7 @@ class Agent:
         """One attempt in plain words, such as: Said "Your EMI of..." with the angry feeling, again."""
         how = variant.in_words()
         if line.text == NO_WORDS:
-            language = ideas.LANGUAGES.get(line.language, [line.language])[0]
+            language = LANGUAGES[line.language].name if line.language in LANGUAGES else line.language
             who = "The older voice" if variant.voice != self.main else "The voice"
             return f"{who} got {language} text with no words{', ' * bool(how)}{how}{', again' * again}."
         who = "Said" if variant.voice == self.main else "The older voice said"
@@ -293,6 +296,9 @@ class Agent:
         kept = stats.hold_up(chances) if chances else set()
         for index, found in enumerate(compared):
             found.holds = index in kept
+            if found.holds and found.check in OPINIONS and found.verdict == ON_ITS_OWN:
+                misheard = 1 - (1 - MISHEARD) ** len(found.line.text.split())  # a long line has more words to mishear
+                found.holds = stats.slips(found.failed, found.takes, misheard) < 0.05
 
     def _screen(self, cell):
         """One first take. Returns the clip, None if the request failed, or the reason we have to stop."""

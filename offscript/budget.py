@@ -5,6 +5,7 @@ from contextlib import contextmanager
 
 STT_PER_MINUTE = 0.49
 PRISM_PER_MILLION = 4.0
+TRANSLATE_PER_1000 = 2.0
 LLM_IN_PER_MILLION = 10.0
 LLM_OUT_PER_MILLION = 25.0
 

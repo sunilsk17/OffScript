@@ -24,19 +24,21 @@ def _sound(data):
     return base64.b64encode(data).decode()
 
 
-def make(real, plain, known=(), title="Listening test", language="", luck=None):
+def make(real, plain, known=(), title="Listening test", language="", luck=None, question=QUESTION, same="About the same"):
     """Each pair is (plain clip, clip that should sound more upset), as bytes. Returns the pack and its answer key."""
     luck = luck or random.SystemRandom()
     if not real:
         raise BadPack("There are no pairs to listen to.")
     trials, answers = [], {}
     for sort, pairs in (("real", real), ("plain", plain), ("known", known)):
-        for quiet, upset in pairs:
+        for quiet, upset, *text in pairs:
             code, swap = secrets.token_hex(6), luck.random() < 0.5
             trials.append({"code": code, "clips": [_sound(x) for x in ((upset, quiet) if swap else (quiet, upset))]})
+            if text:
+                trials[-1]["text"] = text[0]    # what the message should say
             answers[code] = {"sort": sort, "upset": "" if sort == "plain" else "first" if swap else "second"}
     luck.shuffle(trials)
-    pack = {"offscript": "listening pack", "title": title, "language": language, "question": QUESTION, "trials": trials}
+    pack = {"offscript": "listening pack", "title": title, "language": language, "question": question, "same": same, "trials": trials}
     pack["id"] = hashlib.sha256("".join(t["code"] for t in trials).encode()).hexdigest()[:16]
     return pack, {"offscript": "answer key", "id": pack["id"], "title": title, "language": language, "answers": answers}
 
@@ -64,6 +66,14 @@ def from_proof(result, read, known=()):
     chosen = [pair for _, pair in sorted(spread, key=lambda item: item[0])][:REAL]
     return make([(read(a), read(b)) for a, b, _ in chosen], [(read(a), read(b)) for a, b in spare[:PLAIN]],
                 known, language=result["rule"]["language"])
+
+
+def from_loop(explorer, entry, read, known=()):
+    """Pairs from a rule the agent found: a take that went wrong beside one that did not."""
+    real, plain = explorer.pairs(entry)
+    clips = lambda pairs: [(read(a), read(b), text) for a, b, text in pairs]
+    return make(clips(real), clips(plain), known, language=explorer.language,
+                question="Which one does not say the message below correctly?", same="Both are correct")
 
 
 def _votes(key, sheet):
