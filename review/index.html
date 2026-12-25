@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OffScript listening</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f5f1; --card:#fff; --ink:#1d1f1e; --soft:#5d6461;
+          --line:#d5d6d0; --accent:#0b6b57; --on:#fff; --bad:#a32a1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151817; --card:#1f2322; --ink:#eceeec; --soft:#a5ada9; --line:#3b4240;
+            --accent:#5fc9ae; --on:#10201b; --bad:#ff9a8a; } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 system-ui, sans-serif; }
+  main { max-width:620px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .soft { color:var(--soft); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  label, legend { display:block; font-weight:600; padding:0; margin:0 0 8px; }
+  input[type=text] { width:100%; font:inherit; color:inherit; background:var(--bg);
+    border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  ul { padding-left:20px; }
+  audio { width:100%; margin-bottom:8px; }
+  fieldset { border:0; margin:0; padding:0; min-width:0; }
+  .q { margin-top:22px; }
+  .options { display:flex; gap:8px; flex-wrap:wrap; }
+  .options label { flex:1 1 100px; margin:0; font-weight:500; text-align:center; cursor:pointer;
+    border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .options input { position:absolute; opacity:0; }
+  .options label:has(:checked) { background:var(--accent); color:var(--on); border-color:var(--accent); }
+  .options label:has(:focus-visible), button:focus-visible, input:focus-visible
+    { outline:3px solid var(--accent); outline-offset:2px; }
+  button { font:inherit; font-weight:600; margin-top:24px; width:100%; padding:12px; border:0;
+    border-radius:8px; background:var(--accent); color:var(--on); cursor:pointer; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  progress { width:100%; height:8px; accent-color:var(--accent); margin:0 0 20px; }
+  #error { color:var(--bad); font-weight:600; margin:16px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Listening check</h1>
+
+  <form id="start">
+    <div class="card">
+      <p>You will hear short voice messages, one at a time. After each one, tell us what you heard.</p>
+      <ul>
+        <li>There are no right or wrong answers. Go with your first impression.</li>
+        <li>If you can't tell, choose "Not sure". That helps us too.</li>
+        <li>Use headphones, and replay a clip as often as you like.</li>
+        <li>Listen alone, and don't compare answers until everyone has finished.</li>
+      </ul>
+      <p>The first clips are practice and don't count.</p>
+      <label for="name">Your name</label>
+      <input id="name" type="text" maxlength="40" autocomplete="off" required>
+      <button>Start listening</button>
+    </div>
+  </form>
+
+  <form id="clip" hidden>
+    <p class="soft" id="count"></p>
+    <progress id="bar" value="0" max="1" aria-label="Clips finished"></progress>
+    <div class="card">
+      <audio id="audio" controls controlslist="nodownload"></audio>
+      <p class="soft" id="hint"></p>
+      <div id="questions"></div>
+      <button id="save" disabled>Save and play next</button>
+    </div>
+  </form>
+
+  <section id="end" class="card" hidden tabindex="-1">
+    <h1>All done. Thank you!</h1>
+    <p>Your votes are saved. Please keep your answers to yourself until the other listener finishes.</p>
+  </section>
+
+  <p id="error" role="alert"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let listener = "", code = "", questions = [], played = false, busy = false;
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"},
+                               body: JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(data.detail || "Something went wrong. Try again."), {status: r.status});
+  return data;
+}
+function make(tag, props, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+function answers() {
+  const f = new FormData($("clip"));
+  return Object.fromEntries(questions.map(q => [q.id, (f.get(q.id) || "").trim()]));
+}
+function refresh() {
+  $("save").disabled = busy || !played || Object.values(answers()).some(a => !a);
+  $("hint").textContent = played ? "You can replay it as often as you like."
+                                 : "Listen to the whole clip to unlock the save button.";
+}
+function show(state) {
+  $("start").hidden = true;
+  $("clip").hidden = !state.clip;
+  $("end").hidden = !!state.clip;
+  if (!state.clip) { $("audio").pause(); $("end").focus(); return; }
+  ({code, questions} = state.clip);
+  played = false;
+  $("count").textContent = `Clip ${state.done + 1} of ${state.total}` + (state.clip.practice ? " (practice, does not count)" : "");
+  $("bar").max = state.total;
+  $("bar").value = state.done;
+  $("questions").replaceChildren(...questions.map(q => {
+    const options = make("div", {className: "options"}, ...q.options.map(value =>
+      make("label", {}, make("input", {type: "radio", name: q.id, value}), value)));
+    return make("fieldset", {className: "q"}, make("legend", {textContent: q.label}), options);
+  }));
+  $("audio").src = "/audio/" + code;
+  $("audio").play().catch(() => {});
+  scrollTo(0, 0);
+  refresh();
+}
+async function run(task) {
+  if (busy) return;
+  busy = true; $("error").textContent = "";
+  try { const state = await task(); busy = false; show(state); }
+  catch (e) { busy = false; $("error").textContent = e.message; refresh(); }
+}
+$("start").onsubmit = e => { e.preventDefault(); listener = $("name").value;
+                             run(() => post("/api/next", {listener})); };
+$("clip").onsubmit = e => { e.preventDefault(); refresh(); if ($("save").disabled) return;
+  run(async () => {
+    try { return await post("/api/vote", {listener, code, answers: answers()}); }
+    catch (err) { if (err.status === 409) return post("/api/next", {listener}); throw err; }
+  }); };
+$("clip").oninput = refresh;
+$("audio").onended = () => { played = true; refresh(); };
+$("audio").onerror = () => { $("error").textContent = "This clip would not load. Reload the page to try again."; };
+</script>
+</body>
+</html>

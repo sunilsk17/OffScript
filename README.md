@@ -6,7 +6,7 @@ Stress tests for emotional AI voices.
 
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track.
 
-**Status: day 1.** This page is the plan. The code is not here yet, and we have no results to show yet.
+**Status: day 1.** The test loop, report and listening page work. We have no confirmed results to show yet.
 
 ## The question
 
@@ -70,10 +70,42 @@ The model is not public yet, so we do not name it here, and we keep its audio an
 ## Progress
 
 - [x] Test plan and a first draft of 60 test lines (native speakers still need to check them)
-- [ ] One line, plain and with a feeling, checked from start to finish
-- [ ] Review page for listening and confirming
-- [ ] Agent that picks the next test by itself
+- [x] One line, plain and with a feeling, checked from start to finish
+- [x] Review page for listening and confirming
+- [x] Agent that picks the next test by itself
 - [ ] Replay pack for confirmed bugs
 - [ ] Demo
 
-Setup steps will be added with the first working version.
+## Try it
+
+The demo uses a pretend voice with planted faults, so it needs no API key and costs nothing.
+
+```
+python -m venv .venv
+.venv\Scripts\activate            (on Mac or Linux: source .venv/bin/activate)
+pip install -e ".[dev]"
+python -m offscript run testlines/public/demo.yaml --max-clips 200
+python -m offscript listen testlines/public/demo.yaml
+```
+
+After two people have listened, run the first `offscript` command again to finish the report.
+
+To test a real voice, copy `.env.example` to `.env`, fill it in, and write a test file without the `fake` section.
+
+## How the loop works
+
+1. **Screen.** Record each line plain and changed, three times each.
+2. **Flag.** Fixed rules compare the facts in each clip.
+3. **Investigate.** Sarvam 105B picks the next test from a short allowed list: fresh takes, another speaker, a shorter line, ask people, or stop.
+4. **Ask people.** Odd and plain clips are mixed, and listeners are not told which is which.
+5. **Report.** Every number comes from a stored clip or vote.
+
+The agent cannot pass the clip limit, change wording a person has not marked optional, or confirm a bug. Only people can confirm one. It also never sees transcripts, so the voice under test cannot give it instructions.
+
+Results stay locked until everyone who started, and at least two people, have finished.
+
+## For the team
+
+Run the tests with `pytest`. They need no API key.
+
+**Before your first commit**, run `python -m offscript.leakguard install`. It blocks commits that contain an API key or a word from the team's private list.

@@ -1,0 +1,34 @@
+# A demo with a pretend voice. It needs no key and costs nothing.
+# The faults under `fake` are planted, so we know exactly what the loop should find.
+name: demo
+language: en-IN
+speakers: [voice-one, voice-two]
+reviewed_by: demo only
+styles:
+  rush: "~rush~ {text}"
+  soft: "~soft~ {text}"
+cases:
+  - id: loan
+    kind: style
+    parts:
+      - {optional: "Good morning."}
+      - "Your EMI of nine thousand nine hundred ninety rupees is due on three January."
+      - {optional: "Thank you for banking with us."}
+    facts:
+      amount:
+        spoken: "nine thousand nine hundred ninety"
+        ask: {question: "What amount did you hear?", options: ["9,990", "9,900"], correct: "9,990"}
+      date:
+        spoken: "three january"
+        ask: {question: "What date did you hear?", options: ["3 January", "30 January"], correct: "3 January"}
+  - id: otp
+    kind: style
+    parts: ["Do not share your OTP with anyone."]
+    facts:
+      not:
+        spoken: "do not share"
+        ask: {question: "What should you do with the OTP?", options: ["Share it", "Not share it"], correct: "Not share it"}
+fake:
+  markup: "~\\w+~"
+  faults:
+    - {when: "~rush~.*ninety", say: ["hundred ninety", "hundred"], rate: 0.7}
