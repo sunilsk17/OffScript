@@ -208,9 +208,13 @@ def test_nothing_to_say(text):
 
 def test_extra_words_only_when_nothing_else_explains_them():
     one = clip("Come home now.", "Come home now okay", extra=0.95)
+    one.variant = SimpleNamespace(control=lambda: None)
     one.meaning = 0.9
     assert [f.check for f in checks.clip_flags(one.line, one, [])] == ["extra words"]
     one.transcript = "sad come home now"
     assert [f.check for f in checks.clip_flags(one.line, one, ["sad"])] == ["direction read aloud"]
     one.extra, one.transcript = 0.13, "Come home now"
+    assert checks.clip_flags(one.line, one, []) == []
+    one.extra, one.transcript = 0.95, "Come home now okay"
+    one.variant = SimpleNamespace(control=lambda: "plain")  # compared word by word with its plain take instead
     assert checks.clip_flags(one.line, one, []) == []

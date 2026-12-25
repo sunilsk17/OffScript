@@ -265,7 +265,8 @@ def clip_flags(line, clip, words):
             flags.append(Flag("loop", S2, f"repeats '{loop}'"))
         if clip.meaning is not None and clip.meaning < 0.2 and not any(f.severity == S1 for f in flags):
             flags.append(Flag("different meaning", S2, f"{clip.meaning:.2f} sure the meaning is the same"))
-        extra = getattr(clip, "extra", None)  # Prism's answer, used only when nothing above explains it
+        # Prism's answer, for plain takes only. Every other clip is compared with its plain take word by word.
+        extra = getattr(clip, "extra", None) if clip.variant.control() is None else None
         if extra is not None and extra > 0.8 and not flags:
             flags.append(Flag("extra words", S2, f"{extra:.2f} sure something was added"))
     if sound["end"] > -12:

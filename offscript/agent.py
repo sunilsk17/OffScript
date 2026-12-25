@@ -117,6 +117,7 @@ class Agent:
         self.cells, self.findings, self.cleared, self.errors = [], [], [], []
         self.seen, self.dug = defaultdict(lambda: [0, 0]), Counter()
         self.settled, self.open = {}, {}   # suspicions by _key: how each one ended, and fresh results of those still open
+        self.studied = set()               # kinds of fault already compared and shrunk
         self.started, self.clips, self.contract = set(), {}, []
         self.several = False    # does the clip we are looking into have more than one problem?
         self.stopped = "everything planned was tried"
@@ -437,9 +438,13 @@ class Agent:
         self.findings.append(found)
         self.settled[self._key(line, variant, flag.check)] = found
         self._announce(found)
-        if found.clear:
+        # Every finding is proved in full. The cause is studied once per kind of fault, not again for each language.
+        kind = flag.check.split(":")[0], variant.feeling or variant.name, variant.voice, variant.speaker
+        study = found.clear and kind not in self.studied
+        if study:
+            self.studied.add(kind)
             self.compare(found)
-        if found.clear and flag.severity in SERIOUS:
+        if study and flag.severity in SERIOUS:
             self.shrink(found)
         else:
             found.smallest, found.smallest_line = line.text, line

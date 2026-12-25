@@ -6,7 +6,7 @@
 
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**.
 
-**Try it in your browser.** Break a practice voice yourself and see if the agent notices. No key needed. The public link is coming soon. Until then, run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open http://127.0.0.1:8000.
+**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**. Break a practice voice yourself and see if the agent notices. No key needed.
 
 ## Why
 
@@ -53,12 +53,12 @@ A tester that cries wolf is useless, so we test the tester. We built a practice 
 
 | In 8 rounds of about 600 clips per voice | Result |
 | --- | --- |
-| Planted bugs found | 64 of 80 |
+| Planted bugs found | 70 of 80 |
 | False findings on the healthy voice | 0 |
-| Suspicions on the healthy voice that the agent checked and dismissed | 395 |
-| Weak signs on the healthy voice, listed apart as possible luck | 87 |
+| Suspicions on the healthy voice that the agent checked and dismissed | 284 |
+| Weak signs on the healthy voice, listed apart as possible luck | 70 |
 
-A test that trusts single clips could have reported those 395 suspicions as bugs. The agent is weakest at feelings that carry on too long and at phrases that repeat, finding each in 3 of 8 rounds. These numbers come from the practice voice, not from a Sarvam model. Get them yourself with `offscript score`, which takes about six minutes.
+A test that trusts single clips could have reported those 284 suspicions as bugs. The agent is weakest at feelings that carry on too long, which it found in 5 of 8 rounds. These numbers come from the practice voice, not from a Sarvam model. Get them yourself with `offscript score`, which takes a few minutes.
 
 ## Text safety for apps
 
