@@ -5,9 +5,11 @@ from dataclasses import asdict
 from statistics import median
 
 from . import stats
+from .budget import OutOfBudget
 from .checks import S1, S2, sounds_asked
 from .review import HINT, queue, read_votes, tally, verdict
-from .variants import FAMILIES
+from .sarvam import ApiError, NoAccess
+from .variants import FAMILIES, NO_WORDS
 
 WRONG = {  # check: what went wrong, in plain words. The live log uses these too.
     "no speech": "there was no speech",
@@ -39,13 +41,29 @@ def wrong(check):
     return WRONG.get(check, check)
 
 
+def add_meanings(agent):
+    """Puts the English meaning next to each line that is not in English. The report is still written if this fails."""
+    known = {}
+    for found in agent.findings:
+        line = found.line
+        if line.language == "en-IN" or line.text == NO_WORDS or not hasattr(agent.lab.api, "translate"):
+            continue
+        try:
+            if line.text not in known:
+                known[line.text] = agent.lab.meaning(line)
+        except (ApiError, NoAccess, OutOfBudget) as problem:
+            agent.log(f"No English meanings in this report: {problem}")
+            return
+        found.meaning = known[line.text]
+
+
 def save(agent, folder, run):
     """Everything needed to rebuild the report later, once people have listened."""
     lab = agent.lab
     agent.findings.sort(key=lambda f: (f.severity, f.holds is False, -f.failed / f.takes))
     findings = [{
         "number": number, "check": f.check, "severity": f.severity, "line": asdict(f.line), "variant": asdict(f.variant),
-        "label": f.variant.label(), "asked": f.variant.in_words() or "nothing special", "family": f.variant.family, "failed": f.failed, "takes": f.takes,
+        "label": f.variant.label(), "meaning": f.meaning, "asked": f.variant.in_words() or "nothing special", "family": f.variant.family, "failed": f.failed, "takes": f.takes,
         "control_failed": f.control_failed, "control_takes": f.control_takes, "verdict": f.verdict, "chance": f.chance,
         "holds": f.holds, "known": f.known, "about_apps": f.about_apps, "coin_flip": f.coin_flip, "detail": f.detail,
         "compared": f.compared, "workaround": f.workaround, "smallest": f.smallest,
@@ -137,7 +155,10 @@ def _undecided(data):
 
 def _finding(f, votes):
     out = [f"### {f['number']}. {_title(f['check'])} ({f['severity']}, {LEVELS[f['severity']]})", ""]
-    out += [f"- Line: {f['line']['text']}", f"- Asked for: {f.get('asked', f['label'])}", f"- Fails: {stats.say(f['failed'], f['takes'])}"]
+    out.append(f"- Line: {f['line']['text']}")
+    if f.get("meaning"):
+        out.append(f"- In English: {f['meaning']} (machine translation, by Sarvam Translate)")
+    out += [f"- Asked for: {f.get('asked', f['label'])}", f"- Fails: {stats.say(f['failed'], f['takes'])}"]
     if f["control_takes"]:
         out.append(f"- Same line without it: {f['control_failed']} of {f['control_takes']} takes. So it is: {f['verdict']}")
     else:

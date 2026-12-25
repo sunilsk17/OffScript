@@ -7,15 +7,9 @@ Every sentence is checked here, and the lines count as unapproved until a native
 import random
 import re
 
+from .languages import LANGUAGES
 from .lines import parse
 
-# name and script of each language the model may be asked for
-LANGUAGES = {
-    "bn-IN": ("Bengali", "\u0980-\u09ff"), "en-IN": ("English", "a-zA-Z"), "gu-IN": ("Gujarati", "\u0a80-\u0aff"),
-    "hi-IN": ("Hindi", "\u0900-\u097f"), "kn-IN": ("Kannada", "\u0c80-\u0cff"), "ml-IN": ("Malayalam", "\u0d00-\u0d7f"),
-    "mr-IN": ("Marathi", "\u0900-\u097f"), "od-IN": ("Odia", "\u0b00-\u0b7f"), "pa-IN": ("Punjabi", "\u0a00-\u0a7f"),
-    "ta-IN": ("Tamil", "\u0b80-\u0bff"), "te-IN": ("Telugu", "\u0c00-\u0c7f"),
-}
 # what the number is, how it is written, and where someone would hear it
 SCENES = (
     ("amount", "₹{}", (90, 119, 350, 1050, 4719, 9090, 19069), ("at a bank", "at a shop", "from a landlord")),
@@ -25,7 +19,7 @@ SCENES = (
 
 
 def prompt(language, count, written, number, place):
-    name = LANGUAGES[language][0]
+    name = LANGUAGES[language].name
     return f"""Write {count} different everyday {name} sentences someone might hear {place}. Use {name} script and natural spoken {name}.
 Each sentence must contain {written} written exactly like that, once, with no other number, and be under 100 characters.
 Then write how the number {number} alone is said aloud, in {name} words only, without any unit.
@@ -35,7 +29,7 @@ Answer with exactly {count + 1} rows and nothing else. Start the last row with W
 
 def _in_script(text, language, share=0.8):
     letters = [c for c in text if c.isalpha()]
-    script = re.compile(f"[{LANGUAGES[language][1]}]")
+    script = re.compile(f"[{LANGUAGES[language].letters}]")
     return bool(letters) and sum(bool(script.match(c)) for c in letters) >= share * len(letters)
 
 

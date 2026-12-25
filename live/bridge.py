@@ -13,15 +13,14 @@ from offscript.budget import Budget
 from offscript.config import read_voices
 from offscript.fake import PLANTED, FakeSarvam, voices
 from offscript.lab import Lab
+from offscript.languages import LANGUAGES
 from offscript.lines import NUMERAL, load, parse
 from offscript.sarvam import BASE, Sarvam
-from offscript.selftest import SIGNS
+from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
 from offscript.variants import SETTINGS
 
 RUN = Path("/run")
-LANGUAGES = {"en-IN": "English", "hi-IN": "Hindi", "ta-IN": "Tamil", "kn-IN": "Kannada"}
-SCRIPTS = {"hi-IN": "[\u0900-\u097f]", "ta-IN": "[\u0b80-\u0bff]", "kn-IN": "[\u0c80-\u0cff]"}
 PRACTICE_LINES = ["/app/lines/english.jsonl", "/app/lines/short.jsonl"]
 
 
@@ -157,7 +156,7 @@ def _start(lab, lines, takes, tell, seed, keep=False, **more):
 def practise(bugs, takes, seed, tell):
     shutil.rmtree(RUN, ignore_errors=True)
     lab = Lab(FakeSarvam(tuple(bugs), seed), voices(), Budget(1e9), RUN / "clips")
-    _start(lab, load(PRACTICE_LINES), takes, tell, seed)
+    _start(lab, load(PRACTICE_LINES, DEMO_LANGUAGES), takes, tell, seed)
 
 
 def good_key(key):
@@ -188,15 +187,15 @@ def good_settings(text):
 
 def check_before(settings, text, language):
     """Everything that can be wrong before a run, so nobody pays to find out."""
-    chosen, name = good_settings(settings), LANGUAGES[language]
+    chosen, name = good_settings(settings), LANGUAGES[language].name
     for voice in chosen.values():
         if not voice.speakers.get(language):
             raise ValueError(f"The voice settings have no speaker for {name}. Add one under [voices.{voice.name}.speakers], "
                              f'like this: "{language}" = ["speaker_name"]')
     letters = [c for c in text if c.isalpha()]
-    for other, script in SCRIPTS.items():
-        if other != language and len(re.findall(script, "".join(letters))) > len(letters) / 2:
-            raise ValueError(f"Your text is written in {LANGUAGES[other]} letters, but the language is set to {name}. Change one of them.")
+    for other in list(LANGUAGES.values())[1:]:  # English words are common in every language
+        if other.letters != LANGUAGES[language].letters and len(re.findall(f"[{other.letters}]", "".join(letters))) > len(letters) / 2:
+            raise ValueError(f"Your text is written in {other.name} letters, but the language is set to {name}. Change one of them.")
     return chosen
 
 

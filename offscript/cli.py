@@ -150,6 +150,7 @@ def finish(agent, lab, folder, run):
         agent.stopped = f"stopped by an error ({type(problem).__name__})"
         raise
     finally:
+        report.add_meanings(agent)
         path = report.save(agent, folder, run)
         print(f"\n{len(agent.findings)} findings, {len(agent.cleared)} suspicions dismissed, {lab.made} new clips. {agent.stopped}.")
         print(f"Report: {path}")
@@ -158,8 +159,9 @@ def finish(agent, lab, folder, run):
 def cmd_demo(args):
     """The whole agent on a practice voice with planted bugs. Free, offline, no key."""
     shutil.rmtree(RUNS / "demo", ignore_errors=True)  # the practice listener only knows clips from its own session
+    from .selftest import DEMO_LANGUAGES
     lab, folder = open_lab("demo", 0, practice=True)
-    lines = load(sorted((ROOT / "lines").glob("*.jsonl")))
+    lines = load(sorted((ROOT / "lines").glob("*.jsonl")), DEMO_LANGUAGES)
     finish(Agent(lab, lines, max_takes=args.takes), lab, folder, "demo")
 
 
