@@ -87,7 +87,9 @@ In the simulation, code does the planning, and the hearing and judging are simul
 
 **Security, on simulated voices.** It tries eight kinds of text a customer might type into a name field. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. It named exactly which text gets through in 9 of 9 runs.
 
-**Wild limits** have only run in the simulation so far. The sentences are drafts by Sarvam 105B.
+**Wild limits** run in the simulation. The sentences are drafts by Sarvam 105B.
+
+**On a real voice,** wild limits and security have had short runs only. Those results are not published here, and no native listener has confirmed them yet.
 
 ## The command-line hunt
 
@@ -277,7 +279,7 @@ Names like "Happy Singh" and text like "5 < 10" stay as they are. Pass your voic
 - [x] First short runs on the real model
 - [x] One plain take of every line in the seven newest languages on Bulbul v4 Flash
 - [x] Prism as a second forecaster, and a queue for clips the machine is not sure about. Simulation only so far
-- [ ] Full wild and security runs on the real model
+- [ ] Full wild and security runs on the real model. Only short ones so far
 - [ ] Longer runs in all 11 languages
 - [ ] Bugs confirmed by native listeners and reported to Sarvam
 
