@@ -2,48 +2,45 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An agent loop that tests expressive AI voices in Indian languages. Sarvam 105B plans, Saaras listens, Prism judges, and people decide.">
+<meta name="description" content="A test harness that pushes Indian-language AI voices to their limits, with evidence for every step.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai; base-uri 'none'; form-action 'none'">
-<title>OffScript: an agent that tests Indian-language voices</title>
+<title>OffScript: push an Indian-language voice to its limits</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="live/run.css">
+<link rel="stylesheet" href="live/app.css">
 <body>
-<header class="bar">
-  <a class="brand" href="./">OffScript</a>
-  <nav>
-    <button type="button" id="new-run" hidden>New run</button>
-    <button type="button" id="open-run">Open a saved run</button>
-    <input type="file" id="run-file" accept=".json,application/json" hidden>
-    <a href="tools.html">Other tools</a>
+<aside class="side">
+  <a class="brand" href="#new">OffScript</a>
+  <nav aria-label="Main">
+    <a href="#new">New run</a>
+    <a href="#run" id="nav-run" hidden>Current run</a>
+    <a href="#runs">Saved runs</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#report">Report for Sarvam</a>
   </nav>
-</header>
+  <a class="minor" href="tools.html">Older tools</a>
+</aside>
 
 <main>
-  <section id="setup">
-    <h1>Find what an Indian-language AI voice gets wrong</h1>
-    <p class="lead">One loop does the work. Sarvam 105B plans the tests, the voice speaks them, Saaras writes down what it hears, and Prism and code judge it. When something fails, the agent works out why.</p>
-    <form id="start">
-      <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
-      <fieldset><legend>What the voice will be used for</legend><div id="scenes" class="chips"></div></fieldset>
-      <fieldset><legend>What to look for</legend>
-        <div class="modes">
-          <label class="mode"><input type="radio" name="goal" value="mistakes" checked><span><b>Mistakes in the message</b> Does the voice say the right amount, in every feeling?</span></label>
-          <label class="mode"><input type="radio" name="goal" value="customer"><span><b>Security: customer text that takes over</b> Can something typed into a name field change how the voice speaks?</span></label>
-        </div>
-      </fieldset>
-      <fieldset><legend>Voice</legend>
-        <div class="modes">
-          <label class="mode"><input type="radio" name="mode" value="sim" checked><span><b>Simulation</b> Free, no key. A pretend voice that beeps, with faults we hide in it. Messages were written by Sarvam 105B earlier. Everything else is simulated.</span></label>
-          <label class="mode"><input type="radio" name="mode" value="live"><span><b>Real Sarvam models</b> Uses your key. 105B, the voice, Saaras and Prism all run for real, inside your spending limit.</span></label>
-        </div>
-      </fieldset>
-      <div id="sim-options" class="fields"><label id="hidden-label">Faults to hide in the pretend voice <select name="hidden"><option value="2">Two, picked at random</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label></div>
-      <div id="live-options" class="fields" hidden>
-        <label>Sarvam API key <input name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
-        <label>Spend at most (₹) <input name="limit" type="number" min="1" max="50" step="1" value="10"></label>
-        <p class="note wide"><b>Your key stays in this tab.</b> It goes only to api.sarvam.ai. This page has no server and saves nothing.</p>
-        <details class="wide"><summary id="voice-summary"></summary>
-          <label>Model, speakers and price <textarea name="voice" rows="14" spellcheck="false" class="code">[voices.new]
+<section id="view-new">
+  <h1>Push an Indian-language voice to its limits</h1>
+  <p class="lead">An agent plans hard tests, listens to every answer, and digs into what breaks. Each step is kept, so you can check it or run it again.</p>
+  <form id="start">
+    <fieldset><legend>What to test for</legend><div class="modes three">
+      <label class="mode"><input type="radio" name="goal" value="limits" checked><span><b>Wild limits</b> Near-identical amounts, long codes, a “not” that matters, mixed languages, very long messages, two feelings at once.</span></label>
+      <label class="mode"><input type="radio" name="goal" value="customer"><span><b>Security</b> Can something typed into a name field take over how the voice speaks?</span></label>
+      <label class="mode"><input type="radio" name="goal" value="mistakes"><span><b>Everyday messages</b> Does it say the right amount in every feeling?</span></label>
+    </div></fieldset>
+    <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
+    <fieldset><legend>Where the voice will be used</legend><div id="scenes" class="chips"></div></fieldset>
+    <fieldset><legend>Voice</legend><div class="modes">
+      <label class="mode"><input type="radio" name="mode" value="sim" checked><span><b>Simulation</b> Free. A pretend voice that beeps, with faults we hide in it. Only the messages come from a real model.</span></label>
+      <label class="mode"><input type="radio" name="mode" value="live"><span><b>Real Sarvam models</b> Uses your key and stops at your limit.</span></label>
+    </div></fieldset>
+    <div id="live-options" class="fields" hidden>
+      <label>Sarvam API key <input name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
+      <label>Spend at most (₹) <input name="limit" type="number" min="1" max="50" step="1" value="10"></label>
+      <p class="note wide">Your key goes only to api.sarvam.ai and is never stored. Runs and clips are stored in this browser, on this device.</p>
+      <details class="wide"><summary id="voice-summary"></summary><label>Model, speakers and price <textarea name="voice" rows="14" spellcheck="false" class="code">[voices.new]
 model = "bulbul:v4-flash"
 max_chars = 2500
 price_per_1000 = 2.0
@@ -64,51 +61,63 @@ price_per_1000 = 2.0
 # If the model takes feelings, write them its way, without the # signs:
 # [voices.new.feelings]
 # angry = ["{angry}", "{/angry}"]</textarea></label></details>
-      </div>
-      <button type="submit" id="go" class="main" disabled>Loading, this can take a moment…</button>
-      <p id="setup-problem" class="problem" role="alert" hidden></p>
-    </form>
-  </section>
-
-  <section id="run" hidden>
-    <div class="head">
-      <div><h1 id="run-title"></h1><p id="now" role="status"></p></div>
-      <div class="head-side"><p id="meter"></p><button type="button" id="stop">Stop</button><button type="button" id="save-run" hidden>Save this run</button></div>
     </div>
+    <details class="more"><summary>More settings</summary><div class="fields">
+      <label>How many different tests <input name="tests" type="number" min="4" max="120" value="30"></label>
+      <label id="hidden-label">Faults to hide (simulation) <select name="hidden"><option value="2">Two</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label>
+      <label>Seed. The same seed repeats a simulation exactly <input name="seed" type="number" min="1" max="999999"></label>
+    </div></details>
+    <button type="submit" id="go" class="main" disabled>Loading, this can take a moment…</button>
+    <p id="setup-problem" class="problem" role="alert" hidden></p>
+  </form>
+</section>
 
-    <div class="loop" aria-label="The agent loop">
-      <ol id="loop"></ol>
-      <p class="back"><span id="round">Round 1</span><i id="back"></i></p>
-      <ol id="dig" class="dig"></ol>
-    </div>
-    <p id="run-problem" class="problem" role="alert" hidden></p>
+<section id="view-run" hidden>
+  <div class="head"><div><h1 id="run-title"></h1><p id="now" role="status"></p></div>
+    <div class="head-side"><p id="meter"></p><button type="button" id="stop">Stop</button><button type="button" id="same-again" hidden>Run again with the same settings</button></div></div>
+  <ol id="loop" class="loop" aria-label="The agent loop"></ol>
+  <p id="run-problem" class="problem" role="alert" hidden></p>
+  <section id="covers" hidden aria-labelledby="covers-title"><h2 id="covers-title"></h2><ul id="cover-list"></ul></section>
+  <div id="findings"></div>
+  <div class="cols"><div>
+    <div class="tabs" role="tablist" aria-label="Details">
+      <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="true">Tests <span id="n-tests">0</span></button>
+      <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes">0</span></button>
+      <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button></div>
+    <div id="p-tests" role="tabpanel" aria-labelledby="t-tests"><label class="only"><input type="checkbox" id="only-wrong"> Only tests that went wrong</label>
+      <div class="scroll"><table id="tests"><thead><tr><th>Message</th><th>Test</th><th>Result</th></tr></thead></table></div></div>
+    <div id="p-causes" role="tabpanel" aria-labelledby="t-causes" hidden></div>
+    <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><div class="scroll"><table id="map"></table></div></div>
+  </div><aside class="feed-box"><h2>What the agent decided</h2><ol id="feed"></ol></aside></div>
+</section>
 
-    <section id="threats" hidden aria-labelledby="threats-title"><h2 id="threats-title">Threats in this run</h2><ul id="threat-list"></ul></section>
-    <div id="findings"></div>
+<section id="view-test" hidden>
+  <p class="crumb"><a id="test-back" href="#run">Back to the run</a></p>
+  <div class="head"><div><h1 id="test-title"></h1><p id="test-sub" class="soft"></p></div></div>
+  <div id="takes" class="chips" role="group" aria-label="Takes"></div>
+  <div class="stepper"><ol id="steps" aria-label="Steps"></ol><article id="step" tabindex="-1" aria-live="polite"></article></div>
+</section>
 
-    <div class="cols">
-      <div class="work">
-        <div class="tabs" role="tablist" aria-label="Details">
-          <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="true">Tests <span id="n-tests">0</span></button>
-          <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes">0</span></button>
-          <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
-        </div>
-        <div id="p-tests" role="tabpanel" aria-labelledby="t-tests">
-          <label class="only"><input type="checkbox" id="only-wrong"> Show only tests that went wrong</label>
-          <div class="scroll"><table id="tests"><thead><tr><th>Message</th><th>Spoken as</th><th>Saaras heard</th><th id="judge-head">Prism</th><th>Result</th></tr></thead></table></div>
-        </div>
-        <div id="p-causes" role="tabpanel" aria-labelledby="t-causes" hidden><p class="empty">When a fault keeps coming back, the rival causes appear here.</p></div>
-        <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><div class="scroll"><table id="map"></table></div><p class="hint">Each box shows the takes tried and how many went wrong. An empty box has not been tried.</p></div>
-      </div>
-      <aside><h2>What the agent decided</h2><ol id="feed"></ol></aside>
-    </div>
-  </section>
+<section id="view-runs" hidden>
+  <div class="head"><h1>Saved runs</h1><div class="head-side"><button type="button" id="open-run">Open a run file</button><input type="file" id="run-file" accept=".json,application/json" hidden></div></div>
+  <p class="soft">Every run and clip is kept in this browser. Save important ones to a file, because clearing the browser's data removes them.</p>
+  <div id="runs-list"></div><p id="runs-problem" class="problem" role="alert" hidden></p>
+</section>
+
+<section id="view-analytics" hidden>
+  <h1>Analytics</h1><p class="soft" id="an-about"></p>
+  <form id="an-filters" class="filters"></form><div id="an-body"></div>
+</section>
+
+<section id="view-report" hidden>
+  <div class="head"><h1>Report for Sarvam</h1><div class="head-side"><button type="button" id="copy-report">Copy</button><button type="button" id="save-report">Save as a file</button></div></div>
+  <p class="note">Send this privately. It can include the early access model's name, how its directions are written, and results Sarvam has not seen.</p>
+  <form id="report-pick" class="filters"></form>
+  <label class="block">Your own comments. What was it like to use? What would you change? <textarea id="report-notes" rows="5"></textarea></label>
+  <pre id="report-text" tabindex="0"></pre>
+</section>
+<footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-
-<dialog id="trace" aria-labelledby="trace-title"><div class="trace-top"><h2 id="trace-title"></h2><button type="button" id="close-trace">Close</button></div><div id="trace-body"></div></dialog>
-
-<footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Messages written by Sarvam 105B still need a native speaker's approval.</p>
-<p>Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
-<script src="live/run.js"></script>
+<script src="live/store.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/insight.js"></script>
 </body>
 </html>

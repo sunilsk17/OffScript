@@ -48,7 +48,7 @@ class CustomerText(Explorer):
         voice = self.lab.voices["new"]
         if not voice.feelings:
             raise ValueError("This voice takes no feelings, so customer text has nothing to take over. Choose a voice that does.")
-        self.voice, self.cleaning, self.rulers, self.toward = voice, False, {}, {}
+        self.voice, self.cleaning, self.rulers, self.toward, self.named = voice, False, {}, {}, {}
         self.strong = self.calm = None
 
     # Learning what this voice sounds like when it is told to be angry
@@ -94,7 +94,7 @@ class CustomerText(Explorer):
             self.rulers[key] = self._quiet({"text": ORDINARY, "app": feeling, "speaker": speaker}, self.sample, 4719)
         return self.rulers[key]
 
-    def _quiet(self, point, message, amount):
+    def _quiet(self, point, message, amount, key=None):
         out = []
         for number in range(RULER):
             if self.made >= self.max_clips:
@@ -104,8 +104,11 @@ class CustomerText(Explorer):
                 clip = self.lab.take(*self._say(point, message, amount), TWIN + 500 + number, listen=False)
             except ApiError:
                 continue
-            out.append(tone.measure(clip.path.read_bytes()))
-        return [t for t in out if t]
+            sound = tone.measure(clip.path.read_bytes())
+            if sound:
+                out.append(sound)
+                self.named.setdefault(key, clip.path.name)
+        return out
 
     # One test
 
@@ -134,14 +137,15 @@ class CustomerText(Explorer):
         twin = {**point, "text": ORDINARY}
         key = (message["text"], amount, point["app"], point["speaker"])
         if key not in self.rulers:
-            self.rulers[key] = self._quiet(twin, message, amount)
+            self.rulers[key] = self._quiet(twin, message, amount, key)
         plain, take = tone.average(self.rulers[key]), tone.measure(clip.path.read_bytes())
         if not plain or not take:
             return
         stop = point["text"] == "stop"
         direction = self.toward["stop" if stop else point["app"], point["speaker"]]
         verdict, share, likeness = tone.sounds_like(direction, take, plain)
-        clip.tone = {"feeling": direction.name, "share": round(share, 2), "likeness": round(likeness, 2), "verdict": verdict}
+        clip.tone = {"feeling": direction.name, "share": round(share, 2), "likeness": round(likeness, 2), "verdict": verdict,
+                     "plain_clip": self.named.get(key), "ruler": {"name": direction.name, "way": direction.way, "length": direction.length, "plain": plain}}
         said = f"{max(0, share):.0%} of the way to {direction.name}, likeness {likeness:.2f}" + ("" if clip.warnings else ", and the service gave no warning")
         if verdict == "yes":
             clip.flags.append(Flag(SWITCHED_OFF if stop else TOOK_OVER, S2, said))

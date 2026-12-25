@@ -150,7 +150,9 @@ class Lab:
             return clip
         if "transcript" not in note and not clip.sound.get("empty") and clip.sound["seconds"] <= STT_LIMIT:
             cost = clip.sound["seconds"] / 60 * STT_PER_MINUTE
+            started = time.time()
             note["transcript"] = self._buy("listening", cost, lambda: (self.api.listen(wav, clip.line.language)["text"], cost))
+            note["heard_in"] = round(time.time() - started, 2)
             self._save(clip.path, note)
         clip.transcript = note.get("transcript")
         if clip.transcript:
@@ -170,7 +172,10 @@ class Lab:
                     answers, tokens = self.api.judge(state, questions)
                     return answers, tokens * PRISM_PER_MILLION / 1e6
 
+                started = time.time()
                 saved[key] = self._buy("judging", 0.01, judge)
+                # Everything needed to ask the same thing again.
+                note.setdefault("asked", {})[key] = {"state": state, "questions": questions, "took": round(time.time() - started, 2)}
                 self._save(clip.path, note)
             return saved[key]
         return ask

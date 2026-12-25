@@ -95,7 +95,7 @@ class Watched:
     ROLES = {"think": "write", "speak": "speak", "listen": "hear", "judge": "judge", "translate": "write"}
 
     def __init__(self, api, tell):
-        self._api, self._tell, self.calls = api, tell, Counter()
+        self._api, self._tell, self.calls, self.took = api, tell, Counter(), {role: [] for role in set(self.ROLES.values())}
 
     def __getattr__(self, name):
         found = getattr(self._api, name)
@@ -106,8 +106,19 @@ class Watched:
         def call(*args, **more):
             self.calls[role] += 1
             self._tell("busy", role=role, calls=dict(self.calls))
-            return found(*args, **more)
+            started = time.time()
+            answer = found(*args, **more)
+            took = round(time.time() - started, 2)
+            self.took[role].append(took)
+            if name == "think":
+                reply, usage = answer
+                self._tell("asked", purpose=_purpose(args[0]), prompt=args[0], reply=reply, took=took, most=args[1] if len(args) > 1 else 500, usage=usage)
+            return answer
         return call
+
+
+def _purpose(prompt):
+    return "plan" if "You plan tests" in prompt else "causes" if "Find the hidden cause" in prompt else "messages"
 
 
 class Explorer:
@@ -144,6 +155,17 @@ class Explorer:
         shape = NUMBERS[point.get("number", "exact")]
         return self.random.choice(shape[0]) if kept_back is None else shape[1][kept_back % 3]
 
+    def pick(self, point):
+        """A message to explore this point with."""
+        return self.random.choice(self.bank)
+
+    def kept(self, point, n):
+        """A message nobody has used, for the proof."""
+        return self.held[n % len(self.held)]
+
+    def meaning(self, message, amount):
+        return message.get("english", "").replace("{n}", f"₹{amount:,}")
+
     def inspect(self, clip, point, message, amount):
         """A place for checks that need more than the clip itself."""
 
@@ -171,7 +193,7 @@ class Explorer:
         tests = self._planned(left)[:room] if self.think and room > 0 else []
         chosen = [t["point"] for t in tests]
         for point in self._spread([p for p in left if p not in chosen])[:max(0, room - len(tests))]:
-            tests.append({"point": point, "message": self.random.choice(self.bank), "why": "Covers something we have not tried yet.", "by": "code"})
+            tests.append({"point": point, "message": self.pick(point), "why": "Covers something we have not tried yet.", "by": "code"})
         if tests:
             self.rounds += 1
             for test in tests:
@@ -239,7 +261,7 @@ class Explorer:
         for _ in range(takes):
             if self.made >= self.max_clips:
                 raise OutOfClips
-            say, amount = message or self.random.choice(self.bank), number or self.amount(point)
+            say, amount = message or self.pick(point), self.amount(point) if number is None else number
             line, variant = self._say(point, say, amount)
             key = (line.text, variant)
             self.used[key] += 1
@@ -249,7 +271,7 @@ class Explorer:
             except ApiError as problem:
                 self.tell("log", who="code", text=f"A request failed and was skipped ({problem.status}).")
                 continue
-            clip.english = say.get("english", "").replace("{n}", f"₹{amount:,}")
+            clip.english, clip.saved = self.meaning(say, amount), self.lab.note(clip.path)
             self.inspect(clip, point, say, amount)
             out.append(clip)
             if exploring:
@@ -451,7 +473,7 @@ class Explorer:
             for n in range(PROOF_SIDE):
                 point = places[n % len(places)]
                 number = self.amount(point, n)
-                tests.append({"point": point, "message": self.held[n % len(self.held)], "number": number, "fails": side})
+                tests.append({"point": point, "message": self.kept(point, n), "number": number, "fails": side})
         sealed = {"language": self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": PROOF_TAKES,
                   "locked_at": time.time(), "salt": rules.secrets.token_hex(16)}
         return {**sealed, "fingerprint": rules._seal(sealed)}
@@ -547,11 +569,21 @@ def _serious(clip):
 
 def _note(clip, check=None):
     """The whole path of one take: what was sent, what was heard, and who judged it."""
-    fact = next((r for r in clip.facts), None)
+    saved = getattr(clip, "saved", None) or {}
+    worst = next((r for r in clip.facts if r.status == "changed"), None) or next((r for r in clip.facts), None)
+    fact = worst
+    steps = {   # enough to run every step again, exactly as it was
+        "speak": {"request": saved.get("request"), "take": saved.get("take"), "made": saved.get("made"), "took": saved.get("wait")},
+        "hear": {"model": "saaras:v4", "mode": "verbatim", "language": clip.line.language, "took": saved.get("heard_in")},
+        "facts": [{"key": f.key, "kind": f.kind, "value": f.value, "written": f.written, "status": r.status, "heard": r.heard, "by": r.by}
+                  for f in clip.line.facts for r in clip.facts if r.key == f.key],
+        "judge": [{**asked, "answers": saved.get("prism", {}).get(key)} for key, asked in saved.get("asked", {}).items()],
+    }
     return {"clip": clip.path.name, "sent": clip.text, "text": clip.line.text, "english": getattr(clip, "english", ""), "heard": clip.transcript or "",
             "request_id": clip.request_id or "", "warnings": clip.warnings, "wait": clip.wait, "seconds": clip.sound.get("seconds"),
             "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
-            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None)}
+            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None),
+            "steps": steps}
 
 
 def again(explorer, entry, takes=4):

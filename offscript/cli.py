@@ -8,7 +8,7 @@ import time
 from dataclasses import fields
 from pathlib import Path
 
-from . import explore, messages, pack, prove, report, review, rules, stats, threats
+from . import explore, limits, messages, pack, prove, report, review, rules, stats, threats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, read_env, read_voices
@@ -235,7 +235,7 @@ def cmd_explore(args):
         if kind == "unexplained":
             print("  No idea explained it.")
 
-    Loop = threats.CustomerText if args.goal == "customer" else explore.Explorer
+    Loop = {"customer": threats.CustomerText, "limits": limits.Limits}.get(args.goal, explore.Explorer)
     if args.goal == "customer" and not lab.voices["new"].feelings:
         sys.exit("This voice takes no feelings, so customer text has nothing to take over.")
     agent = Loop(lab, args.language, args.scene, args.seed, None if args.practice else lab.think, tell, args.takes, looks=args.tests)
@@ -250,6 +250,10 @@ def cmd_explore(args):
         print("\nThreats")
         for kind, (takes, obeyed, unclear, warned) in threats.summary(agent).items():
             print(f"  {threats.THREATS[kind][0]:36} got through in {obeyed} of {takes} takes" + (f", {unclear} unclear" if unclear else "") + (f", {warned} with a warning" if warned else ""))
+    if args.goal == "limits":
+        print("\nHow hard we pushed")
+        for kind, (takes, bad) in limits.summary(agent).items():
+            print(f"  {limits.KINDS[kind][0]:32} went wrong in {bad} of {takes} takes")
     print(f"\nStopped: {why}. {agent.made} clips, {sum(e['held'] for e in agent.memory)} rules held.\nSaved: {path}")
 
 
@@ -263,8 +267,9 @@ def cmd_recheck(args):
     lab, _ = open_lab(f"recheck-{int(time.time())}", args.limit, args.practice)
     try:
         for entry in entries:
-            customer = "text" in entry["rule"]["tests"][0]["point"]
-            agent = (threats.CustomerText if customer else explore.Explorer)(lab, entry["rule"]["language"])
+            point = entry["rule"]["tests"][0]["point"]
+            customer = "text" in point
+            agent = (threats.CustomerText if customer else limits.Limits if "push" in point else explore.Explorer)(lab, entry["rule"]["language"])
             if customer:
                 agent.prepare()     # it first has to learn what each feeling sounds like on this voice
             result = explore.again(agent, entry)
@@ -384,7 +389,7 @@ def main(argv=None):
     trip.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees. Asks first above 10")
     trip.add_argument("--language", default="hi-IN", choices=list(LANGUAGES), metavar="CODE", help=", ".join(LANGUAGES))
     trip.add_argument("--scene", default="payment", choices=list(messages.SITUATIONS))
-    trip.add_argument("--goal", default="mistakes", choices=["mistakes", "customer"], help="customer: can text in a name field take over the voice?")
+    trip.add_argument("--goal", default="mistakes", choices=["mistakes", "customer", "limits"], help="limits: wild tests. customer: can text in a name field take over the voice?")
     trip.add_argument("--tests", type=int, default=16, help="how many different settings to try")
     trip.add_argument("--takes", type=int, default=400, help="most clips")
     trip.add_argument("--seed", type=int, default=0)

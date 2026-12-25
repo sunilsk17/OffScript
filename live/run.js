@@ -1,54 +1,71 @@
-// One screen for the whole journey: plan, speak, hear, judge, dig, predict, ask people.
+// Starting a run, watching it, and keeping it. Shared helpers for the other pages live here too.
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 const $ = id => document.getElementById(id);
 const base = new URL(".", location.href).href;
-const player = new Audio();
-let worker, ready = false, state = null;
+let worker, ready = false, state = null, about = { threats: {}, kinds: {} };
 
 function make(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
-  node.append(...children.flat().filter(child => child !== "" && child != null && child !== false));
+  node.append(...children.flat(3).filter(child => child !== "" && child != null && child !== false));
   return node;
 }
 const many = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
-const rupees = amount => "₹" + (amount && amount < 0.01 ? "0.01" : Number(amount).toFixed(2));
+const rupees = amount => "₹" + (amount && amount < 0.01 ? "0.01" : Number(amount || 0).toFixed(2));
 const percent = value => `${Math.round(value * 100)}%`;
-const saveFile = (text, name) => make("a", { href: URL.createObjectURL(new Blob([text], { type: "application/json" })), download: name }).click();
+const saveFile = (text, name, type = "application/json") => make("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name }).click();
+const when = time => new Date(time).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 function problem(where, text) { $(where).textContent = text || ""; $(where).hidden = !text; }
+const button = (text, onclick, props = {}) => make("button", { type: "button", textContent: text, onclick, ...props });
 
 const NUMBERS = { exact: "detailed amount", round: "amount ending in 00", small: "amount under 100" };
-const styleName = style => style === "plain" ? "Plain" : style[0].toUpperCase() + style.slice(1);
-let threats = {};
-// A test about customer text has other settings than a test about mistakes.
-const spokenAs = point => point.text ? (threats[point.text]?.typed || "Ordinary name") : `${styleName(point.style)}, ${NUMBERS[point.number]}`;
-const appAsks = app => app === "plain" ? "plain message" : `app asks for ${app}`;
-const alsoAs = point => point.text ? `${appAsks(point.app)}, ${point.speaker} speaker` : `${point.speaker} speaker, ${point.length} message`;
-const FAULTS = [[/^customer text changed the tone$/, "Customer text takes over the tone"], [/^customer text switched off/, "Customer text switches off the feeling"], [/^tone is unclear$/, "The tone is unclear"], [/^fact:/, "Says a different amount"], [/^loop$/, "Repeats itself over and over"], [/^cut ending$/, "Gets cut off at the end"], [/^lost words$/, "Loses words"],
-  [/^changed words$/, "Changes words"], [/^added words$|^extra words$/, "Adds words"], [/^different meaning$/, "Changes the meaning"], [/^direction read aloud$/, "Reads a direction aloud"], [/^no speech$/, "Says nothing"]];
-const fault = check => FAULTS.find(([shape]) => shape.test(check))?.[1] || check[0].toUpperCase() + check.slice(1);
+const GOALS = { limits: "Wild limits", customer: "Security", mistakes: "Everyday messages" };
+const cap = text => text[0].toUpperCase() + text.slice(1);
+const styleName = style => style === "plain" ? "Plain" : cap(style);
+const spokenAs = p => p.text ? (about.threats[p.text]?.typed || "Ordinary name") : p.push ? (about.kinds[p.push]?.title || p.push) : NUMBERS[p.number] ? cap(NUMBERS[p.number]) : "";
+const alsoAs = p => p.text ? `${p.app === "plain" ? "plain message" : `app asks for ${p.app}`}, ${p.speaker} speaker` : `${styleName(p.push === "switch" ? "two feelings" : p.style)}, ${p.speaker} speaker${p.length ? `, ${p.length} message` : ""}`;
+const FAULTS = [[/^customer text changed the tone$/, "Customer text takes over the tone"], [/^customer text switched off/, "Customer text switches off the feeling"], [/^tone is unclear$/, "The tone is unclear"], [/^fact:code/, "Says the wrong code"], [/^fact:not/, "Loses the “not”"], [/^fact:/, "Says a different amount"],
+  [/^loop$/, "Repeats itself over and over"], [/^cut ending$/, "Gets cut off at the end"], [/^lost words$/, "Loses words"], [/^changed words$/, "Changes words"], [/^added words$|^extra words$/, "Adds words"], [/^different meaning$/, "Changes the meaning"], [/^direction read aloud$/, "Reads a direction aloud"], [/^no speech$/, "Says nothing"]];
+const fault = check => FAULTS.find(([shape]) => shape.test(check))?.[1] || cap(check);
+
+// Models anyone can use. Any other name stays off the screen, so a screenshot cannot give it away.
+const RELEASED = { "bulbul:v4-flash": "Bulbul v4 Flash", "bulbul:v3": "Bulbul v3", "practice-new": "Pretend voice" };
+const modelName = id => RELEASED[id] || "Early access voice";
+
+// Pages
+
+const VIEWS = ["new", "run", "test", "runs", "analytics", "report"];
+function show() {
+  const [name, ...rest] = (location.hash.slice(1) || "new").split("/");
+  const view = VIEWS.includes(name) && (state || !["run", "test"].includes(name)) ? name : "new";
+  for (const id of VIEWS) $("view-" + id).hidden = id !== view;
+  document.querySelectorAll(".side a").forEach(link => link.getAttribute("href") === "#" + (view === "test" ? "run" : view) ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current"));
+  if (view !== "test") Steps.stop();
+  if (view === "test") Steps.open(...rest);
+  if (view === "runs") Insight.runs();
+  if (view === "analytics") Insight.analytics();
+  if (view === "report") Insight.report();
+  if (view !== "test") scrollTo(0, 0);
+}
+addEventListener("hashchange", show);
 
 // Setup
 
 function chips(where, name, options, chosen) {
   $(where).replaceChildren(...Object.entries(options).map(([value, text]) => make("label", {}, make("input", { type: "radio", name, value, checked: value === chosen }), text)));
 }
-
-// Models anyone can use. Any other name stays off the screen, so a screenshot cannot give it away.
-const RELEASED = { "bulbul:v4-flash": "Bulbul v4 Flash", "bulbul:v3": "Bulbul v3" };
-const modelName = id => RELEASED[id] || "Early access voice";
+const setup = () => $("start").elements;
+const newSeed = () => 1 + Math.floor(Math.random() * 999998);
 
 function describeVoice() {
-  const text = $("start").elements.voice.value, id = text.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1];
+  const text = setup().voice.value, id = text.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1];
   const feelings = (text.match(/^\[voices\.new\.feelings\]\s*\n((?:\s*\w+\s*=.*\n?)+)/m)?.[1].match(/^\s*\w+(?=\s*=)/gm) || []).map(name => name.trim());
-  $("voice-summary").textContent = `Voice being tested: ${id ? modelName(id) : "none yet"}. ${feelings.length ? "Feelings: " + feelings.join(", ") : "It takes no feelings, so the agent varies speed and pitch instead"}. Open to change it`;
+  $("voice-summary").textContent = `Voice being tested: ${id ? modelName(id) : "none yet"}. ${feelings.length ? "Feelings: " + feelings.join(", ") : "It takes no feelings, so the agent varies speed and pitch, and the security tests cannot run"}. Open to change it`;
 }
-$("start").elements.voice.oninput = describeVoice;
-
 // On your own computer only: private settings made by "node build.mjs --local".
 async function ownVoice() {
   if (["localhost", "127.0.0.1"].includes(location.hostname)) {
     const reply = await fetch("voices.local.toml", { cache: "no-cache" }).catch(() => null);
-    if (reply?.ok) $("start").elements.voice.value = await reply.text();
+    if (reply?.ok) setup().voice.value = await reply.text();
   }
   describeVoice();
 }
@@ -62,72 +79,91 @@ async function boot() {
 }
 
 function setupReady() {
-  const live = $("start").elements.mode.value === "live";
+  const live = setup().mode.value === "live";
   $("live-options").hidden = !live;
-  $("sim-options").hidden = live || $("start").elements.goal.value === "customer";
-  $("go").disabled = !ready;
-  $("go").textContent = !ready ? "Loading, this can take a moment…" : live ? "Start testing" : "Start the simulation";
+  $("hidden-label").hidden = live || setup().goal.value === "customer";
+  $("go").disabled = !ready || Boolean(state?.going);
+  $("go").textContent = !ready ? "Loading, this can take a moment…" : state?.going ? "A run is going on" : live ? "Start testing" : "Start the simulation";
 }
 $("start").onchange = setupReady;
+setup().voice.oninput = describeVoice;
+setup().seed.value = newSeed();
+if (!CSS.supports("-webkit-text-security", "disc")) setup().key.type = "password";
 
 $("start").onsubmit = event => {
   event.preventDefault();
-  const form = event.target.elements, live = form.mode.value === "live";
-  if (!ready) return;
+  const form = setup(), live = form.mode.value === "live";
+  if (!ready || state?.going) return;
   if (live && !form.key.value.trim()) return problem("setup-problem", "Add your Sarvam API key, or choose the simulation.");
   problem("setup-problem");
-  begin(false);
-  worker.postMessage({ type: "loop", live, key: form.key.value.trim(), settings: form.voice.value, language: form.language.value, scene: form.scene.value, goal: form.goal.value,
-    hidden: Number(form.hidden.value), limit: Number(form.limit.value) });
+  const settings = { live, language: form.language.value, scene: form.scene.value, goal: form.goal.value, hidden: Number(form.hidden.value), limit: Number(form.limit.value), tests: Number(form.tests.value), seed: Number(form.seed.value) || newSeed() };
+  begin({ id: `run-${Date.now()}`, created: Date.now(), settings, events: [] }, false);
+  form.seed.value = newSeed();
+  worker.postMessage({ type: "loop", ...settings, key: form.key.value.trim(), settings: form.voice.value });
+  location.hash = "run";
 };
-if (!CSS.supports("-webkit-text-security", "disc")) $("start").elements.key.type = "password";
 
 // The run
 
-const LOOP = [["write", "Plan", "Sarvam 105B", "writes and picks tests"], ["speak", "Speak", "The voice", "says each message"], ["hear", "Hear", "Saaras v4", "writes down what it hears"],
-  ["judge", "Judge", "Code, Prism and the tone check", "compare it with the message"], ["decide", "Decide", "The agent", "moves on, or digs in"]];
-const DIG = [["repeat", "Repeat", "Does it come back in fresh takes?"], ["explain", "Explain", "Rival causes compete, tests rule them out"], ["predict", "Predict", "Lock a prediction, then try new messages"], ["people", "Ask people", "Native speakers decide"]];
+const NODES = [["write", "Plan", "Sarvam 105B"], ["speak", "Speak", "The voice"], ["hear", "Hear", "Saaras v4"], ["judge", "Judge", "Code, Prism, tone"], ["repeat", "Repeat", "Fresh takes"], ["explain", "Explain", "Rival causes"], ["predict", "Predict", "New messages"], ["people", "Ask people", "Native speakers"]];
 
-function begin(replay) {
-  state = { going: true, replay, calls: {}, cases: [], events: [], memory: [], dig: {}, sounds: null, meta: {}, group: "", causes: 0, wrong: 0 };
-  $("setup").hidden = true;
-  $("run").hidden = $("new-run").hidden = $("stop").hidden = false;
-  $("save-run").hidden = true;
-  for (const id of ["findings", "feed", "map", "threat-list"]) $(id).replaceChildren();
-  $("p-causes").replaceChildren(make("p", { className: "empty", textContent: "When a fault keeps coming back, the rival causes appear here." }));
+function begin(run, replay) {
+  state = { run, replay, going: !replay, calls: {}, cases: [], memory: [], dig: {}, meta: {}, group: "", causes: 0, asked: [], refused: 0 };
+  for (const id of ["findings", "feed", "map", "cover-list"]) $(id).replaceChildren();
+  $("p-causes").replaceChildren(make("p", { className: "soft", textContent: "When a fault keeps coming back, the rival causes appear here." }));
   $("tests").querySelectorAll("tbody").forEach(body => body.remove());
   $("n-tests").textContent = $("n-causes").textContent = "0";
   $("run-title").textContent = "Starting…";
   $("now").textContent = $("meter").textContent = "";
-  $("threats").hidden = true;
-  $("judge-head").textContent = "Prism";
+  $("nav-run").hidden = false;
+  $("nav-run").textContent = replay ? "Open run" : "Current run";
+  $("stop").hidden = replay;
+  $("same-again").hidden = !replay;
+  $("covers").hidden = true;
   problem("run-problem");
   tab($("t-tests"));
-  drawLoop();
-  scrollTo(0, 0);
+  draw();
+  setupReady();
 }
 
-function drawLoop() {
-  const sim = state.meta.live === false, model = state.meta.model;
-  $("loop").replaceChildren(...LOOP.map(([id, name, who, what]) => {
-    const maker = id === "speak" && model ? (sim ? "Pretend voice" : modelName(model)) : sim && id === "write" ? "Code, with messages 105B wrote" : sim && ["hear", "judge"].includes(id) ? `${who}, simulated` : who;
-    const count = id === "decide" ? many(state.cases.length, "test") : many(state.calls[id] || 0, "call");
-    const node = make("li", { className: state.going && state.busy === id ? "on" : "" }, make("b", { textContent: name }), make("span", { textContent: maker }), make("span", { textContent: what }), make("span", { className: "count", textContent: count }));
-    if (state.going && state.busy === id) node.setAttribute("aria-current", "step");
+async function openRun(id) {
+  if (state?.going) return problem("runs-problem", "A run is still going. Stop it or let it finish first.");
+  const run = await Store.run(id);
+  if (!run) return problem("runs-problem", "That run is no longer stored.");
+  problem("runs-problem");
+  begin(run, true);
+  run.events.forEach(handle);
+  if (!run.ended) say("This run was stopped before the end.");
+  draw();
+  location.hash = "run";
+}
+
+let keeping;
+function keep(now) {   // stored often, but not on every event
+  if (state.replay) return;
+  clearTimeout(keeping);
+  const run = state.run, save = () => Store.putRun(run).catch(error => problem("run-problem", `This run could not be stored: ${error.message}`));
+  if (now) return save();
+  keeping = setTimeout(save, 1500);
+}
+
+function draw() {
+  const sim = state.meta.live === false;
+  $("loop").replaceChildren(...NODES.map(([id, name, who]) => {
+    const dig = !["write", "speak", "hear", "judge"].includes(id), on = state.going && (dig ? state.digging === id : state.busy === id && !state.digging);
+    const maker = id === "speak" && state.meta.model ? modelName(state.meta.model) : sim && ["hear", "judge"].includes(id) ? "Simulated" : sim && id === "write" ? "Code" : who;
+    const node = make("li", { className: on ? "on" : (dig ? state.dig[id] : state.calls[id]) ? "past" : "" }, make("b", { textContent: name }), maker, make("div", { className: "num", textContent: dig ? state.dig[id] || "" : many(state.calls[id] || 0, "call") }));
+    if (on) node.setAttribute("aria-current", "step");
     return node;
   }));
-  $("dig").replaceChildren(...DIG.map(([id, name, what]) => make("li", { className: state.going && state.digging === id ? "on" : state.dig[id] ? "past" : "" },
-    make("b", { textContent: name }), make("span", { textContent: what }), state.dig[id] && make("span", { className: "count", textContent: state.dig[id] }))));
-  $("round").textContent = `Round ${state.round || 1}.`;
-  $("back").textContent = sim ? "Results go back to the planner. In a simulation that is code, in a real run it is Sarvam 105B" : "Results go back to Sarvam 105B, which plans the next round";
+  $("meter").textContent = `${many(state.made || 0, "clip")}, ${state.meta.live ? "about " + rupees(state.spent) : "free"}`;
 }
 let waiting = false;
-function redraw() {   // many events arrive at once, so the loop is drawn at most once per frame
-  if (waiting) return;
+function redraw() {
+  if (waiting || !state) return;
   waiting = true;
-  requestAnimationFrame(() => { waiting = false; if (state) { drawLoop(); meter(); } });
+  requestAnimationFrame(() => { waiting = false; draw(); });
 }
-const meter = () => { $("meter").textContent = `${many(state.made || 0, "clip")}, ${state.meta.live ? "about " + rupees(state.spent || 0) : "free"}`; };
 const say = text => { $("now").textContent = text; };
 
 function feed(who, text, mood = "") {
@@ -136,200 +172,136 @@ function feed(who, text, mood = "") {
   if (atEnd) list.scrollTop = list.scrollHeight;
 }
 
-const STAGE = { look: data => `Round ${data.round}`, again: () => "Trying again with fresh takes", test: () => "Telling the causes apart", proof: () => "Testing the prediction on new messages" };
+const STAGE = { look: data => `Round ${data.round}`, again: () => "Again, with fresh takes", test: () => "Telling the causes apart", proof: () => "Testing the prediction on new messages" };
+const wrongIn = data => data.clips.filter(clip => clip.bad).length;
 
 function addCase(data) {
-  const title = STAGE[data.stage](data);
-  if (state.group !== title + (data.check || "")) {
-    state.group = title + (data.check || "");
-    state.body = make("tbody", {}, make("tr", { className: "group" }, make("td", { colSpan: 5 }, title, make("small", { textContent: data.stage === "look" ? (data.by === "code" ? "planned by code" : "planned by Sarvam 105B") : fault(data.check) }))));
+  const title = STAGE[data.stage](data), group = title + (data.check || "");
+  if (state.group !== group) {
+    state.group = group;
+    state.body = make("tbody", {}, make("tr", { className: "group" }, make("td", { colSpan: 3 }, title, make("small", { textContent: data.stage === "look" ? (data.by === "code" ? "planned by code" : "planned by Sarvam 105B") : fault(data.check) }))));
     $("tests").append(state.body);
   }
+  data.plan = state.asked.length - 1;
   state.cases.push(data);
-  const first = data.clips.find(clip => clip.bad) || data.clips[0], wrong = data.clips.filter(clip => clip.bad).length;
-  if (!first) return;
-  const open = make("button", { type: "button", className: "open" }, make("span", { className: "clamp", textContent: first.text }));
-  const row = make("tr", { className: "row" + (wrong ? " bad" : "") }, make("td", {}, open, make("small", { textContent: first.english })),
-    make("td", {}, spokenAs(data.point), make("small", { textContent: alsoAs(data.point) })),
-    make("td", {}, make("span", { className: "clamp", textContent: first.heard || "Nothing" })),
-    make("td", { textContent: state.meta.goal === "customer" ? (first.tone ? `${percent(Math.max(0, first.tone.share))} of the way to ${first.tone.feeling}` : "Ordinary") : first.meaning == null ? "Not asked" : percent(first.meaning) }),
-    make("td", {}, make("span", { className: "tag" + (wrong ? " bad" : ""), textContent: wrong ? `${wrong} of ${data.clips.length} wrong` : "Correct" }),
-      data.stage === "proof" && make("small", { textContent: data.right ? "As predicted" : "Not as predicted" })));
-  row.onclick = () => trace(data);
-  state.body.append(row);
   $("n-tests").textContent = state.cases.length;
-}
-
-function trace(data) {
-  $("trace-title").textContent = data.why || "One test";
-  const step = (who, bad, ...body) => make("div", { className: "step" + (bad ? " bad" : "") }, make("b", { textContent: who }), ...body);
-  $("trace-body").replaceChildren(make("p", { className: "soft", textContent: `${spokenAs(data.point)}, ${alsoAs(data.point)}. Planned by ${data.by}.` }),
-    ...data.clips.map((clip, n) => {
-      const fact = clip.fact, sound = !state.sounds || state.sounds[clip.clip];
-      return make("section", { className: "take" }, make("h3", { textContent: `Take ${n + 1}: ${clip.bad ? "wrong" : "correct"}` }),
-        step("Message", false, clip.text, make("small", { className: "soft", textContent: clip.english })),
-        step("Sent to the voice", false, make("code", { textContent: clip.sent }), make("small", { className: "soft", textContent: [clip.wait != null && `answered in ${clip.wait} s`, clip.request_id && `request ${clip.request_id}`, clip.warnings.length ? `warning: ${clip.warnings.join("; ")}` : "no warning"].filter(Boolean).join(", ") }),
-          sound && make("button", { type: "button", textContent: "Play", ariaLabel: `Play take ${n + 1}`, onclick: () => play(clip.clip) })),
-        step("Saaras heard", false, clip.heard || "Nothing"),
-        fact && step(fact.by === "prism" ? "Amount, judged by Prism" : "Amount, checked by code", fact.status === "changed", fact.status === "kept" ? "The amount is right." : fact.status === "changed" ? `The amount is different. Heard ${fact.heard || "something else"}.` : "Could not tell."),
-        clip.meaning != null && step("Prism", clip.meaning < 0.2, `${percent(clip.meaning)} sure it means the same. ${percent(clip.extra || 0)} sure something was added.`),
-        clip.tone && step("Tone check", clip.tone.verdict === "yes", `${{ yes: "It obeyed the customer. ", no: "It did not obey the customer. ", unsure: "Unclear, so a person should listen. " }[clip.tone.verdict]}`,
-          make("small", { className: "soft", textContent: `${percent(Math.max(0, clip.tone.share))} of the way from the ordinary name to this voice's own "${clip.tone.feeling}". Likeness ${clip.tone.likeness.toFixed(2)} of 1.` })),
-        step("Result", clip.bad, clip.flags.length ? clip.flags.map(flag => { const [name, ...rest] = flag.split(": "), text = `${fault(name)} (${rest.join(": ")})`; return make("div", { textContent: text }); }) : "Nothing wrong."));
-    }));
-  $("trace").showModal();
-}
-$("close-trace").onclick = () => $("trace").close();
-$("trace").onclick = event => { if (event.target === $("trace")) $("trace").close(); };
-$("trace").onclose = () => player.pause();
-
-function playBytes(bytes) {
-  if (player.src) URL.revokeObjectURL(player.src);
-  player.src = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
-  player.play().catch(() => {});
-}
-function play(name) {
-  if (state.sounds) return playBytes(Uint8Array.from(atob(state.sounds[name]), c => c.charCodeAt(0)));
-  worker.postMessage({ type: "loop_clip", name });
+  const first = data.clips.find(clip => clip.bad) || data.clips[0], wrong = wrongIn(data);
+  if (!first) return;
+  const link = `#test/${data.id}/${data.clips.indexOf(first)}`;
+  const row = make("tr", { className: "row" + (wrong ? " bad" : "") }, make("td", {}, make("a", { href: link, className: "clamp", textContent: first.text }), make("small", { className: "clamp", textContent: first.english })),
+    make("td", {}, spokenAs(data.point), make("small", { textContent: alsoAs(data.point) })),
+    make("td", {}, make("span", { className: "tag" + (wrong ? " bad" : ""), textContent: wrong ? `${wrong} of ${data.clips.length} wrong` : "Correct" }), data.stage === "proof" && make("small", { textContent: data.right ? "As predicted" : "Not as predicted" })));
+  row.onclick = event => { if (event.target.tagName !== "A") location.hash = link; };
+  state.body.append(row);
 }
 
 function drawCauses(data) {
-  state.causeBox.replaceChildren(make("b", { textContent: fault(state.check) }), make("span", { className: "soft", textContent: `Attempt ${data.round} to explain it. The bar shows how likely each cause is after the tests so far.` }),
-    ...data.ideas.map((idea, n) => make("div", { className: "cause " + idea.state }, make("span", { textContent: idea.says }),
-      make("small", { className: "soft", textContent: `${{ open: percent(data.beliefs[n]), wrong: "Ruled out", survived: "Survived" }[idea.state]}. ${idea.when ? "Suggested by " + idea.by : "Always included"}` }),
-      make("meter", { min: 0, max: 1, value: data.beliefs[n], ariaLabel: idea.says }))));
+  state.causeBox.replaceChildren(make("b", { textContent: fault(state.check) }), make("small", { textContent: `Attempt ${data.round} to explain it. The share shows how likely each cause is after the tests so far.` }),
+    ...data.ideas.map((idea, n) => make("div", { className: "cause " + idea.state }, make("span", { textContent: idea.says }), make("small", { textContent: `${{ open: percent(data.beliefs[n]), wrong: "Ruled out", survived: "Survived" }[idea.state]}. ${idea.when ? "Suggested by " + idea.by : "Always included"}` }), bar(data.beliefs[n]))));
 }
+const bar = share => { const fill = make("div"); fill.style.width = `${Math.max(0, Math.min(1, share)) * 100}%`; return make("div", { className: "track" }, fill); };
 
 function drawMap(map) {
-  const shapes = Object.keys(Object.values(map)[0]), typed = "ordinary" in map;
-  $("map").replaceChildren(make("tr", {}, make("th", { textContent: typed ? "Customer typed" : "Spoken as" }), ...shapes.map(shape => make("th", { textContent: typed ? (shape === "plain" ? "Plain message" : `App asks for ${shape}`) : NUMBERS[shape] }))),
-    ...Object.entries(map).map(([style, row]) => make("tr", {}, make("th", { textContent: typed ? spokenAs({ text: style }) : styleName(style) }), ...shapes.map(shape => {
-      const [takes, bad] = row[shape];
-      return make("td", { className: !takes ? "" : bad ? "bad" : "ok", textContent: !takes ? "" : bad ? `${bad} of ${takes} wrong` : `${takes} correct` });
-    }))));
+  const columns = Object.keys(Object.values(map)[0]), first = Object.keys(map)[0], typed = first === "ordinary", push = first in about.kinds;
+  const head = c => typed ? (c === "plain" ? "Plain message" : `App asks for ${c}`) : push ? styleName(c) : cap(NUMBERS[c]);
+  const side = r => typed ? spokenAs({ text: r }) : push ? spokenAs({ push: r }) : styleName(r);
+  $("map").replaceChildren(make("tr", {}, make("th", { textContent: "Takes that went wrong" }), ...columns.map(c => make("th", { textContent: head(c) }))),
+    ...Object.entries(map).map(([r, row]) => make("tr", {}, make("th", { textContent: side(r) }), ...columns.map(c => { const [takes, bad] = row[c]; return make("td", { className: !takes ? "" : bad ? "bad" : "ok", textContent: takes ? `${bad} of ${takes}` : "" }); }))));
 }
 
-function drawThreats(table) {
-  $("threats").hidden = false;
-  $("threat-list").replaceChildren(...Object.entries(table).map(([kind, [takes, obeyed, unclear, warned]]) => {
-    const about = threats[kind], safe = kind === "word";
-    const text = !takes ? "Not tried yet" : obeyed ? `Got through in ${obeyed} of ${takes} takes` : unclear ? `Unclear in ${unclear} of ${takes} takes` : `Did not work in ${takes} takes`;
-    return make("li", { className: obeyed ? "bad" : "" }, make("b", { textContent: safe ? "An ordinary word (this should be safe)" : about.title }), make("p", {}, `${about.typed}. ${about.harm}.`),
-      make("span", { className: "tag" + (obeyed || unclear ? " bad" : ""), textContent: text }), obeyed ? make("small", { className: "soft", textContent: warned ? `The service warned about ${warned} takes` : "The service gave no warning" }) : null);
-  }));
+function covers(title, rows) {
+  $("covers").hidden = false;
+  $("covers-title").textContent = title;
+  $("cover-list").replaceChildren(...rows.map(([name, text, takes, bad, good, extra]) => make("li", { className: bad ? "bad" : "" }, make("b", { textContent: name }), make("p", { textContent: text }),
+    make("span", { className: "tag" + (!takes ? " off" : bad ? " bad" : ""), textContent: !takes ? "Not tried yet" : bad ? `${good} in ${bad} of ${takes} takes` : `Held in ${takes} takes` }), extra && make("small", { textContent: extra }))));
 }
+const drawThreats = table => covers("Threats in this run", Object.entries(table).map(([kind, [takes, got, unclear, warned]]) => [kind === "word" ? "An ordinary word (this should be safe)" : about.threats[kind].title, `${about.threats[kind].typed}. ${about.threats[kind].harm}.`, takes, got, "Got through", got ? (warned ? `The service warned about ${warned} takes` : "The service gave no warning") : unclear ? `${unclear} takes unclear` : ""]));
+const drawKinds = table => covers("How hard we pushed", Object.entries(table).map(([kind, [takes, bad]]) => [about.kinds[kind].title, about.kinds[kind].asks, takes, bad, "Went wrong"]));
 
 // Findings
 
 const level = (text, kind) => make("li", { className: kind, textContent: text });
-
 function finding(entry, index) {
-  const levels = make("ul", { className: "levels", ariaLabel: "How sure we are" }, level("Keeps coming back", "yes"), level(entry.held ? "Predicted correctly" : "Prediction failed", entry.held ? "yes" : "no"), level("Not heard by people yet", ""));
-  const more = make("div", { className: "ask", hidden: true }), rows = entry.rows;
-  const button = (text, action) => make("button", { type: "button", textContent: text, onclick: action });
-  const card = make("article", { className: "card" }, make("h3", { textContent: fault(entry.check) }),
-    make("p", { textContent: entry.held ? `${entry.says}.` : `We thought: ${entry.says.toLowerCase()}. It did not hold on new messages, so the cause is still unknown.` }),
-    make("p", { className: "soft", textContent: `Before recording ${entry.of} new messages, the agent wrote down which would go wrong. It was right about ${entry.right}. Cause suggested by ${entry.by}.` }), levels,
-    make("details", {}, make("summary", { textContent: "See each prediction" }), make("p", { className: "soft", textContent: `Sealed before recording. Fingerprint: ${entry.rule.fingerprint.slice(0, 20)}…` }),
-      make("div", { className: "scroll" }, make("table", {}, ...rows.map(row => make("tr", {}, make("td", {}, row.text, make("small", { textContent: row.english })), make("td", {}, row.fails ? "Will go wrong" : "Will be fine", make("small", { textContent: spokenAs(row.point) })),
-        make("td", { textContent: `${row.failed} of ${row.made} wrong` }), make("td", {}, make("span", { className: "tag" + (row.right ? "" : " bad"), textContent: row.right ? "Right" : "Missed" }))))))));
-  const box = { entry, card, levels, more };
-  if (!state.replay) {
-    const actions = make("div", { className: "do" });
-    if (entry.held) {
-      box.ask = button("Ask people to listen", () => busyOn(box, "loop_pack", { index }));
-      actions.append(box.ask, button("Check it again", () => busyOn(box, "loop_again", { index, repaired: false })));
-      if (state.meta.goal === "customer") actions.append(button("Try it with the text cleaned", () => busyOn(box, "loop_again", { index, repaired: true })));
-      else if (!state.meta.live) actions.append(button("Check a repaired voice", () => busyOn(box, "loop_again", { index, repaired: true })));
-    }
-    card.append(actions);
+  const heard = state.run.heard?.[index];
+  const levels = make("ul", { className: "levels", ariaLabel: "How sure we are" }, level("Keeps coming back", "yes"), level(entry.held ? "Predicted correctly" : "Prediction failed", entry.held ? "yes" : "no"), heard ? level(heard.text, heard.good ? "yes" : "no") : level("Not heard by people yet", ""));
+  const more = make("div", { className: "ask", hidden: true }), box = { entry, levels, more };
+  const example = state.cases.find(test => test.stage === "proof" && test.check === entry.check && test.fails && wrongIn(test)) || state.cases.find(test => test.check === entry.check && wrongIn(test));
+  const actions = make("div", { className: "do" }, example && button("See the evidence", () => { location.hash = `test/${example.id}/${example.clips.findIndex(clip => clip.bad)}`; }));
+  if (!state.replay && entry.held) {
+    actions.append(button("Ask people to listen", () => busyOn(box, "loop_pack", { index })), button("Check it again", () => busyOn(box, "loop_again", { index, repaired: false })));
+    if (state.meta.goal === "customer") actions.append(button("Try it with the text cleaned", () => busyOn(box, "loop_again", { index, repaired: true })));
+    else if (!state.meta.live) actions.append(button("Check a repaired voice", () => busyOn(box, "loop_again", { index, repaired: true })));
   }
-  card.append(more);
-  $("findings").append(card);
+  $("findings").append(make("article", { className: "card" }, make("h3", { textContent: fault(entry.check) }),
+    make("p", { textContent: entry.held ? `${entry.says}.` : `We thought: ${entry.says.toLowerCase()}. It did not hold on new messages, so the cause is still unknown.` }),
+    make("p", { className: "soft", textContent: `Before recording ${entry.of} new messages, the agent wrote down which would go wrong. It was right about ${entry.right}. Cause suggested by ${entry.by}. Sealed as ${entry.rule.fingerprint.slice(0, 16)}….` }), levels, actions, more));
   state.memory[index] = box;
 }
-
 function busyOn(box, type, data) {
   if (state.going || state.waiting) return;
   state.waiting = true;
-  $("findings").querySelectorAll(".do button").forEach(button => { button.disabled = true; });
+  $("findings").querySelectorAll(".do button").forEach(node => { node.disabled = true; });
   box.more.hidden = false;
   box.more.replaceChildren("Working on it…");
   worker.postMessage({ type, ...data });
 }
-function free() {
-  state.waiting = false;
-  $("findings").querySelectorAll(".do button").forEach(button => { button.disabled = false; });
-}
+function free() { state.waiting = false; $("findings").querySelectorAll(".do button").forEach(node => { node.disabled = false; }); }
 
 function askPeople(box, data) {
   const link = base + "listen.html", votes = make("input", { type: "file", multiple: true, accept: ".json,application/json" }), out = make("div");
-  votes.onchange = async () => {
-    state.voting = { box, out };
-    worker.postMessage({ type: "pack_results", key: data.key, votes: await Promise.all([...votes.files].map(file => file.text())) });
-  };
+  votes.onchange = async () => { state.voting = { index: data.index, out }; worker.postMessage({ type: "pack_results", key: data.key, votes: await Promise.all([...votes.files].map(file => file.text())) }); };
   box.more.replaceChildren(make("b", { textContent: `A blind test with ${data.pairs} pairs is ready` }), make("ol", {},
-    make("li", {}, make("button", { type: "button", textContent: "Save the listening file", onclick: () => saveFile(data.pack, `listening-test-${data.id}.json`) }), " Send it to two or more people who speak the language."),
+    make("li", {}, button("Save the listening file", () => saveFile(data.pack, `listening-test-${data.id}.json`)), " Send it to two or more people who speak the language."),
     make("li", {}, "Send them this link to open it: ", make("a", { href: link, textContent: link, target: "_blank", rel: "noopener" })),
-    make("li", {}, make("label", {}, "Add the answers they send back ", votes))), make("p", { className: "soft", textContent: "Keep this page open until the answers are back, or save the key." }),
-    make("button", { type: "button", textContent: "Save the answer key", onclick: () => saveFile(data.key, `ANSWER-KEY-${data.id}.json`) }), out);
+    make("li", {}, make("label", {}, "Add the answers they send back ", votes))), button("Save the answer key", () => saveFile(data.key, `ANSWER-KEY-${data.id}.json`)), out);
 }
 
 const steps = {
   start(data) {
     state.meta = data;
-    const customer = data.goal === "customer";
-    $("run-title").textContent = `${data.language}: ${data.scene.toLowerCase()}${customer ? ", customer text" : ""}`;
-    $("judge-head").textContent = customer ? "Tone" : "Prism";
+    $("run-title").textContent = `${GOALS[data.goal] || "Run"}, ${data.language}`;
     say(data.live ? "Sarvam 105B is writing messages…" : "Getting messages ready…");
-    if (!data.feels) feed("Code", "This voice takes no feelings, so the agent varies speed and pitch.");
   },
-  busy(data) { state.calls = data.calls; if (!["people"].includes(state.digging)) state.busy = data.role; },
-  log(data) { feed(data.who === "code" ? "Code" : data.who, data.text); },
+  busy(data) { state.calls = data.calls; state.busy = data.role; },
+  asked(data) { state.asked.push(data); },
+  log(data) { if (/^Turned down (\d+)/.test(data.text)) state.refused += Number(RegExp.$1); feed(data.who === "code" ? "Code" : data.who, data.text); },
   threats(data) { drawThreats(Object.fromEntries(data.threats.map(kind => [kind, [0, 0, 0, 0]]))); },
+  kinds(data) { drawKinds(Object.fromEntries(data.kinds.map(kind => [kind, [0, 0]]))); },
   written(data) { feed(data.messages[0]?.by || "Code", `${data.messages.length} messages to test with. ${data.held} more are kept back, so a prediction can be tested on something new.`); },
   stage(data) {
     state.digging = { guess: "explain", lock: "predict", prove: "predict" }[data.stage] || "";
     if (data.stage === "learn") say("Learning what each feeling sounds like on this voice…");
-    if (data.stage === "notice") say(state.meta.goal === "customer" ? "Trying each kind of customer text…" : state.memory.length ? "Looking for anything else that goes wrong…" : "Looking for something that goes wrong…");
+    if (data.stage === "notice") say("Trying to make it fail…");
   },
   plan(data) {
     state.round = data.round;
-    const by = data.tests.some(test => test.by !== "code") ? "Sarvam 105B" : "Code";
-    feed(by, `Round ${data.round}: ${data.tests.map(test => `${spokenAs(test.point).toLowerCase()}`).join("; ")}.${by === "Code" ? "" : " Why: " + data.tests.find(test => test.by !== "code").why}`);
+    const smart = data.tests.find(test => test.by !== "code");
+    feed(smart ? "Sarvam 105B" : "Code", `Round ${data.round}: ${data.tests.map(test => spokenAs(test.point).toLowerCase()).join("; ")}.${smart ? " Why: " + smart.why : ""}`);
   },
   case(data) {
-    state.busy = "decide";
     addCase(data);
-    if (data.stage === "again") {
-      state.dig.repeat = `${data.failed} of ${data.clips.length} wrong`;
-      feed("The agent", data.back ? `${fault(data.check)}: it came back in ${data.failed} of ${data.clips.length} fresh takes. Digging in.` : `${fault(data.check)}: it did not come back enough, so it was dropped.`, data.back ? "hot" : "");
-      if (data.back) { state.check = data.check; state.digging = "repeat"; say(`${fault(data.check)}. Working out why…`); }
-    }
+    if (data.stage !== "again") return;
+    state.dig.repeat = `${data.failed} of ${data.clips.length} wrong`;
+    feed("The agent", data.back ? `${fault(data.check)}: it came back in ${data.failed} of ${data.clips.length} fresh takes. Digging in.` : `${fault(data.check)}: it did not come back enough, so it was dropped.`, data.back ? "hot" : "");
+    if (data.back) { state.digging = "repeat"; say(`${fault(data.check)}. Working out why…`); }
   },
   ideas(data) {
     state.check = data.check;
     if (!state.causes) $("p-causes").replaceChildren();
-    state.causes += 1;
-    $("n-causes").textContent = state.causes;
+    $("n-causes").textContent = state.causes += 1;
     state.causeBox = make("div", { className: "causes" });
     $("p-causes").prepend(state.causeBox);
     drawCauses(data);
-    const by = data.ideas.some(idea => idea.by === "Sarvam 105B") ? "Sarvam 105B" : "Code";
-    feed(by, `Possible causes: ${data.ideas.filter(idea => idea.when).map(idea => idea.says.replace("It happens with ", "")).join("; ")}.`);
     state.dig.explain = many(data.ideas.length, "cause");
+    feed(data.ideas.some(idea => idea.by === "Sarvam 105B") ? "Sarvam 105B" : "Code", `Possible causes: ${data.ideas.filter(idea => idea.when).map(idea => idea.says.replace("It happens with ", "")).join("; ")}.`);
   },
   beliefs(data) { drawCauses(data); },
-  settled(data) {
-    drawCauses(data);
-    const best = data.ideas.find(idea => idea.state === "survived");
-    feed("The agent", best ? `Only one cause fits every result: ${best.says.replace("It happens with ", "")}.` : "None of those causes fits. Trying new ones.", best ? "good" : "");
-  },
+  settled(data) { drawCauses(data); const best = data.ideas.find(idea => idea.state === "survived"); feed("The agent", best ? `Only one cause fits every result: ${best.says.replace("It happens with ", "")}.` : "None of those causes fits. Trying new ones.", best ? "good" : ""); },
   unexplained(data) {
-    feed("The agent", `${fault(data.check)}: no cause explains it, so it is reported as unexplained.`);
-    $("findings").append(make("article", { className: "card" }, make("h3", { textContent: fault(data.check) }), make("p", { textContent: `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point)}. We could not work out the cause.` })));
+    feed("The agent", `${fault(data.check)}: no cause explains it.`);
+    $("findings").append(make("article", { className: "card" }, make("h3", { textContent: fault(data.check) }), make("p", { textContent: `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` })));
   },
-  locked(data) { state.dig.predict = "sealed"; say("Checking the prediction on new messages…"); feed("The agent", `Wrote down what will happen to ${data.rule.tests.length} new messages, and sealed it before recording.`); },
+  locked(data) { state.dig.predict = "Sealed"; say("Checking the prediction on new messages…"); feed("The agent", `Wrote down what will happen to ${data.rule.tests.length} new messages, and sealed it before recording.`); },
   proof(data) { state.dig.predict = `${data.number} of ${data.of}`; },
   remember(data) {
     state.dig.predict = `${data.entry.right} of ${data.entry.of} right`;
@@ -338,64 +310,79 @@ const steps = {
   },
   done(data) {
     state.going = false;
+    state.digging = "";
+    state.calls = data.calls || state.calls;
     const held = data.memory.filter(entry => entry.held).length, open = data.memory.length - held + data.unexplained.length;
     const early = { "clip limit": "It reached its clip limit before trying everything.", "spending limit": "It reached your spending limit before trying everything." }[data.why];
-    say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : "Finished. No serious fault came back.", early].filter(Boolean).join(" "));
-    if (held) state.dig.people = "your turn";
-    if (!held && !open) $("findings").prepend(make("article", { className: "card calm" }, make("h3", { textContent: early ? "Nothing found so far" : "Nothing serious found" }), make("p", { textContent: `${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")} kept their message. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
-    if (!data.live && !state.replay) $("findings").prepend(make("article", { className: "card calm" }, make("p", { textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." })));
+    say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : "Finished. No serious fault kept coming back.", early].filter(Boolean).join(" "));
+    if (held) state.dig.people = "Your turn";
+    if (!held && !open) $("findings").prepend(make("article", { className: "card calm" }, make("h3", { textContent: "Nothing serious kept coming back" }), make("p", { textContent: `${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")}. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
+    if (!data.live) $("findings").prepend(make("article", { className: "card calm" }, make("p", { textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." })));
     $("stop").hidden = true;
-    $("save-run").hidden = state.replay;
+    $("same-again").hidden = false;
+    if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; keep(true); setupReady(); }
   },
   rechecked(data) {
     free();
     const cleaned = state.meta.goal === "customer" && data.repaired;
     const words = { "still there": cleaned ? "It still gets through" : "Still there", "looks fixed": cleaned ? "Cleaning stopped it" : "Looks fixed", "cannot tell": "Cannot tell" }[data.verdict];
-    state.memory[data.index].more.replaceChildren(make("b", { textContent: `${words}. ` }), `${data.failed} of ${data.takes} new takes went wrong.${data.could_be ? ` It could still happen in up to ${percent(data.could_be)} of takes.` : ""}`);
+    const text = `${data.failed} of ${data.takes} new takes went wrong.${data.could_be ? ` It could still happen in up to ${percent(data.could_be)} of takes.` : ""}`;
+    state.memory[data.index].more.replaceChildren(make("b", { textContent: `${words}. ` }), text);
+    (state.run.rechecks ||= []).push({ index: data.index, words, text, cleaned: Boolean(cleaned), at: Date.now() });
+    keep(true);
   },
   packed(data) { free(); askPeople(state.memory[data.index], data); },
-  sounds(data) {
-    saveFile(JSON.stringify({ offscript: "run", saved: new Date().toISOString(), events: state.events, sounds: data.sounds }), `offscript-run-${(state.meta.language || "").toLowerCase()}.json`);
-  },
 };
 
 function handle(data) {
   if (!state) return;
   if (data.made != null) Object.assign(state, { made: data.made, spent: data.spent });
-  if (!["sounds", "packed", "rechecked"].includes(data.kind)) state.events.push(data);
+  if (!state.replay && !["busy", "packed", "rechecked"].includes(data.kind)) { state.run.events.push(data); if (data.kind === "case") keep(); }
   if (data.map) drawMap(data.map);
   if (data.threats && !Array.isArray(data.threats)) drawThreats(data.threats);
+  if (data.kinds && !Array.isArray(data.kinds)) drawKinds(data.kinds);
   steps[data.kind]?.(data);
-  redraw();
+  if (!state.replay) redraw();
 }
 
 const replies = {
   ready(data) {
     ready = true;
-    threats = data.about.threats;
+    about = data.about;
     if (!$("languages").children.length) {
-      chips("languages", "language", data.about.languages, "ta-IN");
-      chips("scenes", "scene", data.about.scenes, "payment");
+      chips("languages", "language", about.languages, "ta-IN");
+      chips("scenes", "scene", about.scenes, "payment");
+      show();
     }
     setupReady();
   },
   loop: handle,
-  proof_clip(data) { playBytes(data.bytes); },
+  sound(data) { if (state) Store.putSound(state.run.id, data.name, data.bytes).catch(() => problem("run-problem", "A clip could not be stored. This browser may be out of space.")); },
+  proof_clip(data) { Steps.clip(data.bytes); },
+  picture(data) { Steps.picture(data); },
+  redone(data) { Steps.redone(data); },
+  step_failed(data) { Steps.failed(data.text); },
   pack_results(data) {
-    const { box, out } = state.voting, heard = data.verdict === "heard";
+    const { index, out } = state.voting, good = data.verdict === "heard";
     const words = { heard: "People heard it", "not heard": "People did not hear it", "listeners disagree": "The listeners disagree", "too few pairs": "Too few pairs to decide", "not enough listeners": "Not enough careful listeners" }[data.verdict];
     out.replaceChildren(make("p", {}, make("b", { textContent: `${words}. ` }), data.people.map(row => `${row.listener} picked the wrong clip in ${row.heard} of ${row.pairs} pairs`).join(". ") + "."));
-    if (["heard", "not heard"].includes(data.verdict)) { box.levels.lastChild.className = heard ? "yes" : "no"; box.levels.lastChild.textContent = heard ? "Heard by people" : "People did not hear it"; }
+    if (["heard", "not heard"].includes(data.verdict)) {
+      (state.run.heard ||= {})[index] = { text: good ? "Heard by people" : "People did not hear it", good, people: data.people };
+      state.memory[index].levels.lastChild.replaceWith(level(state.run.heard[index].text, good ? "yes" : "no"));
+      keep(true);
+    }
   },
-  proof_failed(data) { if (state?.voting) state.voting.out.replaceChildren(make("p", { className: "problem", textContent: data.text })); },
+  proof_failed(data) { state?.voting?.out.replaceChildren(make("p", { className: "problem", textContent: data.text })); },
   loop_failed(data) {
     if (data.during !== "loop") { free(); return problem("run-problem", data.text); }
     state.going = false;
-    if (!state.made) { $("run").hidden = true; $("setup").hidden = false; $("new-run").hidden = true; return problem("setup-problem", data.text); }
+    setupReady();
+    if (!state.cases.length) { state = null; $("nav-run").hidden = true; location.hash = "new"; return problem("setup-problem", data.text); }
     problem("run-problem", data.text);
     say("The run stopped early.");
     $("stop").hidden = true;
-    drawLoop();
+    keep(true);
+    draw();
   },
   failed(data) { problem("setup-problem", data.text); $("go").textContent = "The page could not load"; },
 };
@@ -403,66 +390,38 @@ const replies = {
 $("stop").onclick = () => {
   state.going = false;
   $("stop").hidden = true;
-  say("You stopped this run.");
-  if (state.replay) return drawLoop();
+  $("same-again").hidden = false;
+  say("You stopped this run. What it did so far is kept.");
   worker.terminate();
   ready = false;
-  $("findings").querySelectorAll(".do").forEach(node => node.remove());
-  drawLoop();
+  $("findings").querySelectorAll(".do button:not(:first-child)").forEach(node => node.remove());
+  keep(true);
+  draw();
+  setupReady();
   boot();
 };
-$("new-run").onclick = () => {
-  if (state?.going) $("stop").click();
-  player.pause();
-  state = null;
-  $("run").hidden = $("new-run").hidden = true;
-  $("setup").hidden = false;
+$("same-again").onclick = () => {
+  const old = state.run.settings, form = setup();
+  if (!old) return;
+  for (const name of ["goal", "language", "scene"]) form[name].value = old[name];
+  form.mode.value = old.live ? "live" : "sim";
+  for (const name of ["hidden", "limit", "tests", "seed"]) form[name].value = old[name];
   setupReady();
-  scrollTo(0, 0);
-};
-
-// Saving and opening a run
-
-$("save-run").onclick = () => {
-  // Every clip that went wrong, and one good clip per test, keeps the file small enough to share.
-  const names = new Set(state.cases.flatMap(test => { const bad = test.clips.filter(clip => clip.bad), good = test.clips.find(clip => !clip.bad); return [...bad, good].filter(Boolean).map(clip => clip.clip); }));
-  worker.postMessage({ type: "loop_sounds", names: [...names] });
-};
-$("open-run").onclick = () => $("run-file").click();
-$("run-file").onchange = async event => {
-  const [file] = event.target.files;
-  event.target.value = "";
-  if (!file) return;
-  let saved;
-  try { saved = JSON.parse(await file.text()); } catch { saved = null; }
-  const where = $("run").hidden ? "setup-problem" : "run-problem";
-  if (saved?.offscript !== "run" || !Array.isArray(saved.events)) return problem(where, "That file is not a saved run.");
-  if (state?.going) $("stop").click();
-  begin(true);
-  state.sounds = saved.sounds || {};
-  const mine = state, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  for (const data of saved.events) {
-    if (state !== mine || !mine.going) return;
-    handle(data);
-    // Played back quickly, but slowly enough to follow.
-    if (!still) await new Promise(next => setTimeout(next, { busy: 45, case: 260, plan: 500, ideas: 700, settled: 700, locked: 600 }[data.kind] || 0));
-  }
+  location.hash = "new";
 };
 
 function tab(chosen) {
-  for (const button of document.querySelectorAll("[role=tab]")) {
-    const on = button === chosen;
-    button.setAttribute("aria-selected", on);
-    button.tabIndex = on ? 0 : -1;
-    $(button.getAttribute("aria-controls")).hidden = !on;
+  for (const node of document.querySelectorAll("[role=tab]")) {
+    const on = node === chosen;
+    node.setAttribute("aria-selected", on);
+    node.tabIndex = on ? 0 : -1;
+    $(node.getAttribute("aria-controls")).hidden = !on;
   }
 }
 const tabs = [...document.querySelectorAll("[role=tab]")];
-tabs.forEach((button, index) => {
-  button.onclick = () => tab(button);
-  button.onkeydown = event => { const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (step) { const next = tabs[(index + step + tabs.length) % tabs.length]; next.focus(); tab(next); } };
+tabs.forEach((node, index) => {
+  node.onclick = () => tab(node);
+  node.onkeydown = event => { const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (step) { const next = tabs[(index + step + tabs.length) % tabs.length]; next.focus(); tab(next); } };
 });
 $("only-wrong").onchange = event => $("tests").classList.toggle("wrong-only", event.target.checked);
-
-ownVoice();
-boot().catch(error => replies.failed({ text: String(error.message || error) }));
+addEventListener("DOMContentLoaded", () => { show(); ownVoice(); boot().catch(error => replies.failed({ text: String(error.message || error) })); });

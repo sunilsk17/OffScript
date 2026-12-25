@@ -21,8 +21,8 @@ LIKE = 0.7          # likeness needed
 WEAK = 2.0          # a feeling that moves the voice less than this cannot be measured this way
 
 
-def measure(wav):
-    """The six measurements, or None when there is too little speech."""
+def _analyse(wav):
+    """Everything we know about the sound, frame by frame. None when there is too little speech."""
     x, rate = audio.read(wav)
     size, hop = int(0.04 * rate), int(0.01 * rate)
     if len(x) < size * 5:
@@ -49,15 +49,45 @@ def measure(wav):
         return None
     # the first strong peak: later ones are octaves below
     pitches = 12 * np.log2(rate / (low + 1 + peaks[found].argmax(1)) / 100)
-    speech, sure = power[voiced], np.clip(top[voiced], 1e-3, 0.999)
+    return {"x": x, "rate": rate, "level": level, "active": active, "power": power, "hertz": hertz, "voiced": voiced, "top": top,
+            "pitches": pitches, "times": np.flatnonzero(voiced)[found] * 0.01}
+
+
+def measure(wav):
+    """The six measurements, or None when there is too little speech."""
+    seen = _analyse(wav)
+    if seen is None:
+        return None
+    voiced, hertz = seen["voiced"], seen["hertz"]
+    speech, sure = seen["power"][voiced], np.clip(seen["top"][voiced], 1e-3, 0.999)
     band = lambda a, b: speech[:, (hertz >= a) & (hertz < b)]
     decibels = lambda values: 10 * np.log10(values)
     return {
-        "pitch": float(np.median(pitches)), "bright": float(np.median((speech * hertz).sum(1) / speech.sum(1))),
+        "pitch": float(np.median(seen["pitches"])), "bright": float(np.median((speech * hertz).sum(1) / speech.sum(1))),
         "balance": float(np.median(decibels(band(1000, 5000).sum(1)) - decibels(band(50, 1000).sum(1)))),
         "effort": float(np.median(decibels(band(50, 2000).max(1)) - decibels(band(2000, 5000).max(1)))),
-        "voiced": float(voiced.sum() / active.sum()), "clear": float(np.median(decibels(sure / (1 - sure)))),
+        "voiced": float(voiced.sum() / seen["active"].sum()), "clear": float(np.median(decibels(sure / (1 - sure)))),
     }
+
+
+def picture(wav, wide=480, tall=56):
+    """What a person needs to see the sound: its wave, its pitch over time, and which frequencies are strong."""
+    x, rate = audio.read(wav)
+    edges = np.linspace(0, len(x), wide + 1).astype(int)
+    wave = [[round(float(x[a:b].min()), 3), round(float(x[a:b].max()), 3)] if b > a else [0, 0] for a, b in zip(edges, edges[1:])]
+    out = {"seconds": round(len(x) / rate, 2), "wave": wave, "pitch": [], "bands": [], "tall": tall, "top": 5000, "measures": None}
+    seen = _analyse(wav)
+    if seen is None:
+        return out
+    step = max(1, len(seen["times"]) // 400)
+    out["pitch"] = [[round(float(t), 2), round(float(p), 1)] for t, p in zip(seen["times"][::step], seen["pitches"][::step])]
+    use = np.flatnonzero(seen["hertz"] <= 5000)
+    columns = np.array_split(np.arange(len(seen["power"])), min(240, len(seen["power"])))
+    rows = np.array_split(use, tall)
+    loud = 10 * np.log10(np.array([[seen["power"][np.ix_(c, r)].mean() for r in rows] for c in columns]))
+    out["bands"] = np.clip((loud - loud.max() + 60) / 60 * 9, 0, 9).round().astype(int).tolist()
+    out["measures"] = measure(wav)
+    return out
 
 
 def average(takes):

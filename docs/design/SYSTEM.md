@@ -74,7 +74,8 @@ flowchart TB
 | **Text cleaner** | `shield.py` | Makes customer text safe to speak | Built |
 | **Leak check** | `guard.py` | Finds private values before a push | Built |
 | **Practice voice** | `fake.py`, `selftest.py` | A free, offline voice with faults we planted | Change |
-| **Live page** | `../index.html`, `../live/` | The same Python, running in a browser | Built |
+| **Wild tests** | `limits.py`, `../lines/limits.json` | Nine kinds of hard message, with the right answer put in by code. The sentences are drafts by Sarvam 105B that no native speaker has approved | Built. Simulation only so far |
+| **Live page** | `../index.html`, `../live/` | The same Python, running in a browser. `store.js` keeps runs and clips, `steps.js` shows one step at a time and runs it again, `insight.js` has saved runs, analytics and the report | Built |
 
 ---
 
