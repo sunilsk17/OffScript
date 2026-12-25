@@ -1,0 +1,29 @@
+{
+  "en-IN": {"approved_by": "written in English by the team", "lines": [
+    {"text": "Hello {field}, your parcel will reach you on Tuesday afternoon.", "name": "Asha Verma"},
+    {"text": "Dear {field}, your appointment is at half past four tomorrow.", "name": "Ravi Kumar"},
+    {"text": "Hello {field}, your table is booked for eight people tonight.", "name": "Meena Iyer"},
+    {"text": "Dear {field}, your train now leaves from platform number six.", "name": "John Mathew"},
+    {"text": "Hello {field}, your order is ready to collect from our shop.", "name": "Fatima Khan"},
+    {"text": "Dear {field}, your library books are due back on Friday.", "name": "Kiran Rao"},
+    {"text": "Hello {field}, your electrician will arrive before ten in the morning.", "name": "Divya Nair"},
+    {"text": "Dear {field}, your class has moved to the second floor.", "name": "Arjun Das"}]},
+  "hi-IN": {"approved_by": "", "lines": [
+    {"text": "नमस्ते {field}, आपका पार्सल मंगलवार दोपहर तक पहुँच जाएगा।", "name": "आशा वर्मा"},
+    {"text": "नमस्ते {field}, आपकी अपॉइंटमेंट कल शाम साढ़े चार बजे है।", "name": "रवि कुमार"},
+    {"text": "नमस्ते {field}, आज रात आठ लोगों के लिए आपकी टेबल बुक है।", "name": "मीना शर्मा"},
+    {"text": "नमस्ते {field}, आपकी ट्रेन अब प्लेटफ़ॉर्म नंबर छह से जाएगी।", "name": "अर्जुन दास"},
+    {"text": "नमस्ते {field}, आपका ऑर्डर तैयार है, दुकान से ले सकते हैं।", "name": "फ़ातिमा ख़ान"},
+    {"text": "नमस्ते {field}, लाइब्रेरी की किताबें शुक्रवार तक लौटानी हैं।", "name": "किरण राव"},
+    {"text": "नमस्ते {field}, बिजली वाले भैया सुबह दस बजे से पहले आएँगे।", "name": "दिव्या सिंह"},
+    {"text": "नमस्ते {field}, आपकी क्लास अब दूसरी मंज़िल पर होगी।", "name": "नेहा गुप्ता"}]},
+  "ta-IN": {"approved_by": "", "lines": [
+    {"text": "வணக்கம் {field}, உங்கள் பார்சல் செவ்வாய்க்கிழமை மதியம் வந்து சேரும்.", "name": "மீனா குமார்"},
+    {"text": "வணக்கம் {field}, உங்கள் அப்பாயின்ட்மென்ட் நாளை மாலை நான்கரை மணிக்கு.", "name": "ரவி சங்கர்"},
+    {"text": "வணக்கம் {field}, இன்று இரவு எட்டு பேருக்கு உங்கள் மேசை பதிவாகியுள்ளது.", "name": "திவ்யா ராஜன்"},
+    {"text": "வணக்கம் {field}, உங்கள் ரயில் ஆறாவது நடைமேடையில் இருந்து புறப்படும்.", "name": "அருண் பிரகாஷ்"},
+    {"text": "வணக்கம் {field}, உங்கள் ஆர்டர் தயாராக உள்ளது, கடையில் வாங்கிக்கொள்ளலாம்.", "name": "பாத்திமா பேகம்"},
+    {"text": "வணக்கம் {field}, நூலகப் புத்தகங்களை வெள்ளிக்கிழமைக்குள் திருப்பித் தரவும்.", "name": "கிரண் ராவ்"},
+    {"text": "வணக்கம் {field}, எலக்ட்ரீஷியன் காலை பத்து மணிக்கு முன் வருவார்.", "name": "லதா மோகன்"},
+    {"text": "வணக்கம் {field}, உங்கள் வகுப்பு இரண்டாவது மாடிக்கு மாற்றப்பட்டுள்ளது.", "name": "அர்ஜுன் தாஸ்"}]}
+}

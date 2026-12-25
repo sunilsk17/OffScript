@@ -8,12 +8,13 @@ import time
 from dataclasses import fields
 from pathlib import Path
 
-from . import report, review, stats
+from . import explore, limits, messages, pack, prove, report, review, rules, stats, threats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, read_env, read_voices
 from .guard import find_leaks
 from .lab import Lab
+from .languages import LANGUAGES
 from .lines import Fact, Line, load
 from .sarvam import ApiError, NoAccess, Sarvam
 from .shield import clean
@@ -210,6 +211,124 @@ def cmd_replay(args):
             say_spending(lab)
 
 
+def cmd_explore(args):
+    """The agent forms its own ideas about what breaks the voice, and tries to prove them wrong."""
+    if not args.practice and not allowed(args.limit):
+        sys.exit("Nothing was sent.")
+    if args.practice:
+        shutil.rmtree(RUNS / "explore-practice", ignore_errors=True)
+    lab, folder = open_lab("explore-practice" if args.practice else args.name, args.limit, args.practice, resume=True)
+
+    def tell(kind, **more):
+        if kind == "ideas":
+            print(f"\n{more['check']}: why? Round {more['round']}")
+        if kind == "log":
+            print(f"  {more['text']}")
+        if kind == "plan":
+            print(f"\nRound {more['round']}: " + "; ".join(f"{', '.join(t['point'].values())} ({t['by']})" for t in more["tests"]))
+        if kind == "settled":
+            for idea in more["ideas"]:
+                print(f"  {'survived ' if idea['state'] == 'survived' else 'ruled out'} {idea['says']} ({idea['by']})")
+        if kind == "remember":
+            entry = more["entry"]
+            print(f"  {'HOLDS' if entry['held'] else 'BREAKS'} on new messages: {entry['right']} of {entry['of']} predictions right")
+        if kind == "unexplained":
+            print("  No idea explained it.")
+
+    Loop = {"customer": threats.CustomerText, "limits": limits.Limits}.get(args.goal, explore.Explorer)
+    if args.goal == "customer" and not lab.voices["new"].feelings:
+        sys.exit("This voice takes no feelings, so customer text has nothing to take over.")
+    agent = Loop(lab, args.language, args.scene, args.seed, None if args.practice else lab.think, tell, args.takes, looks=args.tests)
+    try:
+        why = agent.run()
+    finally:
+        if not args.practice:
+            say_spending(lab)
+        path = folder / "learned.json"
+        path.write_text(json.dumps(agent.memory, ensure_ascii=False, indent=1), encoding="utf8")
+    if args.goal == "customer":
+        print("\nThreats")
+        for kind, (takes, obeyed, unclear, warned) in threats.summary(agent).items():
+            print(f"  {threats.THREATS[kind][0]:36} got through in {obeyed} of {takes} takes" + (f", {unclear} unclear" if unclear else "") + (f", {warned} with a warning" if warned else ""))
+    if args.goal == "limits":
+        print("\nHow hard we pushed")
+        for kind, (takes, bad) in limits.summary(agent).items():
+            print(f"  {limits.KINDS[kind][0]:32} went wrong in {bad} of {takes} takes")
+    print(f"\nStopped: {why}. {agent.made} clips, {sum(e['held'] for e in agent.memory)} rules held.\nSaved: {path}")
+
+
+def cmd_recheck(args):
+    """Repeat every rule that held, for example on a new version of the voice."""
+    entries = [e for e in json.loads(Path(args.file).read_text(encoding="utf8")) if e["held"]]
+    if not entries:
+        sys.exit("No rule in that file held, so there is nothing to check again.")
+    if not args.practice and not allowed(args.limit):
+        sys.exit("Nothing was sent.")
+    lab, _ = open_lab(f"recheck-{int(time.time())}", args.limit, args.practice)
+    try:
+        for entry in entries:
+            point = entry["rule"]["tests"][0]["point"]
+            customer = "text" in point
+            agent = (threats.CustomerText if customer else limits.Limits if "push" in point else explore.Explorer)(lab, entry["rule"]["language"])
+            if customer:
+                agent.prepare()     # it first has to learn what each feeling sounds like on this voice
+            result = explore.again(agent, entry)
+            print(f"  {result['verdict']:12} {result['says']}: {result['failed']} of {result['takes']} takes went wrong")
+    finally:
+        if not args.practice:
+            say_spending(lab)
+
+
+def cmd_rule(args):
+    """Check a rule and lock it. Publish the fingerprint before you record anything."""
+    path = Path(args.file)
+    rule = rules.lock(json.loads(path.read_text(encoding="utf8")))
+    out = path.with_name(f"{path.stem}.locked.json")
+    if out.exists():
+        sys.exit(f"{out} already exists. Give a new version its own file.")
+    out.write_text(json.dumps(rule, ensure_ascii=False, indent=1), encoding="utf8")
+    print(f"Locked: {out}\nFingerprint: {rule['fingerprint']}\nPublish the fingerprint now. Keep the file private until you may share it.")
+
+
+def cmd_prove(args):
+    """Record the unseen lines of a locked rule and score it."""
+    rule = rules.check(json.loads(Path(args.file).read_text(encoding="utf8")))
+    if not args.practice and not allowed(args.limit):
+        sys.exit("Nothing was sent.")
+    name = f"proof-{rule['fingerprint'][:12]}"
+    lab, folder = open_lab(name, args.limit, args.practice, resume=True)
+    if not args.practice:
+        print(f"{prove.size(rule)} clips, about Rs {prove.cost(lab, rule):.2f}.")
+    try:
+        result = prove.prove(lab, rule, lambda done, total, stage: done % 20 or print(f"  {done} of {total} clips"))
+    finally:
+        if not args.practice:
+            say_spending(lab)
+    path = prove.save(result, folder)
+    if result["held"] is None:
+        sys.exit(f"Stopped before the proof. {result['ready']['why']}\nSaved: {path}")
+    print(f"\nThe rule {'HOLDS' if result['held'] else 'BREAKS'}: {result['risky_right']} of {result['of']} risky and "
+          f"{result['safe_right']} of {result['of']} safe inputs were right. It needs {prove.NEED} of each.")
+    for row in result["rows"]:
+        print(f"  {'right' if row['right'] else 'WRONG':6} {row['changed']} of {row['good']} takes changed, "
+              f"said {'yes' if row['predicted'] else 'no':4} {rules.KINDS[row['kind']]}")
+    print(f"Saved: {path}")
+
+
+def cmd_pack(args):
+    """Make a blind listening file from a proof, to send to people anywhere."""
+    folder = Path(args.proof).parent
+    result = json.loads(Path(args.proof).read_text(encoding="utf8"))
+    calm, upset = ([path.read_bytes() for path in sorted(Path(side).iterdir()) if path.is_file()] if side else [] for side in (args.calm, args.upset))
+    if len(calm) != len(upset):
+        sys.exit("The calm and upset folders need the same number of recordings, named so that they sort the same way.")
+    made, key = pack.from_proof(result, lambda name: (folder / "clips" / name).read_bytes(), list(zip(calm, upset)))
+    for name, content in ((f"listening-test-{made['id']}.json", made), (f"ANSWER-KEY-{made['id']}.json", key)):
+        (folder / name).write_text(pack.dumps(content), encoding="utf8")
+        print(f"Saved: {folder / name}")
+    print("Send the listening file. Keep the answer key.")
+
+
 def cmd_clean(args):
     """Clean customer text before it reaches a voice."""
     path = ROOT / "voices.local.toml"
@@ -265,12 +384,35 @@ def main(argv=None):
     replay.add_argument("--name", default="main")
     replay.add_argument("--takes", type=int, default=5)
     add("clean", cmd_clean, "make customer text safe to speak").add_argument("text", nargs="?")
+    trip = add("explore", cmd_explore, "let the agent work out what breaks the voice")
+    trip.add_argument("--name", default="explore")
+    trip.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees. Asks first above 10")
+    trip.add_argument("--language", default="hi-IN", choices=list(LANGUAGES), metavar="CODE", help=", ".join(LANGUAGES))
+    trip.add_argument("--scene", default="payment", choices=list(messages.SITUATIONS))
+    trip.add_argument("--goal", default="mistakes", choices=["mistakes", "customer", "limits"], help="limits: wild tests. customer: can text in a name field take over the voice?")
+    trip.add_argument("--tests", type=int, default=16, help="how many different settings to try")
+    trip.add_argument("--takes", type=int, default=400, help="most clips")
+    trip.add_argument("--seed", type=int, default=0)
+    trip.add_argument("--practice", action="store_true", help="use the practice voice")
+    recheck = add("recheck", cmd_recheck, "repeat every rule that held")
+    recheck.add_argument("file", help="the learned.json file")
+    recheck.add_argument("--limit", type=float, default=ASK_ABOVE)
+    recheck.add_argument("--practice", action="store_true", help="use the practice voice")
+    add("rule", cmd_rule, "lock a rule before anything is recorded").add_argument("file")
+    proof = add("prove", cmd_prove, "test a locked rule on unseen lines")
+    proof.add_argument("file")
+    proof.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees for this proof. Asks first above 10")
+    proof.add_argument("--practice", action="store_true", help="use the practice voice")
+    parcel = add("pack", cmd_pack, "make a blind listening file from a proof")
+    parcel.add_argument("proof", help="the proof.json file")
+    parcel.add_argument("--calm", help="folder of calm recordings, to check the listeners")
+    parcel.add_argument("--upset", help="folder of the same sentences, upset")
     add("guard", cmd_guard, "check that nothing private would be published")
 
     args = parser.parse_args(argv)
     try:
         args.action(args)
-    except (ApiError, NoAccess, OutOfBudget) as problem:
+    except (ApiError, NoAccess, OutOfBudget, rules.BadRule, pack.BadPack) as problem:
         sys.exit(f"Stopped: {problem}")
 
 

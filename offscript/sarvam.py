@@ -112,9 +112,9 @@ class Sarvam:
                                                "source_language_code": language, "target_language_code": "en-IN"})
         return reply["translated_text"]
 
-    def think(self, prompt):
+    def think(self, prompt, most=500):
         reply = self._post("/v2/chat/completions", timeout=120, json={
             "model": "sarvam-105b", "messages": [{"role": "user", "content": prompt}],
-            "reasoning_effort": "none", "max_tokens": 500,
+            "reasoning_effort": "none", "max_tokens": most,
         })
         return reply["choices"][0]["message"].get("content") or "", reply.get("usage") or {}

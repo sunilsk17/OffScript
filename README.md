@@ -167,6 +167,63 @@ offscript replay 1     # repeat finding 1 with new takes
 
 A run that stops can carry on later, and no clip is bought twice. Requests that time out count as spent, because they may have been billed.
 
+## The agent loop
+
+The front page of the app runs one loop, in any of 11 languages. You choose a language and what the voice will be used for.
+
+| Step | Who does it | What happens |
+| --- | --- | --- |
+| **Plan** | Sarvam 105B | Writes everyday messages and picks the next four tests from what is left, after seeing the results so far. Code checks every one |
+| **Speak** | The voice under test | Says each message, plain, with a feeling, or at another speed |
+| **Hear** | Saaras v4 | Writes down what it hears |
+| **Judge** | Code, then Prism | Code compares the amount. Prism settles what code cannot, and says if the meaning changed |
+| **Decide** | Code | Moves on, or digs in. The results go back to 105B, which plans the next round |
+
+When something goes wrong, the agent **repeats** it with fresh takes, **explains** it by testing rival causes from 105B against each other, **predicts** 8 new messages before recording them, and then **asks people**. Click any test to see each step, with its sound. A run can be saved and opened again.
+
+The planner sees counts only, never what the voice said, and it never decides. Messages written by 105B still need a native speaker's approval.
+
+**On a simulated voice** with faults we planted, it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
+
+**Security.** Choose "customer text that takes over" and the loop tests eight kinds of text a customer might type into a name field. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. On simulated voices it named exactly which text gets through in 9 of 9 runs.
+
+```bash
+offscript explore --practice --goal limits --language ta-IN     # wild tests: near-identical amounts, long codes, mixed languages
+offscript explore --practice --goal customer --language ta-IN
+offscript explore --practice --language ta-IN     # free, simulated
+offscript explore --language ta-IN --scene clinic  # real models, stops at ₹10
+offscript recheck runs/explore/learned.json        # run every rule that held again
+```
+
+## More tools
+
+**The app** (`index.html`) runs the same loop in the browser and keeps the evidence:
+
+- **Three kinds of test:** wild limits, security, and everyday messages.
+- **One step at a time:** plan, message, voice, sound picture, transcript, details, meaning, tone, decision. Each step shows what went in and what came out, and most can be run again and compared.
+- **Repeatable:** the same seed gives the same simulation. A real voice varies, so a repeat there means the same request, not the same sound.
+- **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
+- **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
+
+`tools.html` has the older single tools: the fault hunt, a prediction game about text in a name field, a listening test, and the text cleaner.
+
+```bash
+offscript rule my-rule.json              # check and lock a rule
+offscript prove my-rule.locked.json      # record and score it (--practice for the free voice)
+offscript pack runs/proof-.../proof.json # make the listening file and its answer key
+```
+
+Listeners open `listen.html` with one file and send one back. Clips never touch a server.
+
+## Put it online
+
+The page is plain files, so any static host works. On Vercel, import the repo and pick the branch. `vercel.json` has the settings, and there are no keys to add: visitors use their own. To see the same files on your computer:
+
+```bash
+node build.mjs            # add --local to use your own voices.local.toml, on this computer only
+python -m http.server 8000 --directory public
+```
+
 ## Text safety for apps
 
 Text that looks normal on screen can still trip a voice. A hidden character inside `₹9,990` may split it into two numbers. A stage direction pasted into a customer's message may change the whole performance. We test for both, and we include a fix:

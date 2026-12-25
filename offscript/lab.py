@@ -89,8 +89,11 @@ class Lab:
             "output_audio_codec": "wav", "enable_cached_responses": False, **variant.settings,
         }
 
-    def take(self, line, variant, number):
-        """Take number N of a line. The same number always gives back the same saved clip."""
+    def take(self, line, variant, number, listen=True):
+        """Take number N of a line. The same number always gives back the same saved clip.
+
+        With `listen` off, only the sound is measured and nothing is written down, which costs less.
+        """
         voice, body = self.voices[variant.voice], self.body(line, variant)
         key = hashlib.sha256(json.dumps([body, number], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
         with self._lock(key):
@@ -114,7 +117,11 @@ class Lab:
                     self._put(far, audio.phone(path.read_bytes()))
                 shared, path, note = note, far, self._note(far)
                 note.update(request_id=shared.get("request_id"), warnings=shared.get("warnings", []), wait=shared.get("wait"))
-            return self._examine(Clip(line, variant, number, body["text"], path), note)
+            return self._examine(Clip(line, variant, number, body["text"], path), note, listen)
+
+    def note(self, path):
+        """What was saved beside a clip: the request, its ID, the time and any warnings."""
+        return self._note(path)
 
     def _note(self, path):
         try:
@@ -135,13 +142,17 @@ class Lab:
         finally:
             part.unlink(missing_ok=True)
 
-    def _examine(self, clip, note):
+    def _examine(self, clip, note, listen=True):
         clip.request_id, clip.warnings, clip.wait = note.get("request_id"), note.get("warnings", []), note.get("wait")
         wav = clip.path.read_bytes()
         clip.sound = audio.measure(wav)
+        if not listen:
+            return clip
         if "transcript" not in note and not clip.sound.get("empty") and clip.sound["seconds"] <= STT_LIMIT:
             cost = clip.sound["seconds"] / 60 * STT_PER_MINUTE
+            started = time.time()
             note["transcript"] = self._buy("listening", cost, lambda: (self.api.listen(wav, clip.line.language)["text"], cost))
+            note["heard_in"] = round(time.time() - started, 2)
             self._save(clip.path, note)
         clip.transcript = note.get("transcript")
         if clip.transcript:
@@ -161,14 +172,17 @@ class Lab:
                     answers, tokens = self.api.judge(state, questions)
                     return answers, tokens * PRISM_PER_MILLION / 1e6
 
+                started = time.time()
                 saved[key] = self._buy("judging", 0.01, judge)
+                # Everything needed to ask the same thing again.
+                note.setdefault("asked", {})[key] = {"state": state, "questions": questions, "took": round(time.time() - started, 2)}
                 self._save(clip.path, note)
             return saved[key]
         return ask
 
-    def think(self, prompt):
+    def think(self, prompt, most=500):
         def ask():
-            reply, usage = self.api.think(prompt)
+            reply, usage = self.api.think(prompt, most) if most != 500 else self.api.think(prompt)
             return reply, (usage.get("prompt_tokens", 0) * LLM_IN_PER_MILLION
                            + usage.get("completion_tokens", 0) * LLM_OUT_PER_MILLION) / 1e6
         return self._buy("ideas", 0.02, ask)

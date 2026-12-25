@@ -1,0 +1,1430 @@
+{
+ "en-IN": {
+  "payment": [
+   {
+    "text": "You have a payment of {n} due on your account.",
+    "english": "A payment of this size is scheduled to be paid on your account."
+   },
+   {
+    "text": "Please remember to pay {n} before the deadline.",
+    "english": "Ensure this sum is transferred prior to the cutoff date."
+   },
+   {
+    "text": "Your remaining balance includes {n} that is still owed.",
+    "english": "The outstanding sum you must settle contains this value."
+   },
+   {
+    "text": "We are expecting {n} from your side this month.",
+    "english": "This month we anticipate receiving this particular sum from you."
+   },
+   {
+    "text": "A late fee may apply if {n} is not received soon.",
+    "english": "If this sum is not collected shortly, an additional charge could be added."
+   },
+   {
+    "text": "Setting aside {n} now will keep your record clear.",
+    "english": "Reserving this sum at present will maintain an unblemished history."
+   },
+   {
+    "text": "The installment scheduled for today is {n} exactly.",
+    "english": "The portion due today matches this precise value."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "Your prescription will cost {n} at the pharmacy counter.",
+    "english": "The medicine you need to collect will be priced at the specified sum when you arrive to pay."
+   },
+   {
+    "text": "The clinic visit fee is {n} before insurance applies.",
+    "english": "You must pay the stated sum for seeing the doctor prior to any coverage being deducted."
+   },
+   {
+    "text": "A refill of this medication adds {n} to your current balance.",
+    "english": "Getting the same drug again increases what you owe by the mentioned value."
+   },
+   {
+    "text": "Your outstanding bill is {n} and is now overdue.",
+    "english": "There is a remaining debt of the specified value that you have failed to pay on time."
+   },
+   {
+    "text": "The lab test you ordered will be {n} in total.",
+    "english": "The complete charge for your requested sample analysis equals the given figure."
+   },
+   {
+    "text": "We have added {n} to your account for the recent consultation.",
+    "english": "The clinic has increased your dues by the stated amount following your appointment."
+   },
+   {
+    "text": "Please note that the copay for today is {n}.",
+    "english": "You are required to contribute the specified portion toward today's treatment cost."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "Your order has been shipped and a refund of {n} is on the way.",
+    "english": "The package is on its way and you will receive back {n}."
+   },
+   {
+    "text": "The total you need to pay for this delivery is {n}.",
+    "english": "You must give {n} to complete the purchase."
+   },
+   {
+    "text": "We have adjusted the price and your new balance is {n}.",
+    "english": "The cost was changed so you now owe {n}."
+   },
+   {
+    "text": "A partial refund of {n} has been issued to your account.",
+    "english": "We sent back {n} to your payment method."
+   },
+   {
+    "text": "The cancellation fee leaves you with a refund of {n}.",
+    "english": "After the penalty you will get back {n}."
+   },
+   {
+    "text": "Please confirm that you agree to pay the remaining {n} today.",
+    "english": "Tell us you accept the last {n} you owe."
+   },
+   {
+    "text": "Your membership discount brings the final charge down to {n}.",
+    "english": "The special reduction means you only pay {n}."
+   }
+  ],
+  "school": [
+   {
+    "text": "Your account is overdue by {n} and we need you to clear it today.",
+    "english": "The account has an outstanding balance of that sum which must be paid immediately."
+   },
+   {
+    "text": "Please settle the pending charge of {n} before the weekend.",
+    "english": "Pay the remaining balance of that value prior to Saturday and Sunday."
+   },
+   {
+    "text": "The maintenance fee due this month is {n} so kindly pay it online.",
+    "english": "The required upkeep payment for the current month equals that sum."
+   },
+   {
+    "text": "We have sent the invoice for {n} to your registered address.",
+    "english": "The bill for that sum has been mailed to the address on file."
+   },
+   {
+    "text": "Your electricity usage for last week amounts to {n} which is now due.",
+    "english": "The cost of power consumed during the previous week is that value and payment is required."
+   },
+   {
+    "text": "Rent for the office space is {n} and we request early payment.",
+    "english": "The lease cost for the premises equals that sum and we ask for prompt settlement."
+   },
+   {
+    "text": "A late penalty of {n} has been added to your current statement.",
+    "english": "An extra fee for delayed payment amounting to that value has been included."
+   }
+  ],
+  "endings": [
+   {
+    "text": "Please feel free to reach out to our office if you have any questions or concerns about this matter.",
+    "english": "Please feel free to reach out to our office if you have any questions or concerns about this matter."
+   },
+   {
+    "text": "We would be happy to assist you further, so do not hesitate to contact our team whenever you need support.",
+    "english": "We would be happy to assist you further, so do not hesitate to contact our team whenever you need support."
+   }
+  ]
+ },
+ "hi-IN": {
+  "payment": [
+   {
+    "text": "आपके लोन की अगली किस्त के रूप में {n} जमा करने की तारीख नजदीक आ गई है।",
+    "english": "The date to deposit {n} as your next loan installment is approaching."
+   },
+   {
+    "text": "कृपया याद रखें कि इस महीने का बकाया {n} जल्द से जल्द चुकाना है।",
+    "english": "Please remember that this month's outstanding {n} needs to be paid as soon as possible."
+   },
+   {
+    "text": "आपके खाते से {n} की कटौती के लिए ऑटोपे निर्देश सक्रिय कर दिया गया है।",
+    "english": "The autopay instruction for a deduction of {n} from your account has been activated."
+   },
+   {
+    "text": "अगर आपने अभी तक {n} की राशि जमा नहीं की है तो कृपया शाखा से संपर्क करें।",
+    "english": "If you have not deposited the amount of {n} yet, please contact the branch."
+   },
+   {
+    "text": "देरी से बचने के लिए आज ही अपने खाते से {n} का भुगतान अवश्य कर दें।",
+    "english": "To avoid any delay, please make sure to pay {n} from your account today itself."
+   },
+   {
+    "text": "आपके पिछले बिल का शेष भुगतान {n} अब लंबित दिखा रहा है।",
+    "english": "The pending balance payment of {n} on your previous bill is now showing as overdue."
+   },
+   {
+    "text": "हम आपसे अनुरोध करते हैं कि अपनी सुविधा अनुसार {n} का भुगतान तुरंत पूरा करें।",
+    "english": "We request you to complete the payment of {n} at your earliest convenience."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "आपकी दवाइयों का कुल बिल {n} है।",
+    "english": "Your total bill for the medicines is {n}."
+   },
+   {
+    "text": "परामर्श शुल्क {n} निर्धारित किया गया है।",
+    "english": "The consultation fee has been fixed at {n}."
+   },
+   {
+    "text": "टेस्ट की रिपोर्ट के लिए {n} जमा करना होगा।",
+    "english": "You will have to deposit {n} for the test report."
+   },
+   {
+    "text": "बाहर से खरीदी गई दवा का खर्च {n} आएगा।",
+    "english": "The cost of the medicine bought from outside will be {n}."
+   },
+   {
+    "text": "इलाज के बाद बाकी राशि {n} है।",
+    "english": "The remaining amount after the treatment is {n}."
+   },
+   {
+    "text": "पर्चे पर लिखी दवाओं का मूल्य {n} है।",
+    "english": "The price of the medicines written on the prescription is {n}."
+   },
+   {
+    "text": "आज की फीस {n} तय की गई है।",
+    "english": "Today's fee has been set at {n}."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "आपके ऑर्डर की कुल कीमत {n} है।",
+    "english": "The total price of your order is {n}."
+   },
+   {
+    "text": "आपके रिफंड की राशि {n} तय की गई है।",
+    "english": "The refund amount has been fixed at {n}."
+   },
+   {
+    "text": "डिलीवरी चार्ज के रूप में {n} अतिरिक्त लगेंगे।",
+    "english": "{n} will be charged extra as a delivery fee."
+   },
+   {
+    "text": "कृपया बकाया राशि {n} का भुगतान कर दें।",
+    "english": "Please pay the pending amount of {n}."
+   },
+   {
+    "text": "इस आइटम पर आपको {n} की छूट मिलेगी।",
+    "english": "You will get a discount of {n} on this item."
+   },
+   {
+    "text": "आपके द्वारा दिए गए एडवांस में से {n} काट लिया गया है।",
+    "english": "{n} has been deducted from the advance you paid."
+   },
+   {
+    "text": "इस सर्विस का शुल्क {n} रखा गया है।",
+    "english": "The fee for this service has been kept at {n}."
+   }
+  ],
+  "school": [
+   {
+    "text": "आपके बिजली के बिल की कुल राशि {n} है।",
+    "english": "The total amount of your electricity bill is {n}."
+   },
+   {
+    "text": "स्कूल की फीस भरने के लिए आपको {n} जमा करना होगा।",
+    "english": "You have to deposit {n} to pay the school fees."
+   },
+   {
+    "text": "मकान मालिक ने किराये के साथ {n} अतिरिक्त मांगे हैं।",
+    "english": "The landlord has asked for {n} extra along with the rent."
+   },
+   {
+    "text": "इस महीने के बिजली बिल में {n} का बकाया बाकी है।",
+    "english": "An outstanding of {n} is still pending in this month's electricity bill."
+   },
+   {
+    "text": "कक्षा की वार्षिक फीस {n} तय की गई है।",
+    "english": "The annual class fee has been fixed at {n}."
+   },
+   {
+    "text": "देर से भुगतान करने पर बिल में {n} का जुर्माना लगा है।",
+    "english": "A late payment fine of {n} has been applied to the bill."
+   },
+   {
+    "text": "आपके खाते का बकाया चुकाने के लिए {n} देने होंगे।",
+    "english": "You will have to pay {n} to clear the dues in your account."
+   }
+  ],
+  "endings": [
+   {
+    "text": "यदि आपके मन में कोई भी प्रश्न हो तो कृपया कार्यालय में संपर्क करें।",
+    "english": "If you have any questions, please contact the office."
+   }
+  ]
+ },
+ "ta-IN": {
+  "payment": [
+   {
+    "text": "உங்கள் கடன் தவணை செலுத்துவதற்கான நேரம் வந்துவிட்டது, தயவுசெய்து {n} செலுத்துங்கள்.",
+    "english": "It is time to pay your loan installment, please pay {n}."
+   },
+   {
+    "text": "உங்கள் கணக்கில் நிலுவையில் உள்ள {n} தொகையை விரைவில் செலுத்தி விடுமாறு கேட்டுக்கொள்கிறோம்.",
+    "english": "We request you to quickly pay the pending amount of {n} in your account."
+   },
+   {
+    "text": "இந்த மாதத்திற்கான உங்கள் கட்டணம் {n} ஆகும், இதை நினைவூட்டவே இந்த அழைப்பு.",
+    "english": "Your payment for this month is {n}, this call is just a reminder."
+   },
+   {
+    "text": "தாமத கட்டணத்தை தவிர்க்க இன்று {n} செலுத்தி உங்கள் கணக்கை புதுப்பித்துக் கொள்ளுங்கள்.",
+    "english": "To avoid late fees, pay {n} today and update your account."
+   },
+   {
+    "text": "உங்கள் கணக்கில் குறைந்தபட்சம் {n} செலுத்த வேண்டியுள்ளது, இதை கவனத்தில் கொள்ளவும்.",
+    "english": "Please note that at least {n} is due to be paid in your account."
+   },
+   {
+    "text": "நாளைக்குள் உங்கள் கடன் கணக்கில் {n} வரவு வைக்கப்பட வேண்டும் என்பதை நினைவூட்டுகிறோம்.",
+    "english": "We remind you that {n} must be credited to your loan account by tomorrow."
+   },
+   {
+    "text": "உங்களின் அடுத்த தவணைத் தொகையான {n} இன்னும் பெறப்படவில்லை, விரைவில் செலுத்துங்கள்.",
+    "english": "Your next installment amount of {n} has not yet been received, please pay soon."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "உங்கள் மருந்துக்கான கட்டணம் {n} ஆகும்.",
+    "english": "The fee for your medicine will be {n}."
+   },
+   {
+    "text": "இந்த சிகிச்சைக்கு நீங்கள் {n} செலுத்த வேண்டும்.",
+    "english": "You have to pay {n} for this treatment."
+   },
+   {
+    "text": "பரிசோதனைக்கான கட்டணம் {n} என கணக்கிடப்பட்டுள்ளது.",
+    "english": "The charge for the test has been calculated as {n}."
+   },
+   {
+    "text": "உங்கள் மருத்துவமனை பில் தொகை {n} வருகிறது.",
+    "english": "Your hospital bill amount comes to {n}."
+   },
+   {
+    "text": "இந்த ஊசிக்கு {n} கட்டணமாக நிர்ணயிக்கப்பட்டுள்ளது.",
+    "english": "{n} has been fixed as the fee for this injection."
+   },
+   {
+    "text": "மருந்து வாங்க நீங்கள் {n} கொடுக்க வேண்டியுள்ளது.",
+    "english": "You need to give {n} to buy the medicine."
+   },
+   {
+    "text": "ஆலோசனைக்கான கட்டணம் {n} என்று உள்ளது.",
+    "english": "The consultation fee is {n}."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "உங்கள் ஆர்டருக்கான மொத்த கட்டணம் {n} ஆகும்.",
+    "english": "The total amount for your order is {n}."
+   },
+   {
+    "text": "நீங்கள் கேட்ட பொருளின் விலை {n} இருக்கு.",
+    "english": "The price of the item you requested is {n}."
+   },
+   {
+    "text": "மீதமுள்ள பணத்தை {n} ஆக திருப்பி அனுப்புகிறோம்.",
+    "english": "We are sending back the remaining money as {n}."
+   },
+   {
+    "text": "டெலிவரி கட்டணம் சேர்த்து மொத்தம் {n} செலுத்த வேண்டும்.",
+    "english": "The total amount to be paid including delivery charge is {n}."
+   },
+   {
+    "text": "இந்த ஆர்டருக்கான முன்பணம் {n} எடுத்துக்கிட்டோம்.",
+    "english": "We have taken an advance of {n} for this order."
+   },
+   {
+    "text": "பில்லில் உள்ள கூடுதல் கட்டணம் {n} காட்டுகிறது.",
+    "english": "The extra charge shown in the bill is {n}."
+   },
+   {
+    "text": "பொருளை திருப்பி கொடுத்ததால் {n} திரும்ப கிடைச்சிருக்கு.",
+    "english": "You have received {n} back for returning the item."
+   }
+  ],
+  "school": [
+   {
+    "text": "உங்க பள்ளிக்கூட கட்டணம் {n} செலுத்த வேண்டியுள்ளது.",
+    "english": "Your school fee of {n} is pending to be paid."
+   },
+   {
+    "text": "வீட்டு வாடகைக்கான கட்டணம் {n} வந்துள்ளது.",
+    "english": "The house rent amount of {n} has come due."
+   },
+   {
+    "text": "மின்சார கட்டணம் {n} நிலுவையில் உள்ளது.",
+    "english": "The electricity bill of {n} is pending."
+   },
+   {
+    "text": "இந்த மாதத்திற்கான கட்டணம் {n} கட்ட வேண்டும்.",
+    "english": "The fee for this month must be paid as {n}."
+   },
+   {
+    "text": "தாமத கட்டணம் {n} சேர்த்து வசூலிக்கப்படும்.",
+    "english": "A late fee of {n} will be collected."
+   },
+   {
+    "text": "உங்கள் கணக்கில் {n} செலுத்த வேண்டியுள்ளது.",
+    "english": "An amount of {n} is due to be paid in your account."
+   },
+   {
+    "text": "பராமரிப்பு செலவுக்காக {n} தர வேண்டும்.",
+    "english": "You need to give {n} for maintenance expenses."
+   }
+  ],
+  "endings": [
+   {
+    "text": "ஏதேனும் சந்தேகங்கள் இருந்தால் எங்கள் அலுவலகத்திற்கு தொடர்பு கொள்ளவும். உங்கள் பதிலுக்காக காத்துக்கொண்டிருக்கிறோம். நன்றி!",
+    "english": "If you have any doubts, please contact our office. We are waiting for your response. Thank you!"
+   }
+  ]
+ },
+ "kn-IN": {
+  "payment": [
+   {
+    "text": "ನಿಮ್ಮ ಸಾಲದ ಕಂತಿನ {n} ಬಾಕಿ ಇದೆ, ದಯವಿಟ್ಟು ಇಂದೇ ಪಾವತಿಸಿ.",
+    "english": "Your loan installment of {n} is pending, please pay today."
+   },
+   {
+    "text": "ಈ ತಿಂಗಳ ಬಡ್ಡಿಯ ಮೊತ್ತ {n} ಆಗಿದ್ದು, ಇದನ್ನು ನೀವು ಶೀಘ್ರವಾಗಿ ಕಟ್ಟಬೇಕಾಗಿದೆ.",
+    "english": "The interest amount for this month is {n}, you need to pay it soon."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಖಾತೆಗೆ {n} ಪಾವತಿ ಬಾಕಿ ಉಳಿದಿದ್ದು, ತಡವಾಗದಂತೆ ಹಣ ಜಮಾ ಮಾಡಿ.",
+    "english": "A payment of {n} is pending in your account, deposit the money without delay."
+   },
+   {
+    "text": "ನೆನಪಿರಲಿ, ನಿಮ್ಮ ಮುಂದಿನ ಕಂತಿನ ಮೌಲ್ಯ {n} ಆಗಿದೆ, ಆದ್ದರಿಂದ ಬ್ಯಾಂಕ್ ಶಾಖೆಗೆ ಭೇಟಿ ನೀಡಿ.",
+    "english": "Remember, the value of your next installment is {n}, therefore visit the bank branch."
+   },
+   {
+    "text": "ನೀವು ನೀಡಬೇಕಾದ ಒಟ್ಟು ಮೊತ್ತದಲ್ಲಿ {n} ಇನ್ನೂ ಪಾವತಿಸಬೇಕಾಗಿದೆ ಎಂದು ಈ ಸಂದೇಶ ತಿಳಿಸುತ್ತದೆ.",
+    "english": "This message informs that {n} is still pending to be paid out of the total amount you owe."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಬಿಲ್ಲಿನ ಒಂದು ಭಾಗ {n} ಆಗಿ ಉಳಿದಿದೆ, ಆದಷ್ಟು ಬೇಗ ಅದನ್ನು ತೆರವುಗೊಳಿಸಿ.",
+    "english": "A part of your credit card bill remains as {n}, clear it as soon as possible."
+   },
+   {
+    "text": "ನಮ್ಮಿಂದ ನಿಮಗೆ ಬರಬೇಕಾದ ಪಾವತಿಯ ವಿವರದಲ್ಲಿ {n} ಬಾಕಿ ಇದೆ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ.",
+    "english": "In the payment details coming from us, {n} is pending, please note it."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "ನಿಮ್ಮ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಔಷಧಿಗಳಿಗೆ {n} ಬಿಲ್ ಆಗಿದೆ.",
+    "english": "Your prescription medicines cost {n}."
+   },
+   {
+    "text": "ಈ ಸಲದ ತಪಾಸಣೆಗೆ ನೀವು {n} ಪಾವತಿಸಬೇಕಾಗುತ್ತದೆ.",
+    "english": "You have to pay {n} for this visit's checkup."
+   },
+   {
+    "text": "ನೀವು ತಂದಿರುವ ಲ್ಯಾಬ್ ರಿಪೋರ್ಟ್ ಶುಲ್ಕ {n} ಆಗಿದೆ.",
+    "english": "The fee for the lab report you brought is {n}."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಅಲರ್ಜಿ ಇಂಜೆಕ್ಷನ್‌ನ ಒಟ್ಟು ಖರ್ಚು {n} ಆಗಿದೆ.",
+    "english": "The total cost of your allergy injection is {n}."
+   },
+   {
+    "text": "ಈ ತಿಂಗಳ ಚಂದಾದಾರಿಕೆಗೆ {n} ಬಿಲ್ ಮಾಡಲಾಗಿದೆ.",
+    "english": "A bill of {n} has been made for this month's subscription."
+   },
+   {
+    "text": "ಡಾಕ್ಟರ್ ಸಲಹೆಯ ಫಾಲೋ ಅಪ್ ಭೇಟಿ ಶುಲ್ಕ {n} ಇದೆ.",
+    "english": "The fee for the doctor's follow-up visit is {n}."
+   },
+   {
+    "text": "ನೀವು ತೆಗೆದುಕೊಂಡ ಟೆಸ್ಟ್ ಪ್ಯಾಕೇಜ್‌ಗೆ {n} ಆಗುತ್ತದೆ.",
+    "english": "It will cost {n} for the test package you took."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "ನಿಮ್ಮ ಆರ್ಡರ್ ಈಗ ಸಿದ್ಧವಾಗಿದೆ ಮತ್ತು ಅದಕ್ಕೆ ನೀವು {n} ಪಾವತಿಸಬೇಕಾಗುತ್ತದೆ.",
+    "english": "Your order is now ready and you have to pay {n} for it."
+   },
+   {
+    "text": "ಡೆಲಿವರಿ ಶುಲ್ಕವನ್ನು ಸೇರಿಸಿದ ನಂತರ ಒಟ್ಟು ಮೊತ್ತವು {n} ಆಗುತ್ತದೆ.",
+    "english": "After adding the delivery charge, the total amount becomes {n}."
+   },
+   {
+    "text": "ನೀವು ಕೇಳಿದ ಮರುಪಾವತಿ ಮೊತ್ತವು ನಿಖರವಾಗಿ {n} ಆಗಿದೆ.",
+    "english": "The refund amount you asked for is exactly {n}."
+   },
+   {
+    "text": "ಈ ಖರೀದಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ನಿಮ್ಮಿಂದ {n} ಕಡಿತಗೊಳಿಸಲಾಗಿದೆ.",
+    "english": "{n} has been deducted from you regarding this purchase."
+   },
+   {
+    "text": "ಉಳಿದ ಬಾಕಿ ಹಣವನ್ನು ನೀವು {n} ಮೂಲಕ ಕಳುಹಿಸಬಹುದು.",
+    "english": "You can send the remaining balance through {n}."
+   },
+   {
+    "text": "ಈ ವಸ್ತುವಿನ ಬೆಲೆ {n} ಇದ್ದು ತೆರಿಗೆ ಸೇರಿಲ್ಲ.",
+    "english": "The price of this item is {n} and tax is not included."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಯಿಂದ {n} ಜಮಾ ಮಾಡಲಾಗಿದೆ ಎಂದು ತಿಳಿಸುತ್ತೇವೆ.",
+    "english": "We inform you that {n} has been deposited from your bank account."
+   }
+  ],
+  "school": [
+   {
+    "text": "ವಿದ್ಯುತ್ ಕಚೇರಿಯಿಂದ ಕರೆ ಮಾಡುತ್ತಿದ್ದೇವೆ, ನಿಮ್ಮ ಬಾಕಿ ಬಿಲ್ ಮೊತ್ತ {n} ಆಗಿದೆ.",
+    "english": "We are calling from the electricity office, your pending bill amount is {n}."
+   },
+   {
+    "text": "ಶಾಲೆಯ ಶುಲ್ಕ ಪಾವತಿಸಲು ಇನ್ನು {n} ಬಾಕಿ ಉಳಿದಿದೆ.",
+    "english": "Still {n} is pending to be paid for the school fees."
+   },
+   {
+    "text": "ಮನೆ ಬಾಡಿಗೆಯನ್ನು ಈ ತಿಂಗಳೊಳಗೆ ಪಾವತಿಸಿ, ಒಟ್ಟು ಮೊತ್ತ {n} ಆಗಿದೆ.",
+    "english": "Pay the house rent within this month, the total amount is {n}."
+   },
+   {
+    "text": "ನಿಮ್ಮ ವಿದ್ಯುತ್ ಬಿಲ್ ಪಾವತಿಯಾಗದೆ ಇರುವುದರಿಂದ ಈಗ {n} ಪಾವತಿಸಿ.",
+    "english": "Since your electricity bill is unpaid, pay {n} now."
+   },
+   {
+    "text": "ಶಾಲೆಯ ವಾರ್ಷಿಕ ನಿಧಿಗೆ ನೀವು ನೀಡಬೇಕಾದ ಹಣ {n} ಆಗಿದೆ.",
+    "english": "The amount you have to give for the school's annual fund is {n}."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಖಾತೆಯ ಒಟ್ಟು ಬಾಕಿ ಮೊತ್ತವನ್ನು {n} ಎಂದು ನಮೂದಿಸಲಾಗಿದೆ.",
+    "english": "The total pending amount in your account is recorded as {n}."
+   },
+   {
+    "text": "ಮನೆ ಮಾಲೀಕರು ಮುಂದಿನ ತಿಂಗಳ ಬಾಡಿಗೆ {n} ಎಂದು ತಿಳಿಸಿದ್ದಾರೆ.",
+    "english": "The landlord has informed that next month's rent is {n}."
+   }
+  ],
+  "endings": [
+   {
+    "text": "ಯಾವುದೇ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ ದಯವಿಟ್ಟು ಕಚೇರಿಗೆ ಕರೆ ಮಾಡಿ ತಿಳಿಸಿ.",
+    "english": "If you have any questions, please call and inform the office."
+   }
+  ]
+ },
+ "te-IN": {
+  "payment": [
+   {
+    "text": "మీ రుణ వాయిదా కోసం {n} చెల్లించాల్సి ఉంది.",
+    "english": "You have to pay {n} for your loan installment."
+   },
+   {
+    "text": "దయచేసి మీ బకాయి మొత్తమైన {n} ఈ రోజు చెల్లించండి.",
+    "english": "Please pay your pending amount of {n} today."
+   },
+   {
+    "text": "మీ ఖాతాకు {n} చెల్లింపు ఇంకా పెండింగ్ లో ఉంది.",
+    "english": "A payment of {n} is still pending in your account."
+   },
+   {
+    "text": "మీ తదుపరి వాయిదా మొత్తం {n} గా నిర్ణయించబడింది.",
+    "english": "Your next installment amount is fixed as {n}."
+   },
+   {
+    "text": "మీ క్రెడిట్ కార్డు బిల్లు {n} చెల్లించడానికి ఇది చివరి గుర్తుచేత.",
+    "english": "This is a final reminder to pay your credit card bill of {n}."
+   },
+   {
+    "text": "మీ సేవా ఛార్జీల కింద {n} జమ చేయాల్సి ఉంది.",
+    "english": "You need to deposit {n} as service charges."
+   },
+   {
+    "text": "మీ పాలసీ ప్రీమియం కోసం {n} చెల్లించడం మర్చిపోకండి.",
+    "english": "Do not forget to pay {n} for your policy premium."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "మీ మందుల బిల్లు మొత్తం {n} అయింది.",
+    "english": "Your medicine bill total is {n}."
+   },
+   {
+    "text": "ఈ టెస్టులకు మీరు {n} కట్టాల్సి ఉంటుంది.",
+    "english": "You will have to pay {n} for these tests."
+   },
+   {
+    "text": "ప్రిస్క్రిప్షన్ ప్రకారం మందుల ధర {n} అవుతుంది.",
+    "english": "The cost of medicines as per the prescription will be {n}."
+   },
+   {
+    "text": "కన్సల్టేషన్ ఫీజుతో కలిపి మొత్తం {n} వచ్చింది.",
+    "english": "Including the consultation fee, the total is {n}."
+   },
+   {
+    "text": "ల్యాబ్ ఛార్జీలు మరియు మందుల కోసం {n} చెల్లించాలి.",
+    "english": "You have to pay {n} for lab charges and medicines."
+   },
+   {
+    "text": "మీ ఇన్సూరెన్స్ పోగా మిగిలిన అమౌంట్ {n} ఉంది.",
+    "english": "After your insurance, the remaining amount is {n}."
+   },
+   {
+    "text": "ఫార్మసీ కౌంటర్ వద్ద బిల్లు {n} గా ఉంది.",
+    "english": "The bill at the pharmacy counter is {n}."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "మీరు అడిగిన వస్తువు ధర {n} మాత్రమే.",
+    "english": "The price of the item you requested is only {n}."
+   },
+   {
+    "text": "మీ రిఫండ్ మొత్తం {n} గా ప్రాసెస్ చేయబడింది.",
+    "english": "Your refund amount has been processed as {n}."
+   },
+   {
+    "text": "డెలివరీ చార్జీలు కలిపి బిల్లు {n} అయింది.",
+    "english": "Including delivery charges, the bill has become {n}."
+   },
+   {
+    "text": "ఈ ప్యాకేజీ పంపడానికి ఛార్జీ {n} ఉంది.",
+    "english": "The charge to send this package is {n}."
+   },
+   {
+    "text": "మీరు చెల్లించాల్సిన బ్యాలెన్స్ {n} ఉంది.",
+    "english": "The balance you need to pay is {n}."
+   },
+   {
+    "text": "ఈ ఆర్డర్‌పై మీకు {n} తగ్గింపు లభిస్తుంది.",
+    "english": "You will get a discount of {n} on this order."
+   },
+   {
+    "text": "ఈ వస్తువుకు మీరు చెల్లించాల్సిన మొత్తం {n} అవుతుంది.",
+    "english": "The total amount you need to pay for this item is {n}."
+   }
+  ],
+  "school": [
+   {
+    "text": "మీ స్కూల్ ఫీజు చెల్లించడానికి {n} అవసరం.",
+    "english": "You need to pay {n} to clear your school fee."
+   },
+   {
+    "text": "ఈ నెల ఇంటి అద్దె {n} గా నిర్ణయించబడింది.",
+    "english": "The house rent for this month has been fixed at {n}."
+   },
+   {
+    "text": "కరెంట్ బిల్లు కట్టడానికి దయచేసి {n} తీసుకురండి.",
+    "english": "Please bring {n} to pay the electricity bill."
+   },
+   {
+    "text": "మీ అకౌంట్ కు {n} జరిమానా జోడించబడింది.",
+    "english": "{n} penalty has been added to your account."
+   },
+   {
+    "text": "ల్యాబ్ ఛార్జీల కోసం మీరు {n} చెల్లించాలి.",
+    "english": "You must pay {n} for the lab charges."
+   },
+   {
+    "text": "మెస్ బిల్లు మొత్తం {n} అయింది.",
+    "english": "The total mess bill has become {n}."
+   },
+   {
+    "text": "పార్కింగ్ ఫీజు కట్టడానికి {n} సిద్ధంగా ఉంచండి.",
+    "english": "Keep {n} ready to pay the parking fee."
+   }
+  ],
+  "endings": [
+   {
+    "text": "మీకు ఏవైనా సందేహాలు ఉంటే దయచేసి మా కార్యాలయానికి ఫోన్ చేసి అడగగలరు.",
+    "english": "If you have any doubts, please call our office and ask."
+   }
+  ]
+ },
+ "ml-IN": {
+  "payment": [
+   {
+    "text": "ഈ മാസം അടയ്ക്കേണ്ട തുക {n} ആണ്.",
+    "english": "The amount due this month is {n}."
+   },
+   {
+    "text": "പലിശ ഉൾപ്പെടെയുള്ള ആകെ തുക {n} വരും.",
+    "english": "The total amount including interest will be {n}."
+   },
+   {
+    "text": "അവസാന തീയതിക്ക് മുൻപ് {n} നൽകേണ്ടതുണ്ട്.",
+    "english": "{n} must be paid before the due date."
+   },
+   {
+    "text": "നിങ്ങളുടെ വായ്പയുടെ അടവ് തുക {n} ആയി നിശ്ചയിച്ചിരിക്കുന്നു.",
+    "english": "Your loan payment amount is fixed at {n}."
+   },
+   {
+    "text": "അടുത്ത തവണ നിങ്ങൾ അടയ്ക്കേണ്ടത് {n} ആണ്.",
+    "english": "The next amount you need to pay is {n}."
+   },
+   {
+    "text": "ബാക്കിയുള്ള കുടിശ്ശിക തുക {n} ആയി കാണിക്കുന്നു.",
+    "english": "The remaining outstanding amount shows as {n}."
+   },
+   {
+    "text": "ഈ തവണത്തെ തിരിച്ചടവ് {n} ആയി രേഖപ്പെടുത്തിയിട്ടുണ്ട്.",
+    "english": "This time's repayment is recorded as {n}."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "നിങ്ങളുടെ മരുന്നിന്റെ ആകെ തുക {n} ആണ്.",
+    "english": "The total amount for your medicine is {n}."
+   },
+   {
+    "text": "ഡോക്ടറെ കണ്ടതിനുള്ള ഫീസ് {n} ആയിരിക്കും.",
+    "english": "The fee for seeing the doctor will be {n}."
+   },
+   {
+    "text": "ടെസ്റ്റ് റിപ്പോർട്ടുകൾ തയ്യാറാക്കാൻ {n} ചിലവാകും.",
+    "english": "It will cost {n} to prepare the test reports."
+   },
+   {
+    "text": "ഫാർമസിയിൽ നിന്ന് വാങ്ങിയ സാധനങ്ങൾക്ക് {n} കൊടുക്കേണ്ടതുണ്ട്.",
+    "english": "You need to pay {n} for the items bought from the pharmacy."
+   },
+   {
+    "text": "ഇൻഷുറൻസ് ഇല്ലാത്തതിനാൽ നിങ്ങൾ {n} നൽകണം.",
+    "english": "Since there is no insurance, you must pay {n}."
+   },
+   {
+    "text": "ബാക്കി തുക അടയ്ക്കാൻ ഇനി {n} മാത്രമേ ബാക്കിയുള്ളൂ.",
+    "english": "Only {n} is left to be paid as the remaining amount."
+   },
+   {
+    "text": "ലാബ് പരിശോധനകൾ പൂർത്തിയാക്കാൻ നൽകേണ്ട ചാർജ് {n} ആണ്.",
+    "english": "The charge to be paid to complete the lab tests is {n}."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "ഡെലിവറി ചാർജ് ഉൾപ്പെടെ ബാക്കി നൽകാനുള്ള തുക {n} ആണ്.",
+    "english": "The remaining amount to be paid including the delivery charge is {n}."
+   },
+   {
+    "text": "തിരികെ നൽകിയ തുക {n} ആയി നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് അയച്ചിട്ടുണ്ട്.",
+    "english": "The refunded amount of {n} has been sent to your account."
+   },
+   {
+    "text": "സാധനം തിരികെ കിട്ടിയതിന് ശേഷം റീഫണ്ട് തുക {n} ആയിരിക്കും.",
+    "english": "The refund amount will be {n} after the item is returned."
+   },
+   {
+    "text": "ഈ ഓർഡറിന് നിങ്ങൾ നൽകേണ്ട അധിക തുക {n} ആണ്.",
+    "english": "The extra amount you need to pay for this order is {n}."
+   },
+   {
+    "text": "ബില്ലിൽ കാണിച്ചിരിക്കുന്ന അവസാന തുക {n} ആണ്.",
+    "english": "The final amount shown in the bill is {n}."
+   },
+   {
+    "text": "കൂടുതൽ പണം ഒന്നും നൽകേണ്ടതില്ല, അടയ്ക്കേണ്ട ആകെ തുക {n} മാത്രം.",
+    "english": "You do not need to pay any extra, the total amount to be paid is only {n}."
+   },
+   {
+    "text": "നിങ്ങളുടെ ഓർഡറിന്റെ ആകെ വില {n} ആയി കണക്കാക്കിയിട്ടുണ്ട്.",
+    "english": "The total price of your order has been calculated as {n}."
+   }
+  ],
+  "school": [
+   {
+    "text": "നിങ്ങളുടെ സ്കൂൾ ഫീസായി {n} അടയ്ക്കേണ്ടതുണ്ട്.",
+    "english": "You need to pay {n} as your school fee."
+   },
+   {
+    "text": "വീട്ടുവാടകയായി ഇനി {n} നൽകണം.",
+    "english": "You must now pay {n} as house rent."
+   },
+   {
+    "text": "വൈദ്യുതി ബില്ലിൽ ഈ മാസം {n} കുടിശ്ശികയുണ്ട്.",
+    "english": "There is an outstanding amount of {n} in the electricity bill this month."
+   },
+   {
+    "text": "ലാബിലെ ആവശ്യത്തിനായി {n} മുൻകൂറായി നൽകണം.",
+    "english": "You must pay {n} in advance for the lab requirements."
+   },
+   {
+    "text": "ലൈബ്രറി ചാർജായി {n} അടയ്ക്കാൻ ബാക്കിയുണ്ട്.",
+    "english": "There is a pending library charge to pay, {n}."
+   },
+   {
+    "text": "സ്പോർട്സ് ഫീസിന്റെ ഭാഗമായി {n} നൽകേണ്ടതുണ്ട്.",
+    "english": "You need to pay {n} as part of the sports fee."
+   },
+   {
+    "text": "മെയിന്റനൻസ് തുകയായി {n} അടയ്ക്കണം.",
+    "english": "You must pay {n} as maintenance charges."
+   }
+  ],
+  "endings": [
+   {
+    "text": "കൂടുതൽ സംശയങ്ങൾ ഉണ്ടെങ്കിൽ ദയവായി ഓഫീസിലേക്ക് വിളിക്കാവുന്നതാണ്. നിങ്ങളുടെ സഹകരണത്തിന് വളരെ നന്ദി അറിയിക്കുന്നു.",
+    "english": "If you have any further doubts, please feel free to call the office. We thank you very much for your cooperation."
+   }
+  ]
+ },
+ "mr-IN": {
+  "payment": [
+   {
+    "text": "आठवण म्हणून सांगतोय की तुमची देय तारीख जवळ आली आहे आणि रक्कम {n} आहे.",
+    "english": "Just a reminder that your due date is approaching and the amount is {n}."
+   },
+   {
+    "text": "तुमच्या खात्यातून {n} वजा करण्याची प्रक्रिया उद्या पूर्ण केली जाईल.",
+    "english": "The process of deducting {n} from your account will be completed tomorrow."
+   },
+   {
+    "text": "आतापर्यंत तुम्ही कोणतीही कारवाई केलेली नाही, त्यामुळे {n} त्वरित जमा करा.",
+    "english": "You have not taken any action so far, therefore deposit {n} immediately."
+   },
+   {
+    "text": "आमच्या नोंदीनुसार तुम्हाला {n} भरणे बाकी आहे, हे लवकर पूर्ण करा.",
+    "english": "According to our records, you still have to pay {n}, complete this soon."
+   },
+   {
+    "text": "हा संदेश तुम्हाला {n} च्या थकीत रकमेबद्दल माहिती देण्यासाठी पाठवला आहे.",
+    "english": "This message has been sent to inform you about the pending amount of {n}."
+   },
+   {
+    "text": "जर तुम्हाला काही अडचण नसेल तर {n} ची रक्कम आजच भरून टाका.",
+    "english": "If there is no issue, then pay the amount of {n} today itself."
+   },
+   {
+    "text": "तुमच्या कर्जाची पुढची हप्ता {n} इतकी निश्चित झाली आहे, कृपया ती वेळेवर भरा.",
+    "english": "Your next loan installment is fixed at {n}, please pay it on time."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "तुमच्या औषधांचे बिल {n} झाले आहे.",
+    "english": "Your medicine bill has come to {n}."
+   },
+   {
+    "text": "लॅब टेस्टसाठी तुम्हाला {n} भरावे लागतील.",
+    "english": "You will have to pay {n} for the lab test."
+   },
+   {
+    "text": "डॉक्टरांच्या फीमध्ये {n} अतिरिक्त जोडले गेले आहेत.",
+    "english": "{n} extra has been added to the doctor's fee."
+   },
+   {
+    "text": "डिस्काउंट वजा जाता एकूण रक्कम {n} उरते.",
+    "english": "After discount, the remaining total amount is {n}."
+   },
+   {
+    "text": "उर्वरित पेमेंट {n} इतके त्वरित जमा करा.",
+    "english": "Please deposit the remaining payment immediately, which is {n}."
+   },
+   {
+    "text": "आजची खरेदी {n} मध्ये पूर्ण झाली आहे.",
+    "english": "Today's purchase is completed for {n}."
+   },
+   {
+    "text": "प्रिस्क्रिप्शन प्रिंट करण्यासाठी {n} आकारले जातील.",
+    "english": "{n} will be charged to print the prescription."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "तुमच्या ऑर्डरची एकूण रक्कम {n} झाली आहे.",
+    "english": "The total amount for your order has become {n}."
+   },
+   {
+    "text": "आम्ही तुमची ऑर्डर पाठवली आहे आणि तिचे बिल {n} आहे.",
+    "english": "We have sent your order and its bill is {n}."
+   },
+   {
+    "text": "तुम्हाला परतावा {n} लवकरच मिळेल.",
+    "english": "You will receive a refund of {n} soon."
+   },
+   {
+    "text": "या वस्तूची किंमत {n} निश्चित केली आहे.",
+    "english": "The price of this item has been fixed at {n}."
+   },
+   {
+    "text": "तुमचे बाकीचे पैसे {n} अजून देणे बाकी आहे.",
+    "english": "You still have to pay {n} as balance."
+   },
+   {
+    "text": "डिस्काउंट वजा जाता तुमचे देयक {n} राहिले आहे.",
+    "english": "After deducting the discount, your bill remains at {n}."
+   },
+   {
+    "text": "क्रेडिट कार्डवरून {n} शुल्क आकारले गेले आहे.",
+    "english": "{n} has been charged from the credit card."
+   }
+  ],
+  "school": [
+   {
+    "text": "शाळेची फी भरण्यासाठी {n} जमा करणे आवश्यक आहे.",
+    "english": "You need to deposit {n} to pay the school fee."
+   },
+   {
+    "text": "गेल्या महिन्याचे वीज बिल {n} इतके आले आहे.",
+    "english": "Last month's electricity bill has come to {n}."
+   },
+   {
+    "text": "घराच्या डिपॉझिटसाठी {n} त्वरित भरावे लागतील.",
+    "english": "You will need to pay {n} immediately for the house deposit."
+   },
+   {
+    "text": "तुमच्या खात्यावरील अतिरिक्त शुल्क {n} आहे.",
+    "english": "The extra charge on your account is {n}."
+   },
+   {
+    "text": "पुढील सत्राची प्रवेश फी {n} निश्चित केली आहे.",
+    "english": "The admission fee for the next session is fixed at {n}."
+   },
+   {
+    "text": "मीटर रीडिंगनुसार एकूण देयक {n} तयार झाले आहे.",
+    "english": "The total bill based on the meter reading has been prepared as {n}."
+   },
+   {
+    "text": "भाडेकरूने भाडेपोटी {n} देणे बाकी आहे.",
+    "english": "The tenant still owes {n} as rent."
+   }
+  ],
+  "endings": [
+   {
+    "text": "आपल्याला काही शंका असल्यास कृपया आमच्या कार्यालयाशी संपर्क साधून माहिती घ्यावी. आपल्या सहकार्याबद्दल मनःपूर्वक धन्यवाद.",
+    "english": "If you have any doubts, please contact our office for more information. Thank you sincerely for your cooperation."
+   }
+  ]
+ },
+ "bn-IN": {
+  "payment": [
+   {
+    "text": "আপনার বাকি থাকা পাওনা {n} আগামী সপ্তাহের মধ্যে জমা দিতে হবে।",
+    "english": "You need to deposit your remaining due amount of {n} by next week."
+   },
+   {
+    "text": "এই মাসের কিস্তির পরিমাণ {n} আজকেই পরিশোধ করার অনুরোধ করা হচ্ছে।",
+    "english": "You are requested to pay this month's installment amount of {n} today itself."
+   },
+   {
+    "text": "দেরি এড়াতে অনুগ্রহ করে আপনার বকেয়া {n} দ্রুত পরিশোধ করুন।",
+    "english": "To avoid delay, please quickly pay your outstanding {n}."
+   },
+   {
+    "text": "আমরা লক্ষ্য করেছি যে আপনার থেকে {n} এখনো গ্রহণ করা হয়নি।",
+    "english": "We have noticed that {n} has not yet been received from you."
+   },
+   {
+    "text": "পরবর্তী চক্র শুরু হওয়ার আগে অনুগ্রহ করে {n} মিটিয়ে দিন।",
+    "english": "Please clear {n} before the next cycle begins."
+   },
+   {
+    "text": "আপনার ঋণের অংশ হিসেবে আরও {n} বাকি রয়েছে যা দ্রুত দেওয়া দরকার।",
+    "english": "An additional {n} remains due as part of your loan, which needs to be paid quickly."
+   },
+   {
+    "text": "আপনার অ্যাকাউন্টের বকেয়া অংশ হিসেবে {n} দ্রুত জমা করা প্রয়োজন।",
+    "english": "It is necessary to quickly deposit {n} as the pending part of your account."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "আপনার ওষুধের বিলের মোট খরচ {n} হয়েছে।",
+    "english": "The total cost of your medicine bill has become {n}."
+   },
+   {
+    "text": "এই টেস্টের জন্য আপনাকে {n} দিতে হবে।",
+    "english": "You will have to pay {n} for this test."
+   },
+   {
+    "text": "ডাক্তারের ফি বাবদ আপনার {n} ধার্য করা হয়েছে।",
+    "english": "An amount of {n} has been charged for the doctor's fee."
+   },
+   {
+    "text": "আজকের ওষুধের দাম {n} পড়বে।",
+    "english": "Today's medicine price will be {n}."
+   },
+   {
+    "text": "ল্যাব টেস্টের চার্জ হিসেবে {n} যোগ করা হয়েছে।",
+    "english": "{n} has been added as the charge for the lab test."
+   },
+   {
+    "text": "প্রেসক্রিপশন অনুযায়ী মোট খরচ {n} আসবে।",
+    "english": "The total cost according to the prescription will come to {n}."
+   },
+   {
+    "text": "হাসপাতালে থাকার সময়কার বিল {n} করা হয়েছে।",
+    "english": "The bill for the time spent in the hospital has been made {n}."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "রিফান্ড হিসেবে আপনার অ্যাকাউন্টে {n} জমা হয়েছে।",
+    "english": "An amount of {n} has been credited to your account as a refund."
+   },
+   {
+    "text": "পণ্যটি ডেলিভারি করতে অতিরিক্ত {n} চার্জ লাগবে।",
+    "english": "An additional charge of {n} will be applied for delivering the item."
+   },
+   {
+    "text": "এই অর্ডারের জন্য আপনাকে {n} অগ্রিম প্রদান করতে হবে।",
+    "english": "You need to pay {n} in advance for this order."
+   },
+   {
+    "text": "দোকানের বাকি বিলের পরিমাণ দাঁড়াচ্ছে {n}।",
+    "english": "The remaining bill amount at the shop stands at {n}."
+   },
+   {
+    "text": "ডিসকাউন্ট বাদ দিলে আসল দাম হলো {n}।",
+    "english": "The actual price after excluding the discount is {n}."
+   },
+   {
+    "text": "প্যাকেজের ওজন অনুযায়ী ডেলিভারি খরচ হবে {n}।",
+    "english": "The delivery cost will be {n} depending on the weight of the package."
+   },
+   {
+    "text": "আপনার অর্ডারটি বাতিল করার জন্য আমরা {n} কেটে নিয়েছি।",
+    "english": "We have deducted {n} for cancelling your order."
+   }
+  ],
+  "school": [
+   {
+    "text": "স্কুলের বার্ষিক চাঁদার জন্য আপনারা {n} জমা দিতে হবে।",
+    "english": "You have to deposit {n} for the school's annual fund."
+   },
+   {
+    "text": "বাড়ির ভাড়ার এই মাসের অঙ্কটি হলো {n}।",
+    "english": "This month's house rent amount is {n}."
+   },
+   {
+    "text": "বিদ্যুতের বিল মেটাতে আপনাদের কাছে {n} বকেয়া রয়েছে।",
+    "english": "You have a pending amount of {n} to clear the electricity bill."
+   },
+   {
+    "text": "ল্যাব ফি বাবদ আপনাদের থেকে {n} নেওয়া হবে।",
+    "english": "An amount of {n} will be charged from you for the lab fee."
+   },
+   {
+    "text": "টিউশন ফি হিসেবে মোট {n} দিতে হবে সবাইকে।",
+    "english": "Everyone has to pay a total of {n} as tuition fees."
+   },
+   {
+    "text": "মেস খরচের ভাগ হিসেবে প্রত্যেকের অংশ {n}।",
+    "english": "Everyone's share for the mess cost is {n}."
+   },
+   {
+    "text": "লাইব্রেরি জরিমানা হিসেবে আপনাদের জরিমানা হয়েছে {n}।",
+    "english": "Your library fine has become {n}."
+   }
+  ],
+  "endings": [
+   {
+    "text": "কোনো প্রশ্ন থাকলে অনুগ্রহ করে আমাদের অফিসে যোগাযোগ করে নেবেন।",
+    "english": "Please contact our office if you have any questions."
+   },
+   {
+    "text": "আপনাদের যেকোনো প্রয়োজনে আমাদের সাথে যোগাযোগ করতে দ্বিধা করবেন না।",
+    "english": "Do not hesitate to contact us if you need anything."
+   }
+  ]
+ },
+ "gu-IN": {
+  "payment": [
+   {
+    "text": "તમારી આગામી હપ્તાની ચુકવણી {n} છે, કૃપા કરીને સમયસર જમા કરાવો.",
+    "english": "Your upcoming installment payment is {n}, please deposit it on time."
+   },
+   {
+    "text": "આપણે તમને યાદ અપાવીએ છીએ કે તમારા ખાતામાં {n} જમા કરવાના બાકી છે.",
+    "english": "We would like to remind you that {n} is still pending to be deposited in your account."
+   },
+   {
+    "text": "આ મહિનાની લોન ભરપાઈ માટે {n} ની રકમ ભરવી જરૂરી છે.",
+    "english": "It is necessary to pay the amount of {n} for this month's loan repayment."
+   },
+   {
+    "text": "જો તમે હજુ સુધી ચૂકવણી ન કરી હોય તો {n} તરત જ ભરી દેવા વિનંતી છે.",
+    "english": "If you have not made the payment yet, please request to pay {n} immediately."
+   },
+   {
+    "text": "તમારા ખાતાની બાકી લેણી રકમ {n} છે, જે તમારે ચૂકવવાની થશે.",
+    "english": "The outstanding amount in your account is {n}, which you will have to pay."
+   },
+   {
+    "text": "અમારા રેકોર્ડ મુજબ તમારી પાસેથી {n} લેવાના બાકી છે.",
+    "english": "According to our records, {n} is due from you."
+   },
+   {
+    "text": "કૃપા કરીને ધ્યાનમાં લો કે તમારું નિયત બિલ {n} છે.",
+    "english": "Please note that your due bill is {n}."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "તમારા દવાનો કુલ ખર્ચ {n} થશે.",
+    "english": "Your total medicine cost will be {n}."
+   },
+   {
+    "text": "આ બિલમાં તમારી ફી {n} ઉમેરાયેલી છે.",
+    "english": "Your consultation fee is added as {n} in this bill."
+   },
+   {
+    "text": "દવા લીધા પછી તમારે {n} ચૂકવવાના રહેશે.",
+    "english": "After taking the medicine, you will have to pay {n}."
+   },
+   {
+    "text": "રિપોર્ટની ફી તરીકે {n} લેવામાં આવશે.",
+    "english": "A charge of {n} will be taken for the test report."
+   },
+   {
+    "text": "તમારું બાકી બિલ {n} બની ગયું છે.",
+    "english": "Your pending bill has become {n}."
+   },
+   {
+    "text": "આ સારવાર માટે તમારે {n} આપવા પડશે.",
+    "english": "You will have to give {n} for this treatment."
+   },
+   {
+    "text": "ઓનલાઇન પેમેન્ટ માટે {n} ચાર્જ લાગશે.",
+    "english": "A charge of {n} will apply for online payment."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "તમારા ઓર્ડરની કુલ રકમ {n} છે.",
+    "english": "The total amount for your order is {n}."
+   },
+   {
+    "text": "ડિલિવરી માટે વધારાનો ચાર્જ {n} લાગશે.",
+    "english": "An additional charge of {n} will apply for delivery."
+   },
+   {
+    "text": "આ વસ્તુની કિંમત {n} નક્કી કરવામાં આવી છે.",
+    "english": "The price of this item has been fixed at {n}."
+   },
+   {
+    "text": "બાકી નીકળતું પેમેન્ટ તમારે {n} ચૂકવવાનું રહેશે.",
+    "english": "You will have to pay the remaining balance of {n}."
+   },
+   {
+    "text": "ઓનલાઈન પેમેન્ટમાં {n} કપાઈ ગયા છે.",
+    "english": "{n} has been deducted from the online payment."
+   },
+   {
+    "text": "આ બિલમાં કોઈ ફેરફાર કરીને {n} કરવામાં આવ્યું છે.",
+    "english": "This bill has been revised to {n}."
+   },
+   {
+    "text": "તમારા પાર્સલની કુલ કિંમત {n} થાય છે.",
+    "english": "The total cost of your parcel comes to {n}."
+   }
+  ],
+  "school": [
+   {
+    "text": "તમારું શાળાનું ફી ભરવાનું બાકી છે અને તેની રકમ {n} છે.",
+    "english": "Your school fee is pending and the amount is {n}."
+   },
+   {
+    "text": "ગયા મહિનાનું લાઈટ બિલ ચૂકવવાનું બાકી છે જે {n} થાય છે.",
+    "english": "Last month's electricity bill is pending which amounts to {n}."
+   },
+   {
+    "text": "મકાન માલિકે ભાડા સાથે વધારાનો ચાર્જ માંગ્યો છે જે {n} છે.",
+    "english": "The landlord has asked for rent along with an extra charge which is {n}."
+   },
+   {
+    "text": "તમારું પાણીનું બિલ ભરવાનું બાકી છે અને તેની કુલ રકમ {n} છે.",
+    "english": "Your water bill is pending and the total amount is {n}."
+   },
+   {
+    "text": "શાળાની લાઈબ્રેરીની ફી ભરવાની છે જે {n} નક્કી થઈ છે.",
+    "english": "The school library fee has to be paid which is fixed at {n}."
+   },
+   {
+    "text": "ઘરનું ઈન્ટરનેટ બિલ બાકી છે અને તે {n} ભરવાનું રહેશે.",
+    "english": "The home internet bill is pending and you will have to pay {n}."
+   },
+   {
+    "text": "ભાડા ઘરમાં વીજળીનું બિલ ભરવાનું બાકી છે જે {n} છે.",
+    "english": "The electricity bill for the rented house is pending which is {n}."
+   }
+  ],
+  "endings": [
+   {
+    "text": "જો તમને કોઈ પ્રશ્નો હોય તો કૃપા કરીને અમારી ઓફિસમાં ફોન કરીને સંપર્ક કરવા વિનંતી.",
+    "english": "If you have any questions, please contact our office by phone."
+   },
+   {
+    "text": "વધુ માહિતી માટે તમે ગમે ત્યારે અમારી ઓફિસનો સંપર્ક કરી શકો છો અને અમે તમારી મદદ કરીશું.",
+    "english": "For more information, you can contact our office anytime and we will assist you."
+   }
+  ]
+ },
+ "pa-IN": {
+  "payment": [
+   {
+    "text": "ਤੁਹਾਡੀ ਬਕਾਇਆ ਰਕਮ {n} ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਸਮੇਂ ਸਿਰ ਭਰ ਦਿਓ।",
+    "english": "Your outstanding amount is {n}, please pay it on time."
+   },
+   {
+    "text": "ਇਹ ਸੁਨੇਹਾ ਤੁਹਾਨੂੰ ਯਾਦ ਕਰਵਾਉਣ ਲਈ ਹੈ ਕਿ ਤੁਹਾਡੀ ਕਿਸ਼ਤ {n} ਬਣਦੀ ਹੈ।",
+    "english": "This message is to remind you that your installment is due at {n}."
+   },
+   {
+    "text": "ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਤੁਸੀਂ ਆਪਣਾ ਕਰਜ਼ਾ {n} ਜਲਦੀ ਤੋਂ ਜਲਦੀ ਜਮ੍ਹਾਂ ਕਰਵਾ ਦਿਓ।",
+    "english": "We want you to deposit your loan amount of {n} as soon as possible."
+   },
+   {
+    "text": "ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚੋਂ {n} ਦੀ ਕਟੌਤੀ ਹੋਣੀ ਬਾਕੀ ਹੈ।",
+    "english": "Please note that a deduction of {n} is still pending from your account."
+   },
+   {
+    "text": "ਤੁਹਾਡੀ ਅਗਲੀ ਭੁਗਤਾਨ ਰਾਸ਼ੀ {n} ਹੈ, ਜੋ ਅੱਜ ਹੀ ਕਰਨੀ ਜ਼ਰੂਰੀ ਹੈ।",
+    "english": "Your next payment amount is {n}, which is necessary to do today."
+   },
+   {
+    "text": "ਜੇ ਤੁਸੀਂ ਆਪਣੀ ਜ਼ਿੰਮੇਵਾਰੀ ਪੂਰੀ ਕਰਨੀ ਹੈ ਤਾਂ {n} ਤੁਰੰਤ ਅਦਾ ਕਰ ਦਿਓ।",
+    "english": "If you want to fulfill your responsibility, then pay {n} immediately."
+   },
+   {
+    "text": "ਤੁਹਾਡਾ ਖਾਤਾ ਚਾਲੂ ਰੱਖਣ ਲਈ {n} ਦਾ ਭੁਗਤਾਨ ਅੱਜ ਹੀ ਕਰਨਾ ਪਵੇਗਾ।",
+    "english": "To keep your account active, you will have to pay {n} today itself."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "ਤੁਹਾਡੀ ਪਰਚੀ ਦੀ ਕੁੱਲ ਰਕਮ {n} ਬਣਦੀ ਹੈ।",
+    "english": "Your prescription total comes to {n}."
+   },
+   {
+    "text": "ਇਸ ਦਵਾਈ ਦਾ ਬਿੱਲ {n} ਹੈ।",
+    "english": "The bill for this medicine is {n}."
+   },
+   {
+    "text": "ਤੁਹਾਡਾ ਬਕਾਇਆ ਬਿੱਲ {n} ਰਹਿ ਗਿਆ ਹੈ।",
+    "english": "Your remaining bill is {n}."
+   },
+   {
+    "text": "ਟੈਸਟ ਦੀ ਫੀਸ {n} ਲੱਗੇਗੀ।",
+    "english": "The fee for the test will be {n}."
+   },
+   {
+    "text": "ਕੰਸਲਟੇਸ਼ਨ ਦਾ ਖਰਚਾ {n} ਹੈ।",
+    "english": "The consultation cost is {n}."
+   },
+   {
+    "text": "ਤੁਸੀਂ ਜਮ੍ਹਾਂ ਰਕਮ {n} ਦੇਣੀ ਹੈ।",
+    "english": "You have to pay the deposited amount {n}."
+   },
+   {
+    "text": "ਡਿਲੀਵਰੀ ਚਾਰਜ {n} ਹੋਵੇਗਾ।",
+    "english": "The delivery charge will be {n}."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "ਤੁਹਾਡਾ ਆਰਡਰ ਤਿਆਰ ਹੈ ਅਤੇ ਕੁੱਲ ਬਕਾਇਆ {n} ਬਣਦਾ ਹੈ।",
+    "english": "Your order is ready and the total due is {n}."
+   },
+   {
+    "text": "ਡਿਲੀਵਰੀ ਚਾਰਜ ਮਿਲਾ ਕੇ ਤੁਹਾਡੀ ਆਖਰੀ ਕੀਮਤ {n} ਹੋਵੇਗੀ।",
+    "english": "Including the delivery charge, your final price will be {n}."
+   },
+   {
+    "text": "ਰਿਫੰਡ ਦੀ ਪ੍ਰਕਿਰਿਆ ਪੂਰੀ ਹੋ ਗਈ ਹੈ ਅਤੇ ਰਕਮ {n} ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਆ ਜਾਵੇਗੀ।",
+    "english": "The refund process is complete and the amount of {n} will be credited to your account."
+   },
+   {
+    "text": "ਕਿਰਪਾ ਕਰਕੇ ਸਾਮਾਨ ਦੀ ਕੀਮਤ ਵਜੋਂ {n} ਜਮ੍ਹਾਂ ਕਰਵਾ ਦਿਓ।",
+    "english": "Please deposit {n} as the payment for the goods."
+   },
+   {
+    "text": "ਇਸ ਸੇਵਾ ਦਾ ਖਰਚਾ {n} ਹੈ ਜੋ ਬਿੱਲ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਹੈ।",
+    "english": "The charge for this service is {n} which has been added to the bill."
+   },
+   {
+    "text": "ਜੇਕਰ ਤੁਸੀਂ ਆਰਡਰ ਰੱਦ ਕਰਦੇ ਹੋ ਤਾਂ ਵਾਪਸੀਯੋਗ ਰਕਮ {n} ਹੋਵੇਗੀ।",
+    "english": "If you cancel the order, the refundable amount will be {n}."
+   },
+   {
+    "text": "ਤੁਹਾਡੀ ਖਰੀਦਦਾਰੀ ਦਾ ਕੁੱਲ ਜੋੜ {n} ਬਣਦਾ ਹੈ।",
+    "english": "The total sum of your purchase comes to {n}."
+   }
+  ],
+  "school": [
+   {
+    "text": "ਤੁਹਾਡਾ ਬਿੱਲ ਭਰਨ ਲਈ {n} ਜਮ੍ਹਾਂ ਕਰਾਉਣੇ ਪੈਣਗੇ।",
+    "english": "You will have to deposit {n} to pay your bill."
+   },
+   {
+    "text": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਕਿਰਾਏ ਦੀ ਫੀਸ ਵਜੋਂ {n} ਜਲਦੀ ਭੇਜ ਦਿਓ।",
+    "english": "Please send {n} soon as your rent fee."
+   },
+   {
+    "text": "ਬਿਜਲੀ ਦਫ਼ਤਰ ਵੱਲੋਂ ਤੁਹਾਡਾ ਬਕਾਇਆ {n} ਬਣਦਾ ਹੈ।",
+    "english": "Your pending amount from the electricity office is {n}."
+   },
+   {
+    "text": "ਸਕੂਲ ਦੀ ਫੀਸ ਵਜੋਂ ਤੁਹਾਨੂੰ {n} ਦੇਣੇ ਹਨ।",
+    "english": "You have to pay {n} as school fees."
+   },
+   {
+    "text": "ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ {n} ਪਾ ਕੇ ਰਸੀਦ ਲੈ ਲਓ।",
+    "english": "Deposit {n} in your account and take the receipt."
+   },
+   {
+    "text": "ਮਕਾਨ ਮਾਲਕ ਨੇ ਕਿਰਾਏ ਵਿੱਚ {n} ਹੋਰ ਜੋੜ ਦਿੱਤੇ ਹਨ।",
+    "english": "The landlord has added {n} more to the rent."
+   },
+   {
+    "text": "ਨਵੀਂ ਬਿਜਲੀ ਦੀ ਪਰਚੀ ਲਈ {n} ਦਾ ਭੁਗਤਾਨ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੈ।",
+    "english": "It is necessary to pay {n} for the new electricity bill."
+   }
+  ],
+  "endings": [
+   {
+    "text": "ਜੇਕਰ ਤੁਹਾਡੇ ਕੋਲ ਕੋਈ ਸਵਾਲ ਹੋਣ ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਦਫ਼ਤਰ ਵਿੱਚ ਫ਼ੋਨ ਕਰਕੇ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
+    "english": "If you have any questions, please contact us by calling the office."
+   },
+   {
+    "text": "ਕਿਸੇ ਵੀ ਜਾਣਕਾਰੀ ਲਈ ਤੁਸੀਂ ਸਾਡੇ ਦਫ਼ਤਰ ਵਿੱਚ ਫ਼ੋਨ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ ਅਸੀਂ ਤੁਹਾਡੀ ਮਦਦ ਕਰਾਂਗੇ।",
+    "english": "For any information, you can call our office and we will help you."
+   }
+  ]
+ },
+ "od-IN": {
+  "payment": [
+   {
+    "text": "ଆପଣଙ୍କ ବକେୟା ଦେୟ {n} ଅଛି, ଦୟାକରି ଆଜି ହିଁ ପୈଠ କରନ୍ତୁ.",
+    "english": "You have an outstanding payment of {n}, please pay today itself."
+   },
+   {
+    "text": "ଏହି ମାସର କିସ୍ତି ରାଶି {n} ହୋଇଛି, ତାହାକୁ ଶୀଘ୍ର ଜମା କରିବାକୁ ଅନୁରୋଧ.",
+    "english": "The installment amount for this month is {n}, we request you to deposit it quickly."
+   },
+   {
+    "text": "ଆପଣଙ୍କ ଖାତାକୁ ଆଉ {n} ଦେବାର ବାକି ରହିଛି, ସମୟ ପୂର୍ବରୁ ଦେଇଦିଅନ୍ତୁ.",
+    "english": "There is still {n} remaining to be paid to your account, please pay before time."
+   },
+   {
+    "text": "ଋଣ ସୁଝିବା ପାଇଁ ଶେଷ ତାରିଖ ପାଖେଇ ଆସିଛି ଏବଂ ମୋଟ {n} ଦେୟ ରହିଛି.",
+    "english": "The deadline to clear the loan is approaching and a total of {n} is due."
+   },
+   {
+    "text": "ଆମର ରେକର୍ଡ ଅନୁସାରେ ଆପଣଙ୍କୁ {n} ଦେବାକୁ ପଡିବ, ଦୟାକରି ଏହାକୁ ଯାଞ୍ଚ କରନ୍ତୁ.",
+    "english": "According to our records you need to pay {n}, please check this."
+   },
+   {
+    "text": "ବିଳମ୍ବ ଶୁଳ୍କରୁ ବର୍ତ୍ତିବା ପାଇଁ ଆଜି ହିଁ ନିଜର ଦେୟ {n} ପ୍ରଦାନ କରନ୍ତୁ.",
+    "english": "To avoid late fees, please make your payment of {n} today itself."
+   },
+   {
+    "text": "ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ କିସ୍ତିର ମୂଲ୍ୟ {n} ଅଟେ, ଏହାକୁ ଭୁଲିବେ ନାହିଁ.",
+    "english": "The value of your next installment is {n}, do not forget it."
+   }
+  ],
+  "clinic": [
+   {
+    "text": "ଆପଣଙ୍କ ଔଷଧର ମୂଲ୍ୟ {n} ହେବ।",
+    "english": "The cost of your medicine will be {n}."
+   },
+   {
+    "text": "ପରାମର୍ଶ ଫି {n} ଦେବାକୁ ପଡ଼ିବ।",
+    "english": "You will have to pay a consultation fee of {n}."
+   },
+   {
+    "text": "ପରୀକ୍ଷା ପାଇଁ ଏହି ରାଶି {n} ଲାଗିବ।",
+    "english": "This amount of {n} will be charged for the test."
+   },
+   {
+    "text": "ବିଲ୍ ଅନୁସାରେ ଆପଣଙ୍କୁ {n} ଦେବାକୁ ହେବ।",
+    "english": "According to the bill, you have to pay {n}."
+   },
+   {
+    "text": "ଅତିରିକ୍ତ ଚାର୍ଜ {n} ଧାର୍ଯ୍ୟ କରାଯାଇଛି।",
+    "english": "An additional charge of {n} has been fixed."
+   },
+   {
+    "text": "ପ୍ୟାକିଂ ଖର୍ଚ୍ଚ ମିଶାଇ ସମୁଦାୟ {n} ଆସିଛି।",
+    "english": "Including the packing charge, the total comes to {n}."
+   },
+   {
+    "text": "ଏହି ବିଲ୍ ର ସମୁଦାୟ ମୂଲ୍ୟ {n} ରହିଛି।",
+    "english": "The total value of this bill is {n}."
+   }
+  ],
+  "delivery": [
+   {
+    "text": "ଆପଣଙ୍କ ଅର୍ଡର ପାଇଁ ଦେୟ ରାଶି {n} ହେବ",
+    "english": "The payment amount for your order will be {n}"
+   },
+   {
+    "text": "ଏହି ଜିନିଷର ଦାମ୍ {n} ରଖାଯାଇଛି",
+    "english": "The price of this item has been set at {n}"
+   },
+   {
+    "text": "ଆପଣଙ୍କ ରିଫଣ୍ଡ ରାଶି {n} ହୋଇଛି",
+    "english": "Your refund amount has become {n}"
+   },
+   {
+    "text": "ଡେଲିଭରି ଚାର୍ଜ ମିଶାଇ ମୋଟ {n} ଲାଗିବ",
+    "english": "Including the delivery charge, the total will be {n}"
+   },
+   {
+    "text": "ଏହି ଅର୍ଡରରେ ଆଉ {n} ଦେବାକୁ ବାକି ଅଛି",
+    "english": "There is still {n} left to pay on this order"
+   },
+   {
+    "text": "ଆମେ ଆପଣଙ୍କୁ {n} ଫେରସ୍ତ କରିଛୁ",
+    "english": "We have returned {n} to you"
+   },
+   {
+    "text": "ଏହି ପାର୍ସଲର ମୋଟ ମୂଲ୍ୟ {n} ଅଟେ",
+    "english": "The total value of this parcel is {n}."
+   }
+  ],
+  "school": [
+   {
+    "text": "ଆପଣଙ୍କ ସ୍କୁଲ ଫିସ୍ ବାବଦକୁ {n} ଦେବାକୁ ବାକି ଅଛି।",
+    "english": "You have an outstanding school fee payment of {n}."
+   },
+   {
+    "text": "ବିଦ୍ୟୁତ୍ ବିଲ୍ ପାଇଁ ଦୟାକରି {n} ଜମା କରନ୍ତୁ।",
+    "english": "Please pay {n} for the electricity bill."
+   },
+   {
+    "text": "ଘରଭଡ଼ା ବାବଦକୁ ଆପଣଙ୍କୁ {n} ଦେବାକୁ ପଡ଼ିବ।",
+    "english": "You need to pay {n} as rent."
+   },
+   {
+    "text": "ବିଳମ୍ବ ଶୁଳ୍କ ସହିତ ମୋଟ {n} ଦେବାକୁ ହେବ।",
+    "english": "You will have to pay a total of {n} including the late fee."
+   },
+   {
+    "text": "ସ୍କୁଲ ଲାବୋରେଟୋରୀ ଚାର୍ଜ ଆକାରରେ {n} ଦେବାକୁ ହେବ।",
+    "english": "You have to pay {n} as a school laboratory charge."
+   },
+   {
+    "text": "ଲ୍ୟାଣ୍ଡଲର୍ଡଙ୍କ ତରଫରୁ ଘର ମରାମତି ପାଇଁ {n} ଆଦାୟ ହେବ।",
+    "english": "An amount of {n} will be collected for house repairs by the landlord."
+   },
+   {
+    "text": "ବିଦ୍ୟୁତ୍ ବିଭାଗର ଅତିରିକ୍ତ ଚାର୍ଜ ବାବଦକୁ {n} ଦେବାକୁ ଅଛି।",
+    "english": "You have to pay {n} for the additional electricity department charge."
+   }
+  ],
+  "endings": [
+   {
+    "text": "କୌଣସି ପ୍ରଶ୍ନ ଥିଲେ ଦୟାକରି ଆମ କାର୍ଯ୍ୟାଳୟକୁ ଫୋନ୍ କରି ଜଣାଇବେ।",
+    "english": "If you have any questions, please call our office and let us know."
+   },
+   {
+    "text": "ଅଧିକ ସୂଚନା ପାଇଁ ଆପଣ ଆମ କାର୍ଯ୍ୟାଳୟ ସହିତ ଯୋଗାଯୋଗ କରିପାରିବେ।",
+    "english": "You can contact our office for more information."
+   }
+  ]
+ }
+}
