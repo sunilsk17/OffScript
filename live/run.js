@@ -30,6 +30,26 @@ function chips(where, name, options, chosen) {
   $(where).replaceChildren(...Object.entries(options).map(([value, text]) => make("label", {}, make("input", { type: "radio", name, value, checked: value === chosen }), text)));
 }
 
+// Models anyone can use. Any other name stays off the screen, so a screenshot cannot give it away.
+const RELEASED = { "bulbul:v4-flash": "Bulbul v4 Flash", "bulbul:v3": "Bulbul v3" };
+const modelName = id => RELEASED[id] || "Early access voice";
+
+function describeVoice() {
+  const text = $("start").elements.voice.value, id = text.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1];
+  const feelings = (text.match(/^\[voices\.new\.feelings\]\s*\n((?:\s*\w+\s*=.*\n?)+)/m)?.[1].match(/^\s*\w+(?=\s*=)/gm) || []).map(name => name.trim());
+  $("voice-summary").textContent = `Voice being tested: ${id ? modelName(id) : "none yet"}. ${feelings.length ? "Feelings: " + feelings.join(", ") : "It takes no feelings, so the agent varies speed and pitch instead"}. Open to change it`;
+}
+$("start").elements.voice.oninput = describeVoice;
+
+// On your own computer only: private settings made by "node build.mjs --local".
+async function ownVoice() {
+  if (["localhost", "127.0.0.1"].includes(location.hostname)) {
+    const reply = await fetch("voices.local.toml", { cache: "no-cache" }).catch(() => null);
+    if (reply?.ok) $("start").elements.voice.value = await reply.text();
+  }
+  describeVoice();
+}
+
 async function boot() {
   const code = await (await fetch("live/worker.js", { cache: "no-cache" })).blob();
   worker = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
@@ -85,7 +105,7 @@ function begin(replay) {
 function drawLoop() {
   const sim = state.meta.live === false, model = state.meta.model;
   $("loop").replaceChildren(...LOOP.map(([id, name, who, what]) => {
-    const maker = id === "speak" && model ? (sim ? "Pretend voice" : model) : sim && id === "write" ? "Code, with messages 105B wrote" : sim && ["hear", "judge"].includes(id) ? `${who}, simulated` : who;
+    const maker = id === "speak" && model ? (sim ? "Pretend voice" : modelName(model)) : sim && id === "write" ? "Code, with messages 105B wrote" : sim && ["hear", "judge"].includes(id) ? `${who}, simulated` : who;
     const count = id === "decide" ? many(state.cases.length, "test") : many(state.calls[id] || 0, "call");
     const node = make("li", { className: state.going && state.busy === id ? "on" : "" }, make("b", { textContent: name }), make("span", { textContent: maker }), make("span", { textContent: what }), make("span", { className: "count", textContent: count }));
     if (state.going && state.busy === id) node.setAttribute("aria-current", "step");
@@ -419,4 +439,5 @@ tabs.forEach((button, index) => {
 });
 $("only-wrong").onchange = event => $("tests").classList.toggle("wrong-only", event.target.checked);
 
+ownVoice();
 boot().catch(error => replies.failed({ text: String(error.message || error) }));

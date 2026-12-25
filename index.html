@@ -36,7 +36,7 @@
         <label>Sarvam API key <input name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
         <label>Spend at most (₹) <input name="limit" type="number" min="1" max="50" step="1" value="10"></label>
         <p class="note wide"><b>Your key stays in this tab.</b> It goes only to api.sarvam.ai. This page has no server and saves nothing.</p>
-        <details class="wide"><summary>Voice settings: Bulbul v4 Flash. It takes no feelings, so the agent varies speed and pitch instead</summary>
+        <details class="wide"><summary id="voice-summary"></summary>
           <label>Model, speakers and price <textarea name="voice" rows="14" spellcheck="false" class="code">[voices.new]
 model = "bulbul:v4-flash"
 max_chars = 2500
