@@ -113,12 +113,17 @@ def summary(agent, told):
     }
 
 
-def _start(lab, lines, takes, tell, seed, **more):
-    take, told, shown = lab.take, [0], []
+def _start(lab, lines, takes, tell, seed, keep=False, **more):
+    """`keep` hands every clip to the page as it is made, so a visitor can listen even if the run is stopped."""
+    take, told, shown, handed = lab.take, [0], [], set()
 
     def counted(*args):
         clip = take(*args)
-        if lab.made >= told[0] + 5:
+        if keep and clip.id not in handed:
+            handed.add(clip.id)
+            tell(dumps({"type": "take", "name": clip.path.name, "line": clip.line.text, "asked": clip.variant.label(),
+                        "heard": clip.transcript or "", "request_id": clip.request_id or ""}))
+        if lab.made >= told[0] + (1 if keep else 5):
             told[0] = lab.made
             tell(dumps({"type": "progress", "made": lab.made, "spent": lab.budget.spent}))
         return clip
@@ -131,7 +136,7 @@ def _start(lab, lines, takes, tell, seed, **more):
             "failed": finding.failed, "takes": finding.takes, "plain_failed": finding.control_failed, "plain_takes": finding.control_takes,
             "line": finding.line.text, "smallest": finding.smallest, "detail": finding.detail, "about_apps": finding.about_apps,
             "heard": next((c.transcript for c in finding.clips if c.transcript), ""), "workaround": finding.workaround,
-            "clips": clips, "plain_clips": [c.path.name for c in finding.control_clips[:1]],
+            "clips": clips, "bad": [c.path.name for c in finding.clips], "plain_clips": [c.path.name for c in finding.control_clips[:1]],
             "bugs": [name for name, sign in SIGNS.items() if sign(finding)],
         }))
 
@@ -207,7 +212,7 @@ def test_real(key, settings, text, language, limit, tell):
         raise ValueError("The spending limit must be between ₹1 and ₹50.")
     lines = own_lines(text, language) or load(sorted(Path("/app/lines").glob("*.jsonl")), [language])
     lab = Lab(Sarvam(key, per_minute=90, http=Browser(key)), chosen, Budget(limit), RUN / "clips")
-    _start(lab, lines, 2000, tell, 0)
+    _start(lab, lines, 2000, tell, 0, keep=True)
 
 
 def tidy(text):

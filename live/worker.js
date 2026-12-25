@@ -25,16 +25,18 @@ onmessage = async ({ data }) => {
       return postMessage({ type: "ready", planted: JSON.parse((await ready).planted()) });
     }
     const agent = await ready;
-    const tell = text => postMessage(JSON.parse(text));
+    const tell = text => {
+      const message = JSON.parse(text);
+      if (message.type !== "take") return postMessage(message);
+      const bytes = agent.clip(message.name);  // hand the sound over with the message
+      message.bytes = bytes.toJs();
+      bytes.destroy();
+      postMessage(message);
+    };
     if (data.type === "practise") agent.practise(data.bugs, data.takes, data.seed, tell);
     if (data.type === "real") agent.test_real(data.key, data.settings, data.text, data.language, data.limit, tell);
     if (data.type === "check") tell(agent.ask_before(data.settings, data.text, data.language));
     if (data.type === "clean") postMessage({ type: "cleaned", text: agent.tidy(data.text) });
-    if (data.type === "clip") {
-      const bytes = agent.clip(data.name);
-      postMessage({ type: "clip", name: data.name, bytes: bytes.toJs() });
-      bytes.destroy();
-    }
   } catch (error) {
     const lines = String(error.message || error).trim().split("\n");
     postMessage({ type: "failed", text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name

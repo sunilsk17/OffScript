@@ -2,6 +2,8 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 const $ = id => document.getElementById(id);
 const base = new URL(".", location.href).href;
 let worker, planted = {}, run = null, report = "";
+let clips = new Map();  // every clip of the last run on a real voice, by file name
+const player = new Audio();
 
 function make(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -47,6 +49,7 @@ const heard = {
   },
   finding(data) {
     data.card = card(data);
+    for (const name of data.bad) clips.get(name)?.row.classList.add("hit");
     run.found.push(data);
     data.bugs.forEach(tick);
     $(data.about_apps ? "app-findings" : "findings").append(data.card);
@@ -85,7 +88,7 @@ const heard = {
     else buttons(data.text, false);
   },
   cleaned(data) { $("cleaned").textContent = data.text; },
-  clip(data) { new Audio(URL.createObjectURL(new Blob([data.bytes], { type: "audio/wav" }))).play(); },
+  take: addClip,
 };
 
 function tick(bug) {
@@ -203,6 +206,75 @@ function calm() {
   return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 }
 
+// Clips
+
+function play(name) {
+  const clip = clips.get(name);
+  player.src = clip.url;
+  player.play();
+  document.querySelectorAll("#clips .on").forEach(row => row.classList.remove("on"));
+  clip.row.classList.add("on");
+}
+
+function addClip(data) {
+  const key = data.line + "\n" + data.asked, take = [...clips.values()].filter(clip => clip.key === key).length + 1;
+  const asked = data.asked + (take > 1 ? `, take ${take}` : "");
+  const row = make("li", {}, make("button", { type: "button", textContent: "Play", onclick: () => play(data.name), ariaLabel: `Play ${asked}: ${data.line}` }),
+    make("span", {}, make("b", { textContent: asked }), make("br"), data.heard ? "Heard: " + data.heard : "No words heard"));
+  let group = [...$("clips").children].find(node => node.dataset.line === data.line);
+  if (!group) {
+    group = make("section", {}, make("h4", { textContent: data.line.trim() || "No words" }), make("ol"));
+    group.dataset.line = data.line;
+    $("clips").append(group);
+  }
+  group.lastChild.append(row);
+  const blob = new Blob([data.bytes], { type: "audio/wav" });
+  clips.set(data.name, { ...data, bytes: data.bytes, key, asked, row, url: URL.createObjectURL(blob) });
+  $("listen").hidden = false;
+  $("clip-count").textContent = `Listen to ${clips.size === 1 ? "the clip" : `all ${clips.size} clips`}`;
+}
+
+function forgetClips() {
+  player.pause();
+  clips.forEach(clip => URL.revokeObjectURL(clip.url));
+  clips = new Map();
+  $("clips").replaceChildren();
+  $("listen").hidden = true;
+  $("listen").open = false;
+}
+
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let i = 0; i < 8; i++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+
+// A plain zip file without compression, since sound hardly shrinks anyway.
+function zip(files) {
+  const parts = [], index = [], text = new TextEncoder();
+  let at = 0;
+  const words = (...pairs) => { const bytes = []; for (const [value, size] of pairs) for (let i = 0; i < size; i++) bytes.push((value >>> (8 * i)) & 255); return new Uint8Array(bytes); };
+  for (const [name, bytes] of files) {
+    const title = text.encode(name);
+    let crc = 0xffffffff;
+    for (const byte of bytes) crc = CRC[(crc ^ byte) & 255] ^ (crc >>> 8);
+    const about = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x21, 2], [(crc ^ 0xffffffff) >>> 0, 4], [bytes.length, 4], [bytes.length, 4], [title.length, 2], [0, 2]];
+    parts.push(words([0x04034b50, 4], ...about), title, bytes);
+    index.push(words([0x02014b50, 4], [20, 2], ...about, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]), title);
+    at += 30 + title.length + bytes.length;
+  }
+  const size = index.reduce((sum, part) => sum + part.length, 0);
+  return new Blob([...parts, ...index, words([0x06054b50, 4], [0, 2], [0, 2], [files.length, 2], [files.length, 2], [size, 4], [at, 4], [0, 2])], { type: "application/zip" });
+}
+
+$("save-clips").onclick = () => {
+  const files = [], table = [["file", "script", "asked for", "heard", "request id"]];
+  [...clips.values()].forEach((clip, number) => {
+    const name = `${String(number + 1).padStart(3, "0")}-${clip.asked.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60)}.wav`;
+    files.push([name, clip.bytes]);
+    table.push([name, clip.line, clip.asked, clip.heard, clip.request_id]);
+  });
+  const sheet = table.map(row => row.map(cell => String(cell).replace(/\s+/g, " ")).join("\t")).join("\n") + "\n";
+  files.push(["clips.tsv", new TextEncoder().encode("\ufeff" + sheet)]);
+  make("a", { href: URL.createObjectURL(zip(files)), download: "offscript-clips.zip" }).click();
+};
+
 const TITLES = [
   [/^fact:(.*)/, m => `Said a different ${m[1]}`], [/^setting ignored:(.*)/, m => `Asked for ${m[1]}, nothing changed`],
   [/^customer text changed the voice/, () => "A stage direction inside customer text took effect"],
@@ -225,7 +297,7 @@ function card(data) {
   }
   if (!run.practice) {
     for (const [text, name] of [["Play a bad take", data.clips[0]], ["Play the plain take", data.plain_clips[0]]]) {
-      if (name) node.append(make("button", { type: "button", textContent: text, onclick: () => worker.postMessage({ type: "clip", name }) }));
+      if (name) node.append(make("button", { type: "button", textContent: text, onclick: () => play(name) }));
     }
   }
   return node;
@@ -234,6 +306,7 @@ function card(data) {
 function begin(message, bugs) {
   run = { practice: Boolean(bugs), own: Boolean(message.text?.trim()), bugs: bugs || [], found: [], made: 0, spent: 0 };
   $("caught").replaceChildren(...run.bugs.map(bug => { const li = make("li", { textContent: planted[bug] }); li.dataset.bug = bug; return li; }));
+  forgetClips();
   $("feed").replaceChildren();
   $("findings").replaceChildren();
   $("app-findings").replaceChildren();

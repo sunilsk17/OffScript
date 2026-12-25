@@ -57,7 +57,7 @@ price_per_1000 = 2.0
 # angry = ["{angry}", "{/angry}"]</textarea></label>
       <p class="hint">Speaker names come from <a href="https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/voices">Sarvam's public voice list</a>.</p></details>
       <p id="before" class="before" role="status" hidden></p>
-      <p class="hint">The agent adds up estimated prices as it goes and stops before your limit. Clips stay in this tab, and you can play the ones that failed.</p>
+      <p class="hint">The agent adds up estimated prices as it goes and stops before your limit. You can listen to every clip and save them all. They stay in this tab only, so save them before you close it.</p>
       <button class="go" type="submit" disabled>Loading, this can take a moment…</button>
     </form>
   </section>
@@ -78,6 +78,11 @@ price_per_1000 = 2.0
     <ul id="caught" class="caught"></ul>
     <dl id="summary" class="summary" hidden></dl>
     <details id="steps" open><summary>See every step</summary><ol id="feed" class="feed" aria-label="Every step"></ol></details>
+    <details id="listen" hidden><summary id="clip-count">Listen to all clips</summary>
+      <p>Clips in orange are part of a problem below.</p>
+      <div id="clips" class="clips"></div>
+      <button id="save-clips" type="button">Save all clips (zip)</button>
+    </details>
     <div id="found" hidden>
       <h3>What it found</h3>
       <p>Each card is one problem. "Failed 8 of 10 fresh takes" means the agent recorded the line 10 more times only to check its suspicion, and 8 had the problem. The plain line is the comparison.</p>

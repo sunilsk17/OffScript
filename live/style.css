@@ -57,6 +57,14 @@ button { font: inherit; cursor: pointer; }
 .caught li.yes { border: 1px solid var(--good); color: var(--good); font-weight: 600; }
 .feed { height: 190px; margin: 0; padding: 12px 14px; overflow-y: auto; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; line-height: 1.6; color: var(--soft); overflow-wrap: anywhere; }
 .feed .hit { color: var(--accent); font-weight: 600; }
+.clips { max-height: 420px; margin-bottom: 14px; padding: 4px 18px 14px; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.clips h4 { margin: 14px 0 6px; font-size: 16px; }
+.clips ol { margin: 0; padding: 0; list-style: none; }
+.clips li { display: flex; gap: 12px; align-items: flex-start; padding: 8px; border-radius: 8px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.clips li.on { background: var(--wash); }
+.clips li.hit b { color: var(--accent); }
+.clips button, #save-clips { flex: none; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font-size: 15px; }
+#listen { margin-bottom: 20px; }
 .finding { margin-bottom: 14px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 .finding h3 { margin: 0 0 6px; font-size: 18px; }
 .finding p { margin: 0 0 8px; }
