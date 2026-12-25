@@ -8,7 +8,7 @@ import time
 from dataclasses import fields
 from pathlib import Path
 
-from . import pack, prove, report, review, rules, stats
+from . import explore, pack, prove, report, review, rules, stats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, read_env, read_voices
@@ -208,6 +208,55 @@ def cmd_replay(args):
             say_spending(lab)
 
 
+def cmd_explore(args):
+    """The agent forms its own ideas about what breaks the voice, and tries to prove them wrong. English only for now."""
+    if not args.practice and not allowed(args.limit):
+        sys.exit("Nothing was sent.")
+    if args.practice:
+        shutil.rmtree(RUNS / "explore-practice", ignore_errors=True)
+    lab, folder = open_lab("explore-practice" if args.practice else args.name, args.limit, args.practice, resume=True)
+
+    def tell(kind, **more):
+        if kind == "ideas":
+            print(f"\n{more['check']}: why? Round {more['round']}")
+        if kind == "round":
+            for idea in more["ideas"]:
+                print(f"  {'survived ' if idea['state'] == 'survived' else 'ruled out'} {idea['says']} ({idea['by']})")
+        if kind == "remember":
+            entry = more["entry"]
+            print(f"  {'HOLDS' if entry['held'] else 'BREAKS'} on new messages: {entry['right']} of {entry['of']} predictions right")
+        if kind == "unexplained":
+            print("  No idea explained it.")
+
+    agent = explore.Explorer(lab, seed=args.seed, think=None if args.practice else lab.think, tell=tell, max_clips=args.takes)
+    try:
+        why = agent.run()
+    finally:
+        if not args.practice:
+            say_spending(lab)
+        path = folder / "learned.json"
+        path.write_text(json.dumps(agent.memory, ensure_ascii=False, indent=1), encoding="utf8")
+    print(f"\nStopped: {why}. {agent.made} clips, {sum(e['held'] for e in agent.memory)} rules held.\nSaved: {path}")
+
+
+def cmd_recheck(args):
+    """Repeat every rule that held, for example on a new version of the voice."""
+    entries = [e for e in json.loads(Path(args.file).read_text(encoding="utf8")) if e["held"]]
+    if not entries:
+        sys.exit("No rule in that file held, so there is nothing to check again.")
+    if not args.practice and not allowed(args.limit):
+        sys.exit("Nothing was sent.")
+    lab, _ = open_lab(f"recheck-{int(time.time())}", args.limit, args.practice)
+    agent = explore.Explorer(lab)
+    try:
+        for entry in entries:
+            result = explore.again(agent, entry)
+            print(f"  {result['verdict']:12} {result['says']}: {result['failed']} of {result['takes']} takes went wrong")
+    finally:
+        if not args.practice:
+            say_spending(lab)
+
+
 def cmd_rule(args):
     """Check a rule and lock it. Publish the fingerprint before you record anything."""
     path = Path(args.file)
@@ -313,6 +362,16 @@ def main(argv=None):
     replay.add_argument("--name", default="main")
     replay.add_argument("--takes", type=int, default=5)
     add("clean", cmd_clean, "make customer text safe to speak").add_argument("text", nargs="?")
+    trip = add("explore", cmd_explore, "let the agent work out what breaks the voice")
+    trip.add_argument("--name", default="explore")
+    trip.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees. Asks first above 10")
+    trip.add_argument("--takes", type=int, default=400, help="most clips")
+    trip.add_argument("--seed", type=int, default=0)
+    trip.add_argument("--practice", action="store_true", help="use the practice voice")
+    recheck = add("recheck", cmd_recheck, "repeat every rule that held")
+    recheck.add_argument("file", help="the learned.json file")
+    recheck.add_argument("--limit", type=float, default=ASK_ABOVE)
+    recheck.add_argument("--practice", action="store_true", help="use the practice voice")
     add("rule", cmd_rule, "lock a rule before anything is recorded").add_argument("file")
     proof = add("prove", cmd_prove, "test a locked rule on unseen lines")
     proof.add_argument("file")

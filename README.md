@@ -140,6 +140,18 @@ offscript replay 1     # repeat finding 1 with new takes
 
 A run that stops can carry on later, and no clip is bought twice. Requests that time out count as spent, because they may have been billed.
 
+## Let it think for itself
+
+The **Explore** tab, or `offscript explore`, runs an agent that is not limited to a fixed list of tests.
+
+1. **Notice.** It looks around until the same fault comes back in fresh takes.
+2. **Guess.** Sarvam 105B suggests rival ideas about the cause. "Just luck" always competes.
+3. **Test.** Code runs the test where the ideas disagree most, and keeps the score. Wrong ideas stay on the page.
+4. **Lock and prove.** The idea that is left predicts 8 new messages before they are recorded. It needs 7 right.
+5. **Remember.** Rules that hold become tests. `offscript recheck` runs them again on the next version of the voice.
+
+The model sees counts only, never what the voice said, and it never decides. On the practice voice with steady faults, it found the right cause for all 24 planted faults in 16 runs, and invented none in 8 runs on a healthy voice. Faults that come and go are harder: it sometimes finds no cause, and says so. It works in English for now.
+
 ## Predict, then prove
 
 A bug says what went wrong once. A rule says what will go wrong next. The live page has a **Predict** tab and a **Listening test** tab for this.

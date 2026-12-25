@@ -60,6 +60,7 @@ flowchart TB
 | **Lab** | `lab.py`, `sarvam.py`, `budget.py` | Pays for, saves and reuses every clip | Built |
 | **Checks** | `checks.py`, `facts.py`, `audio.py` | Compares facts, words and sound | Change |
 | **Listening** | `review.py`, `review.html` | Plays clips blind and stores votes | Change |
+| **Explorer** | `explore.py` | Thinks of rival causes, tests them, predicts, and remembers | Built, not used on a real voice yet |
 | **Rules** | `rules.py` | Records and locks a rule | Built, not used on a real voice yet |
 | **Proof** | `prove.py` | Records unseen lines and scores the rule | Built, not used on a real voice yet |
 | **Listening file** | `pack.py`, `../listen.html` | One file per test, for listeners anywhere | Built |
@@ -200,6 +201,8 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | `offscript score` | Measures the tester on planted faults | Built |
 | `offscript clean` | Makes customer text safe to speak | Built |
 | `offscript guard` | Looks for private values before a push | Built |
+| `offscript explore` | Works out what breaks the voice, and proves it on new messages | Built, English only |
+| `offscript recheck FILE` | Repeats every rule that held | Built |
 | `offscript rule FILE` | Checks a rule and locks it | Built |
 | `offscript prove FILE` | Records unseen lines and scores the rule | Built |
 | `offscript pack PROOF` | Makes a blind listening file and its answer key | Built |
