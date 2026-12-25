@@ -51,7 +51,14 @@ English, Tamil, Kannada and Hindi for now.
 
 A tester that cries wolf is useless, so we test the tester. We built a practice voice with ten bugs planted on purpose, and a healthy one with none. Its listener also mishears 2% of words, because real speech recognition makes mistakes too.
 
-`offscript score` counts how many planted bugs the agent finds, how many false findings it makes on the healthy voice, and how many suspicions it dismisses by itself. Those numbers are about the practice voice, not a Sarvam model. We will add ours here after the final run.
+| In 8 rounds of about 600 clips per voice | Result |
+| --- | --- |
+| Planted bugs found | 64 of 80 |
+| False findings on the healthy voice | 0 |
+| Suspicions on the healthy voice that the agent checked and dismissed | 395 |
+| Weak signs on the healthy voice, listed apart as possible luck | 87 |
+
+A test that trusts single clips could have reported those 395 suspicions as bugs. The agent is weakest at feelings that carry on too long and at phrases that repeat, finding each in 3 of 8 rounds. These numbers come from the practice voice, not from a Sarvam model. Get them yourself with `offscript score`, which takes about six minutes.
 
 ## Text safety for apps
 
