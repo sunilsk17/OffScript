@@ -11,7 +11,7 @@ import pytest
 
 from offscript import audio, cli, report
 from offscript import lab as lab_module
-from offscript.agent import Finding
+from offscript.agent import Agent, Finding
 from offscript.budget import Budget, OutOfBudget
 from offscript.config import read_env
 from offscript.fake import FakeSarvam, voices
@@ -337,3 +337,15 @@ def test_the_report_does_not_depend_on_the_meanings(tmp_path, reply, limit):
     agent = found_in(Lab(api, voices(), Budget(limit), tmp_path), "te-dose")
     report.add_meanings(agent)
     assert agent.findings[0].meaning == ""
+
+
+def test_the_written_report_shows_the_meaning(tmp_path):
+    api = FakeSarvam(["ending"])
+    api.translate = lambda text, language: "Give 2.5 ml, 3 times a day."
+    lab = Lab(api, voices(), Budget(1e9), tmp_path / "clips")
+    lines = [line for line in load(["lines/odia.jsonl"]) if line.id == "od-dose"]
+    agent = Agent(lab, lines, max_takes=80, families=["feeling"], log=lambda text: None)
+    agent.run()
+    report.add_meanings(agent)
+    page = report.save(agent, tmp_path, "meanings").read_text(encoding="utf8")
+    assert "- In English: Give 2.5 ml, 3 times a day. (machine translation, by Sarvam Translate)" in page
