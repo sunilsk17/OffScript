@@ -5,6 +5,7 @@ It speaks in tones instead of words. The listener half simply remembers what eac
 
 import hashlib
 import re
+from difflib import get_close_matches
 import threading
 from collections import Counter
 
@@ -45,8 +46,9 @@ def voices():
 
 
 class FakeSarvam:
-    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0):
-        self.bugs, self.seed, self.mishears = set(bugs), seed, mishears
+    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact"):
+        """`obeys` is how it treats directions: exact, loose (also misspelt or in capitals), early (only near the start) or none."""
+        self.bugs, self.seed, self.mishears, self.obeys = set(bugs), seed, mishears, obeys
         self.calls = Counter()
         self._said, self._lock = {}, threading.Lock()
 
@@ -88,7 +90,7 @@ class FakeSarvam:
         pace = body.get("pace", 1.0)
         for piece in re.split(r"(\{[^{}\s]*\}?)", text):
             if piece.startswith("{"):
-                name = piece.strip("{}")
+                name = self._understood(piece.strip("{}"), len(spoken))
                 if name.startswith("/"):
                     feeling = feeling if feeling == "sad" and "spill" in bugs else ""
                 elif name in SHAPE:
@@ -121,6 +123,14 @@ class FakeSarvam:
         elif text.rstrip().endswith("?") and "question" not in bugs:
             parts[-2:] = [self._tone(0.4, pitch * 1.35, 0.09 * gain), np.zeros(int(0.2 * RATE))]
         return np.concatenate(parts), " ".join(spoken)
+
+    def _understood(self, name, words_before):
+        """What the voice takes a direction to mean."""
+        if self.obeys == "none" or (self.obeys == "early" and words_before > 1):
+            return ""
+        if self.obeys == "loose" and not name.startswith("/") and name not in SOUNDS:
+            return next(iter(get_close_matches(name.lower(), [n for n in SHAPE if n], 1, 0.8)), name)
+        return name
 
     @staticmethod
     def _tone(seconds, pitch, level):

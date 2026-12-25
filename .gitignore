@@ -54,3 +54,7 @@ dist/
 .idea/
 .vscode/
 *.log
+
+# Built copy of the web page
+/public/
+.vercel/

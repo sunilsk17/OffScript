@@ -60,8 +60,9 @@ flowchart TB
 | **Lab** | `lab.py`, `sarvam.py`, `budget.py` | Pays for, saves and reuses every clip | Built |
 | **Checks** | `checks.py`, `facts.py`, `audio.py` | Compares facts, words and sound | Change |
 | **Listening** | `review.py`, `review.html` | Plays clips blind and stores votes | Change |
-| **Rules** | `rules.py` | Records and locks a rule | New |
-| **Proof** | `prove.py` | Records unseen lines and scores the rule | New |
+| **Rules** | `rules.py` | Records and locks a rule | Built, not used on a real voice yet |
+| **Proof** | `prove.py` | Records unseen lines and scores the rule | Built, not used on a real voice yet |
+| **Listening file** | `pack.py`, `../listen.html` | One file per test, for listeners anywhere | Built |
 | **Report** | `report.py` | Writes findings with counts and request IDs | Change |
 | **Verify** | `verify.py` | Re-checks results from saved clips, offline | New |
 | **Replay** | `cli.py`, `replay.py` | Repeats one finding, or all of them | One is built. All is new |
@@ -199,8 +200,9 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | `offscript score` | Measures the tester on planted faults | Built |
 | `offscript clean` | Makes customer text safe to speak | Built |
 | `offscript guard` | Looks for private values before a push | Built |
-| `offscript rule FILE` | Checks a rule and locks it | New |
-| `offscript prove FILE` | Records unseen lines and scores the rule | New |
+| `offscript rule FILE` | Checks a rule and locks it | Built |
+| `offscript prove FILE` | Records unseen lines and scores the rule | Built |
+| `offscript pack PROOF` | Makes a blind listening file and its answer key | Built |
 | `offscript verify` | Re-checks every result offline | New |
 | `offscript replay --all` | Repeats every finding | New |
 
@@ -331,4 +333,4 @@ These come after rule one, and are the first thing we cut if time runs short.
 
 There is no server to look after. The listening page runs on the computer that holds the clips, so listeners sit at that computer.
 
-**Open question:** how listeners in other places take part. Playing clips over a call changes how they sound, so it is not a fair test.
+**Listeners in other places** open one file on `listen.html` and send their answers back, so clips never touch a server. We do not play clips over a call, because that changes how they sound. Clips from the early access voice still need its owner's okay before they are shared.
