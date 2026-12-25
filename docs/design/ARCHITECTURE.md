@@ -154,7 +154,7 @@ When directions and words share one block of text, the voice may not know who wr
 | Text that ends an emotion the app itself asked for | To predict |
 | An ordinary name that is also a word for a feeling | To predict |
 
-These are questions, not results. All text is harmless and made up. We use our own account and low volumes, and we keep the model owner's written approval on file.
+These are questions, not results. All text is harmless and made up. We use our own account and low volumes. **We need the model owner's written approval before we run this proof on the early access voice or publish its results.**
 
 ### After rule one
 
