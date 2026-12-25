@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import audio, checks, facts
-from .budget import LLM_IN_PER_MILLION, LLM_OUT_PER_MILLION, PRISM_PER_MILLION, STT_PER_MINUTE, speech_cost
+from .budget import LLM_IN_PER_MILLION, LLM_OUT_PER_MILLION, PRISM_PER_MILLION, STT_PER_MINUTE, TRANSLATE_PER_1000, speech_cost
 from .sarvam import ApiError, Lost, NoAccess
 from .variants import render
 
@@ -172,6 +172,11 @@ class Lab:
             return reply, (usage.get("prompt_tokens", 0) * LLM_IN_PER_MILLION
                            + usage.get("completion_tokens", 0) * LLM_OUT_PER_MILLION) / 1e6
         return self._buy("ideas", 0.02, ask)
+
+    def meaning(self, line):
+        """The line in English, so someone who cannot read it can still act on the report."""
+        cost = len(line.text) * TRANSLATE_PER_1000 / 1000
+        return self._buy("translation", cost, lambda: (self.api.translate(line.text, line.language), cost))
 
     def refuses(self, voice_name, language, **change):
         """Send a request that should be turned down. Returns the status we got, 200 if it was accepted, 0 if none came."""

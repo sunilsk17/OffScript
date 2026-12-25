@@ -1,6 +1,7 @@
 """Turns one clip into flags. A flag means 'a person should hear this', not 'this is a bug'."""
 
 import re
+import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from difflib import SequenceMatcher
@@ -8,6 +9,7 @@ from math import log2
 
 from . import audio, facts
 from .facts import Result
+from .languages import LANGUAGES
 
 S1, S2, S3, S4 = "S1", "S2", "S3", "S4"
 
@@ -42,7 +44,7 @@ def looped(line, transcript):
     return match[1]
 
 
-VOICED = set("hauemoi" "ஹஆஅஉஊமஓஒஏஎ" "ಹಆಅಉಊಮಓಒಏಎ" "हआअउऊमओएऐ")  # laughs, sobs and hums as a recogniser writes them
+VOICED = set("".join(language.laughs for language in LANGUAGES.values()))  # laughs, sobs and hums as a recogniser writes them
 
 
 def real_words(text):
@@ -175,12 +177,7 @@ def _misspelt(words, others):
                for a in words for b in others)
 
 
-NOT = re.compile(  # words that turn a sentence around, with common mishearings of the short ones
-    r"no|know|not|knot|never|none|nothing|nobody|neither|nor|without|cannot|cant|dont|wont|\w+n't"
-    r"|(?:did|does|is|are|was|were|should|could|would|have|has|had)nt"
-    r"|नहीं|नही|मत|न|ना|बिना"
-    r"|.*(?:இல்ல|வேண்டா|வேணாம்|கூடாத|முடியாத|மாட்ட|ாதீ|ாதிங்).*|.*(?:ாதே|ாது|ாத|ாமல்)"
-    r"|.*(?<![ಎೆ])(?:ಲ್ಲ(?:ಾ?|[ವದ].*)|ಲ್ವ.*)|.*(?:ಬೇಡ|ಬ್ಯಾಡ|ಬಾರದ|ಕೂಡದ).*")
+NOT = re.compile(unicodedata.normalize("NFKC", "|".join(language.no for language in LANGUAGES.values())))  # words that turn a sentence around
 
 
 def _meaning_flips(heard, plain_take, script):
