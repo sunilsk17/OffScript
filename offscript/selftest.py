@@ -7,6 +7,7 @@ from .budget import Budget
 from .fake import PLANTED, FakeSarvam, voices
 from .lab import Lab
 
+DEMO_LANGUAGES = ("en-IN", "hi-IN", "ta-IN", "kn-IN")  # the practice voice speaks in tones, so more languages only make a demo slower
 SIGNS = {  # planted bug: what finding it looks like
     "digits": lambda f: f.check.startswith("fact:") and "angry" in (f.variant.feeling, f.variant.second),
     "ending": lambda f: f.check in ("cut ending", "lost words", "different meaning") and "whisper" in (f.variant.feeling, f.variant.second),

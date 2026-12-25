@@ -3,13 +3,15 @@
 import base64
 import json
 from dataclasses import replace
+from types import SimpleNamespace
 
 import httpx
 import numpy as np
 import pytest
 
-from offscript import audio, cli
+from offscript import audio, cli, report
 from offscript import lab as lab_module
+from offscript.agent import Agent, Finding
 from offscript.budget import Budget, OutOfBudget
 from offscript.config import read_env
 from offscript.fake import FakeSarvam, voices
@@ -298,3 +300,52 @@ def test_hum_and_a_different_opening_stand_out():
     assert audio.beside(hum, clean)["hum"] > 20 and abs(audio.beside(hum, clean)["opening"]) < 0.5
     assert audio.beside(turned, clean)["opening"] == pytest.approx(-5, abs=0.5) and audio.beside(turned, clean)["hum"] == 0
     assert audio.beside(tone([200]), clean)["opening"] is None  # too short to have an opening and a rest
+
+
+def test_the_free_demo_command_runs(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "RUNS", tmp_path)
+    monkeypatch.setattr("sys.argv", ["offscript", "demo", "--takes", "12"])
+    cli.main()
+    assert (tmp_path / "demo" / "report.md").exists() and "new clips" in capsys.readouterr().out
+
+
+# English meanings in the report
+
+
+def found_in(lab, *ids):
+    lines = {line.id: line for line in load(["lines/english.jsonl", "lines/odia.jsonl", "lines/telugu.jsonl"])}
+    findings = [Finding("cut ending", "S2", lines[i], Variant("plain", "plain"), 4, 10) for i in ids]
+    return SimpleNamespace(lab=lab, findings=findings, log=lambda text: None)
+
+
+def test_a_finding_gets_its_meaning_in_english_once_per_line(tmp_path):
+    api, calls = answers(**{"/translate": [httpx.Response(200, json={"translated_text": "Your seat is 15, not 50."})]})
+    lab = Lab(api, voices(), Budget(1), tmp_path)
+    agent = found_in(lab, "od-swap", "en-emi", "od-swap")
+    report.add_meanings(agent)
+    assert [f.meaning for f in agent.findings] == ["Your seat is 15, not 50.", "", "Your seat is 15, not 50."]
+    sent, line = json.loads(calls[0].content), agent.findings[0].line
+    assert len(calls) == 1 and sent == {"model": "sarvam-translate:v1", "input": line.text,
+                                        "source_language_code": "od-IN", "target_language_code": "en-IN"}
+    assert lab.budget.by_kind["translation"] == pytest.approx(len(line.text) * 0.002)
+
+
+@pytest.mark.parametrize("reply,limit", [(httpx.Response(400, json={"error": {"message": "no"}}), 1), (httpx.Response(403), 1),
+                                         (httpx.Response(200, json={"translated_text": "x"}), 0.001)])
+def test_the_report_does_not_depend_on_the_meanings(tmp_path, reply, limit):
+    api, _ = answers(**{"/translate": [reply]})
+    agent = found_in(Lab(api, voices(), Budget(limit), tmp_path), "te-dose")
+    report.add_meanings(agent)
+    assert agent.findings[0].meaning == ""
+
+
+def test_the_written_report_shows_the_meaning(tmp_path):
+    api = FakeSarvam(["ending"])
+    api.translate = lambda text, language: "Give 2.5 ml, 3 times a day."
+    lab = Lab(api, voices(), Budget(1e9), tmp_path / "clips")
+    lines = [line for line in load(["lines/odia.jsonl"]) if line.id == "od-dose"]
+    agent = Agent(lab, lines, max_takes=80, families=["feeling"], log=lambda text: None)
+    agent.run()
+    report.add_meanings(agent)
+    page = report.save(agent, tmp_path, "meanings").read_text(encoding="utf8")
+    assert "- In English: Give 2.5 ml, 3 times a day. (machine translation, by Sarvam Translate)" in page

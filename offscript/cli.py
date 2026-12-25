@@ -8,12 +8,13 @@ import time
 from dataclasses import fields
 from pathlib import Path
 
-from . import explore, pack, prove, report, review, rules, stats
+from . import explore, messages, pack, prove, report, review, rules, stats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, read_env, read_voices
 from .guard import find_leaks
 from .lab import Lab
+from .languages import LANGUAGES
 from .lines import Fact, Line, load
 from .sarvam import ApiError, NoAccess, Sarvam
 from .shield import clean
@@ -150,6 +151,7 @@ def finish(agent, lab, folder, run):
         agent.stopped = f"stopped by an error ({type(problem).__name__})"
         raise
     finally:
+        report.add_meanings(agent)
         path = report.save(agent, folder, run)
         print(f"\n{len(agent.findings)} findings, {len(agent.cleared)} suspicions dismissed, {lab.made} new clips. {agent.stopped}.")
         print(f"Report: {path}")
@@ -158,8 +160,9 @@ def finish(agent, lab, folder, run):
 def cmd_demo(args):
     """The whole agent on a practice voice with planted bugs. Free, offline, no key."""
     shutil.rmtree(RUNS / "demo", ignore_errors=True)  # the practice listener only knows clips from its own session
+    from .selftest import DEMO_LANGUAGES
     lab, folder = open_lab("demo", 0, practice=True)
-    lines = load(sorted((ROOT / "lines").glob("*.jsonl")))
+    lines = load(sorted((ROOT / "lines").glob("*.jsonl")), DEMO_LANGUAGES)
     finish(Agent(lab, lines, max_takes=args.takes), lab, folder, "demo")
 
 
@@ -209,7 +212,7 @@ def cmd_replay(args):
 
 
 def cmd_explore(args):
-    """The agent forms its own ideas about what breaks the voice, and tries to prove them wrong. English only for now."""
+    """The agent forms its own ideas about what breaks the voice, and tries to prove them wrong."""
     if not args.practice and not allowed(args.limit):
         sys.exit("Nothing was sent.")
     if args.practice:
@@ -219,7 +222,11 @@ def cmd_explore(args):
     def tell(kind, **more):
         if kind == "ideas":
             print(f"\n{more['check']}: why? Round {more['round']}")
-        if kind == "round":
+        if kind == "log":
+            print(f"  {more['text']}")
+        if kind == "plan":
+            print(f"\nRound {more['round']}: " + "; ".join(f"{t['point']['style']}, {t['point']['number']} ({t['by']})" for t in more["tests"]))
+        if kind == "settled":
             for idea in more["ideas"]:
                 print(f"  {'survived ' if idea['state'] == 'survived' else 'ruled out'} {idea['says']} ({idea['by']})")
         if kind == "remember":
@@ -228,7 +235,7 @@ def cmd_explore(args):
         if kind == "unexplained":
             print("  No idea explained it.")
 
-    agent = explore.Explorer(lab, seed=args.seed, think=None if args.practice else lab.think, tell=tell, max_clips=args.takes)
+    agent = explore.Explorer(lab, args.language, args.scene, args.seed, None if args.practice else lab.think, tell, args.takes, looks=args.tests)
     try:
         why = agent.run()
     finally:
@@ -247,10 +254,9 @@ def cmd_recheck(args):
     if not args.practice and not allowed(args.limit):
         sys.exit("Nothing was sent.")
     lab, _ = open_lab(f"recheck-{int(time.time())}", args.limit, args.practice)
-    agent = explore.Explorer(lab)
     try:
         for entry in entries:
-            result = explore.again(agent, entry)
+            result = explore.again(explore.Explorer(lab, entry["rule"]["language"]), entry)
             print(f"  {result['verdict']:12} {result['says']}: {result['failed']} of {result['takes']} takes went wrong")
     finally:
         if not args.practice:
@@ -365,6 +371,9 @@ def main(argv=None):
     trip = add("explore", cmd_explore, "let the agent work out what breaks the voice")
     trip.add_argument("--name", default="explore")
     trip.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees. Asks first above 10")
+    trip.add_argument("--language", default="hi-IN", choices=list(LANGUAGES), metavar="CODE", help=", ".join(LANGUAGES))
+    trip.add_argument("--scene", default="payment", choices=list(messages.SITUATIONS))
+    trip.add_argument("--tests", type=int, default=16, help="how many different settings to try")
     trip.add_argument("--takes", type=int, default=400, help="most clips")
     trip.add_argument("--seed", type=int, default=0)
     trip.add_argument("--practice", action="store_true", help="use the practice voice")

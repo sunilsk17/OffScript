@@ -39,6 +39,7 @@ $("begin").onsubmit = async event => {
     votes = Object.fromEntries(Object.entries(votes).filter(([code]) => order.some(trial => trial.code === code)));
     $("start").hidden = true;
     $("question").textContent = String(pack.question);
+    $("same").textContent = String(pack.same || "About the same");
     next();
   } catch (error) { problem(error.message); }
 };
@@ -56,6 +57,8 @@ function next() {
   const done = Object.keys(votes).length;
   $("count").textContent = `Pair ${done + 1} of ${order.length}`;
   $("bar").value = done / order.length;
+  $("text").textContent = String(order[at].text || "");
+  $("text").hidden = !order[at].text;
   played = new Set();
   sides.forEach((player, n) => {
     if (player.src) URL.revokeObjectURL(player.src);

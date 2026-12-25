@@ -4,6 +4,9 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import product
+
+from . import languages
 
 ONES = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -14,55 +17,6 @@ SCALES = {"hundred": 100, "thousand": 1000, "lakh": 10**5, "lakhs": 10**5, "lac"
 ORDINALS = {w: i for i, w in enumerate(
     "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth "
     "fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split(), 1)} | {"thirtieth": 30}
-DIGIT_WORDS = {
-    **{w: str(i) for w, i in ONES.items() if i < 10}, "oh": "0", "o": "0",
-    **dict(zip("शून्य एक दो तीन चार पाँच छह सात आठ नौ".split(), "0123456789")),
-    "ज़ीरो": "0", "जीरो": "0", "पांच": "5", "छः": "6", "छे": "6", "छ": "6",
-    **dict(zip("பூஜ்யம் ஒன்று இரண்டு மூன்று நான்கு ஐந்து ஆறு ஏழு எட்டு ஒன்பது".split(), "0123456789")),
-    "பூஜ்ஜியம்": "0", "சைபர்": "0", "ஜீரோ": "0", "ஸீரோ": "0", "ஒன்னு": "1", "ஒண்ணு": "1", "ரெண்டு": "2",
-    "மூணு": "3", "மூனு": "3", "நாலு": "4", "அஞ்சு": "5", "ஒம்பது": "9",
-    **dict(zip("ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು ಆರು ಏಳು ಎಂಟು ಒಂಬತ್ತು".split(), "0123456789")),
-    "ಜೀರೋ": "0", "ಜೀರೊ": "0", "ಝೀರೋ": "0", "ಝೀರೊ": "0", "ಶೂನ್ಯ": "0", "ನಾಕು": "4", "ಒಂಭತ್ತು": "9",
-}
-REPEAT = {"double": 2, "triple": 3, "डबल": 2, "ट्रिपल": 3, "டபுள்": 2, "ಡಬಲ್": 2}
-
-# Number words of the Indian languages. Tamil and Kannada glue them together, so these are stems without their ending.
-HINDI = """शून्य/जीरो एक दो तीन चार पाँच/पांच छह/छः/छे/छ सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह/पन्द्रह सोलह सत्रह अठारह/अट्ठारह
-उन्नीस बीस इक्कीस बाईस/बाइस तेईस/तेइस चौबीस पच्चीस छब्बीस सत्ताईस/सत्ताइस अट्ठाईस/अट्ठाइस/अठाईस उनतीस/उन्तीस तीस इकतीस/इकत्तीस बत्तीस
-तैंतीस/तेतीस चौंतीस/चौतीस पैंतीस छत्तीस सैंतीस/सैतीस अड़तीस उनतालीस/उन्तालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस/चवालीस पैंतालीस छियालीस
-सैंतालीस/सैंतालिस/सैतालीस अड़तालीस उनचास/उन्चास पचास इक्यावन बावन तिरपन/तिरेपन चौवन पचपन छप्पन सत्तावन अट्ठावन/अठावन उनसठ साठ इकसठ बासठ
-तिरसठ/तिरेसठ चौंसठ/चौसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर/उन्हत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी/उनासी
-अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी/सतासी अट्ठासी/अठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे
-पचानवे/पंचानवे छियानवे/छियान्वे/छानवे सत्तानवे अट्ठानवे/अठानवे निन्यानवे"""
-HINDI_OTHER = {"सौ": ("times", 100), "हजार": ("times", 1000), "लाख": ("times", 10**5), "करोड": ("times", 10**7),
-               "डेढ": ("add", 1.5), "ढाई": ("add", 2.5), "साढे": ("shift", 0.5), "सवा": ("shift", 0.25), "पौने": ("shift", -0.25)}
-STEMS = {
-    1: "ஒன்ற ஒன்ன ஒண்ண ಒಂದ", 2: "இரண்ட ரெண்ட ಎರಡ", 3: "மூன்ற மூண மூன ಮೂರ", 4: "நான்க நால ನಾಲ್ಕ ನಾಕ",
-    5: "ஐந்த அஞ்ச ಐದ", 6: "ஆற ಆರ", 7: "ஏழ ಏಳ", 8: "எட்ட ಎಂಟ", 9: "ஒன்பத ஒம்பத ಒಂಬತ್ತ ಒಂಭತ್ತ", 10: "பத்த ಹತ್ತ",
-    11: "பதினொன்ற பதினொன்ன பதினொண்ண பதினோர ಹನ್ನೊಂದ", 12: "பன்னிரண்ட பன்னிரெண்ட பன்னெண்ட பன்னண்ட ಹನ್ನೆರಡ",
-    13: "பதிமூன்ற பதிமூண பதிமூன ಹದಿಮೂರ", 14: "பதினான்க பதினால ಹದಿನಾಲ್ಕ ಹದಿನಾಕ", 15: "பதினைந்த பதினஞ்ச பதினைஞ்ச ಹದಿನೈದ",
-    16: "பதினாற ಹದಿನಾರ", 17: "பதினேழ ಹದಿನೇಳ", 18: "பதினெட்ட ಹದಿನೆಂಟ", 19: "பத்தொன்பத பத்தொம்பத ಹತ್ತೊಂಬತ್ತ ಹತ್ತೊಂಭತ್ತ",
-    20: "இருபத இருவத ಇಪ್ಪತ್ತ ಇಪ್ಪತ್", 30: "முப்பத ಮೂವತ್ತ ಮುವತ್ತ ಮೂವತ್", 40: "நாற்பத நாப்பத ನಲವತ್ತ ನಲ್ವತ್ತ ನಲವತ್",
-    50: "ஐம்பத அம்பத ಐವತ್ತ ಐವತ್", 60: "அறுபத அறுவத ಅರವತ್ತ ಅರವತ್", 70: "எழுபத எழுவத ಎಪ್ಪತ್ತ ಎಪ್ಪತ್",
-    80: "எண்பத எம்பத ಎಂಬತ್ತ ಎಂಭತ್ತ ಎಂಬತ್", 90: "தொண்ணூற தொண்ணூற்ற தொண்ணூத்த ತೊಂಬತ್ತ ತೊಂಭತ್ತ ತೊಂಬತ್",
-    200: "இருநூ* இரநூ* ಇನ್ನೂರ", 300: "முந்நூ* முன்னூ* ಮುನ್ನೂರ", 400: "நானூ* ನಾನೂರ", 500: "ஐநூ* ஐந்நூ* ಐನೂರ",
-    600: "அறுநூ* ಆರ್ನೂರ", 700: "எழுநூ* ಏಳ್ನೂರ", 800: "எண்ணூ* எண்நூ* ಎಂಟ್ನೂರ", 900: "தொள்ளாயிர ಒಂಬೈನೂರ ಒಂಭೈನೂರ",
-    3000: "மூவாயிர", 5000: "ஐயாயிர",
-}
-TIMES = {100: "நூ* ನೂರ", 1000: "ஆயிர ಸಾವಿರ", 10**5: "லட்ச இலட்ச ಲಕ್ಷ", 10**7: "கோடி ಕೋಟಿ"}
-JOINED = dict(zip("அஆஇஉஎஏஐஒ" "ಅಆಇಎಏಐಒ", ("", *"ாிுெேைொ", "", *"ಾಿೆೇೈೊ")))  # how a first vowel looks inside a word
-GLUE = re.compile("்த[ிு]?|[ுி]|[ುಾ]|")
-HALF = re.compile("ரை|[ುೂ]ವರೆ")
-ENDS = {  # what may follow a small number, so that words like ஏழை (poor) and ಹತ್ತಿರ (near) are not numbers
-    "small": re.compile("(ு.*|்|ா(ம்|வ).*|ು.*|್|ೂ|ನ[ೇೆ].*|ಕ್ಕ.*|ರ.*)?"),
-    "big": re.compile("(ு.*|ி.*|்|್|்த.*|ம்.*|ங்.*|த்.*|ா(ம்|வ).*|ು.*|್|ಾ|ಕ್ಕ.*|ದ.*|ರ.*|ಗ.*|ಯ.*|ನ[ೇೆ].*|ಷ.*)?"),
-}
-POINT = set("point புள்ளி பாயிண்ட் பாயின்ட் ಪಾಯಿಂಟ್ ದಶಮಾಂಶ ಬಿಂದು दशमलव बिंदु पॉइंट प्वाइंट पॉइन्ट".split())
-BORROWED = set(  # English number words in Indian letters. We do not read these, so a number beside one is not certain.
-    "தவுசண்ட் தௌசண்ட் தவுசன்ட் தௌசன்ட் ஹண்ட்ரட் ஹன்ட்ரட் ஹண்ட்ரெட் லேக் ಥೌಸಂಡ್ ಥೌಸೆಂಡ್ ತೌಸಂಡ್ ಥೌಸಂಡ ಹಂಡ್ರೆಡ್ ಹಂಡ್ರಡ್ ಲ್ಯಾಕ್ "
-    "थाउजेंड थाउजंड थाउसेंड हंड्रेड हन्ड्रेड लैक".split())
-
-
 @dataclass(frozen=True)
 class Result:
     key: str
@@ -91,49 +45,127 @@ def plain(text):
     return " ".join(text.split())
 
 
-DIGIT_WORDS = {plain(word): digit for word, digit in DIGIT_WORDS.items()}
+def bare(word):
+    """A word without the dots under its letters, which people and recognisers often leave out."""
+    return re.sub("[\u093c\u09bc\u0a3c\u0abc\u0b3c]", "", word)
 
 
-def _table():
-    """Every stem with its value: as it starts a word, and as it looks further inside one."""
+def _words(text):
+    return [plain(word) for word in text.split()]
+
+
+def _spellings(forms, swaps):
+    """Every form of one number word, with each of the usual spelling changes made or not."""
+    for form in forms.split("/"):
+        for chosen in product((False, True), repeat=len(swaps)):
+            word = form
+            for (old, new), change in zip(swaps, chosen):
+                word = word.replace(old, new) if change else word
+            if word not in languages.NOT_NUMBERS:
+                yield plain(word)
+
+
+def _counted_table():
+    """Hindi and its relatives: each word with what it does and its value, and a pattern for what may follow it."""
+    words, ends = {}, {}
+    for code, listed in languages.COUNTED.items():
+        small_end, big_end = languages.COUNTED_ENDS[code]
+        rows = [(forms, "whole", value, small_end) for value, forms in enumerate(listed.split())]
+        for value, forms in languages.SCALES[code].items():
+            kind = "shift" if isinstance(value, str) else "times" if value >= 100 else "whole"
+            rows.append((forms.replace(" ", "/"), kind, float(value) if kind == "shift" else value, big_end if kind == "times" else ""))
+        for forms, kind, value, end in rows:
+            for word in map(bare, _spellings(forms, languages.SPELLINGS.get(code, []))):
+                words.setdefault(word, (kind, value))
+                ends.setdefault(word, set()).add(end)
+    for word, (value, code) in languages.SHORT_FORMS.items():  # an ending is a must here
+        words[word], ends[word] = ("whole", value), {languages.COUNTED_ENDS[code][0], "(?!)"}
+    pattern = lambda word: "|".join(sorted(ends[word] - {""})) + ("" if "(?!)" in ends[word] else "|")
+    return {word: (*what, re.compile(bare(unicodedata.normalize("NFKC", pattern(word))))) for word, what in words.items()}
+
+
+DIGIT_WORDS = {w: str(i) for w, i in ONES.items() if i < 10} | {"oh": "0", "o": "0"}
+for _at, _forms in enumerate(languages.DIGITS_SAID.split()):
+    DIGIT_WORDS |= {spelling: str(_at % 10) for word in _forms.split("/") for spelling in (plain(word), bare(plain(word)))}
+for _code, _listed in languages.COUNTED.items():
+    for _value, _forms in enumerate(_listed.split()[:10]):
+        for _word in _spellings(_forms, languages.SPELLINGS.get(_code, [])):
+            DIGIT_WORDS |= {_word: str(_value), bare(_word): str(_value)}
+DIGIT_WORDS |= dict.fromkeys(_words(languages.MORE_ZEROS), "0")
+REPEAT = {"double": 2, "triple": 3} | dict.fromkeys(_words(languages.TWICE), 2) | dict.fromkeys(_words(languages.THRICE), 3)
+POINT = {"point", *_words(languages.POINT)}
+BORROWED = set(map(bare, _words(languages.BORROWED)))
+COUNTED = _counted_table()
+LONGEST_COUNTED = max(map(len, COUNTED))
+NINE_OR_NOT, RUPEES = bare(plain(languages.NINE_OR_NOT)), plain(languages.RUPEES)
+ADDS = ("add", "whole")  # parts that add to a number. A whole one, such as उन्नीस, does not take a smaller one after it
+NUMERIC = ("digits", *ADDS, "times")
+
+
+def _inside(stem):
+    """How a word that starts with a vowel looks when it is glued onto another: ஆயிர becomes ாயிர."""
+    name = unicodedata.name(stem[0])
+    try:
+        return unicodedata.lookup(name.replace("LETTER", "VOWEL SIGN")) + stem[1:]
+    except KeyError:
+        return stem[1:] if name.endswith(" LETTER A") else stem
+
+
+def _glued_table():
+    """Every stem of the languages that glue words together: as it starts a word, and as it looks further inside one."""
     whole, inside = {}, {}
-    for kind, table in (("add", STEMS), ("times", TIMES)):
+    for code, table in languages.GLUED.items():
         for value, stems in table.items():
+            atoms = (("times", value),) if value in (100, 1000, 10**5, 10**7) else (
+                (("add", value // 1000), ("times", 1000)) if value > 1000 else (("add", value),))
             for stem in unicodedata.normalize("NFKC", stems).split():
                 for form in [stem[:-1] + end for end in ("ற்ற", "த்த", "ற")] if stem.endswith("*") else [stem]:
-                    whole[form] = inside[form] = kind, value
-                    inside[JOINED.get(form[0], form[0]) + form[1:]] = kind, value
+                    whole[form] = inside[form] = inside[_inside(form)] = code, atoms
     return whole, inside
 
 
-WHOLE, INSIDE = _table()
+WHOLE, INSIDE = _glued_table()
 LONGEST = max(map(len, INSIDE))
-HINDI_WORDS = {plain(form).replace("़", ""): ("add", value)
-               for value, forms in enumerate(HINDI.split()) for form in forms.split("/")} | HINDI_OTHER
-BORROWED = {plain(word).replace("़", "") for word in BORROWED}
+HALF = re.compile(languages.HALF)
+ENDS = {code: [re.compile(f"(?:{end})?") for end in ends] for code, ends in languages.GLUED_ENDS.items()}
+
+
+def _counted(word):
+    """The parts of one word of Hindi or a relative, such as দুশো: 2, times 100."""
+    for size in range(min(len(word), LONGEST_COUNTED), 0, -1):
+        kind, value, ends = COUNTED.get(word[:size], ("", 0, None))
+        if kind and ends.fullmatch(word, size):
+            return ((kind, value),)
+        after = _counted(word[size:]) if kind in ("whole", "shift") else ()
+        if after and (kind == "shift" or after[0][0] == "times"):
+            return ((kind, value), *after)
+    return ()
 
 
 @lru_cache(4096)
 def _atoms(word):
     """The number parts of one word, such as ஒன்பதாயிரத்து: 9, times 1000. Empty when it is not a number."""
-    hindi = word.replace("़", "")
-    for form in (hindi, re.sub("बे$", "वे", hindi)):
-        if form in HINDI_WORDS:
-            return (HINDI_WORDS[form],)
-    at, atoms = 0, []
+    simple = bare(word).replace("'", "")
+    if found := _counted(simple) or _counted(re.sub("बे$", "वे", simple)):
+        return found
+    if DIGIT_WORDS.get(word) == "0":
+        return (("add", 0),)
+    at, atoms, code = 0, [], None
     while at < len(word):
-        starts = {at, GLUE.match(word, at).end()} if atoms else {0}
+        starts = {at + len(glue) for glue in languages.GLUE if word.startswith(glue, at)} if atoms else {0}
         found = [(start + size, (INSIDE if atoms else WHOLE).get(word[start:start + size]))
                  for start in starts for size in range(1, LONGEST + 1) if start + size <= len(word)]
         found = [f for f in found if f[1]]
         if not found:
             break
-        at, atom = max(found)
-        atoms.append(atom)
-    if atoms and HALF.match(word, at):
+        at, (code, parts) = max(found)
+        atoms += parts
+    if not atoms:
+        return ()
+    if HALF.match(word, at):
         return (*atoms, ("half", 0.5))
-    big = atoms and (atoms[-1][0] == "times" or atoms[-1][1] > 10)
-    return tuple(atoms) if atoms and ENDS["big" if big else "small"].fullmatch(word, at) else ()
+    big = atoms[-1][0] == "times" or atoms[-1][1] > 10
+    return tuple(atoms) if ENDS[code][big].fullmatch(word, at) else ()
 
 
 def _parts(text):
@@ -151,19 +183,28 @@ def _parts(text):
             parts.append(("point", 0, "", at, True))
         elif word in ("a", "an", "and", "half", "oh", "o"):
             parts.append((word, 0, "", at, True))
-        elif word.replace("़", "") in BORROWED:
+        elif bare(word) in BORROWED:
             parts.append(("unread", 0, "", at, False))
+        elif bare(word) == NINE_OR_NOT and parts and parts[-1][0] in NUMERIC and not _goes_on(words[at + 1:at + 2]):
+            parts.append(("word", 0, "", at, False))
         else:
             parts += [(kind, value, "", at, False) for kind, value in _atoms(word)] or [("word", 0, "", at, False)]
     return parts
 
 
-def _joins(value, group, sure, biggest):
+def _goes_on(following):
+    """Does the next word show that the one before it was a number? 'nine hundred' and 'nine taka' do."""
+    return any(word == RUPEES or _atoms(word)[:1] and _atoms(word)[0][0] == "times" for word in following)
+
+
+def _joins(value, group, sure, biggest, whole=False):
     """Can this value carry on the number so far? Twenty then five can, five then twenty cannot."""
     if group is None:
         return value < biggest
     if value <= 0 or value % 1 or group % 1:
         return False
+    if whole:
+        return value < 100 <= group and group % 100 == 0
     if sure and biggest == 1000 and group < 10 <= value < 100:
         return True  # nine thousand nine ninety
     return value < 10 and group % 10 == 0 and group % 100 != 10 and group >= 20 or 10 <= value < 100 <= group and group % 100 == 0
@@ -179,13 +220,13 @@ def heard_numbers(text):
         kind, value, said, at, sure = parts[i]
         first = i
         shift = 0
-        if kind == "shift" and look(i + 1)[0] == "add":
+        if kind == "shift" and look(i + 1)[0] in ADDS:
             shift, i = value, i + 1
             kind, value = parts[i][:2]
-        if kind in ("digits", "add"):
+        if kind in ("digits", *ADDS):
             group, i = value + shift, i + 1
-        elif kind in ("a", "an") and look(i + 1)[0] == "times":
-            group, i = 1, i + 1
+        elif kind in ("a", "an", "shift") and look(i + 1)[0] == "times":
+            group, i = 1 + value, i + 1  # सवा लाख is one and a quarter lakh
         elif kind == "times" and not sure:
             group = 1  # ஆயிரம் on its own is one thousand
         else:
@@ -201,13 +242,13 @@ def heard_numbers(text):
                     total, group, biggest = total + (group or 0) * value, None, value
                 else:
                     total, group, biggest = (total + (group or 0)) * value, None, value
-            elif kind in ("digits", "add") and (group is None or not typed and kind == "add") and _joins(value, group, sure_here, biggest):
+            elif kind in ("digits", *ADDS) and (group is None or not typed and kind in ADDS) and _joins(value, group, sure_here, biggest, kind == "whole"):
                 if group is not None and group < 10 <= value:
                     group *= 100
                 group, typed = (group or 0) + value, kind == "digits"
             elif kind == "and" and look(i + 1)[0] in ("a", "half") and "half" in (look(i + 1)[0], look(i + 2)[0]) and group is not None:
                 group, i = group + 0.5, i + (look(i + 1)[0] == "a") + 1
-            elif kind == "and" and look(i + 1)[0] in ("digits", "add") and parts[i - 1][0] == "times" and look(i + 1)[1] < 100:
+            elif kind == "and" and look(i + 1)[0] in ("digits", *ADDS) and parts[i - 1][0] == "times" and look(i + 1)[1] < 100:
                 pass
             elif kind == "half" and not sure_here:
                 group = (group or 0) + 0.5
@@ -232,6 +273,8 @@ def _decimals(parts, i):
             said += "0"
         elif kind == "digits" and "." not in digits:
             said += digits
+        elif kind == "whole" and value % 1 == 0:
+            said += str(value)
         elif kind == "add" and value % 1 == 0:
             said = said[:-1] + str(value) if said.endswith("0") and len(said) > 1 and value < 10 and parts[i - 1][1] >= 20 else said + str(value)
         else:
@@ -241,7 +284,7 @@ def _decimals(parts, i):
 
 
 def is_number_word(word):
-    return any(part[0] in ("digits", "add", "times", "shift", "point", "unread") for part in _parts(word))
+    return any(part[0] in (*NUMERIC, "shift", "point", "unread") for part in _parts(word))
 
 
 def numbers(text):
@@ -255,11 +298,18 @@ def digit_run(text):
     for word in plain(text).split():
         if word in REPEAT:
             repeat = REPEAT[word]
-        elif word in DIGIT_WORDS or word.isdigit():
-            current, repeat = current + DIGIT_WORDS.get(word, word) * repeat, 1
+        elif bare(word) in DIGIT_WORDS or word.isdigit():
+            current, repeat = current + DIGIT_WORDS.get(bare(word), word) * repeat, 1
         else:
             runs, current, repeat = runs + [current], "", 1
     return [r for r in runs + [current] if r]
+
+
+def _may_be(code, hay):
+    """Would the code fit if we could read every word? Then one of its digits is only spelt in a way we do not know."""
+    said = "".join(DIGIT_WORDS.get(bare(word), word if word.isdigit() else "?") for word in hay.split())
+    gap = "|".join(f"{code[:i]}[?]{code[i + 1:]}" for i in range(len(code)))
+    return bool(re.search(rf"(?<!\d)(?:{gap})(?!\d)", said))
 
 
 def _find(needle, hay):
@@ -333,7 +383,7 @@ def _digits(fact, line, hay, hearings):
     if any(_find(r, hay) >= 0 and digit_run(r) != [code] for r in fact.readings):
         return Result(fact.key, "kept")
     longest = max((r for r in runs if r not in script), key=len, default="")
-    if len(longest) >= 3:
+    if len(longest) >= 3 and not _may_be(code, hay):
         return Result(fact.key, "changed", longest)
     if any(n.value is not None and _same(n.value, float(code)) for n in hearings[0]):
         return Result(fact.key, "changed", "read as one big number")

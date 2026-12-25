@@ -6,10 +6,11 @@ import pytest
 from offscript import audio, report, selftest, stats
 from offscript.agent import Agent
 from offscript.budget import Budget, OutOfBudget
+from offscript.checks import Flag
 from offscript.config import read_voices
 from offscript.fake import PLANTED, FakeSarvam, voices
 from offscript.lab import Lab
-from offscript.lines import load
+from offscript.lines import Line, load
 from offscript.sarvam import ApiError, NoAccess, Sarvam
 from offscript.selftest import SIGNS
 from offscript.shield import clean
@@ -348,3 +349,19 @@ def test_a_wrong_key_stops_the_run(tmp_path):
 def test_example_settings_load():
     loaded = read_voices({"NEW_MODEL": "x"}, "voices.example.toml")
     assert loaded["new"].model == "x" and loaded["flash"].model == "bulbul:v4-flash"
+
+
+@pytest.mark.parametrize("words,holds", [(8, True), (45, False)])
+def test_a_long_line_needs_more_than_a_few_misheard_words(tmp_path, words, holds):
+    """The longer the line, the more often one word is misheard, so the same 8 of 10 proves less."""
+    line = Line("long", "en-IN", " ".join(["word"] * words) + ".")
+    tester = agent(tmp_path, [], [line])
+    plain, flag = Variant("plain", "plain"), Flag("extra words", "S2", "0.90 sure something was added")
+    clips = [tester.lab.take(line, plain, number) for number in range(10)]
+    for clip in clips:
+        clip.flags = []
+    for clip in clips[:8]:
+        clip.flags = [flag]
+    found = tester._weigh(line, plain, flag, clips)
+    tester._settle()
+    assert found.clear and found.holds == holds

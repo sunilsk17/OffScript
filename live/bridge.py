@@ -8,21 +8,22 @@ import shutil
 import tomllib
 from pathlib import Path
 
-from offscript import explore, pack, prove, report, rules
+from offscript import pack, prove, report, rules
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
+from offscript.explore import Explorer, Watched, again
 from offscript.fake import PLANTED, FakeSarvam, voices
 from offscript.lab import Lab
+from offscript.languages import LANGUAGES
 from offscript.lines import NUMERAL, load, parse
+from offscript.messages import SITUATIONS
 from offscript.sarvam import BASE, Sarvam
-from offscript.selftest import SIGNS
+from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
 from offscript.variants import SETTINGS
 
 RUN = Path("/run")
-LANGUAGES = {"en-IN": "English", "hi-IN": "Hindi", "ta-IN": "Tamil", "kn-IN": "Kannada"}
-SCRIPTS = {"hi-IN": "[\u0900-\u097f]", "ta-IN": "[\u0b80-\u0bff]", "kn-IN": "[\u0c80-\u0cff]"}
 PRACTICE_LINES = ["/app/lines/english.jsonl", "/app/lines/short.jsonl"]
 
 
@@ -158,7 +159,7 @@ def _start(lab, lines, takes, tell, seed, keep=False, **more):
 def practise(bugs, takes, seed, tell):
     shutil.rmtree(RUN, ignore_errors=True)
     lab = Lab(FakeSarvam(tuple(bugs), seed), voices(), Budget(1e9), RUN / "clips")
-    _start(lab, load(PRACTICE_LINES), takes, tell, seed)
+    _start(lab, load(PRACTICE_LINES, DEMO_LANGUAGES), takes, tell, seed)
 
 
 def good_key(key):
@@ -189,15 +190,15 @@ def good_settings(text):
 
 def check_before(settings, text, language):
     """Everything that can be wrong before a run, so nobody pays to find out."""
-    chosen, name = good_settings(settings), LANGUAGES[language]
+    chosen, name = good_settings(settings), LANGUAGES[language].name
     for voice in chosen.values():
         if not voice.speakers.get(language):
             raise ValueError(f"The voice settings have no speaker for {name}. Add one under [voices.{voice.name}.speakers], "
                              f'like this: "{language}" = ["speaker_name"]')
     letters = [c for c in text if c.isalpha()]
-    for other, script in SCRIPTS.items():
-        if other != language and len(re.findall(script, "".join(letters))) > len(letters) / 2:
-            raise ValueError(f"Your text is written in {LANGUAGES[other]} letters, but the language is set to {name}. Change one of them.")
+    for other in list(LANGUAGES.values())[1:]:  # English words are common in every language
+        if other.letters != LANGUAGES[language].letters and len(re.findall(f"[{other.letters}]", "".join(letters))) > len(letters) / 2:
+            raise ValueError(f"Your text is written in {other.name} letters, but the language is set to {name}. Change one of them.")
     return chosen
 
 
@@ -304,54 +305,82 @@ def proof_clip(name):
     return (PROOF / Path(name).name).read_bytes()
 
 
-# Exploring: the agent forms its own ideas and tries to prove them wrong.
+# The agent loop: write, speak, hear, judge, learn, and dig into what goes wrong.
 
-EXPLORE = Path("/explore")
+LOOP = Path("/loop")
 HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
+LIVE_TESTS = 16                          # places a live run looks at, to keep the cost down
 trip = {}
 
 
-def run_explore(practice, key, settings, faults, limit, tell):
+def about():
+    """What the setup screen offers."""
+    return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()}})
+
+
+def run_loop(live, key, settings, language, scene, hidden, limit, tell):
     trip.clear()
-    shutil.rmtree(EXPLORE, ignore_errors=True)
-    hidden = []
-    if practice:
-        hidden = random.sample(HIDEABLE, {"one": 1, "two": 2, "three": 3}.get(faults, 0))
-        lab, think = Lab(FakeSarvam(tuple(hidden), random.randrange(10**6), often=0.85), voices(), Budget(1e9), EXPLORE), None
-    else:
-        key, chosen = good_key(key), check_before(settings, "", "en-IN")
-        if not 0 < limit <= 50:
-            raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
-        lab = Lab(Sarvam(key, per_minute=90, http=Browser(key)), chosen, Budget(limit), EXPLORE)
-        think = lab.think
-    agent = explore.Explorer(lab, seed=random.randrange(10**6), think=think)
+    shutil.rmtree(LOOP, ignore_errors=True)
 
     def say(kind, **more):
-        tell(dumps({"type": "explore", "kind": kind, "made": agent.made, "spent": lab.budget.spent, "map": agent.coverage(), **more}))
+        agent = trip.get("agent")
+        extra = {"made": agent.made, "spent": agent.lab.budget.spent} if agent else {}
+        if kind in ("case", "done"):
+            extra["map"] = agent.coverage()
+        tell(dumps({"type": "loop", "kind": kind, **extra, **more}))
 
-    agent.tell = say
-    trip.update(agent=agent, practice=practice, hidden=hidden)
-    say("start", feelings=agent.feelings, places=len(agent.points))
+    planted = []
+    if live:
+        key, chosen = good_key(key), check_before(settings, "", language)
+        if not 0 < limit <= 50:
+            raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
+        lab = Lab(Watched(Sarvam(key, per_minute=90, http=Browser(key)), say), chosen, Budget(limit), LOOP)
+        agent = Explorer(lab, language, scene, random.randrange(10**6), lab.think, say, looks=LIVE_TESTS)
+    else:
+        planted = random.sample(HIDEABLE, max(0, min(3, int(hidden))))
+        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85)
+        lab = Lab(Watched(fake, say), voices(), Budget(1e9), LOOP)
+        agent = Explorer(lab, language, scene, random.randrange(10**6), None, say, looks=40)
+    trip.update(agent=agent, live=live, planted=planted)
+    say("start", live=live, language=LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
+        styles=agent.styles, feels=agent.feels, looks=agent.looks)
     why = agent.run()
-    say("done", why=why, memory=agent.memory, unexplained=agent.unexplained, hidden=[PLANTED[name] for name in hidden], practice=practice)
+    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[PLANTED[name] for name in planted])
 
 
-def explore_again(fixed, tell):
-    """Runs every remembered fault again. `fixed` swaps in a practice voice without the planted faults."""
+def _entry(index):
     agent = trip.get("agent")
-    if not agent or not any(entry["held"] for entry in agent.memory):
-        raise ValueError("There is nothing to check again yet.")
-    if fixed and trip["practice"]:
-        agent.lab.api = FakeSarvam((), random.randrange(10**6))
-    elif trip["practice"]:
-        agent.lab.api.bugs = set(trip["hidden"])
-    agent.max_clips = agent.made + 200
-    rows = [explore.again(agent, entry) for entry in agent.memory if entry["held"]]
-    tell(dumps({"type": "explore", "kind": "again_done", "made": agent.made, "spent": agent.lab.budget.spent, "rows": rows}))
+    if not agent or not 0 <= index < len(agent.memory):
+        raise ValueError("That finding belongs to an earlier run. Start a new one.")
+    return agent, agent.memory[index]
 
 
-def explore_clip(name):
-    return (EXPLORE / Path(name).name).read_bytes()
+def loop_again(index, repaired, tell):
+    """Runs one remembered fault again. `repaired` swaps in a simulated voice without the hidden faults."""
+    agent, entry = _entry(index)
+    if not trip["live"]:
+        agent.lab.api._api.bugs = set() if repaired else set(trip["planted"])
+    agent.max_clips = agent.made + 60
+    tell(dumps({"type": "loop", "kind": "rechecked", "index": index, **again(agent, entry)}))
+    if not trip["live"]:
+        agent.lab.api._api.bugs = set(trip["planted"])
+
+
+def loop_pack(index):
+    """A listening test for one finding."""
+    agent, entry = _entry(index)
+    agent.max_clips = agent.made + 60
+    made, answers = pack.from_loop(agent, entry, loop_clip)
+    return dumps({"type": "loop", "kind": "packed", "index": index, "pack": pack.dumps(made), "key": pack.dumps(answers), "id": made["id"], "pairs": len(made["trials"])})
+
+
+def loop_clip(name):
+    return (LOOP / Path(name).name).read_bytes()
+
+
+def loop_sounds(names):
+    """Clips for a saved run, as text."""
+    return dumps({"type": "loop", "kind": "sounds", "sounds": {name: pack._sound(loop_clip(name)) for name in names}})
 
 
 # Listening: the page writes the files, and people send them to each other. Nothing passes through a server.
