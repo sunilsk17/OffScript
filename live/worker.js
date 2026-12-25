@@ -6,8 +6,8 @@ async function start(base, pyodideBase) {
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
   const files = ["__init__", "agent", "audio", "budget", "checks", "config", "facts", "fake", "ideas", "lab", "lines",
-    "report", "review", "sarvam", "selftest", "shield", "stats", "variants"].map(name => `offscript/${name}.py`);
-  files.push("live/bridge.py", ...["english", "hindi", "kannada", "short", "tamil"].map(name => `lines/${name}.jsonl`));
+    "pack", "prove", "report", "review", "rules", "sarvam", "selftest", "shield", "stats", "variants"].map(name => `offscript/${name}.py`);
+  files.push("live/bridge.py", "lines/proof.json", ...["english", "hindi", "kannada", "short", "tamil"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
   await Promise.all(files.map(async file => {
     const reply = await fetch(base + file, { cache: "no-cache" });
@@ -36,9 +36,20 @@ onmessage = async ({ data }) => {
     if (data.type === "practise") agent.practise(data.bugs, data.takes, data.seed, tell);
     if (data.type === "real") agent.test_real(data.key, data.settings, data.text, data.language, data.limit, tell);
     if (data.type === "check") tell(agent.ask_before(data.settings, data.text, data.language));
+    if (data.type === "proof_setup") tell(agent.proof_setup(data.settings, data.language, data.practice));
+    if (data.type === "lock") tell(agent.lock_rule(data.practice, data.key, data.settings, data.language, data.feeling, data.changes, data.stays, data.lines, data.approved_by, data.limit));
+    if (data.type === "prove") agent.run_proof(tell);
+    if (data.type === "proof_clip") {
+      const sound = agent.proof_clip(data.name);
+      postMessage({ type: "proof_clip", bytes: sound.toJs() });
+      sound.destroy();
+    }
+    if (data.type === "make_pack") tell(agent.make_pack(data.calm, data.upset));
+    if (data.type === "pack_results") tell(agent.pack_results(data.key, data.votes));
     if (data.type === "clean") postMessage({ type: "cleaned", text: agent.tidy(data.text) });
   } catch (error) {
     const lines = String(error.message || error).trim().split("\n");
-    postMessage({ type: "failed", text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
+    const ours = ["proof_setup", "lock", "prove", "proof_clip", "make_pack", "pack_results"].includes(data.type);
+    postMessage({ type: ours ? "proof_failed" : "failed", during: data.type, text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
   }
 };

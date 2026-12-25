@@ -140,6 +140,32 @@ offscript replay 1     # repeat finding 1 with new takes
 
 A run that stops can carry on later, and no clip is bought twice. Requests that time out count as spent, because they may have been billed.
 
+## Predict, then prove
+
+A bug says what went wrong once. A rule says what will go wrong next. The live page has a **Predict** tab and a **Listening test** tab for this.
+
+1. **Predict** which kinds of customer text will change how a message sounds.
+2. **Lock** it. The page gives a fingerprint that changes if one letter of the prediction does.
+3. **Record** 8 new lines, three ways, 6 takes each. Fixed sums score the rule. It needs 7 of 8 right on both sides.
+4. **Listen.** Save one file and send it to people anywhere. They open `listen.html`, hear pairs without a hint, and send a file back. Clips never touch a server.
+
+The practice voice shows how this works. It proves nothing about a real voice, and no rule has been proven on a real voice yet.
+
+```bash
+offscript rule my-rule.json              # check and lock a rule
+offscript prove my-rule.locked.json      # record and score it (--practice for the free voice)
+offscript pack runs/proof-.../proof.json # make the listening file and its answer key
+```
+
+## Put it online
+
+The page is plain files, so any static host works. On Vercel, import the repo and pick the branch. `vercel.json` has the settings, and there are no keys to add: visitors use their own. To see the same files on your computer:
+
+```bash
+node build.mjs
+python -m http.server 8000 --directory public
+```
+
 ## Text safety for apps
 
 Text that looks normal on screen can still trip a voice. A hidden character inside `₹9,990` may split it into two numbers. A stage direction pasted into a customer's message may change the whole performance. We test for both, and we include a fix:

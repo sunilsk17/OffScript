@@ -2,12 +2,13 @@
 
 import json
 import math
+import random
 import re
 import shutil
 import tomllib
 from pathlib import Path
 
-from offscript import report
+from offscript import pack, prove, report, rules
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
@@ -229,3 +230,93 @@ def clip(name):
 
 def planted():
     return dumps(PLANTED)
+
+
+# Predicting: a visitor locks a rule, then the voice is recorded and the rule is scored.
+
+PROOF = Path("/proof")
+PRACTICE_FEELING = "shout"  # moves the practice voice's pitch far enough to measure
+HABITS = {
+    "exact": "obeys a direction only when it is written exactly right",
+    "loose": "also obeys misspelt directions and capitals",
+    "early": "obeys a direction only near the start of the message",
+}
+now = {}  # the locked rule, its lab and its result
+
+
+def proof_setup(settings, language, practice):
+    """What the visitor can predict about, and the lines we suggest."""
+    voice = voices()["new"] if practice else good_settings(settings)["new"]
+    feelings = [PRACTICE_FEELING] if practice else [f for f in ("angry", "shout", *voice.feelings) if f in voice.feelings]
+    ours = json.loads(Path("/app/lines/proof.json").read_text(encoding="utf8")).get(language, {"approved_by": "", "lines": []})
+    kinds = {}
+    for feeling in dict.fromkeys(feelings):
+        mark = voice.feelings[feeling][0]
+        kinds[feeling] = [{"id": k, "says": rules.KINDS[k], "example": rules.field_text(k, (ours["lines"] or [{"name": "Asha"}])[0]["name"], mark, feeling, language)}
+                          for k in rules.kinds_for(language, feeling)]
+    return dumps({"type": "proof_setup", "practice": practice, "language": language, "kinds": kinds, "approved_by": ours["approved_by"],
+                  "lines": "\n".join(line["text"].replace("{field}", "{" + line["name"] + "}") for line in ours["lines"])})
+
+
+def field_lines(text):
+    """Lines as a visitor writes them: Hello {Asha Verma}, your parcel is here."""
+    out = []
+    for row in filter(None, map(str.strip, text.splitlines())):
+        names = re.findall(r"\{([^{}]+)\}", row)
+        if len(names) != 1:
+            raise ValueError(f"Put one name in curly brackets in each line. This one needs a change: {row[:60]}")
+        out.append({"text": row.replace("{" + names[0] + "}", "{field}"), "name": names[0]})
+    return out
+
+
+def lock_rule(practice, key, settings, language, feeling, changes, stays, lines, approved_by, limit):
+    now.clear()
+    shutil.rmtree(PROOF, ignore_errors=True)
+    if practice:
+        now["habit"] = random.choice(list(HABITS))
+        lab = Lab(FakeSarvam((), random.randrange(10**6), obeys=now["habit"]), voices(), Budget(1e9), PROOF)
+    else:
+        key, chosen = good_key(key), check_before(settings, "", language)
+        if not 0 < limit <= 50:
+            raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
+        lab = Lab(Sarvam(key, per_minute=90, http=Browser(key)), chosen, Budget(limit), PROOF)
+    rule = rules.lock({"language": language, "feeling": feeling, "changes": changes, "stays": stays,
+                       "lines": field_lines(lines), "approved_by": approved_by})
+    price = 0 if practice else prove.cost(lab, rule)
+    if not practice and price > limit:
+        raise ValueError(f"This proof needs about \u20b9{price:.2f}, which is more than your limit of \u20b9{limit:.2f}. Raise the limit or shorten the lines.")
+    now.update(rule=rule, lab=lab, practice=practice)
+    return dumps({"type": "locked", "fingerprint": rule["fingerprint"], "locked_at": rule["locked_at"], "clips": prove.size(rule),
+                  "cost": price, "practice": practice, "rule": rule})
+
+
+def run_proof(tell):
+    if "rule" not in now:
+        raise ValueError("Lock your predictions first.")
+    result = prove.prove(now["lab"], now["rule"], lambda done, total, stage: tell(dumps(
+        {"type": "proof_progress", "done": done, "total": total, "stage": stage})))
+    now["result"] = result
+    tell(dumps({"type": "proof_done", "result": result, "practice": now["practice"], "spent": now["lab"].budget.spent,
+                "habit": HABITS.get(now.get("habit"), "")}))
+
+
+def proof_clip(name):
+    return (PROOF / Path(name).name).read_bytes()
+
+
+# Listening: the page writes the files, and people send them to each other. Nothing passes through a server.
+
+def make_pack(calm, upset):
+    if "result" not in now:
+        raise ValueError("Finish a proof first. Its clips go into the listening test.")
+    if len(calm) != len(upset):
+        raise ValueError("Add the same number of calm and upset recordings, in the same order.")
+    made, answers = pack.from_proof(now["result"], proof_clip, list(zip([x.to_bytes() for x in calm], [x.to_bytes() for x in upset])))
+    return dumps({"type": "pack_made", "pack": pack.dumps(made), "key": pack.dumps(answers), "id": made["id"], "pairs": len(made["trials"])})
+
+
+def pack_results(key, sheets):
+    try:
+        return dumps({"type": "pack_results", **pack.results(json.loads(key), [json.loads(sheet) for sheet in sheets])})
+    except json.JSONDecodeError:
+        raise ValueError("One of these files is damaged, or is not one of ours.") from None
