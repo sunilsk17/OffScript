@@ -4,9 +4,9 @@
 
 > We gave the AI a script. Then we gave it feelings. Does it still say the right words?
 
-[![A simulated run in Tamil. The agent tries hard messages on a pretend voice with hidden faults, explains what goes wrong, then shows one test step by step, the analytics and the report.](docs/demo.gif)](https://sunilsk17.github.io/OffScript/)
+[![A simulated test. Someone describes what to test, checks the plan and starts. The agent finds a fault and explains it, and the Learning page shows what it will remember.](docs/demo.gif)](https://sunilsk17.github.io/OffScript/)
 
-**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: pick a test and a language, then press **Start the simulation**. It is free and needs no key. The simulation uses a pretend voice with faults we hide in it, and tells you at the end what they were. To test a real Sarvam voice, use your own key.
+**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: say what you want to test, choose a language, then press **Start the simulation**. It is free and needs no key. The simulation uses a pretend voice with faults we hide in it, and tells you at the end what they were. To test a real Sarvam voice, use your own key.
 
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in **all 11 languages Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
 
@@ -45,7 +45,7 @@ On a real voice, every clip also keeps its request ID, so Sarvam can trace it.
 
 ## How it works
 
-You choose a language, what the voice will be used for, and one of three kinds of test:
+Say what you want to test in your own words, such as "our bank reads long account codes in Hindi". It becomes a plan you can change. Or pick one of three kinds of test yourself:
 
 | Test | What it asks |
 | --- | --- |
@@ -65,6 +65,26 @@ Then one loop runs:
 
 When something goes wrong, the agent **repeats** it with fresh takes, **explains** it by testing rival causes from 105B against each other, **predicts** 8 new messages before recording them, and then **asks people**.
 
+### It learns between runs
+
+The agent keeps a **notebook** for each voice. A cause gets in only after it has predicted new messages correctly. The next run then:
+
+1. **Tests its old lessons first,** with a few clips each. A lesson that stops coming true is retired.
+2. **Leaves alone what it can already explain,** so its clips go to new faults.
+3. **Finishes what the last run could not.** An idea that ran out of clips, or turned out too wide, gets a full sealed proof.
+
+Code writes the notebook. No model can edit it or change how anything is scored.
+
+**Does it help?** We tested pretend voices both ways, with the same limit of 600 clips each:
+
+| 20 pretend voices, 4 planted faults each | Starts fresh | With the notebook |
+| --- | --- | --- |
+| Kinds of fault we did not use while building it | 30 of 80 found | **59 of 80** found, ahead on all 20 voices |
+| Kinds of fault we did use | 44 of 80 found | **56 of 80** found, ahead on 12, behind on 2 |
+| False alarms | 0 | 1 |
+
+This is a simulation with nine kinds of planted fault. It does not show that the notebook helps on a real voice. Run it yourself with `offscript compare`, or press **Try it here** on the Learning page.
+
 Two checks keep it honest:
 
 - **A second forecaster.** Before the 8 messages are recorded, Prism makes its own sealed forecast. It sees the results so far, never our rule. Both are scored the same way, next to the simplest guess: one answer for every message. If Prism wins, the report says so.
@@ -76,9 +96,11 @@ In the simulation, code does the planning, and the hearing and judging are simul
 
 ### What the app keeps
 
+- **A shortest failing text** for each explained fault, so an engineer can repeat it quickly.
 - **One step at a time:** plan, message, voice, sound picture, transcript, details, meaning, tone, decision. Each step shows what went in and what came out, and most can be run again and compared.
 - **Repeatable:** the same seed gives the same simulation. A real voice varies, so a repeat there means the same request, not the same sound.
 - **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
+- **Learning:** what the notebook holds, how often it came true, and where to look next.
 - **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
 
 ### How it did
@@ -225,6 +247,9 @@ offscript explore --practice --goal limits --language ta-IN     # wild tests: ne
 offscript explore --practice --goal customer --language ta-IN
 offscript explore --practice --language ta-IN     # free, simulated
 offscript explore --language ta-IN --scene clinic  # real models, stops at ₹10
+offscript explore --practice --goal limits --focus "whispered booking codes"   # aim it in plain words
+offscript explore --practice --fresh               # without the notebook
+offscript compare --pairs 10                       # does the notebook help? About a minute, free
 offscript recheck runs/explore/learned.json        # run every rule that held again
 offscript review --name explore                    # hear what the machine was not sure about
 offscript agree --name explore                     # how often do people agree with it?
@@ -279,6 +304,7 @@ Names like "Happy Singh" and text like "5 < 10" stay as they are. Pass your voic
 - [x] First short runs on the real model
 - [x] One plain take of every line in the seven newest languages on Bulbul v4 Flash
 - [x] Prism as a second forecaster, and a queue for clips the machine is not sure about. Simulation only so far
+- [x] A notebook that carries proven causes from run to run, and a plan made from plain words. Simulation only so far
 - [ ] Full wild and security runs on the real model. Only short ones so far
 - [ ] Longer runs in all 11 languages
 - [ ] Bugs confirmed by native listeners and reported to Sarvam
@@ -291,6 +317,7 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 | Role | Files in `offscript/` |
 | --- | --- |
 | The agent loop | `explore.py` (plan, explain, predict), `limits.py` (wild tests), `threats.py` (security), `tone.py` (did the feeling change?), `messages.py` |
+| Learning | `notebook.py` (lessons), `focus.py` (plain words to a plan), `compare.py` (does the notebook help?) |
 | Predictions and listeners | `rules.py` and `prove.py` (lock a rule, then score it), `forecast.py` (Prism's own forecast), `pack.py` (listening files) |
 | Scout | `agent.py` (picking), `ideas.py` (new lines) |
 | Testers | `variants.py` (ways to say a line), `agent.py` (cause and shortest text) |
@@ -300,7 +327,7 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 | Safety | `shield.py` (cleans customer text), `guard.py` (looks for keys before a push) |
 | Practice voice | `fake.py`, `selftest.py` |
 
-`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the app, which runs the same Python code in your browser: `run.js` (the run), `steps.js` (one step at a time), `store.js` (saved runs) and `insight.js` (analytics and the report).
+`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the app, which runs the same Python code in your browser: `run.js` (the run), `steps.js` (one step at a time), `store.js` (saved runs), `insight.js` (analytics and the report) and `learn.js` (the notebook).
 
 Tests: `pip install -e '.[dev]' && pytest`
 

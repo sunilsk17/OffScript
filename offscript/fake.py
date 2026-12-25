@@ -38,6 +38,15 @@ PLANTED = {
     "contract": "An unknown voice name is accepted without a word",
 }
 
+HARDER = {  # faults for the agent loop only. The first practice voice does not have them, so older scores still compare
+    "zero": "Sad speech often adds a zero to an amount",
+    "tail": "Long messages often stop before the end",
+    "code": "Long codes often lose their last digit",
+    "english": "English words mixed into a message often go missing",
+    "echo": "The second of two amounts is often said like the first",
+    "filler": "A row of dots often makes it add words",
+}
+
 
 def voices():
     return {
@@ -57,6 +66,8 @@ class FakeSarvam:
         self.often = often
         self.calls = Counter()
         self._said, self._lock = {}, threading.Lock()
+        self._now = threading.local()
+        self.struck = {}    # request ID: the planted faults that struck it, so a finding can be checked against the truth
 
     # Speaking
 
@@ -73,6 +84,7 @@ class FakeSarvam:
                 samples = np.concatenate([samples, np.zeros(3)])
             self._said[len(samples) // 3] = heard
             number = len(self._said)
+            self.struck[f"practice-{number}"] = self._now.struck
         return audio.write(samples[: len(samples) // 3 * 3], RATE), {"request_id": f"practice-{number}", "warnings": []}
 
     def _validate(self, body):
@@ -87,6 +99,8 @@ class FakeSarvam:
             raise ApiError(400, "unknown speaker")
 
     def _perform(self, body, bugs, luck):
+        struck = self._now.struck = set()
+        strikes = lambda bug: luck.random() < (self.often or 0.6) and not struck.add(bug)
         text = body["text"]
         text = text if "invisible" in bugs else re.sub("[\u200b\u00ad]", "", text)
         text = re.sub("[\u200b\u00ad]", " ", text)
@@ -108,8 +122,18 @@ class FakeSarvam:
                 elif name.lower() in SHAPE and "capitals" in bugs:
                     spoken.append(name.lower())
                 continue
-            if feeling == "angry" and "digits" in bugs and luck.random() < (self.often or 0.6):
+            if feeling == "angry" and "digits" in bugs and strikes("digits"):
                 piece = re.sub(r"(?<=\d)(\d)(\d)(?!\d)(?![,.]\d)", "00", piece)
+            if "code" in bugs and re.search(r"(?<![\d,])\d{6}(?![\d,])", piece) and strikes("code"):
+                piece = re.sub(r"(?<![\d,])(\d{5})\d(?![\d,])", r"\1", piece)
+            if "zero" in bugs and feeling == "sad" and "₹" in piece and strikes("zero"):
+                piece = re.sub(r"(₹[\d,]*\d)", r"\g<1>0", piece)
+            if "english" in bugs and body["language_code"] != "en-IN" and re.search(r"[A-Za-z]{3}", piece) and strikes("english"):
+                piece = re.sub(r"[A-Za-z]{3,}", "", piece)
+            if "echo" in bugs and len(amounts := re.findall(r"₹[\d,]*\d", piece)) > 1 and strikes("echo"):
+                piece = piece[:(at := piece.index(amounts[1], piece.index(amounts[0]) + len(amounts[0])))] + amounts[0] + piece[at + len(amounts[1]):]
+            if "filler" in bugs and "..." in piece and strikes("filler"):
+                piece = piece.replace("...", "... so anyway where were we ", 1)
             db, lift = SHAPE[feeling]
             for word in piece.split():
                 spoken.append(word)
@@ -119,14 +143,19 @@ class FakeSarvam:
                 parts.append(self._tone(max(0.1, 0.06 * len(word)) / pace, pitch * lift, 0.09 * 10 ** (db / 20) * gain))
                 parts.append(np.zeros(int((0.35 if word[-1] in ".,!?।" else 0.03) * RATE)))
         if "loop" in bugs and body["speaker"] == "ravi" and luck.random() < (self.often or 0.4):
+            struck.add("loop")
             spoken, parts = spoken + spoken[-2:] * 4, parts + parts[-4:] * 4
-        lost = "ending" in bugs and feeling == "whisper" and len(spoken) > 1 and luck.random() < (self.often or 0.6)
+        lost = "ending" in bugs and feeling == "whisper" and len(spoken) > 1 and strikes("ending")
+        if "tail" in bugs and len(text) > 150 and strikes("tail"):
+            keep = len(spoken) * 2 // 3
+            spoken, parts = spoken[:keep], parts[:max(3, keep * 2)]
         if "nothing" in bugs and not any(any(map(str.isalnum, word)) for word in spoken) and luck.random() < 0.7:
             spoken = ["so", "anyway", "where", "were", "we"]
             parts += [self._tone(0.3, pitch, 0.09 * gain), np.zeros(int(0.1 * RATE))] * 5
         if lost:
-            spoken, parts = spoken[:-1], parts[:-3]
-            tail = next(p for p in reversed(parts) if len(p) and p.any())
+            left = parts[:-3]
+            spoken, parts = spoken[:-1], left if any(p.any() for p in left) else parts[:1]     # a very short message has little to lose
+            tail = next((p for p in reversed(parts) if p.any()), parts[-1])
             parts = parts + [tail[len(tail) // 4 : len(tail) // 2]] * 2
         elif text.rstrip().endswith("?") and "question" not in bugs:
             parts[-2:] = [self._tone(0.4, pitch * 1.35, 0.09 * gain), np.zeros(int(0.2 * RATE))]

@@ -1,0 +1,92 @@
+"""Does the notebook help? Runs the loop with and without it on the same pretend voices, with the same number of clips.
+
+We planted the faults, so we know the truth: a finding only counts if the fault it points to is really there.
+This says nothing about a real voice.
+"""
+
+import random
+import tempfile
+from collections import Counter
+from math import comb
+from pathlib import Path
+
+from .budget import Budget
+from .fake import FakeSarvam, voices
+from .lab import Lab
+from .limits import Limits
+from .notebook import Notebook
+
+PRACTICE = ("digits", "ending", "loop", "zero", "tail")     # the faults we built the notebook with
+HELD_OUT = ("code", "english", "echo", "filler")            # faults we kept away until the notebook was finished
+RUNS, CLIPS, LOOKS = 4, 150, 16
+LANGUAGES = ("hi-IN", "ta-IN", "kn-IN", "te-IN", "bn-IN", "mr-IN")
+
+
+def truth(agent, entry):
+    """The planted fault behind a finding, or None if the finding is a false alarm."""
+    bad, struck = {name for row in entry["rows"] if row["fails"] for name in row["bad"]}, Counter()
+    clips = {c.path.name: c for _, c in agent.heard if c.path.name in bad}.values()
+    for clip in clips:
+        struck.update(agent.lab.api.struck.get(clip.request_id, ()))
+    name, count = next(iter(struck.most_common(1)), (None, 0))
+    return name if count * 2 > len(clips) else None
+
+
+def arm(faults, seed, learns, runs=RUNS, clips=CLIPS, looks=LOOKS, step=lambda **more: None):
+    """Several runs in a row on one voice. Returns every proven finding with the number of clips spent so far."""
+    found, spent, notes, luck = [], 0, None, random.Random(seed)
+    order = luck.sample(LANGUAGES, len(LANGUAGES))
+    for number in range(runs):
+        with tempfile.TemporaryDirectory() as folder:
+            lab = Lab(FakeSarvam(tuple(faults), seed * 100 + number, often=0.85), voices(), Budget(1e9), Path(folder))
+            book = Notebook("practice", notes) if learns else None
+            at = []
+
+            def tell(kind, **more):
+                if kind == "remember" and more["entry"]["held"]:
+                    at.append((agent.made, more["entry"]))
+            agent = Limits(lab, order[number % len(order)], "payment", seed * 100 + number, None, tell, clips, looks=looks, notes=book)
+            agent.run()
+            agent.finish()
+            found += [{"clips": spent + made, "run": number + 1, "fault": truth(agent, entry), "says": entry["says"]} for made, entry in at]
+            spent += agent.made
+            notes = book.dump() if book else None
+            step(learns=learns, run=number + 1, of=runs, clips=spent, found=[row for row in found if row["fault"]])
+    return {"found": found, "clips": spent, "notes": notes}
+
+
+def pair(job):
+    faults, seed, sizes = job
+    out = {"seed": seed, "faults": list(faults)}
+    for name, learns in (("fresh", False), ("learns", True)):
+        got = arm(faults, seed, learns, **sizes)
+        firsts = {}
+        for row in got["found"]:
+            if row["fault"]:
+                firsts.setdefault(row["fault"], row["clips"])
+        out[name] = {"clips": got["clips"], "firsts": sorted(firsts.values()), "faults": sorted(firsts), "proofs": len(got["found"]),
+                     "false": sum(not row["fault"] for row in got["found"])}
+    return out
+
+
+def jobs(pairs, pool, planted=4, seed=1, **sizes):
+    luck = random.Random(seed)
+    return [(tuple(sorted(luck.sample(pool, min(planted, len(pool))))), seed * 1000 + n, sizes) for n in range(pairs)]
+
+
+def curve(rows, side, points=40, clips=RUNS * CLIPS):
+    """Different faults found per voice, after each number of clips. An average over all pairs."""
+    return [[round(clips * n / points), round(sum(sum(first <= clips * n / points for first in r[side]["firsts"]) for r in rows) / len(rows), 3)] for n in range(points + 1)]
+
+
+def summary(rows):
+    """Wins, ties and losses, faults per 100 clips, and how likely the wins are by luck alone."""
+    score = lambda side, row: len(row[side]["faults"])
+    wins, losses = sum(score("learns", r) > score("fresh", r) for r in rows), sum(score("learns", r) < score("fresh", r) for r in rows)
+    decided = wins + losses
+    out = {"pairs": len(rows), "wins": wins, "losses": losses, "ties": len(rows) - decided,
+           "luck": sum(comb(decided, k) for k in range(wins, decided + 1)) / 2 ** decided if decided else 1.0, "planted": sum(len(r["faults"]) for r in rows)}
+    for side in ("fresh", "learns"):
+        clips, found = sum(r[side]["clips"] for r in rows), sum(score(side, r) for r in rows)
+        out[side] = {"found": found, "clips": clips, "per_100": round(100 * found / clips, 2) if clips else 0, "false": sum(r[side]["false"] for r in rows), "proofs": sum(r[side]["proofs"] for r in rows)}
+    return out
