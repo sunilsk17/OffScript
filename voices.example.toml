@@ -1,0 +1,32 @@
+# Copy to voices.local.toml and fill in. Git ignores *.local.* files.
+# Details of the early access model belong in the local copy only.
+
+[voices.new]
+model_env = "NEW_MODEL"       # .env variable that holds the model ID
+max_chars = 1000              # longest text per request, see your docs
+timeout = 90
+price_per_1000 = 0            # rupees per 1,000 characters, 0 means unknown
+known = []                    # test families whose failures the docs already describe
+
+[voices.new.speakers]
+"en-IN" = ["first_speaker", "second_speaker"]
+
+# How this model writes a feeling: [start, end]. These are made-up examples.
+[voices.new.feelings]
+happy = ["{happy}", "{/happy}"]
+angry = ["{angry}", "{/angry}"]
+
+[voices.new.sounds]
+laugh = "{laugh}"
+
+[voices.flash]
+model = "bulbul:v4-flash"
+max_chars = 2500
+timeout = 60
+price_per_1000 = 2.0
+
+[voices.flash.speakers]
+"en-IN" = ["simran_en_customer"]
+"hi-IN" = ["aparna_hi_customer"]
+"ta-IN" = ["nila_ta_customer"]
+"kn-IN" = ["sahana_kn_customer"]

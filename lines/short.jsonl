@@ -1,0 +1,6 @@
+{"id": "short-en-1", "language": "en-IN", "text": "Tomorrow.", "needs_native_check": false}
+{"id": "short-en-2", "language": "en-IN", "text": "You paid it.", "needs_native_check": false}
+{"id": "short-hi-1", "language": "hi-IN", "text": "कल।", "needs_native_check": true}
+{"id": "short-ta-1", "language": "ta-IN", "text": "நாளைக்கு.", "needs_native_check": true}
+{"id": "short-kn-1", "language": "kn-IN", "text": "ನಾಳೆ.", "needs_native_check": true}
+{"id": "name-en-1", "language": "en-IN", "text": "Namaste Happy Singh, your order number is 4471.", "expected_facts": [{"key": "name", "kind": "keep", "value": "Happy Singh", "written": "Happy Singh"}, {"key": "order", "kind": "digits", "value": "4471"}], "accepted_readings": {"name": ["happy singh"], "order": ["four four seven one", "forty four seventy one"]}, "needs_native_check": false}

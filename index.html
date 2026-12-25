@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An agent that hunts for bugs in expressive AI voices. Break a voice yourself and see if it notices.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai; base-uri 'none'; form-action 'none'">
+<title>OffScript: does an emotional voice still say the right words?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="live/style.css">
+<body>
+<header>
+  <p class="brand">OffScript</p>
+  <h1>We gave a voice feelings. Does it still say the right words?</h1>
+  <p class="lead">OffScript is an agent that finds bugs in expressive voices such as Bulbul. It asks for the same line angry, sad and whispered, compares each with the plain take, and reports only problems that come back in fresh recordings.</p>
+  <p class="uses">Uses three Sarvam products: <b>Bulbul</b> speaks, <b>Saaras v4</b> listens, <b>Sarvam Prism</b> judges the meaning.</p>
+</header>
+
+<nav role="tablist" aria-label="What to try">
+  <button role="tab" id="tab-practice" aria-controls="practice" aria-selected="true">Free demo</button>
+  <button role="tab" id="tab-real" aria-controls="real" aria-selected="false" tabindex="-1">Sarvam voice</button>
+  <button role="tab" id="tab-clean" aria-controls="clean" aria-selected="false" tabindex="-1">Clean text</button>
+</nav>
+
+<main>
+  <section id="practice" role="tabpanel" aria-labelledby="tab-practice">
+    <h2>Break a voice. See if the agent notices.</h2>
+    <p class="wide">Pick the faults to hide. The agent is not told which. No key needed: this is a practice voice that speaks in tones, not a real model. Pick none to see if the agent invents problems.</p>
+    <form id="faults"><div id="switches" class="switches"></div>
+      <button class="go" type="submit" disabled>Loading, this can take a moment…</button>
+    </form>
+  </section>
+
+  <section id="real" role="tabpanel" aria-labelledby="tab-real" hidden>
+    <h2>Run it on a Sarvam voice with your own key</h2>
+    <p class="safe"><b>Your key stays in this browser tab.</b> It is sent only to api.sarvam.ai, with each request. This page has no server, saves nothing, and forgets the key when you close the tab.</p>
+    <form id="settings" autocomplete="off">
+      <div class="row">
+        <label>Sarvam API key <input name="key" type="text" class="secret" required autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
+        <label>Spend at most (₹) <input name="limit" type="number" min="1" max="50" step="1" value="5" required></label>
+        <label>Language <select name="language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="ta-IN">Tamil</option><option value="kn-IN">Kannada</option></select></label>
+      </div>
+      <label>Your lines, one per row (leave empty to use ours) <textarea name="text" rows="3" placeholder="Your EMI of ₹9,990 is due on 3 January."></textarea></label>
+      <details id="voice-settings"><summary>Voice settings: Bulbul v4 Flash. Open to test another model or speaker.</summary>
+      <label>Model, speakers and price <textarea name="voice" rows="16" spellcheck="false" class="code">[voices.new]
+model = "bulbul:v4-flash"
+max_chars = 2500
+price_per_1000 = 2.0
+
+[voices.new.speakers]
+"en-IN" = ["simran_en_customer"]
+"hi-IN" = ["aparna_hi_customer"]
+"ta-IN" = ["nila_ta_customer"]
+"kn-IN" = ["sahana_kn_customer"]
+
+# If the model takes stage directions, write them its way, without the # signs:
+# [voices.new.feelings]
+# angry = ["{angry}", "{/angry}"]</textarea></label>
+      <p class="hint">Speaker names come from <a href="https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/voices">Sarvam's public voice list</a>.</p></details>
+      <p id="before" class="before" role="status" hidden></p>
+      <p class="hint">The agent adds up estimated prices as it goes and stops before your limit. Clips stay in this tab, and you can play the ones that failed.</p>
+      <button class="go" type="submit" disabled>Loading, this can take a moment…</button>
+    </form>
+  </section>
+
+  <section id="clean" role="tabpanel" aria-labelledby="tab-clean" hidden>
+    <h2>Text can look normal and still trip a voice</h2>
+    <p>Names, notes and messages from customers can hide invisible characters, digits from another script, or stage directions that change how a voice speaks. Clean them first, so the voice says what a person sees. Nothing you type here leaves your browser.</p>
+    <label>Customer text <textarea id="dirty" rows="3"></textarea></label>
+    <h3>What is hiding in it</h3>
+    <p id="exposed" class="result" aria-live="polite"></p>
+    <h3>After cleaning</h3>
+    <p id="cleaned" class="result" aria-live="polite">Getting ready…</p>
+  </section>
+
+  <section id="hunt" hidden aria-label="Results">
+    <div class="status"><p id="headline" role="status"></p><button id="stop" type="button">Stop</button></div>
+    <p id="but" class="before" hidden></p>
+    <ul id="caught" class="caught"></ul>
+    <dl id="summary" class="summary" hidden></dl>
+    <details id="steps" open><summary>See every step</summary><ol id="feed" class="feed" aria-label="Every step"></ol></details>
+    <div id="found" hidden>
+      <h3>What it found</h3>
+      <p>Each card is one problem. "Failed 8 of 10 fresh takes" means the agent recorded the line 10 more times only to check its suspicion, and 8 had the problem. The plain line is the comparison.</p>
+    </div>
+    <div id="findings"></div>
+    <div id="for-apps" hidden>
+      <h3>For apps to fix</h3>
+      <p>The voice did what it was told, but the text came from a customer. Clean it first, as in the last tab.</p>
+      <div id="app-findings"></div>
+    </div>
+    <button id="save" type="button" hidden>Save the full report</button>
+  </section>
+</main>
+
+<footer>
+  <p>A machine finding is a reason to listen, not a verdict. A native speaker should confirm each one before it is called a bug.</p>
+  <p><a href="https://github.com/sunilsk17/OffScript">Code and method</a>. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product.</p>
+</footer>
+<script src="live/app.js"></script>
+</body>
+</html>

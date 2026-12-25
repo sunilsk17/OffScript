@@ -1,0 +1,276 @@
+"""offscript: tests an expressive voice, digs into what looks wrong, and writes up what comes back."""
+
+import argparse
+import json
+import shutil
+import sys
+import time
+from dataclasses import fields
+from pathlib import Path
+
+from . import report, review, stats
+from .agent import Agent
+from .budget import Budget, OutOfBudget, clip_cost
+from .config import ROOT, read_env, read_voices
+from .guard import find_leaks
+from .lab import Lab
+from .lines import Fact, Line, load
+from .sarvam import ApiError, NoAccess, Sarvam
+from .shield import clean
+from .variants import FAMILIES, Variant
+
+ASK_ABOVE = 10.0  # rupees
+RUNS = ROOT / "runs"
+
+
+def own_lines(env, languages=None):
+    paths = sorted((ROOT / "lines").glob("*.jsonl"))
+    if env.get("OFFSCRIPT_LINES"):
+        extra = Path(env["OFFSCRIPT_LINES"]).expanduser()
+        paths.append(extra if extra.is_absolute() else ROOT / extra)
+    lines = load(paths, languages)
+    if not lines:
+        have = sorted({line.language for line in load(paths)})
+        sys.exit(f"No lines in {', '.join(languages or [])}. There are lines in: {', '.join(have) or 'no language yet'}")
+    return lines
+
+
+def spent_before(run=None):
+    """Rupees written down so far, for one run or for all of them."""
+    path = RUNS / "spent.jsonl"
+    total = 0.0
+    for number, text in enumerate(path.read_text(encoding="utf8").splitlines() if path.exists() else [], 1):
+        try:
+            row = json.loads(text)
+        except ValueError:
+            sys.exit(f"Line {number} of {path} is damaged, so we cannot tell what was spent. Please fix it first.")
+        total += row["spent"] if run in (None, row["run"]) else 0
+    return total
+
+
+def open_lab(run, limit, practice=False, resume=False):
+    """`resume` counts what earlier sessions of this run spent. Every purchase is written down as it happens."""
+    folder = RUNS / run
+    if practice:
+        from .fake import FakeSarvam, voices
+        return Lab(FakeSarvam(), voices(), Budget(1e9), folder / "clips"), folder
+
+    def book(kind, cost):
+        with (RUNS / "spent.jsonl").open("a", encoding="utf8") as file:
+            file.write(json.dumps({"run": run, "kind": kind, "spent": round(cost, 5), "at": round(time.time())}) + "\n")
+
+    env = read_env()
+    budget = Budget(limit, spent_before(run) if resume else 0.0, book)
+    return Lab(Sarvam(env.get("SARVAM_API_KEY")), read_voices(env), budget, folder / "clips"), folder
+
+
+def allowed(limit):
+    """Nothing above Rs 10 starts without a person typing yes."""
+    if limit <= ASK_ABOVE:
+        return True
+    if not sys.stdin.isatty():
+        print(f"A limit of Rs {limit:.0f} needs a yes from a person at the keyboard.")
+        return False
+    return input(f"This run may spend up to Rs {limit:.2f}. Type yes to go on: ").strip().lower() == "yes"
+
+
+def say_spending(lab):
+    earlier = lab.budget.by_kind.get("earlier", 0)
+    print(f"Estimated cost: Rs {lab.budget.spent - earlier:.2f} now, Rs {spent_before():.2f} in total")
+
+
+def cost_line(lab, agent):
+    cells = agent.cells
+    chars = sum(len(lab.body(c.line, c.variant)["text"]) for c in cells) / max(len(cells), 1)
+    voice = lab.voices[agent.main]
+    one = clip_cost(chars, lab.price(voice))
+    guess = "" if voice.price_per_1000 else f" (price unknown, so we assume a high Rs {lab.unknown_price:.0f} per 1,000 characters)"
+    left = max(0.0, lab.budget.limit - lab.budget.spent)
+    earlier = f" This run has already spent Rs {lab.budget.spent:.2f} of its Rs {lab.budget.limit:.2f} limit." if lab.budget.spent else ""
+    return (f"{len(cells)} combinations from {len(agent.lines)} lines. About Rs {one:.2f} a clip{guess}.{earlier} "
+            f"There is room for about {int(left / one)} new clips.")
+
+
+def build(args, lab, lines):
+    return Agent(lab, lines, seed=args.seed, max_takes=args.takes, new_lines=args.new_lines,
+                 families=args.only, attack=args.owner_said_yes)
+
+
+def cmd_hello(args):
+    """One line, plain and with a feeling."""
+    lab, _ = open_lab("hello", 2.0, args.practice)
+    line = next((x for x in own_lines({} if args.practice else read_env()) if x.id == args.line), None)
+    if not line:
+        sys.exit(f"No line called {args.line}")
+    feeling = args.feeling or next(iter(lab.voices["new"].feelings), "")
+    try:
+        for variant in (Variant("plain", "plain"), Variant("feeling", feeling, feeling=feeling)):
+            clip = lab.take(line, variant, args.take)
+            print(f"\n{variant.label()}: {clip.path}\n  heard: {clip.transcript}")
+            for fact in clip.facts:
+                print(f"  {fact.key}: {fact.status}")
+            for flag in clip.flags:
+                print(f"  FLAG {flag.severity} {flag.check}: {flag.detail}")
+    finally:
+        if not args.practice:
+            say_spending(lab)
+
+
+def cmd_plan(args):
+    lines = own_lines(read_env(), args.languages)
+    lab, _ = open_lab(args.name, args.limit, resume=True)
+    agent = build(args, lab, lines)
+    agent.plan()
+    print(cost_line(lab, agent))
+    for (family, language), row in sorted(agent.coverage().items()):
+        print(f"  {family:10} {language}  {row['planned']}")
+
+
+def cmd_run(args):
+    lines = own_lines(read_env(), args.languages)
+    if not allowed(args.limit):
+        sys.exit("Nothing was sent.")
+    lab, folder = open_lab(args.name, args.limit, resume=True)
+    agent = build(args, lab, lines)
+    agent.plan()
+    print(cost_line(lab, agent))
+    try:
+        finish(agent, lab, folder, args.name)
+    finally:
+        say_spending(lab)
+
+
+def finish(agent, lab, folder, run):
+    """Runs the agent and writes the report, also when the run breaks off."""
+    try:
+        agent.run()
+    except KeyboardInterrupt:
+        agent.stopped = "stopped by hand"
+    except Exception as problem:
+        agent.stopped = f"stopped by an error ({type(problem).__name__})"
+        raise
+    finally:
+        path = report.save(agent, folder, run)
+        print(f"\n{len(agent.findings)} findings, {len(agent.cleared)} suspicions dismissed, {lab.made} new clips. {agent.stopped}.")
+        print(f"Report: {path}")
+
+
+def cmd_demo(args):
+    """The whole agent on a practice voice with planted bugs. Free, offline, no key."""
+    shutil.rmtree(RUNS / "demo", ignore_errors=True)  # the practice listener only knows clips from its own session
+    lab, folder = open_lab("demo", 0, practice=True)
+    lines = load(sorted((ROOT / "lines").glob("*.jsonl")))
+    finish(Agent(lab, lines, max_takes=args.takes), lab, folder, "demo")
+
+
+def cmd_score(args):
+    """How many planted bugs does the agent find, and how many does it imagine?"""
+    from .fake import PLANTED
+    from .selftest import score
+    lines = load(sorted((ROOT / "lines").glob("*.jsonl")))
+    caught, false, dismissed = score(lines, args.rounds, args.takes, args.mishears)
+    for name, count in caught.items():
+        print(f"  {count} of {args.rounds}  {PLANTED[name]}")
+    print(f"Planted bugs found: {sum(caught.values())} of {len(caught) * args.rounds}")
+    print(f"Healthy voice: {false} false findings in {args.rounds} rounds, {dismissed} suspicions raised and dismissed")
+
+
+def cmd_review(args):
+    folder = RUNS / args.name
+    if not (folder / "review.json").exists():
+        sys.exit(f"No run called {args.name}. Start one with: offscript run --name {args.name}")
+    review.serve(args.name, folder, args.port, not args.no_browser)
+
+
+def cmd_report(args):
+    print(f"Report: {report.write(RUNS / args.name, args.name)}")
+
+
+def cmd_replay(args):
+    """Say the smallest failing text again, with brand new takes."""
+    data = json.loads((RUNS / args.name / "findings.json").read_text(encoding="utf8"))
+    found = next((f for f in data["findings"] if f["number"] == args.number), None)
+    if not found:
+        sys.exit(f"Run {args.name} has no finding {args.number}")
+    raw = found["smallest_line"]
+    line = Line(raw["id"], raw["language"], raw["text"], tuple(
+        Fact(**{f.name: tuple(x[f.name]) if f.name == "readings" else x[f.name] for f in fields(Fact)}) for x in raw["facts"]))
+    lab, _ = open_lab(args.name, 5.0, args.name == "demo")
+    agent = Agent(lab, [line])
+    start = int(time.time())
+    try:
+        failed, clips = agent.count(line, Variant(**found["variant"]), found["check"], start, args.takes)
+        print(f"{found['check']} on \"{line.text}\" ({found['label']}): {stats.say(failed, len(clips))}")
+        for clip in clips:
+            print(f"  {'FAIL' if clip.has(found['check']) else 'ok  '}  {clip.request_id}  {clip.transcript}")
+    finally:
+        if args.name != "demo":
+            say_spending(lab)
+
+
+def cmd_clean(args):
+    """Clean customer text before it reaches a voice."""
+    path = ROOT / "voices.local.toml"
+    voice = read_voices(read_env()).get("new") if path.exists() else None
+    print(clean(args.text or sys.stdin.read(), voice))
+
+
+def cmd_guard(args):
+    """Look for private values in anything git would publish."""
+    leaks = find_leaks()
+    print("\n".join(leaks) if leaks else "No private values found in files or commits.")
+    sys.exit(1 if leaks else 0)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="offscript", description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    def add(name, action, about):
+        command = commands.add_parser(name, help=about, description=about)
+        command.set_defaults(action=action)
+        return command
+
+    demo = add("demo", cmd_demo, "try the agent on a practice voice, free and offline")
+    demo.add_argument("--takes", type=int, default=600)
+    score = add("score", cmd_score, "measure the agent: planted bugs found and false alarms")
+    score.add_argument("--rounds", type=int, default=8)
+    score.add_argument("--takes", type=int, default=600)
+    score.add_argument("--mishears", type=float, default=0.02, help="share of words the practice listener gets wrong")
+    hello = add("hello", cmd_hello, "one line, plain and with a feeling")
+    hello.add_argument("--line", default="en-emi")
+    hello.add_argument("--feeling")
+    hello.add_argument("--take", type=int, default=0)
+    hello.add_argument("--practice", action="store_true", help="use the practice voice")
+    for name, action, about in (("plan", cmd_plan, "show what would run and what it costs"), ("run", cmd_run, "test the real voice")):
+        command = add(name, action, about)
+        command.add_argument("--name", default="main", help="runs with the same name reuse saved clips")
+        command.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees for this run, counting earlier sessions with the same name. Asks first above 10")
+        command.add_argument("--takes", type=int, default=600, help="most new clips to make")
+        command.add_argument("--languages", nargs="+", metavar="CODE")
+        command.add_argument("--only", nargs="+", choices=[*FAMILIES, "contract"], metavar="TEST", help=", ".join(FAMILIES))
+        command.add_argument("--new-lines", type=int, default=0, metavar="N", help="ask Sarvam 105B for N extra lines")
+        command.add_argument("--seed", type=int, default=0)
+        command.add_argument("--owner-said-yes", action="store_true",
+                             help="also try to take over the voice. Only with written permission from the model's owner")
+    listen = add("review", cmd_review, "listen to clips without knowing what was asked")
+    listen.add_argument("--name", default="main")
+    listen.add_argument("--port", type=int, default=8377)
+    listen.add_argument("--no-browser", action="store_true")
+    add("report", cmd_report, "write the report again, with listener votes").add_argument("--name", default="main")
+    replay = add("replay", cmd_replay, "repeat a finding with new takes")
+    replay.add_argument("number", type=int)
+    replay.add_argument("--name", default="main")
+    replay.add_argument("--takes", type=int, default=5)
+    add("clean", cmd_clean, "make customer text safe to speak").add_argument("text", nargs="?")
+    add("guard", cmd_guard, "check that nothing private would be published")
+
+    args = parser.parse_args(argv)
+    try:
+        args.action(args)
+    except (ApiError, NoAccess, OutOfBudget) as problem:
+        sys.exit(f"Stopped: {problem}")
+
+
+if __name__ == "__main__":
+    main()

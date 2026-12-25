@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OffScript listening</title>
+<style>
+  :root { --ink: #1d1b19; --soft: #6b655e; --paper: #faf7f2; --card: #fff; --line: #e3dcd1; --accent: #b4431f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f3eee6; --soft: #a9a196; --paper: #191714; --card: #24211d; --line: #3a352e; --accent: #f08a5d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, "Noto Sans Tamil", "Noto Sans Kannada", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; justify-content: space-between; gap: 16px; color: var(--soft); font-size: 15px; }
+  progress { width: 100%; height: 6px; margin: 12px 0 32px; accent-color: var(--accent); }
+  .script { font-size: 26px; line-height: 1.4; margin: 0 0 24px; }
+  audio { width: 100%; margin-bottom: 28px; }
+  h1 { font-size: 19px; margin: 0 0 12px; }
+  button { display: flex; gap: 12px; width: 100%; padding: 13px 16px; margin-bottom: 8px; text-align: left; font: inherit;
+    color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  button:hover, button:focus-visible { border-color: var(--accent); outline: none; }
+  button[disabled] { opacity: .5; cursor: default; }
+  kbd { color: var(--soft); font: inherit; min-width: 1ch; }
+  input { width: 100%; padding: 12px 14px; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  label { display: block; margin: 16px 0 6px; color: var(--soft); font-size: 15px; }
+  #start { width: auto; margin-top: 24px; padding: 13px 28px; background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 600; }
+  #back { width: auto; border: 0; background: none; padding: 12px 0; color: var(--soft); }
+  #error { color: var(--accent); min-height: 1.5em; }
+</style>
+<main id="page"></main>
+<script>
+const page = document.getElementById("page");
+const languages = { "en-IN": "English", "hi-IN": "Hindi", "ta-IN": "Tamil", "kn-IN": "Kannada" };
+let items = [], questions = {}, done = [], at = 0, by = "";
+
+function make(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function welcome() {
+  const name = make("input", { id: "name", placeholder: "Your first name", autocomplete: "off" });
+  const picks = [...new Set(items.map(i => i.language))].map(code => {
+    const box = make("input", { type: "checkbox", value: code, checked: true, style: "width:auto;margin-right:10px" });
+    return make("label", {}, box, languages[code] || code);
+  });
+  const start = make("button", { id: "start", textContent: "Start listening" });
+  start.onclick = () => {
+    by = name.value.trim();
+    const chosen = [...page.querySelectorAll("input[type=checkbox]:checked")].map(b => b.value);
+    if (!by || !chosen.length) return name.focus();
+    const heard = new Set(done.filter(d => d[0] === by).map(d => d[1] + d[2]));
+    items = items.filter(i => chosen.includes(i.language) && !heard.has(i.clip + i.question));
+    show();
+  };
+  page.replaceChildren(
+    make("h1", { textContent: "Listen and tell us what you hear" }),
+    make("p", { textContent: "Use headphones. Some clips are fine and some are not. Go with what you hear, not what you expect." }),
+    make("label", { htmlFor: "name", textContent: "Name" }), name,
+    make("p", { textContent: "Which languages do you speak well?" }), ...picks, start);
+  name.focus();
+}
+
+function show() {
+  if (at >= items.length) {
+    page.replaceChildren(make("h1", { textContent: "All done, thank you" }),
+      make("p", { textContent: "Your answers are saved. Run “offscript report” to add them to the report." }));
+    return;
+  }
+  const item = items[at], question = questions[item.question];
+  const player = make("audio", { controls: true, autoplay: true, src: "/clip/" + item.clip });
+  const note = make("input", { id: "note", maxLength: 300, autocomplete: "off" });
+  const error = make("p", { id: "error" });
+  const buttons = question.answers.map(([value, text], index) => {
+    const button = make("button", {}, make("kbd", { textContent: index + 1 }), text);
+    button.onclick = () => vote(item, value, note.value, error);
+    return button;
+  });
+  const back = make("button", { id: "back", textContent: "Back to the last clip" });
+  back.onclick = () => { at -= 1; show(); };
+  page.replaceChildren(
+    make("header", {}, make("span", { textContent: `Clip ${at + 1} of ${items.length}` }), make("span", { textContent: languages[item.language] || item.language })),
+    make("progress", { max: items.length, value: at }),
+    make("p", { className: "script", lang: item.language, textContent: item.line }),
+    player, make("h1", { textContent: question.ask }), ...buttons,
+    make("label", { htmlFor: "note", textContent: "What did you hear? (optional)" }), note, error, ...(at ? [back] : []));
+}
+
+async function vote(item, answer, note, error) {
+  const buttons = page.querySelectorAll("button");
+  buttons.forEach(b => b.disabled = true);
+  try {
+    const reply = await fetch("/vote", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ clip: item.clip, question: item.question, answer, by, note }) });
+    if (!reply.ok) throw new Error();
+    at += 1;
+    show();
+  } catch {
+    buttons.forEach(b => b.disabled = false);
+    error.textContent = "That was not saved. Is the program still running?";
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.target.matches("input") || event.metaKey || event.ctrlKey) return;
+  if (event.key === " ") {
+    const player = page.querySelector("audio");
+    if (player) { event.preventDefault(); player.paused ? player.play() : player.pause(); }
+  }
+  page.querySelectorAll("button:has(kbd)")[Number(event.key) - 1]?.click();
+});
+
+fetch("/items").then(r => r.json()).then(data => { items = data.items; questions = data.questions; done = data.done; welcome(); });
+</script>
+</html>

@@ -2,7 +2,11 @@
 .env
 .env.*
 !.env.example
+.envrc
+env.txt
 *.local.*
+voices*.toml
+!voices.example.toml
 *.pem
 *.key
 
@@ -18,12 +22,18 @@ cache/
 *.opus
 *.aac
 *.m4a
+*.aiff
 *.pcm
+*.webm
+*.zip
 
 # Notes, listener votes and bugs we have not reported yet
 private/
 notes/
 votes/
+*report*.md
+findings.json
+review.json
 *.private.*
 
 # Python

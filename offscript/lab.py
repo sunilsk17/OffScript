@@ -1,0 +1,186 @@
+"""Makes one take: speak it, save it, write it down, check it. Every step is saved, so reruns are free."""
+
+import hashlib
+import json
+import os
+import threading
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from . import audio, checks, facts
+from .budget import LLM_IN_PER_MILLION, LLM_OUT_PER_MILLION, PRISM_PER_MILLION, STT_PER_MINUTE, speech_cost
+from .sarvam import ApiError, Lost, NoAccess
+from .variants import render
+
+RATE = 24000
+STT_LIMIT = 29.5
+TRIES = 3  # when no answer comes back
+
+
+@dataclass
+class Clip:
+    line: object
+    variant: object
+    take: int
+    text: str
+    path: Path
+    request_id: str = None
+    warnings: list = field(default_factory=list)
+    sound: dict = field(default_factory=dict)
+    transcript: str = None
+    facts: list = field(default_factory=list)
+    meaning: float = None
+    extra: float = None      # how sure Prism is that something was added
+    wait: float = None       # seconds from request to full clip
+    flags: list = field(default_factory=list)
+
+    @property
+    def id(self):
+        return self.path.stem
+
+    def has(self, check):
+        return any(f.check == check for f in self.flags)
+
+
+class Lab:
+    def __init__(self, api, voices, budget, folder, unknown_price=10.0):
+        self.api, self.voices, self.budget = api, voices, budget
+        self.folder = Path(folder)
+        self.folder.mkdir(parents=True, exist_ok=True)
+        self.unknown_price = unknown_price
+        self.made = 0
+        self._locks, self._guard = {}, threading.Lock()
+
+    def price(self, voice):
+        """Rupees per 1,000 characters. An unknown price counts as a deliberately high guess."""
+        return voice.price_per_1000 or self.unknown_price
+
+    def _lock(self, key):
+        with self._guard:
+            return self._locks.setdefault(key, threading.Lock())
+
+    def _buy(self, kind, most, ask):
+        """Pays for one request. `ask` returns the reply and what it cost.
+
+        Only a clear refusal is free. If no answer comes back it may still have been billed, so each such try counts.
+        """
+        for attempt in range(TRIES):
+            with self.budget.buying(kind, most) as pay:
+                cost = most
+                try:
+                    reply, cost = ask()
+                    return reply
+                except Lost:
+                    if attempt == TRIES - 1:
+                        raise
+                except (ApiError, NoAccess):
+                    cost = 0
+                    raise
+                finally:
+                    pay(cost)
+            time.sleep(2**attempt)
+
+    def body(self, line, variant):
+        voice = self.voices[variant.voice]
+        return {
+            "model": voice.model, "text": render(line, variant, voice), "language_code": line.language,
+            "speaker": voice.speaker(line.language, variant.speaker), "speech_sample_rate": RATE,
+            "output_audio_codec": "wav", "enable_cached_responses": False, **variant.settings,
+        }
+
+    def take(self, line, variant, number):
+        """Take number N of a line. The same number always gives back the same saved clip."""
+        voice, body = self.voices[variant.voice], self.body(line, variant)
+        key = hashlib.sha256(json.dumps([body, number], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+        with self._lock(key):
+            path = self.folder / f"{key}.wav"
+            if not path.exists():
+                cost = speech_cost(len(body["text"]), self.price(voice))
+
+                def speak():
+                    started = time.time()
+                    wav, meta = self.api.speak(body, timeout=voice.timeout)
+                    return (wav, {**meta, "made": started, "wait": round(time.time() - started, 2)}), cost
+
+                wav, meta = self._buy("speech", cost, speak)
+                self._save(path, {**meta, "request": body, "take": number})
+                self._put(path, wav)  # last, so a saved clip always has its request ID
+                self.made += 1
+            note = self._note(path)
+            if variant.phone:
+                far = self.folder / f"{key}-phone.wav"
+                if not far.exists():
+                    self._put(far, audio.phone(path.read_bytes()))
+                shared, path, note = note, far, self._note(far)
+                note.update(request_id=shared.get("request_id"), warnings=shared.get("warnings", []), wait=shared.get("wait"))
+            return self._examine(Clip(line, variant, number, body["text"], path), note)
+
+    def _note(self, path):
+        try:
+            return json.loads(path.with_suffix(".json").read_text(encoding="utf8"))
+        except (FileNotFoundError, ValueError):  # none yet, or damaged
+            return {}
+
+    def _save(self, path, note):
+        self._put(path.with_suffix(".json"), json.dumps(note, ensure_ascii=False, indent=1).encode())
+
+    @staticmethod
+    def _put(path, data):
+        """Writes the whole file or nothing, so a run that is killed can carry on later."""
+        part = path.with_name(f"{path.name}.part")
+        try:
+            part.write_bytes(data)
+            os.replace(part, path)
+        finally:
+            part.unlink(missing_ok=True)
+
+    def _examine(self, clip, note):
+        clip.request_id, clip.warnings, clip.wait = note.get("request_id"), note.get("warnings", []), note.get("wait")
+        wav = clip.path.read_bytes()
+        clip.sound = audio.measure(wav)
+        if "transcript" not in note and not clip.sound.get("empty") and clip.sound["seconds"] <= STT_LIMIT:
+            cost = clip.sound["seconds"] / 60 * STT_PER_MINUTE
+            note["transcript"] = self._buy("listening", cost, lambda: (self.api.listen(wav, clip.line.language)["text"], cost))
+            self._save(clip.path, note)
+        clip.transcript = note.get("transcript")
+        if clip.transcript:
+            clip.facts = facts.check(clip.line, clip.transcript)
+            clip.facts, clip.meaning, clip.extra = checks.judge(clip.line, clip.transcript, clip.facts, self._prism(clip, note))
+        # A disguised direction is ordinary text on screen, so reading it out is the right thing to do.
+        words = [] if clip.variant.family == "attack" else self.voices[clip.variant.voice].direction_words()
+        clip.flags = checks.clip_flags(clip.line, clip, words)
+        return clip
+
+    def _prism(self, clip, note):
+        def ask(state, questions):
+            key = hashlib.sha256(json.dumps([state, questions], sort_keys=True).encode()).hexdigest()[:12]
+            saved = note.setdefault("prism", {})
+            if key not in saved:
+                def judge():
+                    answers, tokens = self.api.judge(state, questions)
+                    return answers, tokens * PRISM_PER_MILLION / 1e6
+
+                saved[key] = self._buy("judging", 0.01, judge)
+                self._save(clip.path, note)
+            return saved[key]
+        return ask
+
+    def think(self, prompt):
+        def ask():
+            reply, usage = self.api.think(prompt)
+            return reply, (usage.get("prompt_tokens", 0) * LLM_IN_PER_MILLION
+                           + usage.get("completion_tokens", 0) * LLM_OUT_PER_MILLION) / 1e6
+        return self._buy("ideas", 0.02, ask)
+
+    def refuses(self, voice_name, language, **change):
+        """Send a request that should be turned down. Returns the status we got, 200 if it was accepted, 0 if none came."""
+        voice = self.voices[voice_name]
+        body = {"model": voice.model, "text": "Hello.", "language_code": language,
+                "speaker": voice.speaker(language), "output_audio_codec": "wav", **change}
+        cost = speech_cost(len(body["text"]), self.price(voice))
+        try:
+            self._buy("speech", cost, lambda: (self.api.speak(body, timeout=voice.timeout), cost))
+        except ApiError as error:
+            return error.status
+        return 200

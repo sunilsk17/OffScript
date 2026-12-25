@@ -1,79 +1,144 @@
 # OffScript
 
-Stress tests for emotional AI voices.
+**An agent that hunts for bugs in expressive AI voices.**
 
-> We gave the AI a script. Then we gave it feelings. It went off script.
+> We gave the AI a script. Then we gave it feelings. Does it still say the right words?
 
-Built for the Sarvam Year-End Hackathon 2026, Beta Testers track.
+Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**.
 
-**Status: day 1.** This page is the plan. The code is not here yet, and we have no results to show yet.
+**Try it in your browser.** Break a practice voice yourself and see if the agent notices. No key needed. The public link is coming soon. Until then, run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open http://127.0.0.1:8000.
 
-## The question
+## Why
 
-New voice models can sound happy, hurt, angry or scared. That is great for stories. But voices like these can also be asked to read out loan amounts, medicine doses and appointment dates.
-
-So we ask one thing: **when a voice sounds emotional, does it still say the right words?**
-
-Take a line like this (made up):
+New voices can sound happy, hurt or angry. They will also read out loan amounts, medicine doses and one time codes. Take this made-up line:
 
 > Your EMI of ₹9,990 is due on 3 January. Do not share your OTP with anyone.
 
-The amount, the date and the word "not" should survive every feeling. If the angry version says ₹9,900, or the whispered version loses the "not", that is a real problem, even if the acting is perfect.
+If the angry version says ₹9,900, or the whispered version loses the "not", the acting does not matter.
 
-## What we are building
+These bugs are hard to catch because they come and go. The same request can pass three times and fail the fourth. Testing each line once misses real bugs, and it also reports bugs that are not there.
 
-A testing agent for **Sarvam's latest TTS model**. It should work the way a good tester does: try something, listen, get suspicious, dig deeper.
+## What the agent does
 
-1. **Speak.** Say the same line plain and with a feeling, several times each.
-2. **Listen back.** Turn each clip into text again, exactly as spoken.
-3. **Check the facts.** Compare amounts, dates, doses, names and "not" one by one. One wrong digit matters, even when the rest of the line is right.
-4. **Dig.** When something looks off, the agent picks the next test itself: fresh takes, a different feeling, a slightly different line.
-5. **Confirm by ear.** A person who speaks the language listens before we call it a bug.
-6. **Shrink.** Cut the line down to the smallest input that still fails, so it is easy to replay and fix.
+1. **Tries** a line in many ways: a feeling, a laugh, a faster pace, a phone line, messy customer text.
+2. **Listens back** and compares each clip with the plain take of the same line. This needs no word list, so it works in any language.
+3. **Gets suspicious** and asks for fresh takes. The take that raised the alarm never counts as proof.
+4. **Finds the cause** by changing one thing at a time: another voice, another feeling, numbers in words, the older model.
+5. **Shrinks** the line to the smallest text that still fails.
+6. **Asks a person.** A native speaker hears the clips in random order without being told what we suspect.
+7. **Writes it up** with counts, request IDs, a way round if there is one, and a command to replay it.
 
-## What we look for
+It chooses each next test from what has looked shaky so far.
 
-| Check | Example of a failure |
+## What it checks
+
+| Area | What can go wrong |
 | --- | --- |
-| Facts | An amount, date, dose or name changes, or a "not" goes missing |
-| Stage directions | The voice reads an instruction aloud instead of acting it |
-| Broken audio | Long silence, repeated words, an ending that gets cut |
-| Feeling | We asked for sad, but listeners heard angry |
+| Facts | An amount, dose, date or code changes, or a "not" disappears |
+| Words | Words added, lost or changed compared with the plain take |
+| Stage directions | An instruction is read aloud, or a broken one leaks into speech |
+| Feelings | A feeling does not stop where it should, or breaks something else |
+| Questions | A question sounds like a statement |
+| Sound | Cut endings, long silences, loops, distortion |
+| Controls | Pace, pitch and loudness do nothing, or stop working under a feeling |
+| Phone lines | Something is lost at phone quality |
+| Text safety | Hidden characters, digits from another script or pasted directions change what is said |
+| Requests | Bad requests are accepted without an error |
 
-We start with Tamil and Kannada, the languages we can check by ear ourselves. Hindi comes next, with a native speaker.
+English, Tamil, Kannada and Hindi for now.
+
+## Can you trust it?
+
+A tester that cries wolf is useless, so we test the tester. We built a practice voice with ten bugs planted on purpose, and a healthy one with none. Its listener also mishears 2% of words, because real speech recognition makes mistakes too.
+
+`offscript score` counts how many planted bugs the agent finds, how many false findings it makes on the healthy voice, and how many suspicions it dismisses by itself. Those numbers are about the practice voice, not a Sarvam model. We will add ours here after the final run.
+
+## Text safety for apps
+
+Text that looks normal on screen can still trip a voice. `₹9,990` with a hidden character inside may be read as two numbers, and a stage direction pasted into a customer's message may change the whole performance. We test for this, and we include the fix:
+
+```python
+from offscript.shield import clean
+
+clean("Refund ₹9,99\u200b0 to Happy Singh")   # Refund ₹9,990 to Happy Singh
+```
+
+Names like "Happy Singh" and text like "5 < 10" stay as they are. A `<` or `>` right next to a word is dropped, because it could be part of a direction. Pass your voice settings as the second argument, `clean(text, voice)`, to catch the exact marks your model uses.
+
+## Run it
+
+You need Python 3.11 or newer.
+
+```bash
+git clone https://github.com/sunilsk17/OffScript.git
+cd OffScript
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+offscript demo
+```
+
+`demo` runs the whole agent on the practice voice, free and offline. To test a real voice:
+
+```bash
+cp .env.example .env                        # add your Sarvam API key and model ID
+cp voices.example.toml voices.local.toml    # add your voices and stage directions
+offscript hello                             # one line, plain and with a feeling
+offscript plan                              # what would run, and what it costs
+offscript run                               # stops at ₹10 unless you raise the limit
+offscript review                            # listen without knowing what was asked
+offscript report                            # the report, with listener votes
+offscript replay 1                          # repeat finding 1 with new takes
+```
+
+Every clip is saved with its request, so running again costs nothing for work already done. The limit covers every session with the same `--name`. To carry on after reaching it, raise `--limit`. Requests that time out count as spent, because they may have been billed. Each `replay` has its own small limit.
 
 ## Sarvam products
-
-The voice model is what we are testing. Everything else is there to help test it.
 
 | Product | Job |
 | --- | --- |
 | Sarvam's latest TTS model (early access) | The voice under test |
-| Bulbul v4 Flash | The public model we compare against |
-| Saaras v4 | Listens to each clip and writes down what was said |
-| Sarvam Prism | Sorts transcripts by how likely the meaning changed, so people hear the worst ones first |
-| Sarvam 105B | Writes new test lines and suggests what to try next |
+| Bulbul v4 Flash | The public model we compare with |
+| Saaras v4 | Writes down exactly what each clip says |
+| Sarvam Prism | Judges facts and meaning when the code is unsure |
+| Sarvam 105B | Writes everyday sentences around numbers we pick, so we always know the right answer |
 
 ## How we keep it fair
 
-- A flag from the machine is not a bug. A person has to hear it.
-- We report counts, like "4 of 20 takes", not "it always does this".
-- Every line also runs without a feeling. If the plain version fails too, the feeling is not to blame.
-- Speech-to-text makes mistakes and can also hide them, so we listen to some of the passing clips too.
-- We will publish what works well, not only what breaks.
-- Test lines use made-up people, banks and numbers. No real customer data.
+- A machine finding is a reason to listen, not a bug. It counts as confirmed only when people hear the fault in at least two different clips, in at least half of the suspect clips they judged, and more often than in the plain ones.
+- We report counts such as "4 of 20 takes", and the range the true rate could be in.
+- Testing many things makes some look broken by luck. We correct for that.
+- We listen to passing clips too, because speech recognition can hide mistakes.
+- Problems the documentation already describes are listed apart.
+- People, banks and numbers in our lines are made up.
 
-## Early access
+## Limits
 
-The model is not public yet, so we do not name it here, and we keep its audio and details out of this repo. Bugs go to the Sarvam team first.
+- It cannot tell if a voice sounds sad enough. It measures side effects, and people judge feelings.
+- A fault that shows up once in fifty takes will often be missed.
+- Some Tamil, Kannada and Hindi lines still need a native speaker's approval.
 
-## Progress
+## Status
 
-- [x] Test plan and a first draft of 60 test lines (native speakers still need to check them)
-- [ ] One line, plain and with a feeling, checked from start to finish
-- [ ] Review page for listening and confirming
-- [ ] Agent that picks the next test by itself
-- [ ] Replay pack for confirmed bugs
-- [ ] Demo
+- [x] Agent, checks, report, blind listening page and live demo
+- [x] First short run on the real model
+- [ ] Longer runs in Tamil, Kannada, Hindi and English
+- [ ] Findings confirmed by native listeners
+- [ ] Bug reports sent to Sarvam
 
-Setup steps will be added with the first working version.
+The model is not public yet, so we do not name it, and we keep its audio, its details and any bugs out of this repo until Sarvam says we can share them.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `offscript/agent.py` | Picks tests, proves, compares and shrinks |
+| `offscript/variants.py` | The ways to say one line |
+| `offscript/checks.py`, `facts.py`, `audio.py` | Turn a clip into flags |
+| `offscript/review.py` | Blind listening page |
+| `offscript/shield.py` | Cleans customer text |
+| `offscript/fake.py`, `selftest.py` | Practice voice and the test of the tester |
+| `offscript/guard.py` | Looks for keys and private details before a push |
+| `index.html`, `live/` | The live page: the same Python agent, running in your browser |
+| `lines/` | Test lines |
+
+Tests: `pip install -e '.[dev]' && pytest`
