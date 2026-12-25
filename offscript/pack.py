@@ -73,7 +73,8 @@ def from_loop(explorer, entry, read, known=()):
     real, plain = explorer.pairs(entry)
     clips = lambda pairs: [(read(a), read(b), text) for a, b, text in pairs]
     return make(clips(real), clips(plain), known, language=explorer.language,
-                question="Which one does not say the message below correctly?", same="Both are correct")
+                question="Which one sounds more upset?" if "tone" in entry["check"] else "Which one does not say the message below correctly?",
+                same="About the same" if "tone" in entry["check"] else "Both are correct")
 
 
 def _votes(key, sheet):

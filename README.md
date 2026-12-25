@@ -185,7 +185,10 @@ The planner sees counts only, never what the voice said, and it never decides. M
 
 **On a simulated voice** with faults we planted, it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
 
+**Security.** Choose "customer text that takes over" and the loop tests eight kinds of text a customer might type into a name field. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. On simulated voices it named exactly which text gets through in 9 of 9 runs.
+
 ```bash
+offscript explore --practice --goal customer --language ta-IN
 offscript explore --practice --language ta-IN     # free, simulated
 offscript explore --language ta-IN --scene clinic  # real models, stops at ₹10
 offscript recheck runs/explore/learned.json        # run every rule that held again

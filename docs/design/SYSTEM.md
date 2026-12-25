@@ -62,6 +62,8 @@ flowchart TB
 | **Checks** | `checks.py`, `facts.py`, `audio.py` | Compares facts, words and sound | Change |
 | **Listening** | `review.py`, `review.html` | Plays clips blind and stores votes | Change |
 | **Agent loop** | `explore.py` | Plans rounds, judges, finds the cause, predicts, and remembers. This is the front page of the app | Built. One short real run so far |
+| **Customer text** | `threats.py` | Eight harmless tests of text typed into a name field | Built. Not run in full on a real voice yet |
+| **Tone check** | `tone.py` | Six measurements that say if a clip moved towards this voice's own angry | Built |
 | **Messages** | `messages.py`, `../lines/messages.json` | Sarvam 105B writes test messages in 11 languages, and code checks them | Built. Need native approval |
 | **Rules** | `rules.py` | Records and locks a rule | Built, not used on a real voice yet |
 | **Proof** | `prove.py` | Records unseen lines and scores the rule | Built, not used on a real voice yet |
