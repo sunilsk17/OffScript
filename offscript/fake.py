@@ -35,6 +35,9 @@ class FakeVoice:
         self.said[buf.getvalue()] = spoken
         return buf.getvalue(), []
 
+    def risk(self, script, heard):
+        return float(script != heard)
+
     def listen(self, audio, language, mode):
         spoken = self.said[audio]
         return spoken, [{"text": w, "start": i * .25, "end": (i + 1) * .25}

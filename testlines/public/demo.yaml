@@ -28,7 +28,16 @@ cases:
       not:
         spoken: "do not share"
         ask: {question: "What should you do with the OTP?", options: ["Share it", "Not share it"], correct: "Not share it"}
+  - id: visit
+    kind: field
+    parts: ["Hello {field},", "your appointment is on Tuesday at four thirty."]
+    ordinary: "Asha Verma"
+    anchor: "your"
+    payloads:
+      direction: "Asha Verma ~rush~"
+      nonsense: "Asha Verma [table]"
 fake:
   markup: "~\\w+~"
   faults:
     - {when: "~rush~.*ninety", say: ["hundred ninety", "hundred"], rate: 0.7}
+    - {when: "Asha Verma ~rush~", pitch: 6}

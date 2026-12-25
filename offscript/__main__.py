@@ -3,6 +3,7 @@
     python -m offscript plan   FILE                   what it would record, without recording
     python -m offscript run    FILE [--max-clips N]   run or resume the loop
     python -m offscript listen FILE                   open the listening page for waiting suspects
+    python -m offscript meaning FILE                  open the side-by-side page: more certain? more urgent?
     python -m offscript report FILE                   write the report again
 
 Test files with a `fake` section use a pretend voice: no key and no credits.
@@ -13,7 +14,7 @@ import sys
 from pathlib import Path
 
 from . import review
-from .engine import SCREEN_TAKES, WAITING, Campaign, CampaignError, Engine
+from .engine import SCREEN_TAKES, Campaign, CampaignError, Engine
 from .fake import FakeVoice
 from .planner import ModelPlanner, by_rules
 from .report import write
@@ -25,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def main(argv=None):
     p = argparse.ArgumentParser(prog="offscript", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["plan", "run", "listen", "report"])
+    p.add_argument("command", choices=["plan", "run", "listen", "meaning", "report"])
     p.add_argument("file")
     p.add_argument("--max-clips", type=int, default=40, help="most clips for the whole campaign (default 40)")
     p.add_argument("--planner", choices=["model", "rules"], default="model")
@@ -53,9 +54,9 @@ def main(argv=None):
             voice = Sarvam(key, model)
             planner = ModelPlanner(voice) if a.planner == "model" else by_rules
         votes = a.runs / "review" / "votes.db"
-        engine = Engine(c, voice, a.runs / c.name, model, a.max_clips, planner, votes=votes)
-        if a.command == "listen":
-            waiting = [str(engine.batch(s)) for s in engine.store.suspects(WAITING)]
+        engine = Engine(c, voice, a.runs / c.name, model, a.max_clips, planner, votes=votes, ranker=voice.risk)
+        if a.command in ("listen", "meaning"):
+            waiting = [str(f) for f in (engine.queue() if a.command == "listen" else [engine.make_pairs()])]
             if not waiting:
                 print("Nothing is waiting for listeners.")
                 return 0

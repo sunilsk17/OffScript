@@ -21,6 +21,7 @@
   input[type=text] { width:100%; font:inherit; color:inherit; background:var(--bg);
     border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
   ul { padding-left:20px; }
+  .side { font-weight:600; margin:0 0 4px; }
   audio { width:100%; margin-bottom:8px; }
   fieldset { border:0; margin:0; padding:0; min-width:0; }
   .q { margin-top:22px; }
@@ -44,7 +45,7 @@
 
   <form id="start">
     <div class="card">
-      <p>You will hear short voice messages, one at a time. After each one, tell us what you heard.</p>
+      <p>You will hear short voice messages, one or two at a time. Then tell us what you heard.</p>
       <ul>
         <li>There are no right or wrong answers. Go with your first impression.</li>
         <li>If you can't tell, choose "Not sure". That helps us too.</li>
@@ -62,7 +63,7 @@
     <p class="soft" id="count"></p>
     <progress id="bar" value="0" max="1" aria-label="Clips finished"></progress>
     <div class="card">
-      <audio id="audio" controls controlslist="nodownload"></audio>
+      <div id="audios"></div>
       <p class="soft" id="hint"></p>
       <div id="questions"></div>
       <button id="save" disabled>Save and play next</button>
@@ -78,7 +79,7 @@
 </main>
 <script>
 const $ = id => document.getElementById(id);
-let listener = "", code = "", questions = [], played = false, busy = false;
+let listener = "", code = "", questions = [], players = [], heard = new Set(), busy = false;
 
 async function post(path, body) {
   const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"},
@@ -97,17 +98,18 @@ function answers() {
   return Object.fromEntries(questions.map(q => [q.id, (f.get(q.id) || "").trim()]));
 }
 function refresh() {
+  const played = heard.size === players.length;
   $("save").disabled = busy || !played || Object.values(answers()).some(a => !a);
-  $("hint").textContent = played ? "You can replay it as often as you like."
-                                 : "Listen to the whole clip to unlock the save button.";
+  $("hint").textContent = played ? "You can replay as often as you like."
+                                 : `Listen to ${players.length > 1 ? "both clips" : "the whole clip"} to unlock the save button.`;
 }
 function show(state) {
   $("start").hidden = true;
   $("clip").hidden = !state.clip;
   $("end").hidden = !!state.clip;
-  if (!state.clip) { $("audio").pause(); $("end").focus(); return; }
+  if (!state.clip) { $("audios").replaceChildren(); $("end").focus(); return; }
   ({code, questions} = state.clip);
-  played = false;
+  heard = new Set();
   $("count").textContent = `Clip ${state.done + 1} of ${state.total}` + (state.clip.practice ? " (practice, does not count)" : "");
   $("bar").max = state.total;
   $("bar").value = state.done;
@@ -116,8 +118,18 @@ function show(state) {
       make("label", {}, make("input", {type: "radio", name: q.id, value}), value)));
     return make("fieldset", {className: "q"}, make("legend", {textContent: q.label}), options);
   }));
-  $("audio").src = "/audio/" + code;
-  $("audio").play().catch(() => {});
+  players = Array.from({length: state.clip.clips}, (_, n) => make("audio", {
+    controls: true, src: `/audio/${code}/${n}`,
+    onended: () => { const first = !heard.has(n); heard.add(n); refresh();
+                     if (first && players[n + 1] && !heard.has(n + 1)) players[n + 1].play().catch(() => {}); },
+    onplay: () => players.forEach((p, m) => m !== n && p.pause()),
+    onerror: () => { $("error").textContent = "This clip would not load. Reload the page to try again."; }}));
+  $("audios").replaceChildren(...players.flatMap((p, n) => {
+    const name = ["First", "Second"][n];
+    p.setAttribute("aria-label", players.length > 1 ? name + " clip" : "Clip");
+    return players.length > 1 ? [make("p", {className: "side", textContent: name}), p] : [p];
+  }));
+  players[0].play().catch(() => {});
   scrollTo(0, 0);
   refresh();
 }
@@ -135,8 +147,6 @@ $("clip").onsubmit = e => { e.preventDefault(); refresh(); if ($("save").disable
     catch (err) { if (err.status === 409) return post("/api/next", {listener}); throw err; }
   }); };
 $("clip").oninput = refresh;
-$("audio").onended = () => { played = true; refresh(); };
-$("audio").onerror = () => { $("error").textContent = "This clip would not load. Reload the page to try again."; };
 </script>
 </body>
 </html>

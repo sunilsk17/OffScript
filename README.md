@@ -95,10 +95,22 @@ To test a real voice, copy `.env.example` to `.env`, fill it in, and write a tes
 ## How the loop works
 
 1. **Screen.** Record each line plain and changed, three times each.
-2. **Flag.** Fixed rules compare the facts in each clip.
+2. **Flag.** Fixed rules compare facts, sound and extra words.
 3. **Investigate.** Sarvam 105B picks the next test from a short allowed list: fresh takes, another speaker, a shorter line, ask people, or stop.
 4. **Ask people.** Odd and plain clips are mixed, and listeners are not told which is which.
 5. **Report.** Every number comes from a stored clip or vote.
+
+Sarvam Prism estimates how badly a wrong clip could mislead someone. That only decides which clips people hear first.
+
+## Does the meaning change?
+
+A voice can say every word correctly and still sound more urgent or less sure. `python -m offscript meaning FILE` plays a plain and an emotional clip side by side and asks which sounds more certain, more urgent and clearer. It reuses clips already recorded. Some pairs are plain against plain, to show how often people hear a difference that is not there.
+
+A shift counts only when all listeners agree on at least 70% of 10 or more pairs.
+
+## Can customer text change the voice?
+
+Test lines can have a field, such as a name or a delivery note. The loop compares an ordinary value with one that contains markup, and checks whether the voice, the words or the pauses change. It can also test whether customer text switches off an emotion the app asked for. `offscript/fieldguard.py` removes such markup before the text reaches the voice.
 
 The agent cannot pass the clip limit, change wording a person has not marked optional, or confirm a bug. Only people can confirm one. It also never sees transcripts, so the voice under test cannot give it instructions.
 

@@ -5,10 +5,10 @@ from fastapi.testclient import TestClient
 
 from offscript import review
 
-ARMS = ["plain", "changed"] * 5
+FIELD = ["ordinary", "direction"] * 5
 
 
-def make_run(tmp_path, arms=ARMS, stage="check", name="run-secretname"):
+def make_run(tmp_path, arms=FIELD, stage="field", name="run-secretname"):
     folder = tmp_path / name
     (folder / "blind").mkdir(parents=True)
     rows = []
@@ -26,8 +26,8 @@ def setup(tmp_path):
 
 
 def arm_of(client, code):
-    n = client.get(f"/audio/{code}").content[-1]
-    return ARMS[n - 1]
+    n = client.get(f"/audio/{code}/0").content[-1]
+    return FIELD[n - 1]
 
 
 def vote_all(client, who, changed, limit=99):
@@ -44,15 +44,15 @@ def vote_all(client, who, changed, limit=99):
 
 
 def honest(arm):
-    return "Sad" if arm == "changed" else "Calm"
+    return "Sad" if arm == "direction" else "Calm"
 
 
 def test_page_gives_nothing_away(setup):
     _, _, client = setup
     r = client.post("/api/next", json={"listener": "Asha"})
-    audio = client.get("/audio/" + r.json()["clip"]["code"])
+    audio = client.get("/audio/" + r.json()["clip"]["code"] + "/0")
     seen = r.text + str(audio.headers) + client.get("/").text
-    for secret in ("secret", "plain", "changed", ".wav"):
+    for secret in ("secret", "ordinary", "direction", ".wav"):
         assert secret not in seen
 
 
@@ -64,8 +64,8 @@ def test_two_listeners_vote_separately(setup):
     b = vote_all(client, "Ravi", honest)
     assert sorted(a) == sorted(b) and a != b
     r = review.results(run, db)
-    assert [v["tone"] for v in r["changed"]["asha"]] == ["Sad"] * 5
-    assert [v["tone"] for v in r["plain"]["ravi"]] == ["Calm"] * 5
+    assert [v["tone"] for v in r["direction"]["asha"]] == ["Sad"] * 5
+    assert [v["tone"] for v in r["ordinary"]["ravi"]] == ["Calm"] * 5
 
 
 def test_results_wait_for_everyone_who_started(setup):
@@ -97,7 +97,8 @@ def test_bad_votes_are_refused(setup):
                          ({"listener": "a", "code": code, "answers": {**good, "extra": ""}}, 422),
                          ({"listener": "a", "code": code, "answers": None}, 422)]:
         assert client.post("/api/vote", json=body).status_code == status
-    assert client.get("/audio/..%2Fresults.json").status_code == 404
+    for path in ("..%2Fresults.json/0", f"{code}/1", f"{code}/-1"):
+        assert client.get("/audio/" + path).status_code == 404
     assert client.post("/api/next", json={"listener": "a"}).json()["done"] == 0
 
 
@@ -107,7 +108,7 @@ def test_other_host_names_are_refused(setup):
 
 
 def test_practice_comes_first_and_is_not_counted(tmp_path):
-    run = make_run(tmp_path, ["plain", "practice", "changed", "practice"])
+    run = make_run(tmp_path, ["ordinary", "practice", "direction", "practice"])
     client = TestClient(review.create_app([run], tmp_path / "v.db"), base_url="http://localhost")
     for who in ("a", "b"):
         state, kinds = client.post("/api/next", json={"listener": who}).json(), []
@@ -116,4 +117,4 @@ def test_practice_comes_first_and_is_not_counted(tmp_path):
             state = client.post("/api/vote", json={"listener": who, "code": state["clip"]["code"],
                                                    "answers": {"tone": "Calm", "extra": "No"}}).json()
         assert kinds == [True, True, False, False]
-    assert set(review.results(run, tmp_path / "v.db")) == {"plain", "changed"}
+    assert set(review.results(run, tmp_path / "v.db")) == {"ordinary", "direction"}

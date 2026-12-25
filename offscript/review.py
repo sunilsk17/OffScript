@@ -37,13 +37,18 @@ class NotFinished(ReviewError):
     pass
 
 
+def files(row):
+    """One clip, or two for a side-by-side comparison."""
+    return [row["clip"]] + ([row["clip2"]] if row.get("clip2") else [])
+
+
 def load_run(folder):
     folder = Path(folder).resolve()
     path = folder / "results.json"
     if not path.exists():
         raise ReviewError(f"no results.json in {folder.name}")
     data = json.loads(path.read_text(encoding="utf-8"))
-    rows = [r for r in data["rows"] if (folder / "blind" / r["clip"]).is_file()]
+    rows = [r for r in data["rows"] if all((folder / "blind" / f).is_file() for f in files(r))]
     if not rows:
         raise ReviewError(f"no clips in {folder.name}")
     return folder, data.get("questions", DEFAULT_QUESTIONS), rows
@@ -117,10 +122,10 @@ def create_app(run_folders, db_path=DB):
     from starlette.middleware.trustedhost import TrustedHostMiddleware
 
     store, clips = Store(db_path), {}
-    for item in run_folders:
+    for rank, item in enumerate(run_folders):
         folder, questions, rows = load_run(item)
         for code, row in store.codes(folder.name, rows).items():
-            clips[code] = (folder / "blind" / row["clip"], questions, row["arm"] == "practice")
+            clips[code] = ([folder / "blind" / f for f in files(row)], questions, row["arm"] == "practice", rank)
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
@@ -129,13 +134,13 @@ def create_app(run_folders, db_path=DB):
     def next_clip(listener):
         done = store.voted(listener) & clips.keys()
         # Each listener gets their own fixed shuffle, so a reload keeps their place.
-        # Practice clips come first.
+        # Practice clips come first, then the folders in the order they were given.
         order = sorted(clips.keys() - done, key=lambda c: (
-            not clips[c][2], hashlib.sha256(f"{listener}/{c}".encode()).digest()))
+            not clips[c][2], clips[c][3], hashlib.sha256(f"{listener}/{c}".encode()).digest()))
         out = {"done": len(done), "total": len(clips), "clip": None}
         if order:
             out["clip"] = {"code": order[0], "questions": clips[order[0]][1],
-                           "practice": clips[order[0]][2]}
+                           "practice": clips[order[0]][2], "clips": len(clips[order[0]][0])}
         return out
 
     @app.get("/")
@@ -149,11 +154,11 @@ def create_app(run_folders, db_path=DB):
         except ReviewError as e:
             raise HTTPException(422, str(e))
 
-    @app.get("/audio/{code}")
-    def audio(code: str):
-        if code not in clips:
+    @app.get("/audio/{code}/{n}")
+    def audio(code: str, n: int):
+        if code not in clips or not 0 <= n < len(clips[code][0]):
             raise HTTPException(404, "no such clip")
-        return FileResponse(clips[code][0], media_type="audio/wav", headers=no_store)
+        return FileResponse(clips[code][0][n], media_type="audio/wav", headers=no_store)
 
     @app.post("/api/vote")
     def vote(body: dict = Body()):
@@ -173,6 +178,14 @@ def create_app(run_folders, db_path=DB):
     return app
 
 
+def unblind(row, answers):
+    """Turn "First" and "Second" back into what they were."""
+    sides = row.get("sides")
+    if not sides or sides[0] == sides[1]:
+        return answers
+    return {q: dict(zip(("First", "Second"), sides)).get(a, a) for q, a in answers.items()}
+
+
 def results(run_folder, db_path=DB):
     """Every listener's answers per condition, in the same clip order. Practice is left out."""
     folder, _, rows = load_run(run_folder)
@@ -184,7 +197,7 @@ def results(run_folder, db_path=DB):
         progress = ", ".join(f"{len(v)}/{len(codes)}" for v in votes.values()) or "none yet"
         raise NotFinished("results stay hidden until at least two listeners, and everyone "
                           f"who started, have finished. Progress: {progress}")
-    return {arm: {who: [votes[who][c] for c, r in codes.items() if r["arm"] == arm]
+    return {arm: {who: [unblind(r, votes[who][c]) for c, r in codes.items() if r["arm"] == arm]
                   for who in sorted(finished)} for arm in sorted({r["arm"] for r in codes.values()})}
 
 

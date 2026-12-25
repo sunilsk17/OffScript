@@ -13,7 +13,7 @@ from offscript.report import write
 from offscript.sarvam import ApiError
 
 DEMO = Path(__file__).resolve().parent.parent / "testlines" / "public" / "demo.yaml"
-PLANTED = {"loan-rush-fact-amount"}
+PLANTED = {"loan-rush-fact-amount", "visit-direction-voice"}
 
 
 def faults(rate=1):
@@ -44,14 +44,17 @@ def vote(e, answer):
 
 
 def truthful(who, arm, q):
-    return "9,900" if arm == "changed" else "9,990"
+    if arm != "changed":
+        return {"tone": "Calm", "extra": "No", "fact": "9,990"}[q["id"]]
+    return {"tone": "Angry or upset", "extra": "Yes", "fact": "9,900"}[q["id"]]
 
 
 def test_finds_the_planted_faults_and_waits_for_people(tmp_path):
     e = build(tmp_path)
     assert e.run() == "people"
     assert PLANTED <= {k for k, v in status(e).items() if v == WAITING}
-    assert set(status(e)) == PLANTED
+    # The unknown bracket really is read aloud, so it is the only other suspect.
+    assert set(status(e)) == PLANTED | {"visit-nonsense-spoken"}
     assert "confirmed" not in status(e).values()
     loan = next(s for s in e.store.suspects() if s["id"] == "loan-rush-fact-amount")
     assert loan["dropped"] == [0, 2] and loan["notes"]["other speaker"] == "same fault"
@@ -68,7 +71,7 @@ def test_finds_a_fault_that_only_happens_sometimes(tmp_path):
 
 @pytest.mark.parametrize("seed", range(12))
 def test_a_clean_voice_never_reaches_people(tmp_path, seed):
-    e = build(tmp_path, FakeVoice([], seed=seed))
+    e = build(tmp_path, FakeVoice([], markup=r"~\w+~|\[\w+\]", seed=seed))
     assert e.run() == "done" and WAITING not in status(e).values()
 
 
@@ -104,14 +107,15 @@ def test_not_sure_is_not_a_yes(tmp_path):
 
 
 def test_a_fault_in_the_plain_voice_is_not_blamed_on_emotion(tmp_path):
-    e = build(tmp_path, FakeVoice([{"when": "ninety", "say": ["hundred ninety", "hundred"]}]))
+    e = build(tmp_path, FakeVoice([{"when": "ninety", "say": ["hundred ninety", "hundred"]}],
+                                  markup=r"~\w+~|\[\w+\]"))
     e.run()
     assert set(status(e)) == {"loan-plain-fact-amount"}
     s = e.store.suspects()[0]
     assert s["notes"]["repeat"]["verdict"] == "plain voice also fails" and s["status"] == WAITING
 
 
-@pytest.mark.parametrize("limit", [10, 18, 30])
+@pytest.mark.parametrize("limit", [10, 27, 40])
 def test_budget_is_never_passed_and_raising_it_continues(tmp_path, limit):
     e = build(tmp_path, max_clips=limit)
     assert e.run() == "budget" and e.voice.tts_calls <= limit
@@ -120,8 +124,8 @@ def test_budget_is_never_passed_and_raising_it_continues(tmp_path, limit):
 
 
 def test_when_clips_run_out_repeated_suspects_still_reach_people(tmp_path):
-    e = build(tmp_path, max_clips=34)       # exactly screening plus fresh takes for the suspect
-    assert e.run() == "people" and e.voice.tts_calls == 34
+    e = build(tmp_path, max_clips=75)       # exactly screening plus fresh takes for three suspects
+    assert e.run() == "people" and e.voice.tts_calls == 75
     assert set(status(e).values()) == {WAITING}
 
 
@@ -185,7 +189,7 @@ def test_planner_sees_no_transcripts(tmp_path):
             seen.append(json.dumps(facts))
             return json.dumps({"action": options[0], "reason": "r"})
     build(tmp_path, planner=ModelPlanner(Api())).run()
-    assert seen and not any("rupees" in s or "banking" in s for s in seen)
+    assert seen and not any("rupees" in s or "Asha" in s or "appointment" in s for s in seen)
 
 
 def test_changing_the_lines_or_model_mid_campaign_is_refused(tmp_path):
@@ -194,7 +198,7 @@ def test_changing_the_lines_or_model_mid_campaign_is_refused(tmp_path):
         build(tmp_path, model="other")
 
 
-@pytest.mark.parametrize("change", [lambda d: d["cases"][0].update(kind="x"), lambda d: d["cases"][0].pop("parts"),
+@pytest.mark.parametrize("change", [lambda d: d["cases"][0].update(kind="x"), lambda d: d["cases"][2].pop("anchor"),
                                     lambda d: d["cases"].append(d["cases"][0]), lambda d: d.update(name="../x"),
                                     lambda d: d["cases"][1].update(parts=["x" * 501])])
 def test_bad_test_files_are_refused(tmp_path, change):

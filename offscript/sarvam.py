@@ -52,6 +52,15 @@ class Sarvam:
                              "timestamp_granularity": "word"})
         return d["transcript"], d.get("words") or []
 
+    def risk(self, script, heard):
+        """Sarvam Prism: how likely (0 to 1) is it that a listener would act on something wrong?"""
+        d = self._post("/v2/systemone", json={
+            "model": "sarvam-prism", "state": {"script": script, "heard": heard},
+            "questions": {"misled": {"type": "noul", "instructions": (
+                "A customer hears the text in `heard` instead of the text in `script`. Would they come away with "
+                "a wrong amount, date, time, dose, name or instruction? Ignore spelling and number format.")}}})
+        return min(1.0, max(0.0, float(d["answers"]["misled"]["noul"])))
+
     def choose(self, system, facts, options):
         """Ask Sarvam 105B to pick one option. The caller must still check the answer."""
         schema = {"type": "object", "additionalProperties": False, "required": ["action", "reason"],
