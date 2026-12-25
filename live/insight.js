@@ -20,7 +20,7 @@ const Insight = (() => {
     $("runs-list").replaceChildren(make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Run", "Voice", "First tries wrong", "Faults", "Clips and cost", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, all.map(run => {
       const looks = firstLooks(run).flatMap(test => test.clips), wrong = looks.filter(clip => clip.bad).length, held = rules(run).filter(entry => entry.held).length;
       return make("tr", {}, make("td", {}, make("b", { textContent: name(run) }), make("small", { textContent: `${when(run.created)}${run.ended ? "" : ", stopped early"}${run.settings?.seed ? `, seed ${run.settings.seed}` : ""}` })),
-        make("td", { textContent: voice(run) }), make("td", { className: "num", textContent: looks.length ? `${wrong} of ${looks.length} takes` : "None" }), make("td", { textContent: held ? `${held} explained` : "None explained" }),
+        make("td", {}, make("span", { className: "tag off", textContent: voice(run) })), make("td", { className: "num" }, looks.length ? `${wrong} of ${looks.length} takes` : "None", looks.length > 0 && bar(wrong / looks.length)), make("td", { textContent: held ? `${held} explained` : "None explained" }),
         make("td", { className: "num", textContent: `${clipsIn(run)}, ${start(run).live ? rupees(spent(run)) : "free"}` }),
         make("td", {}, make("div", { className: "do" }, button("Open", () => openRun(run.id)), button("Save file", () => save(run)), button("Delete", event => {
           const node = event.target;
