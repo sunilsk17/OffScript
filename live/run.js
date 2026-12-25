@@ -9,6 +9,15 @@ function make(tag, props = {}, ...children) {
   node.append(...children.flat(3).filter(child => child !== "" && child != null && child !== false));
   return node;
 }
+const icon = name => {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), use = document.createElementNS(svg.namespaceURI, "use");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", `#i-${name}`);
+  svg.append(use);
+  return svg;
+};
+const facts = rows => rows.filter(Boolean).map(([name, value, mood = ""]) => make("div", { className: mood }, make("dt", { textContent: name }), make("dd", {}, value)));
 const many = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 const rupees = amount => "₹" + (amount && amount < 0.01 ? "0.01" : Number(amount || 0).toFixed(2));
 const percent = value => `${Math.round(value * 100)}%`;
@@ -68,6 +77,7 @@ async function ownVoice() {
     if (reply?.ok) setup().voice.value = await reply.text();
   }
   describeVoice();
+  drawTicket();
 }
 
 async function boot() {
@@ -78,15 +88,31 @@ async function boot() {
   worker.postMessage({ type: "load", base, pyodide: PYODIDE });
 }
 
+// What is about to happen, beside the choices, so the size and the cost are clear before anything starts.
+function drawTicket() {
+  const form = setup(), live = form.mode.value === "live", chosen = name => $("start").querySelector(`[name=${name}]:checked`)?.parentElement.textContent.trim();
+  $("ticket").replaceChildren(...facts([["Test", GOALS[form.goal.value]], ["Language", chosen("language") || "Loading"], ["Used for", chosen("scene") || "Loading"], ["Voice", live ? modelName(form.voice.value.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1]) : "Pretend voice"],
+    ["Size", `Up to ${many(Number(form.tests.value) || 0, "different test")}, then repeats`], ["Cost", live ? `Stops at ${rupees(form.limit.value)}` : "Free"]]));
+  $("ticket-note").textContent = live ? "Real models are paid from your own Sarvam account." : "The pretend voice has faults we hide in it. The result says nothing about a real voice.";
+}
+
+function engineState() {
+  const [is, text] = !ready ? ["loading", "Engine loading"] : state?.going ? ["going", "Engine running"] : ["ready", "Engine ready"];
+  $("engine-state").dataset.is = is;
+  $("engine-text").textContent = text;
+}
+
 function setupReady() {
   const live = setup().mode.value === "live";
+  drawTicket();
+  engineState();
   $("live-options").hidden = !live;
   $("hidden-label").hidden = live || setup().goal.value === "customer";
   $("go").disabled = !ready || Boolean(state?.going);
   $("go").textContent = !ready ? "Loading, this can take a moment…" : state?.going ? "A run is going on" : live ? "Start testing" : "Start the simulation";
 }
-$("start").onchange = setupReady;
-setup().voice.oninput = describeVoice;
+$("start").onchange = $("start").oninput = setupReady;
+setup().voice.addEventListener("input", describeVoice);
 setup().seed.value = newSeed();
 if (!CSS.supports("-webkit-text-security", "disc")) setup().key.type = "password";
 
@@ -105,18 +131,21 @@ $("start").onsubmit = event => {
 
 // The run
 
-const NODES = [["write", "Plan", "Sarvam 105B"], ["speak", "Speak", "The voice"], ["hear", "Hear", "Saaras v4"], ["judge", "Judge", "Code, Prism, tone"], ["repeat", "Repeat", "Fresh takes"], ["explain", "Explain", "Rival causes"], ["predict", "Predict", "New messages"], ["people", "Ask people", "Native speakers"]];
+const LANES = [
+  ["Search", "Goes round until something looks wrong", [["write", "Plan", "Sarvam 105B"], ["speak", "Speak", "The voice"], ["hear", "Hear", "Saaras v4"], ["judge", "Judge", "Code, Prism, tone"]]],
+  ["Dig in", "Only when something looks wrong", [["repeat", "Repeat", "Fresh takes"], ["explain", "Explain", "Rival causes"], ["predict", "Predict", "New messages"], ["people", "Ask people", "Native speakers"]]],
+];
 
 function begin(run, replay) {
   state = { run, replay, going: !replay, calls: {}, cases: [], memory: [], dig: {}, meta: {}, group: "", causes: 0, asked: [], refused: 0 };
-  for (const id of ["findings", "feed", "map", "cover-list"]) $(id).replaceChildren();
+  for (const id of ["findings", "feed", "map", "cover-list", "trace"]) $(id).replaceChildren();
   $("p-causes").replaceChildren(make("p", { className: "soft", textContent: "When a fault keeps coming back, the rival causes appear here." }));
   $("tests").querySelectorAll("tbody").forEach(body => body.remove());
   $("n-tests").textContent = $("n-causes").textContent = "0";
   $("run-title").textContent = "Starting…";
-  $("now").textContent = $("meter").textContent = "";
+  $("run-kind").textContent = $("now").textContent = "";
   $("nav-run").hidden = false;
-  $("nav-run").textContent = replay ? "Open run" : "Current run";
+  $("nav-run-name").textContent = replay ? "Open run" : "Current run";
   $("stop").hidden = replay;
   $("same-again").hidden = !replay;
   $("covers").hidden = true;
@@ -149,15 +178,33 @@ function keep(now) {   // stored often, but not on every event
 
 function draw() {
   const sim = state.meta.live === false;
-  $("loop").replaceChildren(...NODES.map(([id, name, who]) => {
-    const dig = !["write", "speak", "hear", "judge"].includes(id), on = state.going && (dig ? state.digging === id : state.busy === id && !state.digging);
-    const maker = id === "speak" && state.meta.model ? modelName(state.meta.model) : sim && ["hear", "judge"].includes(id) ? "Simulated" : sim && id === "write" ? "Code" : who;
-    const node = make("li", { className: on ? "on" : (dig ? state.dig[id] : state.calls[id]) ? "past" : "" }, make("b", { textContent: name }), maker, make("div", { className: "num", textContent: dig ? state.dig[id] || "" : many(state.calls[id] || 0, "call") }));
+  $("loop").replaceChildren(...LANES.map(([lane, when, nodes], n) => make("section", { className: "lane" + (n ? " dig" : ""), ariaLabel: lane }, make("p", { className: "lane-name" }, make("b", { textContent: lane }), when), make("ol", {}, nodes.map(([id, name, who]) => {
+    const on = state.going && (n ? state.digging === id : state.busy === id && !state.digging);
+    const byCode = sim && id === "write";   // code plans a simulation, so there are no calls to count
+    const maker = id === "speak" && state.meta.model ? modelName(state.meta.model) : sim && ["hear", "judge"].includes(id) ? "Simulated" : byCode ? "Code" : who;
+    const node = make("li", { className: on ? "on" : (n ? state.dig[id] : byCode ? state.round : state.calls[id]) ? "past" : "" }, icon(id), make("div", {}, make("b", { textContent: name }), make("span", { textContent: maker })), make("span", { className: "num", textContent: n ? state.dig[id] || "Waiting" : byCode ? many(state.round || 0, "round") : many(state.calls[id] || 0, "call") }));
     if (on) node.setAttribute("aria-current", "step");
     return node;
-  }));
-  $("meter").textContent = `${many(state.made || 0, "clip")}, ${state.meta.live ? "about " + rupees(state.spent) : "free"}`;
+  })))));
+  const first = state.cases.filter(test => test.stage === "look").flatMap(test => test.clips), wrong = first.filter(clip => clip.bad).length, held = state.memory.filter(box => box.entry.held).length, limit = state.run.settings?.limit;
+  $("gauges").replaceChildren(...facts([["Clips", String(state.made || 0)], ["First tries wrong", first.length ? `${wrong} of ${first.length}` : "None yet", wrong ? "bad" : ""], ["Faults explained", String(held), held ? "good" : ""],
+    ["Spent", state.meta.live ? `${rupees(state.spent)}${limit ? ` of ₹${limit}` : ""}` : "Free"]]));
 }
+
+// One mark for every take. A taller mark is worse, so it reads without colour too.
+function trace(data) {
+  const marks = data.clips.map((clip, n) => {
+    const mood = clip.bad ? "bad" : clip.doubt ? "off" : "ok";
+    const node = make("i", { className: mood, title: `${spokenAs(data.point)}, take ${n + 1}: ${{ bad: "wrong", off: "not sure", ok: "correct" }[mood]}` });
+    node.dataset.go = `test/${data.id}/${n}`;
+    return node;
+  });
+  $("trace").append(make("span", { className: data.stage === "look" ? "" : "dug" }, marks));
+  const all = state.cases.flatMap(test => test.clips), bad = all.filter(clip => clip.bad).length, unsure = all.filter(clip => !clip.bad && clip.doubt).length;
+  $("trace").setAttribute("aria-label", `${many(all.length, "take")}: ${bad} wrong, ${unsure} not sure, ${all.length - bad - unsure} correct. The Tests table below lists them.`);
+}
+$("trace").onclick = event => { if (event.target.dataset.go) location.hash = event.target.dataset.go; };
+
 let waiting = false;
 function redraw() {
   if (waiting || !state) return;
@@ -168,7 +215,7 @@ const say = text => { $("now").textContent = text; };
 
 function feed(who, text, mood = "") {
   const list = $("feed"), atEnd = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
-  list.append(make("li", { className: mood }, make("b", { textContent: who }), text));
+  list.append(make("li", { className: mood }, make("b", { className: "who" + (/^(Code|The agent)$/.test(who) ? "" : " model"), textContent: who }), make("span", { textContent: text })));
   if (atEnd) list.scrollTop = list.scrollHeight;
 }
 
@@ -184,6 +231,7 @@ function addCase(data) {
   }
   data.plan = state.asked.length - 1;
   state.cases.push(data);
+  trace(data);
   $("n-tests").textContent = state.cases.length;
   const first = data.clips.find(clip => clip.bad) || data.clips.find(clip => clip.doubt) || data.clips[0], wrong = wrongIn(data), unsure = !wrong && data.clips.some(clip => clip.doubt);
   if (!first) return;
@@ -262,6 +310,8 @@ const steps = {
   start(data) {
     state.meta = data;
     $("run-title").textContent = `${GOALS[data.goal] || "Run"}, ${data.language}`;
+    $("run-kind").textContent = data.live ? "Real Sarvam models" : "Simulation, with faults we planted";
+    $("run-kind").classList.toggle("sim", !data.live);
     say(data.live ? "Sarvam 105B is writing messages…" : "Getting messages ready…");
   },
   busy(data) { state.calls = data.calls; state.busy = data.role; },
@@ -388,7 +438,7 @@ const replies = {
     keep(true);
     draw();
   },
-  failed(data) { problem("setup-problem", data.text); $("go").textContent = "The page could not load"; },
+  failed(data) { problem("setup-problem", data.text); $("go").textContent = "The page could not load"; $("engine-state").dataset.is = "failed"; $("engine-text").textContent = "Engine did not load"; },
 };
 
 $("stop").onclick = () => {
