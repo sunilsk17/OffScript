@@ -272,7 +272,6 @@ def clip_flags(line, clip, words):
         extra = getattr(clip, "extra", None) if clip.variant.control() is None else None
         if extra is not None and extra > 0.8 and not flags:
             flags.append(Flag("extra words", S2, f"{extra:.2f} sure something was added"))
-    flags += _asks(line, clip)
     if sound["end"] > -12:
         flags.append(Flag("cut ending", S2, f"still loud at the end ({sound['end']:.0f} dB)"))
     if sound["gap"] > 2.0:
@@ -284,15 +283,15 @@ def clip_flags(line, clip, words):
     return flags
 
 
-def _asks(line, clip):
-    """A line that ends in a full stop but goes up at the end, as a question does. Phone sound is too poor to tell."""
+def sounds_asked(clip):
+    """Does a line that ends in a full stop go up at the end, as a question does? None if this clip cannot tell us.
+
+    Only a hint. On real clips it said yes far too often, so it is never a flag and only people can settle it.
+    """
     variant, rise = clip.variant, clip.sound.get("rise")
-    if rise is None or not line.text.rstrip().endswith((".", "।")) or variant.phone or variant.rule == "asks" or variant.family in MOVES_PITCH:
-        return []
-    written = "?" in (clip.transcript or "")   # the recogniser heard a question too
-    if rise < (ASKS / 2 if written else ASKS):
-        return []
-    return [Flag("statement sounds like a question", S2, f"goes up {rise:.0f} semitones at the end" + ", and was written down with a ?" * written)]
+    if rise is None or not clip.line.text.rstrip().endswith((".", "।")) or variant.phone or variant.rule == "asks" or variant.family in MOVES_PITCH:
+        return None
+    return rise >= (ASKS / 2 if "?" in (clip.transcript or "") else ASKS)   # the recogniser may have heard a question too
 
 
 def twin_flags(clip, twin, rule):

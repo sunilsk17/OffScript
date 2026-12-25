@@ -8,6 +8,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from . import checks
 from .config import ROOT
 
 PAGE = Path(__file__).with_name("review.html")
@@ -19,10 +20,11 @@ QUESTIONS = {
     "mood": ("Does the mood change after the first sentence?", [["changes", "Yes, it changes"], ["same", "No, same mood"], ["unsure", "Not sure"]]),
 }
 WRONG = {"different", "extra", "broken"}
+HINT = "statements that go up"   # stands where a finding's number would, so the votes are counted the same way
 
 
 def question_for(check):
-    return {"question sounds like a statement": "asks", "statement sounds like a question": "asks", "feeling does not stop": "mood"}.get(check, "words")
+    return {"question sounds like a statement": "asks", "feeling does not stop": "mood"}.get(check, "words")
 
 
 def wrong_answers(kind, clip):
@@ -56,6 +58,11 @@ def queue(agent, passes=12, seed=0):
             add(clip, "suspect", number, kind)
         for clip in found.control_clips[:2]:
             add(clip, "twin", number, kind)
+    asked, told = ([c for c in agent.clips.values() if checks.sounds_asked(c) is up] for up in (True, False))
+    if asked:
+        for role, clips in (("suspect", asked), ("twin", told)):
+            for clip in random.Random(seed).sample(clips, min(4, len(clips))):
+                add(clip, role, HINT, "asks")
     happy = [c for c in agent.clips.values() if not c.flags and c.transcript]
     for clip in random.Random(seed).sample(happy, min(passes, len(happy))):
         add(clip, "passed", None, "words")

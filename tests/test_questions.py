@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from offscript import audio, checks, review
+from offscript import audio, checks, report, review
 from offscript.agent import Agent, Finding
 from offscript.budget import Budget
 from offscript.fake import FakeSarvam, voices
@@ -47,20 +47,36 @@ def names(flags):
     return {f.check for f in flags}
 
 
-def test_a_statement_that_goes_up_is_flagged():
-    asks = "statement sounds like a question"
-    assert asks in names(checks.clip_flags(PAID, clip(spoken(8)), []))
-    assert asks not in names(checks.clip_flags(PAID, clip(spoken(0)), []))
-    assert asks not in names(checks.clip_flags(PAID, clip(spoken(-8)), []))
-    assert asks in names(checks.clip_flags(PAID, clip(spoken(3), transcript="You paid it?"), []))
-    assert asks not in names(checks.clip_flags(PAID, clip(spoken(3)), []))
+def test_a_statement_that_goes_up_is_only_a_hint():
+    assert checks.sounds_asked(clip(spoken(8))) is True
+    assert checks.sounds_asked(clip(spoken(0))) is False
+    assert checks.sounds_asked(clip(spoken(-8))) is False
+    assert checks.sounds_asked(clip(spoken(3), transcript="You paid it?")) is True
+    assert checks.sounds_asked(clip(spoken(3))) is False
+    assert not [name for name in names(checks.clip_flags(PAID, clip(spoken(8)), [])) if "question" in name]
 
 
-def test_a_rise_we_asked_for_is_fine():
-    asks, up = "statement sounds like a question", spoken(8)
-    assert asks not in names(checks.clip_flags(replace(PAID, text="You paid it?"), clip(up), []))
+def test_a_rise_we_asked_for_is_not_judged():
+    up = clip(spoken(8))
+    up.line = replace(PAID, text="You paid it?")
+    assert checks.sounds_asked(up) is None
     for how in ({"family": "question", "rule": "asks"}, {"family": "midline", "feeling": "shout"}, {"family": "phone", "phone": True}):
-        assert asks not in names(checks.clip_flags(PAID, clip(up, **how), []))
+        assert checks.sounds_asked(clip(spoken(8), **how)) is None
+
+
+def test_people_hear_the_hint_and_the_report_calls_it_one(tmp_path, monkeypatch):
+    lab = Lab(FakeSarvam((), 3), voices(), Budget(1e9), tmp_path / "clips")
+    agent = Agent(lab, load(["lines/english.jsonl"]), workers=1, max_takes=40, seed=3, log=lambda text: None)
+    agent.run()
+    plain = [c for c in agent.clips.values() if checks.sounds_asked(c) is False]
+    for c in plain[:3]:
+        c.sound["rise"] = 9.0
+    monkeypatch.setattr(review, "votes_path", lambda run: tmp_path / "votes.jsonl")
+    page = report.save(agent, tmp_path, "x").read_text(encoding="utf8")
+    assert "A hint, not a bug" in page and f"in 3 of {len(plain)} statements" in page and "By ear: waiting for a listener" in page
+    items = [i for i in json.loads((tmp_path / "review.json").read_text()) if review.HINT in (i["finding"], *(f for _, f in i["also"]))]
+    assert sorted((i["question"], *i["wrong"]) for i in items) == [("asks", "asking")] * 7
+    assert not any("question" in f.check for f in agent.findings)
 
 
 def test_a_question_needs_a_higher_end_than_its_statement():
@@ -84,7 +100,7 @@ def test_the_healthy_voice_never_asks(tmp_path):
     lab = Lab(FakeSarvam((), 3), voices(), Budget(1e9), tmp_path)
     agent = Agent(lab, load(["lines/short.jsonl", "lines/english.jsonl"]), workers=1, max_takes=150, seed=3, log=lambda text: None)
     agent.run()
-    assert not [f for c in agent.clips.values() for f in c.flags if "sounds like" in f.check]
+    assert not [c for c in agent.clips.values() if checks.sounds_asked(c)]
 
 
 # Listening

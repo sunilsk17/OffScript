@@ -5,8 +5,8 @@ from dataclasses import asdict
 from statistics import median
 
 from . import stats
-from .checks import S1, S2
-from .review import queue, read_votes, tally, verdict
+from .checks import S1, S2, sounds_asked
+from .review import HINT, queue, read_votes, tally, verdict
 from .variants import FAMILIES
 
 WRONG = {  # check: what went wrong, in plain words. The live log uses these too.
@@ -24,7 +24,6 @@ WRONG = {  # check: what went wrong, in plain words. The live log uses these too
     "distortion": "the sound was distorted",
     "customer text changed the voice": "a stage direction inside customer text changed the voice",
     "question sounds like a statement": "the question sounded like a statement",
-    "statement sounds like a question": "the statement sounded like a question",
     "feeling does not stop": "the feeling carried on after it should have stopped",
     "setting ignored:faster": "it did not get faster", "setting ignored:slower": "it did not get slower",
     "setting ignored:louder": "it did not get louder", "setting ignored:quieter": "it did not get quieter",
@@ -61,12 +60,14 @@ def save(agent, folder, run):
             row["all"] += 1
             row["good"] += not any(f.severity in (S1, S2) for f in clip.flags)
             row["waits"] += [clip.wait] if clip.wait else []
+    answers = [sounds_asked(clip) for clip in agent.clips.values()]
     data = {
         "run": run, "stopped": agent.stopped, "new_takes": lab.made, "clips": len(agent.clips), "spent": round(lab.budget.spent, 2),
         "by_kind": lab.budget.by_kind, "price_known": bool(lab.voices[agent.main].price_per_1000), "findings": findings,
         "cleared": agent.cleared, "unfinished": agent.unfinished, "contract": agent.contract, "errors": agent.errors,
         "coverage": [[*key, row] for key, row in agent.coverage().items()],
         "first_tries": {name: {"good": r["good"], "all": r["all"], "wait": median(r["waits"]) if r["waits"] else None} for name, r in first_tries.items()},
+        "went_up": [answers.count(True), len(answers) - answers.count(None)],
         "unchecked_lines": sorted({line.id for line in agent.lines if not line.checked}),
     }
     (folder / "findings.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf8")
@@ -99,7 +100,7 @@ def _page(data, counts, passed):
             out += [f"## {title}", "", note, ""]
             for f in group:
                 out += _finding(f, counts.get(f["number"]))
-    out += _undecided(data) + _quiet(data) + _rest(data, passed)
+    out += _hint(data, counts.get(HINT)) + _undecided(data) + _quiet(data) + _rest(data, passed)
     return "\n".join(out) + "\n"
 
 
@@ -115,6 +116,14 @@ def _summary(data, solid):
 
 def _title(check):
     return wrong(check)[0].upper() + wrong(check)[1:]
+
+
+def _hint(data, votes):
+    up, judged = data.get("went_up", (0, 0))
+    if not up:
+        return []
+    return ["## A hint, not a bug", "", f"The voice went up at the end, as a question does, in {up} of {judged} statements. "
+            "This check says yes too often, so it counts for nothing until people have listened.", "", f"- By ear: {verdict(votes)}", ""]
 
 
 def _undecided(data):
