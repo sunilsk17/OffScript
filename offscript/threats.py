@@ -41,6 +41,7 @@ RULER = 3            # takes of each kind to learn from, and ordinary takes to c
 
 class CustomerText(Explorer):
     ROWS, COLUMNS = "text", "app"
+    GOAL, SHORTENS = "customer", False     # a shorter message would need its own ordinary take to compare with
     LOOK_FIRST = True       # every threat gets its turn before we explain any of them
 
     def __init__(self, *args, **more):

@@ -62,6 +62,9 @@ flowchart TB
 | **Checks** | `checks.py`, `facts.py`, `audio.py` | Compares facts, words and sound | Change |
 | **Listening** | `review.py`, `review.html` | Plays clips blind and stores votes | Change |
 | **Agent loop** | `explore.py` | Plans rounds, judges, finds the cause, predicts, and remembers. This is the front page of the app | Built. One short real run so far |
+| **Notebook** | `notebook.py` | Keeps causes that predicted new messages, tests them again in the next run, and retires the ones that stop coming true | Built. Simulation only so far |
+| **Focus** | `focus.py` | Turns a request in plain words into a plan. The request is data: it can only choose from our lists | Built. Sarvam 105B has not read a real request yet |
+| **Comparison** | `compare.py` | Runs the loop with and without the notebook on the same pretend voices | Built |
 | **Customer text** | `threats.py` | Eight harmless tests of text typed into a name field | Built. Not run in full on a real voice yet |
 | **Tone check** | `tone.py` | Six measurements that say if a clip moved towards this voice's own angry | Built |
 | **Messages** | `messages.py`, `../lines/messages.json` | Sarvam 105B writes test messages in 11 languages, and code checks them | Built. Need native approval |
@@ -77,7 +80,7 @@ flowchart TB
 | **Leak check** | `guard.py` | Finds private values before a push | Built |
 | **Practice voice** | `fake.py`, `selftest.py` | A free, offline voice with faults we planted | Change |
 | **Wild tests** | `limits.py`, `../lines/limits.json` | Nine kinds of hard message, with the right answer put in by code. The sentences are drafts by Sarvam 105B that no native speaker has approved | Built. Simulation only so far |
-| **Live page** | `../index.html`, `../live/` | The same Python, running in a browser. `store.js` keeps runs and clips, `steps.js` shows one step at a time and runs it again, `insight.js` has saved runs, analytics and the report | Built |
+| **Live page** | `../index.html`, `../live/` | The same Python, running in a browser. `store.js` keeps runs and clips, `steps.js` shows one step at a time and runs it again, `insight.js` has saved runs, analytics and the report, `learn.js` shows the notebook | Built |
 
 ---
 
@@ -208,7 +211,8 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | `offscript score` | Measures the tester on planted faults | Built |
 | `offscript clean` | Makes customer text safe to speak | Built |
 | `offscript guard` | Looks for private values before a push | Built |
-| `offscript explore` | The agent loop, in any of 11 languages | Built |
+| `offscript explore` | The agent loop, in any of 11 languages. `--focus` aims it, `--fresh` leaves the notebook out | Built |
+| `offscript compare` | Does the notebook help? Free, on pretend voices | Built |
 | `offscript recheck FILE` | Repeats every rule that held | Built |
 | `offscript rule FILE` | Checks a rule and locks it | Built |
 | `offscript prove FILE` | Records unseen lines and scores the rule | Built |

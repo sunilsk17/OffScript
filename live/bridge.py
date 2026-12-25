@@ -8,17 +8,18 @@ import shutil
 import tomllib
 from pathlib import Path
 
-from offscript import facts, pack, prove, report, rules, tone
+from offscript import compare, facts, focus, pack, prove, report, rules, tone
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
 from offscript.explore import Explorer, Watched, again
-from offscript.fake import PLANTED, FakeSarvam, voices
+from offscript.fake import HARDER, PLANTED, FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.languages import LANGUAGES
 from offscript.limits import KINDS, Limits, summary as limit_summary
 from offscript.lines import NUMERAL, Fact, Line, load, parse
 from offscript.messages import SITUATIONS
+from offscript.notebook import Notebook
 from offscript.sarvam import BASE, Sarvam
 from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
@@ -318,10 +319,29 @@ def about():
     """What the setup screen offers."""
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
                   "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
-                  "kinds": {k: {"title": v[0], "asks": v[1]} for k, v in KINDS.items()}})
+                  "kinds": {k: {"title": v[0], "asks": v[1]} for k, v in KINDS.items()}, "styles": list(focus.STYLES)})
 
 
-def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell):
+def read_focus(text, live, key, settings):
+    """A request in plain words becomes a plan the visitor can change. Only Sarvam 105B costs anything here, and only with a key."""
+    think = Sarvam(good_key(key), per_minute=90, http=Browser(key)).think if live and key else None
+    return dumps({"type": "focus", "card": focus.read(text, think and (lambda *asked: think(*asked)[0]))})
+
+
+def read_notebook(text):
+    """A notebook from a file. Anything with the wrong shape is turned down."""
+    return dumps({"type": "notebook", "notes": Notebook("", text).all_but_empty()})
+
+
+def compare_once(seed, tell):
+    """One pretend voice, tested with and without the notebook, while the visitor watches."""
+    job = compare.jobs(1, compare.HELD_OUT, seed=int(seed))[0]
+    for learns in (False, True):
+        compare.arm(job[0], job[1], learns, step=lambda **more: tell(dumps({"type": "compare", **more})))
+    tell(dumps({"type": "compared", "hidden": [HARDER[name] for name in job[0]]}))
+
+
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0):
     trip.clear()
     random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
     shutil.rmtree(LOOP, ignore_errors=True)
@@ -349,26 +369,35 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             extra["calls"] = dict(agent.lab.api.calls)
         tell(dumps({"type": "loop", "kind": kind, **extra, **more}))
 
+    wanted = focus.check(json.loads(wanted)) if wanted else None
     planted, habit, Loop = [], "", {"customer": CustomerText, "limits": Limits}.get(goal, Explorer)
+    def book(lab):
+        """An empty text means no notebook, and {} means a new one."""
+        name = lab.voices["new"].model if live else f"pretend voice {voice}, {hidden} hidden"
+        return Notebook(name, json.loads(notes)) if notes and (live or voice) else None
     if live:
         key, chosen = good_key(key), check_before(settings, "", language)
         if not 0 < limit <= 50:
             raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
         lab = Lab(Watched(Sarvam(key, per_minute=90, http=Browser(key)), say), chosen, Budget(limit), LOOP)
-        agent = Loop(lab, language, scene, random.randrange(10**6), lab.think, say, looks=max(4, min(120, int(tests))))
+        agent = Loop(lab, language, scene, random.randrange(10**6), lab.think, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted)
     else:
         if goal == "customer":
-            habit = random.choice(list(HABITS))
+            habit = (random.Random(f"habit {voice}") if voice else random).choice(list(HABITS))
         else:
-            planted = random.sample(HIDEABLE, max(0, min(3, int(hidden))))
+            # A numbered voice keeps its faults from run to run, so there is something to learn about it.
+            pool = HIDEABLE + tuple(HARDER) if voice and goal == "limits" else HIDEABLE
+            planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden))))
         fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact")
         lab = Lab(Watched(fake, say), voices(), Budget(1e9), LOOP)
-        agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))))
+        agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted)
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
     say("start", live=live, goal=goal, language=LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
-        styles=agent.styles, feels=agent.feels, looks=agent.looks)
+        styles=agent.styles, feels=agent.feels, looks=agent.looks, focus=wanted, book=agent.notes and agent.notes.voice, lessons=len(agent.notes.trusted(agent.GOAL)) if agent.notes else 0)
     why = agent.run()
-    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[PLANTED[name] for name in planted] + ([f"This voice {HABITS[habit]}"] if habit else []))
+    if why != "spending limit":
+        agent.finish()
+    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER}[name] for name in planted] + ([f"This voice {HABITS[habit]}"] if habit else []))
 
 
 def _entry(index):
