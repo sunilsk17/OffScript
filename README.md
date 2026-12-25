@@ -1,16 +1,16 @@
 # OffScript
 
-**OffScript finds bugs in expressive AI voices before customers hear them.** Three agents try to break a voice, prove which problems are real, and write a report you can replay.
+**OffScript pushes expressive AI voices to their limits, before customers hear them.** An agent plans hard tests in 11 languages of India, listens to every answer, works out why something breaks, and keeps the evidence for each step.
 
 > We gave the AI a script. Then we gave it feelings. Does it still say the right words?
 
-[![Three bugs are hidden in a practice voice. The agents record hundreds of clips, check each suspicion again, and catch all three.](docs/demo.gif)](https://sunilsk17.github.io/OffScript/)
+[![A simulated run in Tamil. The agent tries hard messages on a pretend voice with hidden faults, explains what goes wrong, then shows one test step by step, the analytics and the report.](docs/demo.gif)](https://sunilsk17.github.io/OffScript/)
 
-**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: hide some bugs, press start, and see if the agents catch them. It takes one to three minutes and needs no key.
+**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: pick a test and a language, then press **Start the simulation**. It is free and needs no key. The simulation uses a pretend voice with faults we hide in it, and tells you at the end what they were. To test a real Sarvam voice, use your own key.
 
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in **all 11 languages Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
 
-[The problem](#the-problem) · [What you get](#what-you-get) · [How it works](#how-it-works) · [Sarvam inside](#sarvam-inside) · [Can you trust it?](#can-you-trust-it) · [Run it](#run-it) · [Limits and status](#limits-and-status)
+[The problem](#the-problem) · [What you get](#what-you-get) · [How it works](#how-it-works) · [The command-line hunt](#the-command-line-hunt) · [Sarvam inside](#sarvam-inside) · [Can you trust it?](#can-you-trust-it) · [Run it](#run-it) · [Limits and status](#limits-and-status)
 
 ## The problem
 
@@ -28,7 +28,7 @@ These bugs are easy to miss:
 
 ## What you get
 
-A bug report an engineer can act on. This one is from a run of the free demo, where a practice voice has bugs we planted. Counts change a little from run to run.
+A bug report an engineer can act on. This one is from `offscript demo`, where a practice voice has bugs we planted. Counts change a little from run to run.
 
 | Script | Namaste Happy Singh, your order number is 4471. |
 | --- | --- |
@@ -45,7 +45,48 @@ On a real voice, every clip also keeps its request ID, so Sarvam can trace it.
 
 ## How it works
 
-One agent looks, one tests, one judges. **The agent that finds a problem never decides if it is real.**
+You choose a language, what the voice will be used for, and one of three kinds of test:
+
+| Test | What it asks |
+| --- | --- |
+| **Wild limits** | Nine kinds of hard message: ₹9,990 next to ₹9,909, long codes, a "not" that matters, mixed languages, very long messages, two feelings at once and more |
+| **Security** | Can something a customer types into a name field take over how the voice speaks? |
+| **Everyday messages** | Does it say the right amount in every feeling? |
+
+Then one loop runs:
+
+| Step | Who does it | What happens |
+| --- | --- | --- |
+| **Plan** | Sarvam 105B | Picks the next tests after seeing the results so far, and writes new messages for them. Code checks every one |
+| **Speak** | The voice under test | Says each message, plain, with a feeling, or at another speed |
+| **Hear** | Saaras v4 | Writes down what it hears |
+| **Judge** | Code, then Prism | Code compares amounts and codes. Prism settles what code cannot, and says if the meaning changed |
+| **Decide** | Code | Moves on, or digs in. The results go back to 105B, which plans the next round |
+
+When something goes wrong, the agent **repeats** it with fresh takes, **explains** it by testing rival causes from 105B against each other, **predicts** 8 new messages before recording them, and then **asks people**.
+
+The planner sees counts only, never what the voice said, and it never decides. Messages written by 105B still need a native speaker's approval.
+
+In the simulation, code does the planning, and the hearing and judging are simulated too. The steps are the same.
+
+### What the app keeps
+
+- **One step at a time:** plan, message, voice, sound picture, transcript, details, meaning, tone, decision. Each step shows what went in and what came out, and most can be run again and compared.
+- **Repeatable:** the same seed gives the same simulation. A real voice varies, so a repeat there means the same request, not the same sound.
+- **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
+- **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
+
+### How it did
+
+**Everyday messages, on simulated voices** with faults we planted: it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
+
+**Security, on simulated voices.** It tries eight kinds of text a customer might type into a name field. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. It named exactly which text gets through in 9 of 9 runs.
+
+**Wild limits** have only run in the simulation so far. The sentences are drafts by Sarvam 105B.
+
+## The command-line hunt
+
+The `offscript run` command is our first tool, and it goes deeper on one set of lines. It splits the work between three agents: one looks, one tests, one judges. **The agent that finds a problem never decides if it is real.**
 
 ![The Scout sends ideas to the Testers. The Testers send evidence to the Evaluator, which asks for more takes, checks with native listeners, and reports only what holds up.](docs/architecture.svg)
 
@@ -103,7 +144,7 @@ Sarvam is the voice, the ears and the second opinion. Six models, one job each:
 | **Bulbul v4 Flash** | The comparison. Is the problem new, or was it always there? | [`agent.py`](offscript/agent.py) |
 | **Saaras v4** | Writes down every word it hears, exactly as spoken | [`sarvam.py`](offscript/sarvam.py) |
 | **Sarvam Prism** | Says how likely it is that the meaning is still the same | [`lab.py`](offscript/lab.py), [`checks.py`](offscript/checks.py) |
-| **Sarvam 105B** | Writes new test lines. Code throws away the ones that break the rules | [`ideas.py`](offscript/ideas.py) |
+| **Sarvam 105B** | Plans the tests, writes the messages and suggests causes. Code turns down what breaks the rules | [`explore.py`](offscript/explore.py), [`limits.py`](offscript/limits.py), [`ideas.py`](offscript/ideas.py) |
 | **Sarvam Translate** | Puts the English meaning next to each problem, so an engineer who cannot read Odia can still fix it | [`report.py`](offscript/report.py) |
 
 Sarvam 105B and Prism are called through **Token Factory**, Sarvam's API for language models.
@@ -119,7 +160,7 @@ Sarvam 105B and Prism are called through **Token Factory**, Sarvam's API for lan
 
 ## Can you trust it?
 
-A tester that cries wolf is useless, so **we test the tester**. We built one practice voice with ten bugs planted on purpose and one healthy voice with none. The listener for both also mishears 2% of words, as a real one would.
+A tester that cries wolf is useless, so **we test the tester**. For the command-line hunt, we built one practice voice with ten bugs planted on purpose and one healthy voice with none. The listener for both also mishears 2% of words, as a real one would.
 
 | In 24 rounds of about 600 clips per voice, with all 11 languages | Result |
 | --- | --- |
@@ -135,6 +176,8 @@ The same 600 clips now cover 11 languages, so each gets fewer tries. With four l
 These numbers come from the practice voices, not from a Sarvam model. Check them yourself with `offscript score --rounds 24`, which takes about five minutes. Your counts will be close, not identical.
 
 ## Run it
+
+**The easy way** is [the app](https://sunilsk17.github.io/OffScript/). For the command line:
 
 **1. Try it free.** You need Python 3.11 or newer. The demo takes under a minute, works offline and needs no key.
 
@@ -167,25 +210,7 @@ offscript replay 1     # repeat finding 1 with new takes
 
 A run that stops can carry on later, and no clip is bought twice. Requests that time out count as spent, because they may have been billed.
 
-## The agent loop
-
-The front page of the app runs one loop, in any of 11 languages. You choose a language and what the voice will be used for.
-
-| Step | Who does it | What happens |
-| --- | --- | --- |
-| **Plan** | Sarvam 105B | Writes everyday messages and picks the next four tests from what is left, after seeing the results so far. Code checks every one |
-| **Speak** | The voice under test | Says each message, plain, with a feeling, or at another speed |
-| **Hear** | Saaras v4 | Writes down what it hears |
-| **Judge** | Code, then Prism | Code compares the amount. Prism settles what code cannot, and says if the meaning changed |
-| **Decide** | Code | Moves on, or digs in. The results go back to 105B, which plans the next round |
-
-When something goes wrong, the agent **repeats** it with fresh takes, **explains** it by testing rival causes from 105B against each other, **predicts** 8 new messages before recording them, and then **asks people**. Click any test to see each step, with its sound. A run can be saved and opened again.
-
-The planner sees counts only, never what the voice said, and it never decides. Messages written by 105B still need a native speaker's approval.
-
-**On a simulated voice** with faults we planted, it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
-
-**Security.** Choose "customer text that takes over" and the loop tests eight kinds of text a customer might type into a name field. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. On simulated voices it named exactly which text gets through in 9 of 9 runs.
+### The agent loop from the command line
 
 ```bash
 offscript explore --practice --goal limits --language ta-IN     # wild tests: near-identical amounts, long codes, mixed languages
@@ -196,14 +221,6 @@ offscript recheck runs/explore/learned.json        # run every rule that held ag
 ```
 
 ## More tools
-
-**The app** (`index.html`) runs the same loop in the browser and keeps the evidence:
-
-- **Three kinds of test:** wild limits, security, and everyday messages.
-- **One step at a time:** plan, message, voice, sound picture, transcript, details, meaning, tone, decision. Each step shows what went in and what came out, and most can be run again and compared.
-- **Repeatable:** the same seed gives the same simulation. A real voice varies, so a repeat there means the same request, not the same sound.
-- **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
-- **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
 
 `tools.html` has the older single tools: the fault hunt, a prediction game about text in a name field, a listening test, and the text cleaner.
 
@@ -241,15 +258,17 @@ Names like "Happy Singh" and text like "5 < 10" stay as they are. Pass your voic
 **What it cannot do**
 
 - It cannot tell if a voice sounds sad enough. It measures side effects, and people judge feelings.
-- It will often miss a bug that shows up once in fifty takes.
+- A pass is not proof. It will often miss a bug that shows up once in fifty takes.
 - Most lines outside English still need a native speaker's approval. The lines in the seven newest languages (Bengali, Gujarati, Malayalam, Marathi, Odia, Punjabi and Telugu) have not been read by one yet.
 
 **Where we are**
 
 - [x] The full loop: look, prove, shorten, listen, report
 - [x] Live page, blind listening page and practice voice
+- [x] The app: three kinds of test, step-by-step evidence, saved runs, analytics and a report
 - [x] First short runs on the real model
 - [x] One plain take of every line in the seven newest languages on Bulbul v4 Flash
+- [ ] Full wild and security runs on the real model
 - [ ] Longer runs in all 11 languages
 - [ ] Bugs confirmed by native listeners and reported to Sarvam
 
@@ -260,6 +279,8 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 
 | Role | Files in `offscript/` |
 | --- | --- |
+| The agent loop | `explore.py` (plan, explain, predict), `limits.py` (wild tests), `threats.py` (security), `tone.py` (did the feeling change?), `messages.py` |
+| Predictions and listeners | `rules.py` and `prove.py` (lock a rule, then score it), `pack.py` (listening files) |
 | Scout | `agent.py` (picking), `ideas.py` (new lines) |
 | Testers | `variants.py` (ways to say a line), `agent.py` (cause and shortest text) |
 | Evaluator | `checks.py`, `facts.py`, `audio.py`, `stats.py`, `review.py` (listening page), `report.py` |
@@ -268,7 +289,7 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 | Safety | `shield.py` (cleans customer text), `guard.py` (looks for keys before a push) |
 | Practice voice | `fake.py`, `selftest.py` |
 
-`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the live page, which runs the same Python code in your browser.
+`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the app, which runs the same Python code in your browser: `run.js` (the run), `steps.js` (one step at a time), `store.js` (saved runs) and `insight.js` (analytics and the report).
 
 Tests: `pip install -e '.[dev]' && pytest`
 
