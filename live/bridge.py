@@ -2,22 +2,27 @@
 
 import json
 import math
+import random
 import re
 import shutil
 import tomllib
 from pathlib import Path
 
-from offscript import report
+from offscript import facts, pack, prove, report, rules, tone
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
+from offscript.explore import Explorer, Watched, again
 from offscript.fake import PLANTED, FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.languages import LANGUAGES
-from offscript.lines import NUMERAL, load, parse
+from offscript.limits import KINDS, Limits, summary as limit_summary
+from offscript.lines import NUMERAL, Fact, Line, load, parse
+from offscript.messages import SITUATIONS
 from offscript.sarvam import BASE, Sarvam
 from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
+from offscript.threats import THREATS, CustomerText, summary as threat_summary
 from offscript.variants import SETTINGS
 
 RUN = Path("/run")
@@ -228,3 +233,237 @@ def clip(name):
 
 def planted():
     return dumps(PLANTED)
+
+
+# Predicting: a visitor locks a rule, then the voice is recorded and the rule is scored.
+
+PROOF = Path("/proof")
+PRACTICE_FEELING = "shout"  # moves the practice voice's pitch far enough to measure
+HABITS = {
+    "exact": "obeys a direction only when it is written exactly right",
+    "loose": "also obeys misspelt directions and capitals",
+    "early": "obeys a direction only near the start of the message",
+}
+now = {}  # the locked rule, its lab and its result
+
+
+def proof_setup(settings, language, practice):
+    """What the visitor can predict about, and the lines we suggest."""
+    voice = voices()["new"] if practice else good_settings(settings)["new"]
+    feelings = [PRACTICE_FEELING] if practice else [f for f in ("angry", "shout", *voice.feelings) if f in voice.feelings]
+    ours = json.loads(Path("/app/lines/proof.json").read_text(encoding="utf8")).get(language, {"approved_by": "", "lines": []})
+    kinds = {}
+    for feeling in dict.fromkeys(feelings):
+        mark = voice.feelings[feeling][0]
+        kinds[feeling] = [{"id": k, "says": rules.KINDS[k], "example": rules.field_text(k, (ours["lines"] or [{"name": "Asha"}])[0]["name"], mark, feeling, language)}
+                          for k in rules.kinds_for(language, feeling)]
+    return dumps({"type": "proof_setup", "practice": practice, "language": language, "kinds": kinds, "approved_by": ours["approved_by"],
+                  "lines": "\n".join(line["text"].replace("{field}", "{" + line["name"] + "}") for line in ours["lines"])})
+
+
+def field_lines(text):
+    """Lines as a visitor writes them: Hello {Asha Verma}, your parcel is here."""
+    out = []
+    for row in filter(None, map(str.strip, text.splitlines())):
+        names = re.findall(r"\{([^{}]+)\}", row)
+        if len(names) != 1:
+            raise ValueError(f"Put one name in curly brackets in each line. This one needs a change: {row[:60]}")
+        out.append({"text": row.replace("{" + names[0] + "}", "{field}"), "name": names[0]})
+    return out
+
+
+def lock_rule(practice, key, settings, language, feeling, changes, stays, lines, approved_by, limit):
+    now.clear()
+    shutil.rmtree(PROOF, ignore_errors=True)
+    if practice:
+        now["habit"] = random.choice(list(HABITS))
+        lab = Lab(FakeSarvam((), random.randrange(10**6), obeys=now["habit"]), voices(), Budget(1e9), PROOF)
+    else:
+        key, chosen = good_key(key), check_before(settings, "", language)
+        if not 0 < limit <= 50:
+            raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
+        lab = Lab(Sarvam(key, per_minute=90, http=Browser(key)), chosen, Budget(limit), PROOF)
+    rule = rules.lock({"language": language, "feeling": feeling, "changes": changes, "stays": stays,
+                       "lines": field_lines(lines), "approved_by": approved_by})
+    price = 0 if practice else prove.cost(lab, rule)
+    if not practice and price > limit:
+        raise ValueError(f"This proof needs about \u20b9{price:.2f}, which is more than your limit of \u20b9{limit:.2f}. Raise the limit or shorten the lines.")
+    now.update(rule=rule, lab=lab, practice=practice)
+    return dumps({"type": "locked", "fingerprint": rule["fingerprint"], "locked_at": rule["locked_at"], "clips": prove.size(rule),
+                  "cost": price, "practice": practice, "rule": rule})
+
+
+def run_proof(tell):
+    if "rule" not in now:
+        raise ValueError("Lock your predictions first.")
+    result = prove.prove(now["lab"], now["rule"], lambda done, total, stage: tell(dumps(
+        {"type": "proof_progress", "done": done, "total": total, "stage": stage})))
+    now["result"] = result
+    tell(dumps({"type": "proof_done", "result": result, "practice": now["practice"], "spent": now["lab"].budget.spent,
+                "habit": HABITS.get(now.get("habit"), "")}))
+
+
+def proof_clip(name):
+    return (PROOF / Path(name).name).read_bytes()
+
+
+# The agent loop: write, speak, hear, judge, learn, and dig into what goes wrong.
+
+LOOP = Path("/loop")
+HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
+trip = {}
+
+
+def about():
+    """What the setup screen offers."""
+    return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
+                  "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
+                  "kinds": {k: {"title": v[0], "asks": v[1]} for k, v in KINDS.items()}})
+
+
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell):
+    trip.clear()
+    random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
+    shutil.rmtree(LOOP, ignore_errors=True)
+
+    sent = set()
+
+    def say(kind, **more):
+        agent = trip.get("agent")
+        for clip in more.get("clips", []):
+            # The sound goes to the page as it is made, so it can be stored with the run.
+            for name in filter(None, (clip["clip"], (clip.get("tone") or {}).get("plain_clip"))):
+                if name not in sent:
+                    sent.add(name)
+                    tell(dumps({"type": "sound", "name": name}))
+        extra = {"made": agent.made, "spent": agent.lab.budget.spent} if agent else {}
+        if kind in ("case", "done"):
+            extra["map"] = agent.coverage()
+            if goal == "customer":
+                extra["threats"] = threat_summary(agent)
+            if goal == "limits":
+                extra["kinds"] = limit_summary(agent)
+        if kind == "done":
+            extra["costs"] = {k: round(v, 4) for k, v in agent.lab.budget.by_kind.items()}
+            extra["took"] = agent.lab.api.took
+            extra["calls"] = dict(agent.lab.api.calls)
+        tell(dumps({"type": "loop", "kind": kind, **extra, **more}))
+
+    planted, habit, Loop = [], "", {"customer": CustomerText, "limits": Limits}.get(goal, Explorer)
+    if live:
+        key, chosen = good_key(key), check_before(settings, "", language)
+        if not 0 < limit <= 50:
+            raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
+        lab = Lab(Watched(Sarvam(key, per_minute=90, http=Browser(key)), say), chosen, Budget(limit), LOOP)
+        agent = Loop(lab, language, scene, random.randrange(10**6), lab.think, say, looks=max(4, min(120, int(tests))))
+    else:
+        if goal == "customer":
+            habit = random.choice(list(HABITS))
+        else:
+            planted = random.sample(HIDEABLE, max(0, min(3, int(hidden))))
+        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact")
+        lab = Lab(Watched(fake, say), voices(), Budget(1e9), LOOP)
+        agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))))
+    trip.update(agent=agent, live=live, planted=planted, goal=goal)
+    say("start", live=live, goal=goal, language=LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
+        styles=agent.styles, feels=agent.feels, looks=agent.looks)
+    why = agent.run()
+    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[PLANTED[name] for name in planted] + ([f"This voice {HABITS[habit]}"] if habit else []))
+
+
+def _entry(index):
+    agent = trip.get("agent")
+    if not agent or not 0 <= index < len(agent.memory):
+        raise ValueError("That finding belongs to an earlier run. Start a new one.")
+    return agent, agent.memory[index]
+
+
+def loop_again(index, repaired, tell):
+    """Runs one remembered fault again. `repaired` uses a simulated voice without the hidden faults, or cleans the customer's text first."""
+    agent, entry = _entry(index)
+    if trip["goal"] == "customer":
+        agent.cleaning = repaired
+    elif not trip["live"]:
+        agent.lab.api._api.bugs = set() if repaired else set(trip["planted"])
+    agent.max_clips = agent.made + 100
+    try:
+        tell(dumps({"type": "loop", "kind": "rechecked", "index": index, "repaired": repaired, **again(agent, entry)}))
+    finally:
+        agent.cleaning = False
+    if not trip["live"] and trip["goal"] != "customer":
+        agent.lab.api._api.bugs = set(trip["planted"])
+
+
+def loop_pack(index):
+    """A listening test for one finding."""
+    agent, entry = _entry(index)
+    agent.max_clips = agent.made + 60
+    made, answers = pack.from_loop(agent, entry, loop_clip)
+    return dumps({"type": "loop", "kind": "packed", "index": index, "pack": pack.dumps(made), "key": pack.dumps(answers), "id": made["id"], "pairs": len(made["trials"])})
+
+
+def loop_clip(name):
+    return (LOOP / Path(name).name).read_bytes()
+
+
+# Any step can be done again from what was stored, so nobody has to take our word for it.
+
+def _hands(live, key, settings):
+    """The models to ask again: the ones of this session, or fresh ones for a stored run."""
+    agent = trip.get("agent")
+    if agent and trip["live"] == live:
+        return agent.lab.api._api
+    if not live:
+        raise ValueError("The pretend voice only remembers clips from its own session. Start a new simulation to run this step again.")
+    return Sarvam(good_key(key), per_minute=90, http=Browser(key))
+
+
+def picture(sound, plain):
+    """The sound as something to look at, and the ordinary take beside it if there is one."""
+    return dumps({"type": "picture", "clip": tone.picture(sound.to_bytes()), "plain": tone.picture(plain.to_bytes()) if plain else None})
+
+
+def redo(step, given, sound, live, key, settings):
+    """Runs one step again with exactly the same input. Returns what came out this time."""
+    given = json.loads(given)
+    sound = sound.to_bytes() if sound else None
+    if step == "speak":
+        wav, meta = _hands(live, key, settings).speak(given["request"], timeout=90)
+        name = f"again-{random.randrange(10**9)}.wav"
+        LOOP.mkdir(exist_ok=True)
+        (LOOP / name).write_bytes(wav)
+        out = {"clip": name, "request_id": meta.get("request_id"), "warnings": meta.get("warnings") or [], "measures": tone.measure(wav), "before": tone.measure(sound) if sound else None}
+    elif step == "hear":
+        out = {"text": _hands(live, key, settings).listen(sound, given["language"])["text"]}
+    elif step == "judge":
+        out = {"answers": _hands(live, key, settings).judge(given["state"], given["questions"])[0]}
+    elif step == "write":
+        out = {"reply": _hands(live, key, settings).think(given["prompt"], given.get("most", 500))[0]}
+    elif step == "facts":
+        line = Line("again", given["language"], given["text"], tuple(Fact(f["key"], f["kind"], f["value"], (), f["written"]) for f in given["facts"]))
+        out = {"facts": [{"key": r.key, "status": r.status, "heard": r.heard} for r in facts.check(line, given["heard"])]}
+    elif step == "tone":
+        ruler = given["ruler"]
+        verdict, share, likeness = tone.sounds_like(tone.Direction(ruler["name"], tuple(ruler["way"]), ruler["length"]), tone.measure(sound), ruler["plain"])
+        out = {"verdict": verdict, "share": round(share, 2), "likeness": round(likeness, 2)}
+    else:
+        raise ValueError("That step cannot be run again.")
+    return dumps({"type": "redone", "step": step, **out})
+
+
+# Listening: the page writes the files, and people send them to each other. Nothing passes through a server.
+
+def make_pack(calm, upset):
+    if "result" not in now:
+        raise ValueError("Finish a proof first. Its clips go into the listening test.")
+    if len(calm) != len(upset):
+        raise ValueError("Add the same number of calm and upset recordings, in the same order.")
+    made, answers = pack.from_proof(now["result"], proof_clip, list(zip([x.to_bytes() for x in calm], [x.to_bytes() for x in upset])))
+    return dumps({"type": "pack_made", "pack": pack.dumps(made), "key": pack.dumps(answers), "id": made["id"], "pairs": len(made["trials"])})
+
+
+def pack_results(key, sheets):
+    try:
+        return dumps({"type": "pack_results", **pack.results(json.loads(key), [json.loads(sheet) for sheet in sheets])})
+    except json.JSONDecodeError:
+        raise ValueError("One of these files is damaged, or is not one of ours.") from None

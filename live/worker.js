@@ -5,9 +5,9 @@ async function start(base, pyodideBase) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
-  const files = ["__init__", "agent", "audio", "budget", "checks", "config", "facts", "fake", "ideas", "lab", "languages", "lines",
-    "report", "review", "sarvam", "selftest", "shield", "stats", "variants"].map(name => `offscript/${name}.py`);
-  files.push("live/bridge.py", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
+  const files = ["__init__", "agent", "audio", "budget", "checks", "config", "explore", "facts", "fake", "ideas", "lab", "languages", "limits", "lines",
+    "messages", "pack", "prove", "report", "review", "rules", "sarvam", "selftest", "shield", "stats", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
+  files.push("live/bridge.py", "lines/proof.json", "lines/messages.json", "lines/limits.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
   await Promise.all(files.map(async file => {
     const reply = await fetch(base + file, { cache: "no-cache" });
@@ -22,11 +22,16 @@ onmessage = async ({ data }) => {
   try {
     if (data.type === "load") {
       ready = start(data.base, data.pyodide);
-      return postMessage({ type: "ready", planted: JSON.parse((await ready).planted()) });
+      return postMessage({ type: "ready", planted: JSON.parse((await ready).planted()), about: JSON.parse((await ready).about()) });
     }
     const agent = await ready;
     const tell = text => {
       const message = JSON.parse(text);
+      if (message.type === "sound") {      // bytes travel beside the message, for the page to store
+        const sound = agent.loop_clip(message.name);
+        postMessage({ ...message, bytes: sound.toJs() });
+        return sound.destroy();
+      }
       if (message.type !== "take") return postMessage(message);
       const bytes = agent.clip(message.name);  // hand the sound over with the message
       message.bytes = bytes.toJs();
@@ -36,9 +41,25 @@ onmessage = async ({ data }) => {
     if (data.type === "practise") agent.practise(data.bugs, data.takes, data.seed, tell);
     if (data.type === "real") agent.test_real(data.key, data.settings, data.text, data.language, data.limit, tell);
     if (data.type === "check") tell(agent.ask_before(data.settings, data.text, data.language));
+    if (data.type === "proof_setup") tell(agent.proof_setup(data.settings, data.language, data.practice));
+    if (data.type === "lock") tell(agent.lock_rule(data.practice, data.key, data.settings, data.language, data.feeling, data.changes, data.stays, data.lines, data.approved_by, data.limit));
+    if (data.type === "prove") agent.run_proof(tell);
+    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.goal, data.hidden, data.limit, data.tests, data.seed, tell);
+    if (data.type === "loop_again") agent.loop_again(data.index, data.repaired, tell);
+    if (data.type === "loop_pack") tell(agent.loop_pack(data.index));
+    if (data.type === "picture") tell(agent.picture(data.sound, data.plain || null));
+    if (data.type === "redo") tell(agent.redo(data.step, data.given, data.sound || null, data.live, data.key, data.settings));
+    if (data.type === "proof_clip" || data.type === "loop_clip") {
+      const sound = agent[data.type](data.name);
+      postMessage({ type: "proof_clip", bytes: sound.toJs() });
+      sound.destroy();
+    }
+    if (data.type === "make_pack") tell(agent.make_pack(data.calm, data.upset));
+    if (data.type === "pack_results") tell(agent.pack_results(data.key, data.votes));
     if (data.type === "clean") postMessage({ type: "cleaned", text: agent.tidy(data.text) });
   } catch (error) {
     const lines = String(error.message || error).trim().split("\n");
-    postMessage({ type: "failed", text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
+    const ours = ["proof_setup", "lock", "prove", "proof_clip", "make_pack", "pack_results"].includes(data.type);
+    postMessage({ type: data.type.startsWith("loop") ? "loop_failed" : ["picture", "redo"].includes(data.type) ? "step_failed" : ours ? "proof_failed" : "failed", during: data.type, text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
   }
 };

@@ -1,0 +1,601 @@
+"""The agent loop. It works in every language in languages.py.
+
+    write -> speak -> hear -> judge -> learn -> plan the next round
+                                 |
+                                 +-> something odd -> guess why -> test the guesses -> lock -> prove -> remember
+
+Who does what: Sarvam 105B writes the messages, plans rounds of tests and suggests causes. The voice under test speaks.
+Saaras writes down what it hears. Code compares the facts, and asks Prism when it is not sure. Code checks every plan,
+picks the tests that separate rival causes, keeps the score and stops at the limit. People decide what is a real bug.
+
+The model that plans sees counts only, never what the voice said, so the voice cannot give it instructions.
+"""
+
+import json
+import random
+import re
+import time
+from collections import Counter
+from itertools import combinations, product
+from math import exp, log
+
+from . import messages, rules, stats
+from .budget import OutOfBudget
+from .checks import S1, S2
+from .languages import LANGUAGES
+from .lines import parse
+from .sarvam import ApiError
+from .variants import SETTINGS, Variant
+
+PLAIN = "plain"
+NUMBERS = {  # shape: (numbers used while exploring, numbers kept back for the proof)
+    "exact": ((9990, 4719, 19069), (8370, 2645, 15083)),
+    "round": ((9900, 4700, 19000), (8300, 2600, 15000)),
+    "small": ((15, 47, 70), (18, 36, 90)),
+}
+SAYS = {
+    "number": {"exact": "a detailed amount", "round": "an amount ending in 00", "small": "an amount under 100"},
+    "speaker": {"first": "the first speaker", "second": "the second speaker"},
+    "length": {"short": "a short message", "long": "a long message"},
+}
+PLANNED, SCREEN, FRESH, TAKES, PROOF_TAKES = 4, 2, 4, 4, 6
+RIVALS, MOST_TESTS, ROUNDS, SURE = 3, 6, 3, 0.95
+INSIDE, OUTSIDE, LUCK = 0.75, 0.04, 0.25     # how often a take fails where an idea says so, where it does not, and by luck
+PROOF_SIDE, PROOF_NEED = 4, 7                # tests on each side, and how many of all eight must be right
+FIRST, HELD, AGAIN, TWIN = 20000, 30000, 40000, 50000     # take numbers no other part uses
+
+
+def matches(when, point):
+    return all(point[factor] in values for factor, values in when.items())
+
+
+def chance(idea, point):
+    """How often this idea says a take will fail here."""
+    return LUCK if idea["when"] is None else INSIDE if matches(idea["when"], point) else OUTSIDE
+
+
+def style_says(style):
+    return {PLAIN: "the plain voice", "faster": "faster speech", "slower": "slower speech", "louder": "louder speech", "quieter": "quieter speech",
+            "higher": "a higher pitch", "lower": "a lower pitch"}.get(style, f"the {style} feeling")
+
+
+def in_words(when, styles):
+    if when is None:
+        return "It is just luck"
+    parts = []
+    for factor, values in when.items():
+        if factor == "style" and len(values) == len(styles) and PLAIN not in values:
+            parts.append("any style except plain")
+        else:
+            parts.append(" or ".join(style_says(v) if factor == "style" else SAYS[factor][v] for v in values))
+    return "It happens with " + " and ".join(parts)
+
+
+def beliefs(ideas, evidence):
+    """How much each idea is worth after the evidence: a list that adds up to 1."""
+    scores = [sum(bad * log(chance(i, p)) + (n - bad) * log(1 - chance(i, p)) for p, bad, n in evidence) for i in ideas]
+    top = max(scores)
+    weights = [exp(s - top) for s in scores]
+    return [w / sum(weights) for w in weights]
+
+
+def fits(idea, evidence):
+    """Does the idea agree with every place we have looked at properly?"""
+    return not odd_places(idea, evidence)
+
+
+def odd_places(idea, evidence):
+    """Places where the results go against the idea."""
+    return [p for p, bad, n in evidence if n >= TAKES and not ((bad * 2 >= n) if matches(idea["when"], p) else bad <= max(1, n // 4))]
+
+
+class Watched:
+    """Passes every request on, and says which model is busy and how often each was used."""
+
+    ROLES = {"think": "write", "speak": "speak", "listen": "hear", "judge": "judge", "translate": "write"}
+
+    def __init__(self, api, tell):
+        self._api, self._tell, self.calls, self.took = api, tell, Counter(), {role: [] for role in set(self.ROLES.values())}
+
+    def __getattr__(self, name):
+        found = getattr(self._api, name)
+        role = self.ROLES.get(name)
+        if not role:
+            return found
+
+        def call(*args, **more):
+            self.calls[role] += 1
+            self._tell("busy", role=role, calls=dict(self.calls))
+            started = time.time()
+            answer = found(*args, **more)
+            took = round(time.time() - started, 2)
+            self.took[role].append(took)
+            if name == "think":
+                reply, usage = answer
+                self._tell("asked", purpose=_purpose(args[0]), prompt=args[0], reply=reply, took=took, most=args[1] if len(args) > 1 else 500, usage=usage)
+            return answer
+        return call
+
+
+def _purpose(prompt):
+    return "plan" if "You plan tests" in prompt else "causes" if "Find the hidden cause" in prompt else "messages"
+
+
+class Explorer:
+    ROWS, COLUMNS = "style", "number"     # how the coverage map is laid out
+    LOOK_FIRST = False                    # look everywhere before explaining anything
+
+    def __init__(self, lab, language="hi-IN", situation="payment", seed=0, think=None, tell=lambda kind, **more: None,
+                 max_clips=400, finds=3, looks=None):
+        self.lab, self.language, self.situation = lab, language, situation
+        self.random, self.think, self.tell = random.Random(seed), think, tell
+        self.max_clips, self.finds = max_clips, finds
+        voice = lab.voices["new"]
+        self.styles = list(voice.feelings)[:5] or ["faster", "slower", "higher", "lower"]
+        self.feels = bool(voice.feelings)
+        self.space = {"style": [PLAIN, *self.styles], "number": list(NUMBERS), "speaker": ["first"], "length": ["short", "long"]}
+        if voice.speaker(language, 1):
+            self.space["speaker"].append("second")
+        self.points = [dict(zip(self.space, values)) for values in product(*self.space.values())]
+        self.looks = min(looks or len(self.points), len(self.points))
+        self.clips, self.used, self.looked, self.queue = [], Counter(), set(), []
+        self.memory, self.made, self.unexplained, self.rounds, self.cases = [], 0, [], 0, 0
+        self.bank, self.held, self.endings, self.dropped = [], [], [], set()
+        self.groups = {"style": [list(self.styles)]} if len(self.styles) > 1 else {}     # values that belong together in one cause
+
+    def words(self, when):
+        return in_words(when, self.styles)
+
+    def brief(self):
+        """What the planner has to know about the settings."""
+        return ('We want to find where it makes mistakes.\n"number" is the kind of money amount: exact like 9,990, round like 9,900, small like 47.')
+
+    def amount(self, point, kept_back=None):
+        """An amount to explore with, or one that was kept back for the proof."""
+        shape = NUMBERS[point.get("number", "exact")]
+        return self.random.choice(shape[0]) if kept_back is None else shape[1][kept_back % 3]
+
+    def pick(self, point):
+        """A message to explore this point with."""
+        return self.random.choice(self.bank)
+
+    def kept(self, point, n):
+        """A message nobody has used, for the proof."""
+        return self.held[n % len(self.held)]
+
+    def meaning(self, message, amount):
+        return message.get("english", "").replace("{n}", f"₹{amount:,}")
+
+    def inspect(self, clip, point, message, amount):
+        """A place for checks that need more than the clip itself."""
+
+    # Writing
+
+    def prepare(self):
+        """Gets messages to test with, and keeps some back for the proof. The planner never sees those."""
+        ready, kept_back, endings = messages.ready_made(self.language, self.situation)
+        if self.think:
+            try:
+                fresh, thrown = messages.write(self.think, self.language, self.situation, 8)
+                pool = fresh + [m for m in ready + kept_back if m["text"] not in {f["text"] for f in fresh}]
+                ready, kept_back = pool[:3], pool[3:7]
+                self.tell("log", who="Sarvam 105B", text=f"Wrote {len(fresh)} {LANGUAGES[self.language].name} messages. Code turned down {thrown}.")
+                endings = messages.endings(self.think, self.language) or endings
+            except (ApiError, ValueError) as problem:
+                self.tell("log", who="code", text=f"Sarvam 105B gave no usable messages ({type(problem).__name__}), so we use ones it wrote earlier.")
+        self.bank, self.held, self.endings = list(ready), kept_back, endings
+        self.tell("written", messages=self.bank, held=len(self.held))
+
+    def plan(self):
+        """The next few tests: what to say, how, and why. Sarvam 105B plans them if it can, and code checks each one."""
+        left = [p for p in self.points if json.dumps(p) not in self.looked]
+        room = min(PLANNED, self.looks - len(self.looked), len(left))
+        tests = self._planned(left)[:room] if self.think and room > 0 else []
+        chosen = [t["point"] for t in tests]
+        for point in self._spread([p for p in left if p not in chosen])[:max(0, room - len(tests))]:
+            tests.append({"point": point, "message": self.pick(point), "why": "Covers something we have not tried yet.", "by": "code"})
+        if tests:
+            self.rounds += 1
+            for test in tests:
+                self.looked.add(json.dumps(test["point"]))
+            self.tell("plan", round=self.rounds, tests=[{**t, "says": self._shown(t["point"], t["message"])} for t in tests])
+        return tests
+
+    def _planned(self, left):
+        results = [{**p, "went wrong": bad, "takes": n} for p, bad, n in self.evidence(None)]
+        name = LANGUAGES[self.language].name
+        options = dict(enumerate(self._spread(left)[:12], 1))
+        prompt = (
+            f"You plan tests for an AI voice that reads {name} messages aloud. {self.brief()}\n"
+            f"Scene: {messages.SITUATIONS[self.situation][1]}.\n"
+            f"Results so far: {json.dumps(results) if results else 'none yet'}\n"
+            f"Tests you can choose from: {json.dumps(options)}\n"
+            f"Choose the {PLANNED} most useful tests. If something went wrong, choose ones close to it. If nothing did, choose ones that differ most.\n"
+            f"For each, write one new natural {name} sentence in {name} script, with the mark {messages.AMOUNT} where the amount goes. "
+            f"We put the amount in ourselves, so never write a number, not even in words. Example: {self.bank[0]['text'].replace('{n}', messages.AMOUNT)}\n"
+            "No currency sign, no word for rupees, no names, threats or other brackets.\n"
+            f'Answer with JSON only: [{{"test": 3, "say": "{name} sentence with {messages.AMOUNT}", "english": "its meaning", "why": "what this test can show, in under 15 words"}}]')
+        try:
+            rows = messages.rows(self.think(prompt, 1800))
+        except Exception as problem:  # a plan that cannot be read must not stop the run
+            self.tell("log", who="code", text=f"The plan from Sarvam 105B could not be used ({type(problem).__name__}), so code planned this round.")
+            return []
+        tests, taken, refused = [], [], 0
+        known = {m["text"] for m in self.bank + self.held}
+        for row in rows:
+            point = options.get(row.get("test")) if isinstance(row.get("test"), int) else None
+            text = messages.usable(row.get("say", ""), self.language)
+            if point is None or point in taken or not text or text in known:
+                refused += 1
+                continue
+            taken.append(point)
+            known.add(text)
+            message = {"text": text, "english": str(row.get("english", ""))[:200].replace(messages.AMOUNT, "{n}"), "by": "Sarvam 105B"}
+            self.bank.append(message)
+            tests.append({"point": point, "message": message, "why": re.sub(r"\s+", " ", str(row.get("why", "")))[:140], "by": "Sarvam 105B"})
+        if refused:
+            self.tell("log", who="code", text=f"Turned down {refused} of {len(rows)} planned tests, because the {name} sentence was not usable or the test was already done.")
+        return tests
+
+    def _shown(self, point, message, number=None):
+        return message["text"].replace("{n}", f"₹{number:,}" if number else "₹…")
+
+    # Recording
+
+    def _say(self, point, message, number):
+        text = message["text"].replace("{n}", f"₹{number:,}")
+        if point["length"] == "long" and self.endings:
+            text += " " + self.endings[0]["text"]
+        line = parse({"id": "loop", "language": self.language, "text": text,
+                      "expected_facts": [{"key": "amount", "kind": "number", "value": str(number)}]})
+        style, speaker = point["style"], int(point["speaker"] == "second")
+        if style == PLAIN:
+            return line, Variant("plain", "plain", speaker=speaker)
+        if style in SETTINGS and not self.feels:
+            return line, Variant("setting", style, rule=style, speaker=speaker)
+        return line, Variant("feeling", style, feeling=style, speaker=speaker)
+
+    def record(self, point, takes, message=None, number=None, first=FIRST):
+        """Fresh takes at one point. Without a number, the message and amount come from the ones we explore with."""
+        out, exploring = [], number is None
+        for _ in range(takes):
+            if self.made >= self.max_clips:
+                raise OutOfClips
+            say, amount = message or self.pick(point), self.amount(point) if number is None else number
+            line, variant = self._say(point, say, amount)
+            key = (line.text, variant)
+            self.used[key] += 1
+            self.made += 1
+            try:
+                clip = self.lab.take(line, variant, first + self.used[key])
+            except ApiError as problem:
+                self.tell("log", who="code", text=f"A request failed and was skipped ({problem.status}).")
+                continue
+            clip.english, clip.saved = self.meaning(say, amount), self.lab.note(clip.path)
+            self.inspect(clip, point, say, amount)
+            out.append(clip)
+            if exploring:
+                self.clips.append((point, clip))
+        return out
+
+    def case(self, stage, point, clips, check=None, **more):
+        """Tells the page about one finished test."""
+        self.cases += 1
+        self.tell("case", id=self.cases, stage=stage, point=point, check=check, clips=[_note(c, check) for c in clips], **more)
+
+    # Evidence
+
+    def evidence(self, check):
+        """[(point, failed, takes)] for one kind of fault, or for any serious one, from every clip so far."""
+        rows = {}
+        for point, clip in self.clips:
+            row = rows.setdefault(json.dumps(point), [point, 0, 0])
+            row[1] += clip.has(check) if check else _serious(clip)
+            row[2] += 1
+        return [tuple(row) for row in rows.values()]
+
+    def _known(self, point, check):
+        return any(entry["check"] == check and matches(entry["when"], point) for entry in self.memory + self.unexplained)
+
+    def notice(self):
+        """Works through planned rounds until the same fault comes back in fresh takes. Returns (check, point) or None."""
+        while True:
+            if not self.queue:
+                self.queue = self.plan()
+                if not self.queue:
+                    return self._look_back() if self.LOOK_FIRST else None
+            test = self.queue.pop(0)
+            point = test["point"]
+            clips = self.record(point, SCREEN, test["message"])
+            self.case("look", point, clips, why=test["why"], by=test["by"], round=self.rounds)
+            if not self.LOOK_FIRST and (found := self._repeat(point, clips)):
+                return found
+
+    def _look_back(self):
+        """Goes back to every place where something went wrong, once we have looked everywhere."""
+        for point in [json.loads(p) for p in sorted(self.looked)]:
+            if found := self._repeat(point, [c for p, c in self.clips if p == point]):
+                return found
+        return None
+
+    def _repeat(self, point, clips):
+        """Does a fault seen here come back in fresh takes? Returns (check, point) if it does."""
+        serious = Counter(f.check for c in clips for f in {f.check: f for f in c.flags}.values() if f.severity in (S1, S2))
+        for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), -item[1])):
+            if self._known(point, check) or (json.dumps(point), check) in self.dropped:
+                continue
+            again = self.record(point, FRESH)
+            bad = sum(c.has(check) for c in again)
+            back = bad * 2 >= max(len(again), 1)
+            self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
+            if back:
+                return check, point
+            self.dropped.add((json.dumps(point), check))
+        return None
+
+    def _spread(self, points):
+        """An order that visits every value of every factor early."""
+        points, out, seen = self.random.sample(points, len(points)), [], Counter()
+        while points:
+            best = min(points, key=lambda p: sum(seen[item] for item in p.items()))
+            points.remove(best)
+            out.append(best)
+            seen.update(best.items())
+        return out
+
+    # Ideas
+
+    def _allowed(self, when, point):
+        """Only ideas code can test: known factors, known values, true of what we saw, and not true of everything."""
+        try:
+            clean = {f: [v for v in self.space[f] if v in values] for f, values in when.items()}
+        except (KeyError, TypeError, AttributeError):
+            return None
+        clean = {f: v for f, v in clean.items() if len(v) < len(self.space[f])}
+        good = 1 <= len(clean) <= 2 and all(clean.values()) and matches(clean, point)
+        return dict(sorted(clean.items())) if good else None
+
+    def _own_ideas(self, evidence, point):
+        """Simple ideas made by code: one or two things the failing takes have in common."""
+        singles = [{f: [point[f]]} for f in self.space if len(self.space[f]) > 1]
+        singles += [{f: values} for f, groups in self.groups.items() for values in groups if point[f] in values]
+        pairs = [{**a, **b} for a, b in combinations(singles, 2) if set(a) != set(b)]
+        score = lambda when: sum(bad * log(INSIDE if matches(when, p) else OUTSIDE) + (n - bad) * log(1 - (INSIDE if matches(when, p) else OUTSIDE))
+                                 for p, bad, n in evidence)
+        return sorted(singles + pairs, key=lambda when: (-round(score(when), 1), len(when)))
+
+    def _ask(self, evidence, point, check, tried):
+        """Ideas from Sarvam 105B, if it is there and its answer can be used."""
+        if self.think is None:
+            return []
+        looked = [{**p, "failed": bad, "takes": n} for p, bad, n in evidence]
+        clean, broken = [r for r in looked if not r["failed"]], [r for r in looked if r["failed"]]
+        prompt = (
+            "A text-to-speech voice makes a mistake in some settings and not in others. Find the hidden cause.\n"
+            f"Kind of mistake: {re.sub(r'[^a-z: ]', '', check.lower())}\n"
+            f"Settings and their values: {json.dumps(self.space)}\n"
+            f"The mistake first showed up here: {json.dumps(point)}\n"
+            f"Settings where it went wrong: {json.dumps(broken)}\nSettings where it was fine: {json.dumps(clean)}\n"
+            f"Causes already ruled out: {json.dumps(tried)}\n"
+            "Suggest 3 different causes. A cause names only ONE or TWO of the settings, because the others do not matter. "
+            f"For each setting you name, include the value from where it first showed up: {', '.join(f'{f} must include {v}' for f, v in point.items())}. "
+            "You may add more values of the same setting. Do not copy all the settings. A good cause explains why the fine ones were fine.\n"
+            'Answer with JSON only: [{"when": {"SETTING": ["VALUE"]}, "why": "one short sentence"}, '
+            '{"when": {"SETTING": ["VALUE"], "OTHER SETTING": ["VALUE"]}, "why": "..."}]')
+        try:
+            reply = self.think(prompt)
+            rows = json.loads(reply[reply.index("["): reply.rindex("]") + 1])
+            return [(row.get("when"), re.sub(r"\s+", " ", str(row.get("why", "")))[:160]) for row in rows if isinstance(row, dict)][:5]
+        except Exception as problem:  # an idea that cannot be read must not stop the run
+            self.tell("log", who="code", text=f"Sarvam 105B gave no usable ideas ({type(problem).__name__}), so code suggested them.")
+            return []
+
+    def guess(self, check, point, tried):
+        evidence, ideas = self.evidence(check), []
+        offers = [(when, why, "Sarvam 105B") for when, why in self._ask(evidence, point, check, tried)]
+        offers += [(when, "", "code") for when in self._own_ideas(evidence, point)]
+        reach = lambda when: [p for p in self.points if matches(when, p)]      # two ideas about the same places are one idea
+        for when, why, by in offers:
+            offered, when = when, self._allowed(when, point)
+            if by != "code" and not when:
+                self.tell("log", who="code", text=f"An idea from {by} was turned down, because code could not test it: {json.dumps(offered)[:120]}")
+            if when and when not in tried and reach(when) not in [reach(i["when"]) for i in ideas] and len(ideas) < RIVALS:
+                ideas.append({"when": when, "why": why, "by": by})
+        ideas.append({"when": None, "why": "", "by": "always included"})
+        for number, idea in enumerate(ideas):
+            idea.update(id=number, says=self.words(idea["when"]), state="open")
+        return ideas
+
+    # Testing
+
+    def sharpest(self, ideas, check):
+        """The place where the ideas we still believe disagree most. Looking there teaches us the most."""
+        evidence = self.evidence(check)
+        weights, done = beliefs(ideas, evidence), {json.dumps(p): n for p, _, n in evidence}
+
+        def gap(point):
+            middle = sum(w * chance(i, point) for w, i in zip(weights, ideas))
+            return sum(w * (chance(i, point) - middle) ** 2 for w, i in zip(weights, ideas))
+        fresh = [p for p in self.random.sample(self.points, len(self.points)) if done.get(json.dumps(p), 0) < TAKES]
+        best = max(fresh, key=gap, default=None)
+        return best if best and gap(best) > 1e-4 else None
+
+    def explain(self, check, point):
+        """Rounds of rival ideas and tests, until one idea fits everything we have seen."""
+        tried = []
+        for round_ in range(1, ROUNDS + 1):
+            ideas = self.guess(check, point, tried)
+            self.tell("ideas", round=round_, check=check, point=point, ideas=ideas, beliefs=beliefs(ideas, self.evidence(check)))
+            for number in range(1, MOST_TESTS + 1):
+                where = self.sharpest(ideas, check)
+                if where is None:
+                    break
+                clips = self.record(where, TAKES)
+                worth = beliefs(ideas, self.evidence(check))
+                self.case("test", where, clips, check, by="code", why="The rival causes disagree most here.")
+                self.tell("beliefs", round=round_, number=number, ideas=ideas, beliefs=worth, point=where,
+                          failed=sum(c.has(check) for c in clips), takes=len(clips))
+                if number >= 3 and max(worth) >= SURE:
+                    break
+            evidence = self.evidence(check)
+            worth = beliefs(ideas, evidence)
+            best = ideas[worth.index(max(worth))]
+            # One place against a strong idea may be bad luck. Look there once more before giving the idea up.
+            if best["when"] and max(worth) >= SURE and len(odd := odd_places(best, evidence)) == 1:
+                clips = self.record(odd[0], TAKES * 2)
+                self.case("test", odd[0], clips, check, by="code", why="One place goes against the best cause. Was it bad luck?")
+                evidence = self.evidence(check)
+                worth = beliefs(ideas, evidence)
+                best = ideas[worth.index(max(worth))]
+            good = best["when"] is not None and max(worth) >= SURE and fits(best, evidence)
+            for idea, w in zip(ideas, worth):
+                idea["state"] = "survived" if idea is best and good else "wrong"
+            self.tell("settled", round=round_, ideas=ideas, beliefs=worth, survived=good)
+            if good:
+                return best
+            tried += [i["when"] for i in ideas if i["when"]]
+        return None
+
+    # Proving
+
+    def lock(self, idea, check):
+        """Picks new messages and numbers, writes down what will happen, and seals it before recording."""
+        luck = random.Random(self.random.random())
+        inside = [p for p in self.points if matches(idea["when"], p)]
+        outside = [p for p in self.points if not matches(idea["when"], p) and not self._known(p, check)]
+        # Nearly the same as a risky place is the hardest kind of safe place, so take those first.
+        near = lambda p: min(sum(p[f] != q[f] for f in p) for q in inside)
+        luck.shuffle(inside), luck.shuffle(outside)
+        outside.sort(key=near)
+        close = [p for p in outside if near(p) == near(outside[0])]
+        tests = []
+        for side, places in ((True, inside), (False, close if len(close) >= PROOF_SIDE else outside)):
+            for n in range(PROOF_SIDE):
+                point = places[n % len(places)]
+                number = self.amount(point, n)
+                tests.append({"point": point, "message": self.kept(point, n), "number": number, "fails": side})
+        sealed = {"language": self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": PROOF_TAKES,
+                  "locked_at": time.time(), "salt": rules.secrets.token_hex(16)}
+        return {**sealed, "fingerprint": rules._seal(sealed)}
+
+    def prove(self, rule):
+        rules.check(rule)
+        rows = []
+        for test in rule["tests"]:
+            clips = self.record(test["point"], rule["takes"], test["message"], test["number"], HELD)
+            bad = sum(c.has(rule["check"]) for c in clips)
+            right = len(clips) >= PROOF_TAKES - 1 and (bad * 2 >= len(clips) if test["fails"] else bad <= 1)
+            rows.append({**test, "failed": bad, "made": len(clips), "right": right, "text": clips[0].line.text if clips else "",
+                         "english": clips[0].english if clips else "", "bad": [c.path.name for c in clips if c.has(rule["check"])]})
+            self.case("proof", test["point"], clips, rule["check"], fails=test["fails"], right=right, by="code",
+                      why="We said this would go wrong." if test["fails"] else "We said this would be fine.")
+            self.tell("proof", number=len(rows), of=len(rule["tests"]), right=right)
+        right = sum(row["right"] for row in rows)
+        return {"held": right >= PROOF_NEED, "right": right, "of": len(rows), "rows": rows}
+
+    # The whole loop
+
+    def run(self):
+        """Returns why it stopped. Everything found is in `memory`."""
+        try:
+            self.prepare()
+            while len(self.memory) + len(self.unexplained) < self.finds:
+                self.tell("stage", stage="notice")
+                found = self.notice()
+                if not found:
+                    return "looked everywhere"
+                check, point = found
+                self.tell("stage", stage="guess", check=check, point=point)
+                idea = self.explain(check, point)
+                if idea is None:
+                    # Leave this place alone from now on, or the loop would meet it again.
+                    self.unexplained.append({"check": check, "when": {f: [v] for f, v in point.items()}})
+                    self.tell("unexplained", check=check, point=point)
+                    continue
+                rule = self.lock(idea, check)
+                self.tell("stage", stage="lock")
+                self.tell("locked", rule=rule)
+                self.tell("stage", stage="prove")
+                result = self.prove(rule)
+                entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, **result}
+                self.memory.append(entry)
+                self.tell("remember", entry=entry)
+            return "found enough"
+        except OutOfClips:
+            return "clip limit"
+        except OutOfBudget:
+            return "spending limit"
+
+    def coverage(self):
+        """How much of the map we have looked at: {style: {number shape: [takes, places failing]}}."""
+        table = {f: {n: [0, 0] for n in self.space[self.COLUMNS]} for f in self.space[self.ROWS]}
+        for point, clip in self.clips:
+            cell = table[point[self.ROWS]][point[self.COLUMNS]]
+            cell[0] += 1
+            cell[1] += _serious(clip)
+        return table
+
+    # Asking people
+
+    def pairs(self, entry, most=10):
+        """Clips for listeners: a take that went wrong beside one that did not, saying the same message."""
+        when = entry["when"]
+        real, same = [], []
+        for row in entry["rows"]:
+            if not row["fails"] or not row["bad"]:
+                continue
+            twin = dict(row["point"])
+            for factor, values in when.items():     # leave the rule by changing as little as we can
+                other = next((v for v in self.space[factor] if v not in values), None)
+                if other and factor != "number":    # the amount has to stay the same
+                    twin[factor] = other
+                    break
+            else:
+                continue
+            good = [c.path.name for c in self.record(twin, 3, row["message"], row["number"], TWIN) if not c.has(entry["check"])]
+            real += [(a, b, row["text"]) for a, b in zip(good, row["bad"])]
+            if len(good) >= 2:
+                same.append((good[0], good[1], row["text"]))
+        return real[:most], same[:3]
+
+
+class OutOfClips(Exception):
+    pass
+
+
+def _serious(clip):
+    return any(f.severity in (S1, S2) for f in clip.flags)
+
+
+def _note(clip, check=None):
+    """The whole path of one take: what was sent, what was heard, and who judged it."""
+    saved = getattr(clip, "saved", None) or {}
+    worst = next((r for r in clip.facts if r.status == "changed"), None) or next((r for r in clip.facts), None)
+    fact = worst
+    steps = {   # enough to run every step again, exactly as it was
+        "speak": {"request": saved.get("request"), "take": saved.get("take"), "made": saved.get("made"), "took": saved.get("wait")},
+        "hear": {"model": "saaras:v4", "mode": "verbatim", "language": clip.line.language, "took": saved.get("heard_in")},
+        "facts": [{"key": f.key, "kind": f.kind, "value": f.value, "written": f.written, "status": r.status, "heard": r.heard, "by": r.by}
+                  for f in clip.line.facts for r in clip.facts if r.key == f.key],
+        "judge": [{**asked, "answers": saved.get("prism", {}).get(key)} for key, asked in saved.get("asked", {}).items()],
+    }
+    return {"clip": clip.path.name, "sent": clip.text, "text": clip.line.text, "english": getattr(clip, "english", ""), "heard": clip.transcript or "",
+            "request_id": clip.request_id or "", "warnings": clip.warnings, "wait": clip.wait, "seconds": clip.sound.get("seconds"),
+            "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
+            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None),
+            "steps": steps}
+
+
+def again(explorer, entry, takes=4):
+    """Repeats a remembered fault with new takes, for example on a new version of the voice."""
+    rules.check(entry["rule"])
+    failed = total = 0
+    rows = []
+    for test in entry["rule"]["tests"]:
+        if test["fails"]:
+            clips = explorer.record(test["point"], takes, test["message"], test["number"], AGAIN)
+            bad = sum(c.has(entry["check"]) for c in clips)
+            failed, total = failed + bad, total + len(clips)
+            rows.append({"text": clips[0].line.text if clips else "", "failed": bad, "takes": len(clips)})
+    verdict = "cannot tell" if total < takes * 2 or 0 < failed < total / 4 else "still there" if failed else "looks fixed"
+    return {"says": entry["says"], "verdict": verdict, "failed": failed, "takes": total, "could_be": stats.could_miss(total) if not failed else None, "rows": rows}

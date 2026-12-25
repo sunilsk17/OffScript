@@ -1,0 +1,1751 @@
+{
+ "en-IN": {
+  "near": [
+   {
+    "text": "The current balance is [A] and it is not [B].",
+    "english": "The current balance is [A] and it is not [B]."
+   },
+   {
+    "text": "Your requested transfer amount is [A], which is not [B].",
+    "english": "Your requested transfer amount is [A], which is not [B]."
+   },
+   {
+    "text": "We have recorded your input as [A] and that is not [B].",
+    "english": "We have recorded your input as [A] and that is not [B]."
+   },
+   {
+    "text": "The system fee shown here is [A] and it is not [B].",
+    "english": "The system fee shown here is [A] and it is not [B]."
+   },
+   {
+    "text": "The value entered into your profile is [A] and it is not [B].",
+    "english": "The value entered into your profile is [A] and it is not [B]."
+   },
+   {
+    "text": "Please note that the limit is [A] and it is not [B].",
+    "english": "Please note that the limit is [A] and it is not [B]."
+   },
+   {
+    "text": "The recorded transaction size is [A] and it is not [B].",
+    "english": "The recorded transaction size is [A] and it is not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "Your account balance is [A] for the base fee, [B] for the usage charge, and [C] for the service tax.",
+    "english": "Your account balance is [A] for the base fee, [B] for the usage charge, and [C] for the service tax."
+   },
+   {
+    "text": "The invoice shows [A] as the deposit amount, [B] as the monthly rental, and [C] as the late payment adjustment.",
+    "english": "The invoice shows [A] as the deposit amount, [B] as the monthly rental, and [C] as the late payment adjustment."
+   },
+   {
+    "text": "Please note that [A] covers the principal sum, [B] covers the interest component, and [C] covers the processing charge.",
+    "english": "Please note that [A] covers the principal sum, [B] covers the interest component, and [C] covers the processing charge."
+   },
+   {
+    "text": "We have applied [A] toward the initial payment, [B] toward the recurring subscription, and [C] toward the additional feature upgrade.",
+    "english": "We have applied [A] toward the initial payment, [B] toward the recurring subscription, and [C] toward the additional feature upgrade."
+   },
+   {
+    "text": "The breakdown indicates [A] for the material cost, [B] for the labor expense, and [C] for the equipment rental.",
+    "english": "The breakdown indicates [A] for the material cost, [B] for the labor expense, and [C] for the equipment rental."
+   },
+   {
+    "text": "You are required to pay [A] by the due date, [B] within thirty days, and [C] before the service activation.",
+    "english": "You are required to pay [A] by the due date, [B] within thirty days, and [C] before the service activation."
+   },
+   {
+    "text": "The estimate lists [A] for the standard package, [B] for the premium add-on, and [C] for the delivery surcharge.",
+    "english": "The estimate lists [A] for the standard package, [B] for the premium add-on, and [C] for the delivery surcharge."
+   }
+  ],
+  "code": [
+   {
+    "text": "Your reservation code is [CODE].",
+    "english": "আপনার বুকিং কোড হলো [CODE]।"
+   },
+   {
+    "text": "Please note down the order reference [CODE].",
+    "english": "দয়া করে অর্ডারের রেফারেন্স [CODE] লিখে রাখুন।"
+   },
+   {
+    "text": "The confirmation number for your request is [CODE].",
+    "english": "আপনার অনুরোধের কনফার্মেশন নম্বর হলো [CODE]।"
+   },
+   {
+    "text": "We have assigned booking identifier [CODE] to your account.",
+    "english": "আপনার অ্যাকাউন্টে বুকিং আইডেন্টিফায়ার [CODE] বরাদ্দ করা হয়েছে।"
+   },
+   {
+    "text": "Kindly keep the transaction code [CODE] safe.",
+    "english": "লেনদেনের কোড [CODE] সাবধানে রাখুন।"
+   },
+   {
+    "text": "Your delivery slot is linked to reference [CODE].",
+    "english": "আপনার ডেলিভারি স্লট রেফারেন্স [CODE] এর সাথে যুক্ত।"
+   },
+   {
+    "text": "The support ticket ends with [CODE].",
+    "english": "সাপোর্ট টিকিটের শেষে রয়েছে [CODE]।"
+   }
+  ],
+  "not": [
+   {
+    "text": "Please do not share your password with anyone.",
+    "english": "Please do not share your password with anyone.",
+    "must": "do not"
+   },
+   {
+    "text": "You must not take this medicine on an empty stomach.",
+    "english": "You must not take this medicine on an empty stomach.",
+    "must": "must not"
+   },
+   {
+    "text": "Do not write your PIN on a sticky note.",
+    "english": "Do not write your PIN on a sticky note.",
+    "must": "Do not"
+   },
+   {
+    "text": "Please do not leave the house without your ID.",
+    "english": "Please do not leave the house without your ID.",
+    "must": "do not"
+   },
+   {
+    "text": "You should not click on unknown links.",
+    "english": "You should not click on unknown links.",
+    "must": "should not"
+   },
+   {
+    "text": "Do not ignore the warning signs.",
+    "english": "Do not ignore the warning signs.",
+    "must": "Do not"
+   },
+   {
+    "text": "Please do not enter the restricted area.",
+    "english": "Please do not enter the restricted area.",
+    "must": "do not"
+   }
+  ],
+  "mix": [
+   {
+    "text": "Please press one to hear your account balance which is [A].",
+    "english": "कृपया एक दबाएं ताकि आप अपने खाते की शेष राशि सुन सकें जो [A] है।"
+   },
+   {
+    "text": "Your package will arrive in three days and costs [A].",
+    "english": "आपका पैकेज तीन दिनों में आएगा और इसकी कीमत [A] है।"
+   },
+   {
+    "text": "We have sent a confirmation text to your mobile number ending in [A].",
+    "english": "हमने आपके उस मोबाइल नंबर पर एक पुष्टि संदेश भेजा है जिसके अंत में [A] है।"
+   },
+   {
+    "text": "The meeting is scheduled for next Tuesday at [A].",
+    "english": "मीटिंग अगले मंगलवार को [A] बजे तय की गई है।"
+   },
+   {
+    "text": "Kindly enter your four digit PIN to continue the call [A].",
+    "english": "कृपया कॉल जारी रखने के लिए अपना चार अंकों का पिन दर्ज करें जो [A] है।"
+   },
+   {
+    "text": "Your internet speed test result shows upload speed of [A].",
+    "english": "आपके इंटरनेट स्पीड टेस्ट का परिणाम अपलोड स्पीड [A] दिखाता है।"
+   },
+   {
+    "text": "We found five errors in your submitted form marked as [A].",
+    "english": "हमें आपके जमा किए गए फॉर्म में पांच गलतियां मिलीं जिन्हें [A] के रूप में चिह्नित किया गया है।"
+   }
+  ]
+ },
+ "hi-IN": {
+  "near": [
+   {
+    "text": "आपका वर्तमान बैलेंस [A] है और यह [B] नहीं है।",
+    "english": "Your current balance is [A] and it is not [B]."
+   },
+   {
+    "text": "पेंडिंग पेमेंट [A] के बराबर है, पर यह [B] नहीं है।",
+    "english": "The pending payment is equal to [A], but it is not [B]."
+   },
+   {
+    "text": "आपके खाते में [A] जमा है, यह निश्चित रूप से [B] नहीं है।",
+    "english": "There is [A] deposited in your account, this is certainly not [B]."
+   },
+   {
+    "text": "इस ट्रांजेक्शन की वैल्यू [A] तय की गई है, जबकि यह [B] नहीं है।",
+    "english": "The value of this transaction is fixed at [A], whereas it is not [B]."
+   },
+   {
+    "text": "सिस्टम के अनुसार [A] उपलब्ध है, और यह राशि [B] नहीं है।",
+    "english": "According to the system [A] is available, and this amount is not [B]."
+   },
+   {
+    "text": "आपको मिलने वाली रकम [A] है, जो कि [B] नहीं है।",
+    "english": "The amount you are supposed to receive is [A], which is not [B]."
+   },
+   {
+    "text": "रिकॉर्ड में [A] दर्ज है, पर यह आंकड़ा [B] नहीं है।",
+    "english": "In the record [A] is entered, but this figure is not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "आपके बिल का पहला हिस्सा [A], दूसरा हिस्सा [B], और अंतिम हिस्सा [C] है।",
+    "english": "Your bill's first part is [A], second part [B], and final part [C]."
+   },
+   {
+    "text": "कृपया ध्यान दें कि कुल राशि में [A], [B], तथा [C] शामिल हैं।",
+    "english": "Please note that the total amount includes [A], [B], and [C]."
+   },
+   {
+    "text": "आपके खाते का प्रारंभिक भुगतान [A], मध्यकालीन शुल्क [B], और अंतिम देनदारी [C] है।",
+    "english": "Your account's initial payment [A], mid-term charge [B], and final liability [C] is."
+   },
+   {
+    "text": "आपके बकाया में पहला हिस्सा [A], मध्य भाग [B], और शेष [C] दर्ज है।",
+    "english": "Your outstanding has first part [A], middle part [B], and remaining [C] recorded."
+   },
+   {
+    "text": "संपूर्ण देय राशि को [A], अतिरिक्त शुल्क [B], और अंतिम भुगतान [C] में विभाजित किया गया है।",
+    "english": "The total due amount is divided into [A], extra charge [B], and final payment [C]."
+   },
+   {
+    "text": "प्रारंभिक जमा [A], चल शुल्क [B], तथा शेष दायित्व [C] को मिलाकर यह ब्योरा तैयार हुआ।",
+    "english": "Initial deposit [A], running charge [B], and remaining liability [C] combined to prepare this detail."
+   },
+   {
+    "text": "इस महीने की गणना के अनुसार पहला अंश [A], दूसरा अंश [B], और अंतिम हिस्सा [C] लागू किया गया।",
+    "english": "According to this month's calculation, first portion [A], second portion [B], and final part [C] is applied."
+   }
+  ],
+  "code": [
+   {
+    "text": "आपका बुकिंग कोड है [CODE] कृपया इसे नोट कर लें।",
+    "english": "Your booking code is [CODE] please note it down."
+   },
+   {
+    "text": "आपके ऑर्डर की पुष्टि के लिए [CODE] दर्ज करें।",
+    "english": "Enter [CODE] to confirm your order."
+   },
+   {
+    "text": "हमारा प्रतिनिधि जल्द ही आपसे संपर्क करेगा और [CODE] बताएगा।",
+    "english": "Our representative will soon contact you and share [CODE]."
+   },
+   {
+    "text": "इस सेवा अनुरोध का संदर्भ अंक [CODE] है।",
+    "english": "The reference number for this service request is [CODE]."
+   },
+   {
+    "text": "कृपया अपनी यात्रा का विवरण जांचने हेतु [CODE] का उपयोग करें।",
+    "english": "Please use [CODE] to check your travel details."
+   },
+   {
+    "text": "आपके द्वारा की गई पूछताछ का कोड [CODE] है।",
+    "english": "The code for your inquiry is [CODE]."
+   },
+   {
+    "text": "सामान की डिलीवरी से पहले [CODE] सत्यापित करना आवश्यक है।",
+    "english": "It is necessary to verify [CODE] before the delivery of the goods."
+   }
+  ],
+  "not": [
+   {
+    "text": "कृपया अपना पासवर्ड किसी के साथ साझा मत कीजिए।",
+    "english": "Please do not share your password with anyone.",
+    "must": "मत कीजिए"
+   },
+   {
+    "text": "खाली पेट यह दवाई मत खाइए।",
+    "english": "Do not take this medicine on an empty stomach.",
+    "must": "मत खाइए"
+   },
+   {
+    "text": "अपने एटीएम कार्ड की जानकारी अज्ञात व्यक्तियों को मत दीजिए।",
+    "english": "Do not give your ATM card information to unknown persons.",
+    "must": "मत दीजिए"
+   },
+   {
+    "text": "गाड़ी चलाते समय मोबाइल का प्रयोग मत कीजिए।",
+    "english": "Do not use mobile while driving.",
+    "must": "मत कीजिए"
+   },
+   {
+    "text": "बैंक खाते का पिन किसी को मत बताइए।",
+    "english": "Do not tell the bank account PIN to anyone.",
+    "must": "मत बताइए"
+   },
+   {
+    "text": "सुरक्षा प्रश्न का उत्तर सार्वजनिक मंच पर मत लिखिए।",
+    "english": "Do not write the answer to the security question on a public platform.",
+    "must": "मत लिखिए"
+   },
+   {
+    "text": "अज्ञात लिंक पर क्लिक मत कीजिए।",
+    "english": "Do not click on unknown links.",
+    "must": "मत कीजिए"
+   }
+  ],
+  "mix": [
+   {
+    "text": "आपका internet connection कल से [A] तक बंद रहेगा।",
+    "english": "Your internet connection will remain closed from tomorrow till [A]."
+   },
+   {
+    "text": "इस महीने का electricity bill [A] date तक भरना ज़रूरी है।",
+    "english": "It is necessary to pay this month's electricity bill by [A] date."
+   },
+   {
+    "text": "अगर आपको parcel नहीं मिला तो customer care को [A] पर call करें।",
+    "english": "If you do not get the parcel, then call customer care at [A]."
+   },
+   {
+    "text": "आपके account में सिर्फ [A] balance बचा है।",
+    "english": "Only [A] balance is left in your account."
+   },
+   {
+    "text": "कृपया अपना order ID [A] पर भेजें।",
+    "english": "Please send your order ID at [A]."
+   },
+   {
+    "text": "आपका appointment [A] बजे के लिए schedule किया गया है।",
+    "english": "Your appointment has been scheduled for [A] baje."
+   },
+   {
+    "text": "कृपया अपना delivery status [A] तक update कर दें।",
+    "english": "Please update your delivery status till [A]."
+   }
+  ]
+ },
+ "ta-IN": {
+  "near": [
+   {
+    "text": "உங்கள் கணக்கில் உள்ள தொகை [A] ஆகும், இது [B] அல்ல.",
+    "english": "The amount in your account is [A], it is not [B]."
+   },
+   {
+    "text": "உங்க கணக்குல இருக்கிற மதிப்பு [A], அது [B] கிடையாது.",
+    "english": "The amount in your account is [A], it is not [B]."
+   },
+   {
+    "text": "இந்த பரிவர்த்தனைக்கான தொகை [A], இது [B] இல்லை.",
+    "english": "The amount for this transaction is [A], it is not [B]."
+   },
+   {
+    "text": "இந்த கணக்கில் பதிவு செய்யப்பட்டுள்ள தொகை [A], அது [B] ஆகாது.",
+    "english": "The amount recorded in this account is [A], it is not [B]."
+   },
+   {
+    "text": "உங்கள் கோரிக்கையின் அடிப்படையில் உள்ள மதிப்பு [A], அது [B] கிடையாது.",
+    "english": "The value based on your request is [A], it is not [B]."
+   },
+   {
+    "text": "கணினி காட்டும் தொகை [A], அது [B] அல்ல.",
+    "english": "The amount shown by the system is [A], it is not [B]."
+   },
+   {
+    "text": "தற்போதைய இருப்புத் தொகை [A], அது [B] இல்லை.",
+    "english": "The current balance amount is [A], it is not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "உங்கள் கணக்கின் முதல் பகுதி [A], இரண்டாவது பகுதி [B] மற்றும் இறுதி பகுதி [C] ஆகும்.",
+    "english": "Your account's first part is [A], second part is [B] and final part is [C]."
+   },
+   {
+    "text": "இந்த சேவையின் கட்டணத்தை [A], கூடுதல் கட்டணத்தை [B] மற்றும் வரி தொகையை [C] என பிரித்துள்ளோம்.",
+    "english": "We have divided this service charge into [A], additional charge as [B] and tax amount as [C]."
+   },
+   {
+    "text": "உங்கள் நிலுவை தொகையில் [A] அடிப்படை கட்டணம், [B] தாமத கட்டணம் மற்றும் [C] சேவை கட்டணம் அடங்கும்.",
+    "english": "Your pending amount includes [A] basic fee, [B] late fee and [C] service fee."
+   },
+   {
+    "text": "இந்த மாதத்திற்கான பிரிவில் [A] ஆரம்ப தொகை, [B] நடுப்பகுதி தொகை மற்றும் [C] இறுதி தொகை இடம்பெற்றுள்ளன.",
+    "english": "This month's division includes [A] opening amount, [B] middle part amount and [C] final amount."
+   },
+   {
+    "text": "நீங்கள் செலுத்த வேண்டியதில் [A] முதன்மை தொகை, [B] துணை தொகை மற்றும் [C] கூடுதல் தொகை உள்ளது.",
+    "english": "In what you have to pay, there is [A] primary amount, [B] secondary amount and [C] extra amount."
+   },
+   {
+    "text": "இந்த பரிவர்த்தனையில் [A] விற்பனை தொகை, [B] தள்ளுபடி தொகை மற்றும் [C] மீதமுள்ள தொகை காணப்படுகிறது.",
+    "english": "In this transaction, [A] sale amount, [B] discount amount and [C] remaining amount are seen."
+   },
+   {
+    "text": "உங்கள் விவரக்குறிப்பில் [A] அடிப்படை கட்டணம், [B] கூடுதல் கட்டணம் மற்றும் [C] மொத்த கட்டணம் என குறிப்பிடப்பட்டுள்ளது.",
+    "english": "Your details mention [A] basic fee, [B] additional fee and [C] total fee."
+   }
+  ],
+  "code": [
+   {
+    "text": "உங்களின் முன்பதிவு உறுதி எண் [CODE] ஆகும்.",
+    "english": "Your booking confirmation number is [CODE]."
+   },
+   {
+    "text": "இந்த ஆர்டருக்கான குறியீடு [CODE] என பதிவு செய்யப்பட்டுள்ளது.",
+    "english": "The code for this order is recorded as [CODE]."
+   },
+   {
+    "text": "உங்கள் சேவையை அணுக [CODE] என்ற எண்ணை உள்ளிடவும்.",
+    "english": "Enter [CODE] to access your service."
+   },
+   {
+    "text": "உங்கள் கணக்கின் பாதுகாப்பு குறியீடு [CODE] ஆக அமைக்கப்பட்டுள்ளது.",
+    "english": "Your account security code is set to [CODE]."
+   },
+   {
+    "text": "நாங்கள் பெற்ற கோரிக்கை எண் [CODE] என்பதை தயவுசெய்து குறித்துக்கொள்ளவும்.",
+    "english": "Please note that the request number we received is [CODE]."
+   },
+   {
+    "text": "இந்த பரிவர்த்தனைக்கான சரிபார்ப்பு குறியீடு [CODE] ஆகும்.",
+    "english": "The verification code for this transaction is [CODE]."
+   },
+   {
+    "text": "உங்கள் சந்தாவிற்கான அடையாள எண் [CODE] என வழங்கப்பட்டுள்ளது.",
+    "english": "Your subscription identifier has been provided as [CODE]."
+   }
+  ],
+  "not": [
+   {
+    "text": "உங்கள் கடவுச்சொல்லை யாருடனும் பகிர வேண்டாம்.",
+    "english": "Do not share your password with anyone.",
+    "must": "பகிர வேண்டாம்"
+   },
+   {
+    "text": "காலையில் உணவு உட்கொள்ளாமல் மருந்தை எடுக்காதீர்கள்.",
+    "english": "Do not take medicine without eating food in the morning.",
+    "must": "எடுக்காதீர்கள்"
+   },
+   {
+    "text": "இந்த தகவலை வெளியாட்களிடம் சொல்லாதீர்கள்.",
+    "english": "Do not tell this information to outsiders.",
+    "must": "சொல்லாதீர்கள்"
+   },
+   {
+    "text": "வாகனம் ஓட்டும் போது குறுஞ்செய்தி அனுப்பாதீர்கள்.",
+    "english": "Do not send text messages while driving.",
+    "must": "அனுப்பாதீர்கள்"
+   },
+   {
+    "text": "குளத்தில் நீந்த வேண்டாம்.",
+    "english": "Do not swim in the pond.",
+    "must": "நீந்த வேண்டாம்"
+   },
+   {
+    "text": "தனிப்பட்ட ஆவணங்களை குப்பையில் வீசாதீர்கள்.",
+    "english": "Do not throw personal documents in the trash.",
+    "must": "வீசாதீர்கள்"
+   },
+   {
+    "text": "பணத்தை வங்கியில் இருந்து எடுக்காதீர்கள்.",
+    "english": "Do not withdraw money from the bank.",
+    "must": "எடுக்காதீர்கள்"
+   }
+  ],
+  "mix": [
+   {
+    "text": "உங்க order confirm ஆகிடுச்சு, delivery charge மட்டும் [A] ஆகும்.",
+    "english": "Your order is confirmed, the delivery charge will be [A]."
+   },
+   {
+    "text": "இந்த service க்கு warranty period [A] வரைக்கும் இருக்கும்.",
+    "english": "The warranty period for this service is up to [A]."
+   },
+   {
+    "text": "தயவுசெய்து உங்க OTP enter பண்ணி [A] verify பண்ணுங்க.",
+    "english": "Please enter your OTP and verify [A]."
+   },
+   {
+    "text": "உங்க package weight limit [A] kg வரைக்கும் allow பண்ணுவாங்க.",
+    "english": "Your package weight limit is allowed up to [A] kg."
+   },
+   {
+    "text": "இந்த call record பண்ணுறதுக்கு storage fee [A] ஆகும்.",
+    "english": "The storage fee for recording this call is [A]."
+   },
+   {
+    "text": "உங்க profile update பண்ண இன்னும் [A] days time இருக்கு.",
+    "english": "You still have [A] days of time to update your profile."
+   },
+   {
+    "text": "உங்க subscription renew ஆகாம [A] நாள் ஆகுது.",
+    "english": "It has been [A] days since your subscription was not renewed."
+   }
+  ]
+ },
+ "kn-IN": {
+  "near": [
+   {
+    "text": "ನಿಮ್ಮ ಖಾತೆಯ ಬಾಕಿ [A] ಇದೆ ಮತ್ತು ಅದು [B] ಅಲ್ಲ.",
+    "english": "Your account balance is [A] and it is not [B]."
+   },
+   {
+    "text": "ಈ ವಹಿವಾಟಿನ ಮೌಲ್ಯ [A] ಆಗಿದೆ, ಆದರೆ ಅದು ಖಂಡಿತವಾಗಿಯೂ [B] ಅಲ್ಲ.",
+    "english": "The value of this transaction is [A], but it is definitely not [B]."
+   },
+   {
+    "text": "ನೀವು ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ [A] ಆಗಿದ್ದು, ಇದು [B] ಅಲ್ಲ.",
+    "english": "The amount you need to pay is [A], and this is not [B]."
+   },
+   {
+    "text": "ಈ ಆರ್ಡರ್‌ನ ಒಟ್ಟು ಬೆಲೆ [A] ಇದೆ, ಇದು [B] ಅಲ್ಲ.",
+    "english": "The total price of this order is [A], it is not [B]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ರಿಫಂಡ್ ಮೊತ್ತ [A] ಆಗಿದ್ದು, ಅದು [B] ಅಲ್ಲ.",
+    "english": "Your refund amount is [A], and it is not [B]."
+   },
+   {
+    "text": "ಈ ತಿಂಗಳ ಬಿಲ್ [A] ಆಗಿದೆ, ಆದರೆ ಅದು [B] ಅಲ್ಲ.",
+    "english": "This month's bill is [A], but it is not [B]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಇನ್ಶೂರೆನ್ಸ್ ಕ್ಲೈಮ್ [A] ಇದೆ, ಇದು [B] ಅಲ್ಲ.",
+    "english": "Your insurance claim is [A], this is not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "ನಿಮ್ಮ ಖಾತೆಯ ಒಟ್ಟು ಮೊತ್ತ [A], ಸೇವಾ ಶುಲ್ಕ [B] ಹಾಗೂ ತೆರಿಗೆ [C] ಸೇರಿ ರೂಪುಗೊಂಡಿದೆ.",
+    "english": "Your account total amount [A], service charge [B] and tax [C] together form the amount."
+   },
+   {
+    "text": "ಈ ತಿಂಗಳ ಬಿಲ್‌ನಲ್ಲಿ ಮೂಲ ಬೆಲೆ [A], ಹೆಚ್ಚುವರಿ ಶುಲ್ಕ [B] ಮತ್ತು ವಿಳಂಬ ಪಾವತಿ ವಸೂಲಾತಿ [C] ಸೇರಿವೆ.",
+    "english": "In this month's bill, base price [A], additional fee [B] and late payment recovery [C] are included."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಪಾವತಿಯನ್ನು ಮೂರು ಭಾಗಗಳಾಗಿ ವಿಂಗಡಿಸಲಾಗಿದೆ, ಮೊದಲನೆಯದು [A], ಎರಡನೆಯದು [B] ಮತ್ತು ಕೊನೆಯದು [C].",
+    "english": "Your payment is divided into three parts, the first one [A], the second one [B] and the last one [C]."
+   },
+   {
+    "text": "ಯೋಜನೆಯ ವೆಚ್ಚದಲ್ಲಿ ಆರಂಭಿಕ ಠೇವಣಿ [A], ಮಾಸಿಕ ನಿರ್ವಹಣೆ [B] ಹಾಗೂ ಅಂತಿಮ ಹೊಂದಾಣಿಕೆ [C] ಸೇರಿವೆ.",
+    "english": "The cost of the plan includes initial deposit [A], monthly maintenance [B] and final adjustment [C]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಬಾಕಿ ಮೊತ್ತವನ್ನು ಲೆಕ್ಕಹಾಕಿದಾಗ ಮೂಲ ವೆಚ್ಚ [A], ವಿತರಣಾ ವೆಚ್ಚ [B] ಮತ್ತು ಪ್ಯಾಕೇಜ್ ಶುಲ್ಕ [C] ಅನ್ವಯಿಸಲಾಗಿದೆ.",
+    "english": "When your pending amount was calculated, base cost [A], delivery cost [B] and package fee [C] were applied."
+   },
+   {
+    "text": "ಅಂದಾಜು ಲೆಕ್ಕದ ಪ್ರಕಾರ ನಿರ್ಮಾಣ ವೆಚ್ಚ [A], ವಿನ್ಯಾಸ ಶುಲ್ಕ [B] ಮತ್ತು ಅಂತಿಮ ಪರಿಶೀಲನೆ [C] ಸೇರಿಸಲಾಗಿದೆ.",
+    "english": "According to the estimated calculation, construction cost [A], design fee [B] and final inspection [C] are added."
+   },
+   {
+    "text": "ದಾಖಲೆಯ ಪ್ರಕಾರ ಆರಂಭಿಕ ಹೂಡಿಕೆ [A], ಕಾರ್ಯಾಚರಣೆ ವೆಚ್ಚ [B] ಮತ್ತು ಮುಕ್ತಾಯ ಶುಲ್ಕ [C] ವಿಧಿಸಲಾಗಿದೆ.",
+    "english": "According to the record, initial investment [A], operation cost [B] and closing fee [C] are levied."
+   }
+  ],
+  "code": [
+   {
+    "text": "ನಿಮ್ಮ ಬುಕಿಂಗ್ ಕೋಡ್ [CODE] ಆಗಿದೆ.",
+    "english": "Your booking code is [CODE]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಆರ್ಡರ್ ಕೋಡ್ [CODE] ಆಗಿದೆ.",
+    "english": "Your order code is [CODE]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಕಾಯ್ದಿರಿಸುವ ಕೋಡ್ [CODE] ಆಗಿದೆ.",
+    "english": "Your reservation code is [CODE]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಸೇವಾ ಕೋಡ್ [CODE] ಆಗಿದೆ.",
+    "english": "Your service code is [CODE]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಕಾಯ್ದಿರಿಸುವಿಕೆ ಕೋಡ್ [CODE] ಆಗಿದೆ.",
+    "english": "Your reservation code is [CODE]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ದೃಢೀಕರಣ ಕೋಡ್ [CODE] ಆಗಿದೆ.",
+    "english": "Your confirmation code is [CODE]."
+   },
+   {
+    "text": "ನಿಮ್ಮ ಟಿಕೆಟ್ ಕೋಡ್ [CODE] ಆಗಿದೆ.",
+    "english": "Your ticket code is [CODE]."
+   }
+  ],
+  "not": [
+   {
+    "text": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
+    "english": "Do not share your password with anyone.",
+    "must": "ಹಂಚಿಕೊಳ್ಳಬೇಡಿ"
+   },
+   {
+    "text": "ಖಾಲಿ ಹೊಟ್ಟೆಯಲ್ಲಿ ಈ ಔಷಧಿಯನ್ನು ತೆಗೆದುಕೊಳ್ಳಬೇಡಿ.",
+    "english": "Do not take this medicine on an empty stomach.",
+    "must": "ತೆಗೆದುಕೊಳ್ಳಬೇಡಿ"
+   },
+   {
+    "text": "ನಿಮ್ಮ ಪಿನ್ ಕೋಡ್ ಅನ್ನು ಯಾರಿಗೂ ತಿಳಿಸಬೇಡಿ.",
+    "english": "Do not tell your pin code to anyone.",
+    "must": "ತಿಳಿಸಬೇಡಿ"
+   },
+   {
+    "text": "ಈ ಫೈಲ್ ಅನ್ನು ಅಳಿಸಬೇಡಿ.",
+    "english": "Do not delete this file.",
+    "must": "ಅಳಿಸಬೇಡಿ"
+   },
+   {
+    "text": "ಬ್ಯಾಂಕ್ ಮಾಹಿತಿಯನ್ನು ಬಹಿರಂಗಪಡಿಸಬೇಡಿ.",
+    "english": "Do not reveal bank information.",
+    "must": "ಬಹಿರಂಗಪಡಿಸಬೇಡಿ"
+   },
+   {
+    "text": "ಈ ಲಿಂಕ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ.",
+    "english": "Do not click this link.",
+    "must": "ಮಾಡಬೇಡಿ"
+   },
+   {
+    "text": "ಅಪರಿಚಿತರಿಗೆ ನಿಮ್ಮ ಓಟಿಪಿ ಹೇಳಬೇಡಿ.",
+    "english": "Do not tell your otp to strangers.",
+    "must": "ಹೇಳಬೇಡಿ"
+   }
+  ],
+  "mix": [
+   {
+    "text": "ನಿಮ್ಮ membership fee [A] ಕಟ್ಟಬೇಕಿದೆ.",
+    "english": "You need to pay [A] as your membership fee."
+   },
+   {
+    "text": "ನಿಮ್ಮ account balance ಕೇವಲ [A] ಉಳಿದಿದೆ, ದಯವಿಟ್ಟು payment ಮಾಡಿ.",
+    "english": "Your account balance is only [A] remaining, please make payment."
+   },
+   {
+    "text": "ಈ ತಿಂಗಳ internet bill ಒಟ್ಟು [A] ಆಗಿದೆ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ.",
+    "english": "This month's internet bill is a total of [A], please note."
+   },
+   {
+    "text": "ನಿಮ್ಮ subscription renew ಮಾಡಲು ಇನ್ನು [A] ಬಾಕಿ ಇದೆ.",
+    "english": "There is still [A] pending to renew your subscription."
+   },
+   {
+    "text": "ನಿಮ್ಮ shopping cart ನಲ್ಲಿ ಒಟ್ಟು [A] ಮೊತ್ತ ಕಾಣಿಸುತ್ತಿದೆ.",
+    "english": "A total amount of [A] is showing in your shopping cart."
+   },
+   {
+    "text": "ನಿಮ್ಮ insurance premium ಕೇವಲ [A] ಮಾತ್ರ ಪಾವತಿಸಬೇಕಿದೆ.",
+    "english": "Only [A] is required to be paid for your insurance premium."
+   },
+   {
+    "text": "ನಿಮ್ಮ data limit ಮುಗಿದಿದ್ದು, extra usage ಗೆ [A] ಕಟ್ ಆಗುತ್ತದೆ.",
+    "english": "Your data limit is finished, extra usage will be cut by [A]."
+   }
+  ]
+ },
+ "te-IN": {
+  "near": [
+   {
+    "text": "మీరు ఇచ్చిన మొత్తం [A] కాదు [B].",
+    "english": "The amount you provided is not [A] and not [B]."
+   },
+   {
+    "text": "మా లెక్కల ప్రకారం [A] అనేది [B] కాదు.",
+    "english": "According to our calculations, [A] is not [B]."
+   },
+   {
+    "text": "[A] విలువ ఎట్టి పరిస్థితుల్లోనూ [B] కాదు.",
+    "english": "The value of [A] is not [B] under any circumstances."
+   },
+   {
+    "text": "దయచేసి గమనించండి, [A] అనేది [B] కాదు.",
+    "english": "Please note that [A] is not [B]."
+   },
+   {
+    "text": "[A] తో పోలిస్తే ఇది ఖచ్చితంగా [B] కాదు.",
+    "english": "Compared to [A], this is definitely not [B]."
+   },
+   {
+    "text": "సిస్టమ్ లో నమోదైన [A] అనేది [B] కాదు.",
+    "english": "The [A] recorded in the system is not [B]."
+   },
+   {
+    "text": "మీ అభ్యర్థన మేరకు [A] అనేది [B] కాదు.",
+    "english": "As per your request, [A] is not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "మీ కనెక్షన్ బిల్లులో మొదటి భాగం [A], రెండవ భాగం [B], మరియు మూడవ భాగం [C] గా ఉన్నాయి.",
+    "english": "Your connection bill has a first part [A], a second part [B], and a third part [C]."
+   },
+   {
+    "text": "ఈ నెల సర్వీస్ ఛార్జీలు [A], అదనపు ఫీజులు [B], మరియు పన్ను [C] అని నమోదు అయ్యాయి.",
+    "english": "This month's service charges are [A], additional fees are [B], and tax is [C]."
+   },
+   {
+    "text": "మీ ఖాతాలో బ్యాలెన్స్ విభజన [A], పాత బకాయిలు [B], మరియు కొత్త మొత్తం [C] గా చూపిస్తోంది.",
+    "english": "The balance division in your account shows [A], old dues [B], and the new total [C]."
+   },
+   {
+    "text": "ఈ కాల్ ప్యాకేజీలో డేటా పరిమితి [A], వాయిస్ నిమిషాలు [B], మరియు మెసేజ్ ఖర్చు [C] ఉన్నాయి.",
+    "english": "This call package includes a data limit [A], voice minutes [B], and message cost [C]."
+   },
+   {
+    "text": "మీ ప్లాన్ వివరాల్లో ప్రాథమిక మొత్తం [A], అదనపు ప్రయోజనాలు [B], మరియు చివరి విలువ [C] ఉన్నాయి.",
+    "english": "Your plan details include a base amount [A], extra benefits [B], and a final value [C]."
+   },
+   {
+    "text": "మీ లావాదేవీ రికార్డులో డిపాజిట్ [A], ఉపసంహరణ [B], మరియు మిగిలిన నిల్వ [C] అని ఉంది.",
+    "english": "Your transaction record shows a deposit [A], a withdrawal [B], and a remaining balance [C]."
+   },
+   {
+    "text": "ఈ ఆర్డర్ సారాంశంలో తయారీ ఖర్చు [A], డెలివరీ రుసుము [B], మరియు మొత్తం ధర [C] అని ఉంది.",
+    "english": "This order summary shows a manufacturing cost [A], a delivery fee [B], and a total price [C]."
+   }
+  ],
+  "code": [
+   {
+    "text": "మీ బుకింగ్ కోడ్ [CODE].",
+    "english": "Your booking code is [CODE]."
+   },
+   {
+    "text": "మీరు ఆర్డర్ చేసిన కోడ్ [CODE].",
+    "english": "The code you ordered is [CODE]."
+   },
+   {
+    "text": "మీ రిజర్వేషన్ నంబర్ [CODE].",
+    "english": "Your reservation number is [CODE]."
+   },
+   {
+    "text": "మీ సేవా అభ్యర్థన కోడ్ [CODE].",
+    "english": "Your service request code is [CODE]."
+   },
+   {
+    "text": "మీ అపాయింట్మెంట్ ఐడి [CODE].",
+    "english": "Your appointment ID is [CODE]."
+   },
+   {
+    "text": "మీ ట్రాన్సాక్షన్ గుర్తింపు [CODE].",
+    "english": "Your transaction identifier is [CODE]."
+   },
+   {
+    "text": "మీ డెలివరీ ట్రాకింగ్ కోడ్ [CODE].",
+    "english": "Your delivery tracking code is [CODE]."
+   }
+  ],
+  "not": [
+   {
+    "text": "మీ పాస్‌వర్డ్‌ను ఎవరితోనూ పంచుకోవద్దు.",
+    "english": "Do not share your password with anyone.",
+    "must": "పంచుకోవద్దు"
+   },
+   {
+    "text": "ఖాళీ కడుపుతో మందులు తీసుకోకండి.",
+    "english": "Do not take medicines on an empty stomach.",
+    "must": "తీసుకోకండి"
+   },
+   {
+    "text": "అనుమతి లేకుండా సాఫ్ట్‌వేర్ ఇన్‌స్టాల్ చేయవద్దు.",
+    "english": "Do not install software without permission.",
+    "must": "చేయవద్దు"
+   },
+   {
+    "text": "సెక్యూరిటీ కోడ్‌ను ఎవరికీ చెప్పకండి.",
+    "english": "Do not tell the security code to anyone.",
+    "must": "చెప్పకండి"
+   },
+   {
+    "text": "డాక్టర్‌ను సంప్రదించకుండా చికిత్స ఆపవద్దు.",
+    "english": "Do not stop treatment without consulting a doctor.",
+    "must": "ఆపవద్దు"
+   },
+   {
+    "text": "బ్యాంక్ వివరాలు ఎవరికైనా ఇవ్వకండి.",
+    "english": "Do not give bank details to anyone.",
+    "must": "ఇవ్వకండి"
+   },
+   {
+    "text": "అనధికారిక లింక్‌లను క్లిక్ చేయవద్దు.",
+    "english": "Do not click on unauthorized links.",
+    "must": "చేయవద్దు"
+   }
+  ],
+  "mix": [
+   {
+    "text": "మీ account balance ప్రస్తుతం [A] ఉంది, దయచేసి గమనించండి.",
+    "english": "Your account balance is currently [A], please note."
+   },
+   {
+    "text": "ఈ నెల మీ internet bill [A] కట్ చేయబడింది.",
+    "english": "This month your internet bill [A] has been deducted."
+   },
+   {
+    "text": "ఈ నెల మీ data limit [A] దాటింది, extra charges వర్తిస్తాయి.",
+    "english": "This month your data limit has crossed [A], extra charges will apply."
+   },
+   {
+    "text": "మీ order status ప్రస్తుతం [A] లో ఉంది, త్వరలో delivery జరుగుతుంది.",
+    "english": "Your order status is currently at [A], delivery will happen soon."
+   },
+   {
+    "text": "మీ network signal strength [A] మాత్రమే ఉంది, దయచేసి tower చెక్ చేయండి.",
+    "english": "Your network signal strength is only [A], please check the tower."
+   },
+   {
+    "text": "మీ phone battery level ప్రస్తుతం [A] ఉంది, charger కనెక్ట్ చేయండి.",
+    "english": "Your phone battery level is currently [A], please connect the charger."
+   },
+   {
+    "text": "ఈరోజు మీ electricity bill మొత్తం [A] అయింది, త్వరగా pay చేయండి.",
+    "english": "Today your electricity bill total is [A], please pay quickly."
+   }
+  ]
+ },
+ "ml-IN": {
+  "near": [
+   {
+    "text": "ഈ തുക [A] ആണ്, ഇത് [B] അല്ല.",
+    "english": "This amount is [A], it is not [B]."
+   },
+   {
+    "text": "[A] ആയി നിശ്ചയിച്ചിരിക്കുന്നു, ഇത് [B] അല്ലെന്ന് ഓർക്കുക.",
+    "english": "It is fixed at [A], remember that this is not [B]."
+   },
+   {
+    "text": "നിങ്ങളുടെ അക്കൗണ്ടിൽ [A] കാണിക്കുന്നു, എന്നാൽ ഇത് [B] അല്ല.",
+    "english": "Your account shows [A], but this is not [B]."
+   },
+   {
+    "text": "നൽകിയിരിക്കുന്ന മൂല്യം [A] ആണ്, അത് ഒരിക്കലും [B] ആകില്ല.",
+    "english": "The given value is [A], it will never be [B]."
+   },
+   {
+    "text": "[A] ആണ് നിലവിലെ കണക്ക്, ഇത് [B] അല്ല.",
+    "english": "The current figure is [A], this is not [B]."
+   },
+   {
+    "text": "മൊത്തം [A] ആയി രേഖപ്പെടുത്തിയിരിക്കുന്നു, ഇത് [B] അല്ല.",
+    "english": "The total is recorded as [A], this is not [B]."
+   },
+   {
+    "text": "പരിഗണിച്ച തുക [A] ആണ്, അല്ലാതെ [B] അല്ല.",
+    "english": "The amount considered is [A], not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "നിങ്ങളുടെ കണക്കിന്റെ ആദ്യ ഭാഗം [A] ആണ്, രണ്ടാമത്തെ ഭാഗം [B] ആണ്, മൂന്നാമത്തെ ഭാഗം [C] ആണ്.",
+    "english": "The first part of your calculation is [A], the second part is [B], and the third part is [C]."
+   },
+   {
+    "text": "നിങ്ങളുടെ വൈദ്യുതി ബില്ലിലെ ആദ്യ തുക [A] ആണ്, തുടർന്നുള്ളത് [B] ആണ്, അവസാനമായി നൽകേണ്ടത് [C] ആണ്.",
+    "english": "The first amount in your electricity bill is [A], the next is [B], and the final amount to be paid is [C]."
+   },
+   {
+    "text": "ഈ മാസത്തെ നെറ്റ്വർക്ക് ചാർജിൽ ആദ്യ ഭാഗം [A], പിന്നെ വരുന്ന തുക [B], ഒടുവിൽ അടക്കാനുള്ളത് [C] എന്നിങ്ങനെയാണ് കണക്കാക്കിയിരിക്കുന്നത്.",
+    "english": "In this month's network charge, the first part is [A], the amount coming next is [B], and finally what needs to be paid is [C]."
+   },
+   {
+    "text": "നിങ്ങളുടെ അക്കൗണ്ടിലെ ആദ്യ പേയ്‌മെന്റ് [A] ആയി രേഖപ്പെടുത്തി, രണ്ടാമത്തെ തുക [B] ആയി ചേർത്തു, മൂന്നാമത്തെ ഭാഗം [C] ആയി കണക്കാക്കുന്നു.",
+    "english": "Your account's first payment is recorded as [A], the second amount is added as [B], and the third part is calculated as [C]."
+   },
+   {
+    "text": "ഇൻഷുറൻസ് പോളിസിയുടെ ആദ്യ ഗഡു [A] ആയിരിക്കും, രണ്ടാമത്തെ ഗഡു [B] ആയി നിശ്ചയിച്ചിരിക്കുന്നു, ബാക്കിയുള്ളത് [C] ആണ്.",
+    "english": "The first installment of the insurance policy will be [A], the second installment is fixed as [B], and the remaining is [C]."
+   },
+   {
+    "text": "കടയിലെ സാധനങ്ങളുടെ വിലയിൽ ആദ്യ ഇനം [A] ആയി കാണിക്കുന്നു, രണ്ടാമത്തെ ഇനം [B] ആയും, മൂന്നാമത്തേത് [C] ആയും രേഖപ്പെടുത്തിയിരിക്കുന്നു.",
+    "english": "In the price of items at the store, the first item is shown as [A], the second item as [B], and the third one is recorded as [C]."
+   },
+   {
+    "text": "യാത്രാച്ചെലവുകളിൽ ആദ്യ ചെലവ് [A] ആയി വന്നു, തുടർന്ന് വന്ന തുക [B] ആയി, അവസാനമായി കണക്കാക്കിയത് [C] ആണ്.",
+    "english": "In travel expenses, the first expense came as [A], the amount that came next as [B], and the final calculated amount is [C]."
+   }
+  ],
+  "code": [
+   {
+    "text": "നിങ്ങളുടെ ബുക്കിംഗ് കോഡ് [CODE] ആണ്.",
+    "english": "Your booking code is [CODE]."
+   },
+   {
+    "text": "നിങ്ങളുടെ ഓർഡർ കോഡ് [CODE] എന്നാണ് രേഖപ്പെടുത്തിയിരിക്കുന്നത്.",
+    "english": "Your order code is [CODE] is recorded."
+   },
+   {
+    "text": "റഫറൻസ് നമ്പർ [CODE] ആയി നിങ്ങൾക്ക് സ്ഥിരീകരണം ലഭിച്ചിരിക്കുന്നു.",
+    "english": "You have received confirmation that the reference number is [CODE]."
+   },
+   {
+    "text": "ഈ സേവനത്തിനായുള്ള കോഡ് [CODE] ആണെന്ന് ദയവായി ശ്രദ്ധിക്കുക.",
+    "english": "Please note that the code for this service is [CODE]."
+   },
+   {
+    "text": "റിസർവേഷൻ ഐഡി [CODE] ആയി സിസ്റ്റം അപ്ഡേറ്റ് ചെയ്തിട്ടുണ്ട്.",
+    "english": "The system has updated the reservation ID as [CODE]."
+   },
+   {
+    "text": "നിങ്ങളുടെ അക്കൗണ്ട് കോഡ് [CODE] ആണെന്ന് ഇവിടെ കാണിക്കുന്നു.",
+    "english": "It shows here that your account code is [CODE]."
+   },
+   {
+    "text": "ലഭിച്ച അപേക്ഷയുടെ കോഡ് [CODE] എന്നാണ്.",
+    "english": "The code for the received application is [CODE]."
+   }
+  ],
+  "not": [
+   {
+    "text": "നിങ്ങളുടെ പാസ്‌വേഡ് ആരുമായും പങ്കുവെക്കരുത്.",
+    "english": "Do not share your password with anyone.",
+    "must": "പങ്കുവെക്കരുത്"
+   },
+   {
+    "text": "ഒഴിഞ്ഞ വയറ്റിൽ ഈ മരുന്ന് കഴിക്കരുത്.",
+    "english": "Do not take this medicine on an empty stomach.",
+    "must": "കഴിക്കരുത്"
+   },
+   {
+    "text": "നിങ്ങളുടെ പിൻ നമ്പർ മറ്റുള്ളവർക്ക് നൽകരുത്.",
+    "english": "Do not give your pin number to others.",
+    "must": "നൽകരുത്"
+   },
+   {
+    "text": "ബാങ്ക് വിവരങ്ങൾ ഫോണിൽ പറയരുത്.",
+    "english": "Do not tell bank details on the phone.",
+    "must": "പറയരുത്"
+   },
+   {
+    "text": "സുരക്ഷാ കോഡ് എവിടെയും എഴുതി വെക്കരുത്.",
+    "english": "Do not write the security code anywhere.",
+    "must": "വെക്കരുത്"
+   },
+   {
+    "text": "അപരിചിതർക്ക് അക്കൗണ്ട് വിവരങ്ങൾ വെളിപ്പെടുത്തരുത്.",
+    "english": "Do not reveal account details to strangers.",
+    "must": "വെളിപ്പെടുത്തരുത്"
+   },
+   {
+    "text": "തെറ്റായ ലിങ്കിൽ ക്ലിക്ക് ചെയ്യരുത്.",
+    "english": "Do not click on the wrong link.",
+    "must": "ചെയ്യരുത്"
+   }
+  ],
+  "mix": [
+   {
+    "text": "നിങ്ങളുടെ account balance ഇപ്പോൾ [A] ആണ്, ദയവായി check ചെയ്യുക.",
+    "english": "Your account balance is now [A], please check."
+   },
+   {
+    "text": "ഈ package deliver ചെയ്യാൻ [A] minutes എടുക്കും, ദയവായി കാത്തിരിക്കുക.",
+    "english": "This package will take [A] minutes to deliver, please wait."
+   },
+   {
+    "text": "നിങ്ങളുടെ appointment [A] hours കഴിഞ്ഞ് schedule ചെയ്തിരിക്കുന്നു.",
+    "english": "Your appointment is scheduled [A] hours later."
+   },
+   {
+    "text": "ഈ transaction process ചെയ്യാൻ [A] days സമയം ആവശ്യമാണ്.",
+    "english": "It will take [A] days to process this transaction."
+   },
+   {
+    "text": "നിങ്ങളുടെ order dispatch ചെയ്യാൻ [A] seconds ബാക്കിയുണ്ട്.",
+    "english": "There are [A] seconds left to dispatch your order."
+   },
+   {
+    "text": "നിങ്ങളുടെ report തയ്യാറാക്കാൻ [A] weeks എടുക്കും.",
+    "english": "It will take [A] weeks to prepare your report."
+   },
+   {
+    "text": "നിങ്ങളുടെ profile update ചെയ്യാൻ [A] clicks ആവശ്യമാണ്, ദയവായി നോക്കുക.",
+    "english": "Your profile update cheyyan [A] clicks aavashyamaanu, dayavayi nokkuka."
+   }
+  ]
+ },
+ "mr-IN": {
+  "near": [
+   {
+    "text": "तुमचा उर्वरित बॅलन्स [A] आहे आणि तो [B] नाही.",
+    "english": "Your remaining balance is [A] and it is not [B]."
+   },
+   {
+    "text": "या महिन्याच्या बिलाची एकूण रक्कम [A] भरली गेली असून ती [B] नाही.",
+    "english": "The total amount for this month's bill is [A] which is not [B]."
+   },
+   {
+    "text": "तुमच्या खात्यात [A] शिल्लक राहिले आहेत, जे [B] नक्कीच नाहीत.",
+    "english": "Your account has [A] remaining which are definitely not [B]."
+   },
+   {
+    "text": "या व्यवहाराची किंमत [A] ठरली आहे, ती [B] मानली जाणार नाही.",
+    "english": "The price of this transaction is set at [A], it will not be considered [B]."
+   },
+   {
+    "text": "तुमच्या प्लॅनमध्ये [A] डेटा उपलब्ध आहे, तो [B] समजला जाऊ नये.",
+    "english": "Your plan includes [A] data available which should not be understood as [B]."
+   },
+   {
+    "text": "तुम्ही मागवलेल्या वस्तूची किंमत [A] आहे, ती [B] नाही.",
+    "english": "The cost of the item you ordered is [A], it is not [B]."
+   },
+   {
+    "text": "तुमच्या खात्यातून [A] कपात झाले आहेत, हे [B] नव्हते.",
+    "english": "A deduction of [A] has been made from your account, this was not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "तुमचा एकूण बिल [A], सेवा शुल्क [B] आणि अतिरिक्त कर [C] असा विभागला आहे.",
+    "english": "Your total bill is divided into [A], service charge [B], and additional tax [C]."
+   },
+   {
+    "text": "तुमच्या खात्यात [A], देखभाल [B] आणि प्रक्रिया [C] असे भाग जमा झाले आहेत.",
+    "english": "Your account has [A], maintenance [B] and processing [C] as parts credited."
+   },
+   {
+    "text": "या महिन्याची देयके [A], नेटवर्क [B] आणि अतिरिक्त [C] अशी विभागली गेली आहेत.",
+    "english": "This month's dues are divided as [A], network [B] and additional [C]."
+   },
+   {
+    "text": "कृपया नोंद घ्या की [A], भाडे [B] आणि दंड [C] अशी रक्कम भरणे आवश्यक आहे.",
+    "english": "Please note that [A], rent [B] and penalty [C] amount needs to be paid."
+   },
+   {
+    "text": "तुमच्या विनंतीनुसार [A], वितरण [B] आणि पॅकिंग [C] हे टप्पे पूर्ण झाले आहेत.",
+    "english": "As per your request, [A], delivery [B] and packing [C] stages are completed."
+   },
+   {
+    "text": "आम्ही प्रणालीमध्ये [A], सॉफ्टवेअर [B] आणि हार्डवेअर [C] अशी नोंद केली आहे.",
+    "english": "We have recorded [A], software [B] and hardware [C] in the system."
+   },
+   {
+    "text": "तुमच्या योजनेत [A], प्रीमियम [B] आणि सबसिडी [C] यांचा समावेश करण्यात आला आहे.",
+    "english": "Your plan includes [A], premium [B] and subsidy [C]."
+   }
+  ],
+  "code": [
+   {
+    "text": "तुमच्या बुकिंगचा संदर्भ क्रमांक [CODE] असा आहे.",
+    "english": "Your booking reference number is [CODE]."
+   },
+   {
+    "text": "कृपया तुमचा ऑर्डर कोड [CODE] नोंदवून घ्या.",
+    "english": "Please note your order code [CODE]."
+   },
+   {
+    "text": "तुमचा संदर्भ क्रमांक [CODE] हा एकदा सांगितला जात आहे.",
+    "english": "Your reference number [CODE] is being stated once."
+   },
+   {
+    "text": "हा तुमचा बुकिंग तपशील [CODE] आहे.",
+    "english": "This is your booking detail [CODE]."
+   },
+   {
+    "text": "ऑर्डर पुष्टी करण्यासाठी [CODE] हा कोड लक्षात ठेवा.",
+    "english": "Keep the code [CODE] to confirm the order."
+   },
+   {
+    "text": "तुमचा संदर्भ क्रमांक [CODE] असा नोंदवला गेला आहे.",
+    "english": "Your reference number [CODE] has been recorded."
+   },
+   {
+    "text": "पुढील प्रक्रियेसाठी [CODE] हा कोड वापरा.",
+    "english": "Use the code [CODE] for further processing."
+   }
+  ],
+  "not": [
+   {
+    "text": "कृपया तुमचा पासवर्ड कोणासोबतही शेअर करू नका.",
+    "english": "Please do not share your password with anyone.",
+    "must": "नका"
+   },
+   {
+    "text": "रिकाम्या पोटी औषध घेणे टाळा.",
+    "english": "Avoid taking medicine on an empty stomach.",
+    "must": "टाळा"
+   },
+   {
+    "text": "तुमचा ओटीपी कोणालाही सांगू नये.",
+    "english": "One should not tell their OTP to anyone.",
+    "must": "नये"
+   },
+   {
+    "text": "सार्वजनिक ठिकाणी पिन प्रविष्ट करू नका.",
+    "english": "Do not enter the PIN in public places.",
+    "must": "नका"
+   },
+   {
+    "text": "कागदपत्रे अनोळखी व्यक्तीला देऊ नका.",
+    "english": "Do not give documents to an unknown person.",
+    "must": "नका"
+   },
+   {
+    "text": "फसव्या लिंक्सवर क्लिक करू नका.",
+    "english": "Do not click on fraudulent links.",
+    "must": "नका"
+   },
+   {
+    "text": "अनोळखी कॉलरकडून माहिती देऊ नका.",
+    "english": "Do not provide information to an unknown caller.",
+    "must": "नका"
+   }
+  ],
+  "mix": [
+   {
+    "text": "तुमचा balance [A] असल्यामुळे तुम्ही call करू शकता.",
+    "english": "Your balance [A] is there so you can make a call."
+   },
+   {
+    "text": "तुमच्या account मध्ये [A] credit शिल्लक आहे.",
+    "english": "There are [A] credits remaining in your account."
+   },
+   {
+    "text": "तुमच्या plan ची validity [A] दिवस उरली आहे.",
+    "english": "Your plan validity is left for [A] days."
+   },
+   {
+    "text": "तुमचा data [A] GB संपला आहे, कृपया renew करा.",
+    "english": "Your data of [A] GB is finished, please renew."
+   },
+   {
+    "text": "तुमच्या pending bill चे [A] शिल्लक आहेत.",
+    "english": "Your pending bill has [A] remaining."
+   },
+   {
+    "text": "तुमचा SMS pack [A] शिल्लक आहे.",
+    "english": "Your SMS pack is remaining [A]."
+   },
+   {
+    "text": "तुमच्या network वर [A] signal दिसत आहेत.",
+    "english": "On your network [A] signals are showing."
+   }
+  ]
+ },
+ "bn-IN": {
+  "near": [
+   {
+    "text": "আপনার ব্যালেন্স [A] কিন্তু এটি [B] নয়।",
+    "english": "Your balance is [A] but this is not [B]."
+   },
+   {
+    "text": "আজকের মোট বিল [A] এসেছে, যা মোটেও [B] নয়।",
+    "english": "Today's total bill is [A], which is absolutely not [B]."
+   },
+   {
+    "text": "ট্রানজ্যাকশন ফি হিসেবে [A] ধার্য করা হয়েছে, তাই এটি [B] নয়।",
+    "english": "A transaction fee of [A] has been charged, so it is not [B]."
+   },
+   {
+    "text": "সাপোর্ট টিমের জন্য রাখা পেমেন্ট [A] রাখা হয়েছে, এটি কোনো [B] নয়।",
+    "english": "The payment kept for the support team is [A], it is not any [B]."
+   },
+   {
+    "text": "রিফান্ড প্রসেস করার পর আপনার কাছে [A] আসবে, এটি [B] নয়।",
+    "english": "After processing the refund, you will receive [A], it is not [B]."
+   },
+   {
+    "text": "নতুন প্ল্যানের খরচ [A] নির্ধারণ করা হয়েছে, এটি কোনো [B] নয়।",
+    "english": "The cost of the new plan has been set at [A], it is not any [B]."
+   },
+   {
+    "text": "লুকিয়ে থাকা চার্জের পরিমাণ [A] দেখানো হচ্ছে, এটি [B] নয়।",
+    "english": "The hidden charge amount shown is [A], it is not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "আপনার অ্যাকাউন্টের প্রাথমিক ফি [A], অতিরিক্ত চার্জ [B] এবং প্রযোজ্য কর [C] মিলিয়ে মোট বিল তৈরি হয়েছে।",
+    "english": "Your account's base fee [A], additional charge [B] and applicable tax [C] together make up the total bill."
+   },
+   {
+    "text": "এই প্যাকেজের বেস রেট [A], মাসিক সাবস্ক্রিপশন [B] এবং এককালীন সেটআপ ফি [C] ধার্য করা হয়েছে।",
+    "english": "This package's base rate [A], monthly subscription [B] and one-time setup fee [C] have been charged."
+   },
+   {
+    "text": "ডিপার্টমেন্টাল স্টোর থেকে নেওয়া সামগ্রীর দাম [A], ডেলিভারি খরচ [B] এবং হ্যান্ডলিং ফি [C] যোগ হয়েছে।",
+    "english": "The price of items from the departmental store [A], delivery cost [B] and handling fee [C] have been added."
+   },
+   {
+    "text": "ঋণের ক্ষেত্রে আসল অঙ্ক [A], সুদের হার [B] এবং প্রসেসিং মূল্য [C] নির্ধারণ করা হয়েছে।",
+    "english": "In the case of the loan, the principal amount [A], interest rate [B] and processing fee [C] have been determined."
+   },
+   {
+    "text": "আপনার চিকিৎসার জন্য প্রাথমিক পরামর্শ ফি [A], সার্জারি মূল্য [B] এবং ওষুধের খরচ [C] বিল করা হয়েছে।",
+    "english": "For your treatment, consultation fee [A], surgery cost [B] and medicine expense [C] have been billed."
+   },
+   {
+    "text": "ভ্রমণ পরিকল্পনায় ফ্লাইট টিকিট [A], হোটেল বুকিং [B] এবং স্থানীয় যাতায়াত [C] অন্তর্ভুক্ত রয়েছে।",
+    "english": "The travel plan includes flight ticket [A], hotel booking [B] and local transport [C]."
+   },
+   {
+    "text": "শিক্ষাবর্ষের টিউশন ফি [A], ল্যাবরেটরি চার্জ [B] এবং লাইব্রেরি জমা [C] পরিশোধ করতে হবে।",
+    "english": "Tuition fee for the academic year [A], laboratory charge [B] and library deposit [C] must be paid."
+   }
+  ],
+  "code": [
+   {
+    "text": "আপনার বুকিং কোড হলো [CODE] এবং এটি একবার বলা হচ্ছে।",
+    "english": "Your booking code is [CODE] and it is being said once."
+   },
+   {
+    "text": "অর্ডার নিশ্চিত করার জন্য অনুগ্রহ করে [CODE] নম্বরটি একবার শুনে নিন।",
+    "english": "Please listen to the number [CODE] once to confirm the order."
+   },
+   {
+    "text": "আপনার সংরক্ষিত স্লটের কোডটি হলো [CODE], যা আমি একবার পুনরাবৃত্তি করছি।",
+    "english": "The code for your reserved slot is [CODE], which I am repeating once."
+   },
+   {
+    "text": "সিস্টেম থেকে জানানো যাচ্ছে যে আপনার রেফারেন্স কোড হলো [CODE]।",
+    "english": "It is being informed from the system that your reference code is [CODE]."
+   },
+   {
+    "text": "এই মুহূর্তে আপনার পরিষেবার কোডটি হলো [CODE], এটি শুধু একবার বলা হলো।",
+    "english": "At this moment the code for your service is [CODE], it has been said only once."
+   },
+   {
+    "text": "আপনার অ্যাকাউন্টের যাচাইকরণ কোডটি [CODE], যা একবার উচ্চারণ করা হয়েছে।",
+    "english": "The verification code for your account is [CODE], which has been pronounced once."
+   },
+   {
+    "text": "অ্যাপয়েন্টমেন্টের বিস্তারিত জানতে [CODE] কোডটি একবার মনোযোগ দিয়ে শুনুন।",
+    "english": "To know the appointment details, listen carefully to the code [CODE] once."
+   }
+  ],
+  "not": [
+   {
+    "text": "খালি পেটে ওষুধ খাবেন না।",
+    "english": "You must not take medicine on an empty stomach.",
+    "must": "না"
+   },
+   {
+    "text": "সিস্টেমের পাসওয়ার্ড অন্য কাউকে দেবেন না।",
+    "english": "You must not give the system's password to anyone else.",
+    "must": "না"
+   },
+   {
+    "text": "অফিসের দরজার তালা খুলবেন না।",
+    "english": "You must not open the office door's lock.",
+    "must": "না"
+   },
+   {
+    "text": "অপ্রয়োজনীয় ফাইল মুছে ফেলবেন না।",
+    "english": "You must not delete unnecessary files.",
+    "must": "না"
+   },
+   {
+    "text": "অপরিচিত কাউকে প্রবেশ করতে দেবেন না।",
+    "english": "You must not allow an unknown person to enter.",
+    "must": "না"
+   },
+   {
+    "text": "অতিরিক্ত চাপ প্রয়োগ করবেন না।",
+    "english": "You must not apply excessive pressure.",
+    "must": "না"
+   },
+   {
+    "text": "আপনার গোপন তথ্য কোনো ওয়েবসাইটে প্রবেশ করাবেন না।",
+    "english": "Do not enter your secret information on any website.",
+    "must": "করাবেন না"
+   }
+  ],
+  "mix": [
+   {
+    "text": "আপনার account balance এখন [A] বাকি আছে।",
+    "english": "আপনার account balance এখন [A] বাকি আছে।"
+   },
+   {
+    "text": "এই মাসে আপনার data usage হয়েছে [A]।",
+    "english": "এই মাসে আপনার data usage হয়েছে [A]।"
+   },
+   {
+    "text": "দয়া করে আপনার recharge amount [A] দ্রুত pay করুন।",
+    "english": "দয়া করে আপনার recharge amount [A] দ্রুত pay করুন।"
+   },
+   {
+    "text": "এই call-এর জন্য আপনার charge ধরা হয়েছে [A]।",
+    "english": "এই call-এর জন্য আপনার charge ধরা হয়েছে [A]।"
+   },
+   {
+    "text": "নেটওয়ার্ক সমস্যার কারণে আপনার credit [A] কমে গেছে।",
+    "english": "নেটওয়ার্ক সমস্যার কারণে আপনার credit [A] কমে গেছে।"
+   },
+   {
+    "text": "আপনার pending payment-এর পরিমাণ এখন [A] রয়েছে।",
+    "english": "আপনার pending payment-এর পরিমাণ এখন [A] রয়েছে।"
+   },
+   {
+    "text": "নতুন plan কেনার জন্য আপনার wallet-এ [A] প্রয়োজন।",
+    "english": "নতুন plan কেনার জন্য আপনার wallet-এ [A] প্রয়োজন।"
+   }
+  ]
+ },
+ "gu-IN": {
+  "near": [
+   {
+    "text": "આ રકમ [A] છે અને તે [B] નથી.",
+    "english": "This amount is [A] and it is not [B]."
+   },
+   {
+    "text": "તમે આપેલી વિગત મુજબ [A] છે, જે [B] નથી.",
+    "english": "According to the details provided by you, it is [A], which is not [B]."
+   },
+   {
+    "text": "અહીં દર્શાવેલ કિંમત [A] છે પણ તે [B] નથી.",
+    "english": "The price shown here is [A] but it is not [B]."
+   },
+   {
+    "text": "તમારું બેલેન્સ [A] છે અને તે બિલકુલ [B] નથી.",
+    "english": "Your balance is [A] and it is absolutely not [B]."
+   },
+   {
+    "text": "સિસ્ટમમાં નોંધાયેલ આંકડો [A] છે, તેમ છતાં તે [B] નથી.",
+    "english": "The figure recorded in the system is [A], nevertheless it is not [B]."
+   },
+   {
+    "text": "આ ટ્રાન્ઝેક્શનની કિંમત [A] છે અને તે [B] નથી.",
+    "english": "The value of this transaction is [A] and it is not [B]."
+   },
+   {
+    "text": "હાલની સ્થિતિ મુજબ [A] છે, જે [B] નથી.",
+    "english": "According to the current status, it is [A], which is not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "તમારા ખાતામાં [A] [B] [C] બાકી છે.",
+    "english": "Your account has [A] [B] [C] remaining."
+   },
+   {
+    "text": "તમારી સેવામાં [A] [B] [C] નો ઉપયોગ થયો છે.",
+    "english": "Your service has used [A] [B] [C]."
+   },
+   {
+    "text": "આ બિલના ત્રણ ભાગ છે જેમાં [A] [B] [C] સામેલ છે.",
+    "english": "This bill has three parts which include [A] [B] [C]."
+   },
+   {
+    "text": "તમારી ચુકવણી માટે [A] [B] [C] ની વિગતો તૈયાર છે.",
+    "english": "The details of [A] [B] [C] are ready for your payment."
+   },
+   {
+    "text": "આ પેકેજમાં તમને [A] [B] [C] નો લાભ મળશે.",
+    "english": "In this package, you will get the benefit of [A] [B] [C]."
+   },
+   {
+    "text": "તમારા ખાતાના અલગ અલગ વિભાગો માટે [A] [B] [C] ફાળવવામાં આવ્યા છે.",
+    "english": "[A] [B] [C] have been allocated for different sections of your account."
+   },
+   {
+    "text": "અમે તમારા રેકોર્ડમાં [A] [B] [C] ની નોંધ કરી છે.",
+    "english": "We have noted [A] [B] [C] in your record."
+   }
+  ],
+  "code": [
+   {
+    "text": "તમારું બુકિંગ કન્ફર્મ થઈ ગયું છે, તમારો કોડ છે [CODE]",
+    "english": "Your booking is confirmed, your code is [CODE]"
+   },
+   {
+    "text": "કૃપા કરીને તમારો ઓર્ડર નંબર ચકાસવા માટે [CODE] નોંધ લેજો",
+    "english": "Please note [CODE] to verify your order number"
+   },
+   {
+    "text": "તમારી રિઝર્વેશન વિગતો માટે સિસ્ટમમાં [CODE] દાખલ કરો",
+    "english": "Enter [CODE] in the system for your reservation details"
+   },
+   {
+    "text": "અમે તમારો સંદેશો મેળવી લીધો છે અને હવે [CODE] સક્રિય છે",
+    "english": "We have received your message and now [CODE] is active"
+   },
+   {
+    "text": "આ ટ્રાન્ઝેક્શન પૂરું કરવા માટે [CODE] એ જ વાપરજો",
+    "english": "Use [CODE] only to complete this transaction"
+   },
+   {
+    "text": "તમારી એપોઇન્ટમેન્ટનો સંદર્ભ [CODE] તરીકે નોંધાયો છે",
+    "english": "Your appointment reference has been recorded as [CODE]"
+   },
+   {
+    "text": "આગળના પગલાં લેવા માટે કૃપા કરીને [CODE] જણાવો",
+    "english": "Please state [CODE] to take the next steps"
+   }
+  ],
+  "not": [
+   {
+    "text": "તમારો ગુપ્ત કોડ કોઈની સાથે વહેંચશો નહીં.",
+    "english": "Do not share your secret code with anyone.",
+    "must": "નહીં"
+   },
+   {
+    "text": "ખાલી પેટે દવાની ગોળી ગળવી નહીં.",
+    "english": "Do not swallow the medicine tablet on an empty stomach.",
+    "must": "નહીં"
+   },
+   {
+    "text": "આ માહિતી બહારના લોકોને આપશો નહીં.",
+    "english": "Do not give this information to outsiders.",
+    "must": "નહીં"
+   },
+   {
+    "text": "જાહેર સ્થળે તમારો અંગત ડેટા લખવો નહીં.",
+    "english": "Do not write your personal data in a public place.",
+    "must": "નહીં"
+   },
+   {
+    "text": "અજાણ્યા નંબર પરથી આવતી લિંક ખોલવી નહીં.",
+    "english": "Do not open links coming from unknown numbers.",
+    "must": "નહીં"
+   },
+   {
+    "text": "બેંક ખાતાની વિગતો ફોન પર જણાવવી નહીં.",
+    "english": "Do not disclose bank account details over the phone.",
+    "must": "નહીં"
+   },
+   {
+    "text": "સુરક્ષા પ્રશ્નનો જવાબ જાહેરમાં આપવો નહીં.",
+    "english": "Do not give the answer to the security question in public.",
+    "must": "નહીં"
+   }
+  ],
+  "mix": [
+   {
+    "text": "તમારા account માં [A] balance બાકી છે, કૃપા કરીને payment કરો.",
+    "english": "There is a remaining balance of [A] in your account, please make the payment."
+   },
+   {
+    "text": "તમારું internet connection [A] દિવસ માટે બંધ કરવામાં આવશે.",
+    "english": "Your internet connection will be disconnected for [A] days."
+   },
+   {
+    "text": "આ package ની delivery માટે [A] કલાક નો સમય લાગશે.",
+    "english": "It will take [A] hours for the delivery of this package."
+   },
+   {
+    "text": "તમારે આ form માં [A] details ભરવાની રહેશે.",
+    "english": "You will need to fill [A] details in this form."
+   },
+   {
+    "text": "તમારી appointment [A] મિનિટ પહેલા reschedule થઈ ગઈ છે.",
+    "english": "Your appointment has been rescheduled [A] minutes early."
+   },
+   {
+    "text": "આ message [A] વાર repeat કરવામાં આવશે.",
+    "english": "This message will be repeated [A] times."
+   },
+   {
+    "text": "તમારી ticket [A] સીટ પરથી confirm થઈ ગઈ છે.",
+    "english": "Your ticket has been confirmed from [A] seat."
+   }
+  ]
+ },
+ "pa-IN": {
+  "near": [
+   {
+    "text": "ਤੁਹਾਡਾ ਬਕਾਇਆ [A] ਹੈ ਪਰ ਇਹ [B] ਨਹੀਂ ਹੈ।",
+    "english": "Your balance is [A] but this is not [B]."
+   },
+   {
+    "text": "ਰਿਕਾਰਡ ਮੁਤਾਬਕ ਰਕਮ [A] ਹੈ ਜਦਕਿ ਇਹ [B] ਨਹੀਂ ਹੈ।",
+    "english": "According to the record the amount is [A] whereas this is not [B]."
+   },
+   {
+    "text": "ਸਿਸਟਮ ਵਿੱਚ ਮੁੱਲ [A] ਦਰਜ ਹੈ ਅਤੇ ਇਹ [B] ਨਹੀਂ ਹੈ।",
+    "english": "The value is recorded as [A] in the system and this is not [B]."
+   },
+   {
+    "text": "ਖਾਤੇ ਵਿੱਚੋਂ ਕਟੌਤੀ [A] ਹੋਈ ਹੈ ਪਰ ਇਹ [B] ਨਹੀਂ ਹੈ।",
+    "english": "A deduction of [A] has been made from the account but this is not [B]."
+   },
+   {
+    "text": "ਸੇਵਾ ਲਈ ਭੁਗਤਾਨ [A] ਬਣਦਾ ਹੈ ਅਤੇ ਇਹ [B] ਨਹੀਂ ਹੈ।",
+    "english": "The payment due for the service is [A] and this is not [B]."
+   },
+   {
+    "text": "ਰਿਪੋਰਟ ਅਨੁਸਾਰ ਖਰਚਾ [A] ਹੈ ਜਦਕਿ ਇਹ [B] ਨਹੀਂ ਹੈ।",
+    "english": "According to the report the expense is [A] whereas this is not [B]."
+   },
+   {
+    "text": "ਮੌਜੂਦਾ ਸਥਿਤੀ ਅਨੁਸਾਰ ਅੰਕੜਾ [A] ਹੈ ਪਰ ਇਹ [B] ਨਹੀਂ ਹੈ।",
+    "english": "According to the current status the figure is [A] but this is not [B]."
+   }
+  ],
+  "list": [
+   {
+    "text": "ਤੁਹਾਡਾ ਕੁੱਲ ਬਿੱਲ [A], [B] ਅਤੇ [C] ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡਿਆ ਗਿਆ ਹੈ।",
+    "english": "Your total bill is divided into parts [A], [B] and [C]."
+   },
+   {
+    "text": "ਪਹਿਲੇ ਹਿੱਸੇ ਦੀ ਰਕਮ [A], ਦੂਜੇ ਦੀ [B] ਅਤੇ ਤੀਜੇ ਦੀ [C] ਹੈ।",
+    "english": "The amount of the first part is [A], the second is [B] and the third is [C]."
+   },
+   {
+    "text": "ਕਿਰਪਾ ਕਰਕੇ [A], [B] ਅਤੇ [C] ਦੇ ਅਨੁਸਾਰ ਭੁਗਤਾਨ ਕਰੋ।",
+    "english": "Please make the payment according to [A], [B] and [C]."
+   },
+   {
+    "text": "ਇਸ ਆਰਡਰ ਵਿੱਚ [A], [B] ਅਤੇ [C] ਸ਼ਾਮਲ ਹਨ।",
+    "english": "This order includes [A], [B] and [C]."
+   },
+   {
+    "text": "ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚੋਂ [A], [B] ਅਤੇ [C] ਕੱਟੇ ਜਾਣਗੇ।",
+    "english": "[A], [B] and [C] will be deducted from your account."
+   },
+   {
+    "text": "ਸੇਵਾ ਦੀ ਫੀਸ [A], ਟੈਕਸ [B] ਅਤੇ ਵਾਧੂ ਖਰਚਾ [C] ਹੈ।",
+    "english": "The service fee is [A], tax is [B] and additional cost is [C]."
+   },
+   {
+    "text": "ਰਿਪੋਰਟਿੰਗ ਲਈ [A], ਵਿਸ਼ਲੇਸ਼ਣ ਲਈ [B] ਅਤੇ ਬਕਾਇਆ [C] ਦਰਜ ਕੀਤਾ ਗਿਆ ਹੈ।",
+    "english": "[A] is recorded for reporting, [B] for analysis and [C] as pending."
+   }
+  ],
+  "code": [
+   {
+    "text": "ਤੁਹਾਡਾ ਬੁਕਿੰਗ ਕੋਡ [CODE] ਹੈ।",
+    "english": "Your booking code is [CODE]."
+   },
+   {
+    "text": "ਆਰਡਰ ਦਾ ਹਵਾਲਾ ਨੰਬਰ [CODE] ਦਰਜ ਕਰੋ।",
+    "english": "Enter the order reference number [CODE]."
+   },
+   {
+    "text": "ਪੁਸ਼ਟੀ ਕੋਡ [CODE] ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਨੋਟ ਕਰ ਲਓ।",
+    "english": "The confirmation code is [CODE], please note it down."
+   },
+   {
+    "text": "ਤੁਹਾਡੀ ਰਿਜ਼ਰਵੇਸ਼ਨ ਦਾ ਕੋਡ [CODE] ਹੈ।",
+    "english": "Your reservation code is [CODE]."
+   },
+   {
+    "text": "ਇਸ ਸੇਵਾ ਲਈ ਮੁੱਖ ਕੋਡ [CODE] ਹੈ।",
+    "english": "The main code for this service is [CODE]."
+   },
+   {
+    "text": "ਤੁਹਾਡਾ ਟ੍ਰੈਕਿੰਗ ਆਈਡੀ [CODE] ਹੈ।",
+    "english": "Your tracking ID is [CODE]."
+   },
+   {
+    "text": "ਡਿਲੀਵਰੀ ਜਾਣਕਾਰੀ ਵਾਸਤੇ ਕੋਡ [CODE] ਸੁਣ ਲਓ।",
+    "english": "Listen to code [CODE] for delivery information."
+   }
+  ],
+  "not": [
+   {
+    "text": "ਆਪਣਾ ਗੁਪਤ ਪਾਸਵਰਡ ਕਿਸੇ ਵੀ ਵਿਅਕਤੀ ਨਾਲ ਸਾਂਝਾ ਨਾ ਕਰੋ",
+    "english": "Do not share your secret password with any person",
+    "must": "ਨਾ ਕਰੋ"
+   },
+   {
+    "text": "ਖਾਲੀ ਪੇਟ ਦਵਾਈ ਖਾਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਨਾ ਕਰੋ",
+    "english": "Do not try to eat medicine on an empty stomach",
+    "must": "ਨਾ ਕਰੋ"
+   },
+   {
+    "text": "ਆਪਣੇ ਬੈਂਕ ਖਾਤੇ ਦੀ ਜਾਣਕਾਰੀ ਅਣਜਾਣ ਲੋਕਾਂ ਨੂੰ ਨਾ ਦਿਓ",
+    "english": "Do not give your bank account information to unknown people",
+    "must": "ਨਾ ਦਿਓ"
+   },
+   {
+    "text": "ਆਪਣੇ ਫੋਨ ਉੱਤੇ ਆਇਆ ਓਟੀਪੀ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ",
+    "english": "Do not tell anyone the OTP received on your phone",
+    "must": "ਨਾ ਦੱਸੋ"
+   },
+   {
+    "text": "ਅਜਨਬੀ ਲਿੰਕ ਉੱਤੇ ਕਲਿੱਕ ਕਰਨ ਤੋਂ ਬਚੋ ਅਤੇ ਨਾ ਕਰੋ",
+    "english": "Avoid and do not click on unknown links",
+    "must": "ਨਾ ਕਰੋ"
+   },
+   {
+    "text": "ਬਿਨਾਂ ਡਾਕਟਰ ਦੀ ਸਲਾਹ ਦੇ ਕੋਈ ਵੀ ਦਵਾਈ ਸ਼ੁਰੂ ਨਾ ਕਰੋ",
+    "english": "Do not start any medicine without a doctor's advice",
+    "must": "ਨਾ ਕਰੋ"
+   },
+   {
+    "text": "ਆਪਣੇ ਨਿੱਜੀ ਦਸਤਾਵੇਜ਼ ਆਨਲਾਈਨ ਪਲੇਟਫਾਰਮ ਤੇ ਅਪਲੋਡ ਨਾ ਕਰੋ",
+    "english": "Do not upload your personal documents on an online platform",
+    "must": "ਨਾ ਕਰੋ"
+   }
+  ],
+  "mix": [
+   {
+    "text": "ਤੁਹਾਡੇ account ਵਿੱਚ balance [A] ਹੈ, ਕਿਰਪਾ ਕਰਕੇ verify ਕਰੋ।",
+    "english": "There is balance [A] in your account, please verify."
+   },
+   {
+    "text": "ਤੁਹਾਡੀ delivery ਦਾ status check ਕਰਨ ਲਈ [A] ਦਬਾਓ।",
+    "english": "Press [A] to check your delivery status."
+   },
+   {
+    "text": "ਤੁਹਾਡਾ pending payment [A] ਹੈ, ਇਸ ਲਈ ਜਲਦੀ update ਕਰੋ।",
+    "english": "Your pending payment is [A], so update it quickly."
+   },
+   {
+    "text": "ਇਸ message ਨੂੰ ਸੁਣਨ ਲਈ [A] seconds ਉਡੀਕ ਕਰੋ।",
+    "english": "Wait for [A] seconds to listen to this message."
+   },
+   {
+    "text": "ਤੁਹਾਡੀ ticket number [A] ਹੈ, ਇਸਨੂੰ ਸੰਭਾਲ ਕੇ ਰੱਖੋ।",
+    "english": "Your ticket number is [A], keep it safe."
+   },
+   {
+    "text": "ਸਾਡੇ support team ਨਾਲ ਗੱਲ ਕਰਨ ਵਾਸਤੇ [A] dial ਕਰੋ।",
+    "english": "Dial [A] to talk to our support team."
+   },
+   {
+    "text": "ਤੁਹਾਡੀ order ਦਾ weight [A] kg ਦਰਜ ਹੋਇਆ ਹੈ।",
+    "english": "Your order weight is recorded as [A] kg."
+   }
+  ]
+ },
+ "od-IN": {
+  "near": [
+   {
+    "text": "ଆପଣଙ୍କର ବାକି [A] ଅଛି ଏବଂ ଏହା [B] ନୁହେଁ",
+    "english": "You have a remaining [A] and this is not [B]"
+   },
+   {
+    "text": "[A] ର ମୂଲ୍ୟ ଦିଆଯାଇଛି ଏବଂ ଏହା ଆଦୌ [B] ନୁହେଁ",
+    "english": "The value of [A] has been given and this is not [B] at all"
+   },
+   {
+    "text": "ମୋଟ [A] ହିସାବ କରାଯାଇଛି ତେଣୁ ଏହା [B] ନୁହେଁ",
+    "english": "A total of [A] has been calculated so this is not [B]"
+   },
+   {
+    "text": "ଏହି କାରବାରରେ [A] ରହିଛି ଯାହା କି [B] ନୁହେଁ",
+    "english": "In this transaction there is [A] which is not [B]"
+   },
+   {
+    "text": "ଦୟାକରି ଧ୍ୟାନ ଦିଅନ୍ତୁ ଯେ [A] ଅଛି ଏବଂ ଏହା [B] ନୁହେଁ",
+    "english": "Please note that there is [A] and this is not [B]"
+   },
+   {
+    "text": "ଆପଣଙ୍କ ଖାତାରେ [A] ଦେଖାଉଛି ଏବଂ ଏହା ନିଶ୍ଚିତ ଭାବରେ [B] ନୁହେଁ",
+    "english": "Your account shows [A] and this is definitely not [B]"
+   },
+   {
+    "text": "ସିଷ୍ଟମ ଅନୁସାରେ [A] ରହିଛି କିନ୍ତୁ ଏହା [B] ନୁହେଁ",
+    "english": "According to the system there is [A] but this is not [B]"
+   }
+  ],
+  "list": [
+   {
+    "text": "ଆପଣଙ୍କ ବିଲ୍ ର ପ୍ରଥମ ଅଂଶ [A] ଦ୍ୱିତୀୟ ଅଂଶ [B] ଏବଂ ତୃତୀୟ ଅଂଶ [C] ରହିଛି",
+    "english": "Your bill's first part [A] second part [B] and third part [C] is present"
+   },
+   {
+    "text": "ମୋଟ ମୂଲ୍ୟର ବିଭାଜନ ଅନୁଯାୟୀ ଏଠାରେ [A] ତାପରେ [B] ଏବଂ ଶେଷରେ [C] ଦେଖାଯାଉଛି",
+    "english": "According to the division of total value here [A] then [B] and finally [C] is being shown"
+   },
+   {
+    "text": "ଏହି ହିସାବରେ ଆପଣଙ୍କୁ ଦେବାକୁ ଥିବା ରାଶି ହେଉଛି [A] ସହ [B] ଏବଂ ଆଉ [C]",
+    "english": "In this calculation the amount you have to pay is [A] along with [B] and another [C]"
+   },
+   {
+    "text": "ଆପଣଙ୍କ ଦେୟରେ ତିନୋଟି ଭାଗ କରାଯାଇଛି ଯେଉଁଥିରେ [A] ପ୍ରଥମ ଭାଗ [B] ଦ୍ୱିତୀୟ ଭାଗ ଏବଂ [C] ତୃତୀୟ ଭାଗ",
+    "english": "Your payment has been divided into three parts in which [A] first part [B] second part and [C] third part"
+   },
+   {
+    "text": "ଦୟାକରି ଧ୍ୟାନ ଦିଅନ୍ତୁ ଯେ ମୋଟ ଦେୟରେ [A] ପ୍ରାରମ୍ଭିକ ମୂଲ୍ୟ [B] ଅତିରିକ୍ତ ଶୁଳ୍କ ଏବଂ [C] ଚୂଡ଼ାନ୍ତ ଅଂଶ ଅନ୍ତର୍ଭୁକ୍ତ",
+    "english": "Please note that in the total payment [A] initial value [B] additional fee and [C] final part are included"
+   },
+   {
+    "text": "ଏହି କାରବାରର ବିବରଣୀ ଅନୁସାରେ ପ୍ରାରମ୍ଭିକ [A] ମଝି [B] ଏବଂ ଶେଷ [C] ଧାର୍ଯ୍ୟ କରାଯାଇଛି",
+    "english": "According to the transaction details initial [A] middle [B] and final [C] have been fixed"
+   },
+   {
+    "text": "ଆପଣଙ୍କ ଖାତା ଅନୁସାରେ ଦେୟର ବିବରଣୀ ହେଉଛି [A] ପ୍ରାଥମିକ ଦେୟ [B] ଅନ୍ୟ ଦେୟ ଏବଂ [C] ବାକି ଅଂଶ",
+    "english": "According to your account the payment details are [A] primary payment [B] other payment and [C] remaining part"
+   }
+  ],
+  "code": [
+   {
+    "text": "ଆପଣଙ୍କ ବୁକିଂ କୋଡ୍ ହେଉଛି [CODE]",
+    "english": "Your booking code is [CODE]"
+   },
+   {
+    "text": "ଦୟାକରି ଅର୍ଡର କୋଡ୍ [CODE] ଟି ନୋଟ୍ କରିନିଅନ୍ତୁ",
+    "english": "Please note down the order code [CODE]"
+   },
+   {
+    "text": "ଆପଣଙ୍କ ରେଫରେନ୍ସ ନମ୍ବରଟି ହେଉଛି [CODE]",
+    "english": "Your reference number is [CODE]"
+   },
+   {
+    "text": "ଏହି ସେବା କୋଡ୍ ହେଉଛି [CODE]",
+    "english": "This service code is [CODE]"
+   },
+   {
+    "text": "ଆପଣଙ୍କ ଆପଏଣ୍ଟମେଣ୍ଟ କୋଡ୍ [CODE] ରେ ଶେଷ ହେଉଛି",
+    "english": "Your appointment code ends with [CODE]"
+   },
+   {
+    "text": "ଆପଣଙ୍କ ଟ୍ରାଞ୍ଜାକ୍ସନ୍ କୋଡ୍ ଟି [CODE]",
+    "english": "Your transaction code is [CODE]"
+   },
+   {
+    "text": "ଦୟାକରି ପରିଚୟ କୋଡ୍ [CODE] ଟି ଯାଞ୍ଚ କରନ୍ତୁ",
+    "english": "Please verify the identification code [CODE]"
+   }
+  ],
+  "not": [
+   {
+    "text": "ଦୟାକରି ନିଜର ପାସୱାର୍ଡ କାହା ସହିତ ମଧ୍ୟ ସେୟାର୍ କରନ୍ତୁ ନାହିଁ",
+    "english": "Please do not share your password with anyone",
+    "must": "କରନ୍ତୁ ନାହିଁ"
+   },
+   {
+    "text": "ଅଜଣା ଲିଙ୍କ୍ ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ ନାହିଁ",
+    "english": "Do not click on unknown links",
+    "must": "କରନ୍ତୁ ନାହିଁ"
+   },
+   {
+    "text": "ପିନ କୋଡ୍ କାହାକୁ ଦିଅନ୍ତୁ ନାହିଁ",
+    "english": "Do not give the pin code to anyone",
+    "must": "ଦିଅନ୍ତୁ ନାହିଁ"
+   },
+   {
+    "text": "ଭୁଲ୍ ପାସୱାର୍ଡ ବାରମ୍ବାର ଟାଇପ୍ କରନ୍ତୁ ନାହିଁ",
+    "english": "Do not type the wrong password repeatedly",
+    "must": "କରନ୍ତୁ ନାହିଁ"
+   },
+   {
+    "text": "ଡାକ୍ତରଙ୍କ ପରାମର୍ଶ ବିନା ଔଷଧ ବନ୍ଦ କରନ୍ତୁ ନାହିଁ",
+    "english": "Do not stop the medicine without the doctor's advice",
+    "must": "କରନ୍ତୁ ନାହିଁ"
+   },
+   {
+    "text": "ଅଫିସିଆଲ୍ କାମରେ ବ୍ୟକ୍ତିଗତ ଇମେଲ୍ ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ",
+    "english": "Do not use personal email for official work",
+    "must": "କରନ୍ତୁ ନାହିଁ"
+   },
+   {
+    "text": "ଅଜଣା ନମ୍ବରରୁ ଆସିଥିବା କଲ୍ ଆଟେଣ୍ଡ୍ କରନ୍ତୁ ନାହିଁ",
+    "english": "Do not attend calls coming from unknown numbers",
+    "must": "କରନ୍ତୁ ନାହିଁ"
+   }
+  ],
+  "mix": [
+   {
+    "text": "ଆପଣଙ୍କ account ର balance [A] ଅଛି, ଦୟାକରି payment କରନ୍ତୁ.",
+    "english": "Your account has a balance of [A], please make the payment."
+   },
+   {
+    "text": "ଆପଣଙ୍କ internet data limit [A] ସରିଯାଇଛି, ଶୀଘ୍ର recharge କରନ୍ତୁ.",
+    "english": "Your internet data limit has reached [A], please recharge soon."
+   },
+   {
+    "text": "ଏହି medicine ର price [A] ରହିଛି, ଆପଣ କିଣିବେ କି?",
+    "english": "The price of this medicine is [A], will you buy it?"
+   },
+   {
+    "text": "ଆପଣଙ୍କ order ର total amount [A] ହୋଇଛି, confirm କରନ୍ତୁ.",
+    "english": "The total amount of your order has become [A], please confirm."
+   },
+   {
+    "text": "ଏହି ticket ର fare [A] ଅଛି, ଶୀଘ୍ର book କରନ୍ତୁ.",
+    "english": "The fare for this ticket is [A], please book quickly."
+   },
+   {
+    "text": "ଆପଣଙ୍କ gym membership fee [A] ଅଛି, ଆଜି pay କରନ୍ତୁ.",
+    "english": "Your gym membership fee is [A], please pay today."
+   },
+   {
+    "text": "ଆପଣଙ୍କ monthly subscription ର bill [A] ଆସିଛି, ଦୟାକରି check କରନ୍ତୁ.",
+    "english": "Your monthly subscription bill [A] has arrived, please check."
+   }
+  ]
+ }
+}

@@ -277,7 +277,7 @@ $("save-clips").onclick = () => {
 
 const TITLES = [
   [/^fact:(.*)/, m => `Said a different ${m[1]}`], [/^setting ignored:(.*)/, m => `Asked for ${m[1]}, nothing changed`],
-  [/^customer text changed the voice/, () => "A stage direction inside customer text took effect"],
+  [/^loop$/, () => "Repeated a phrase over and over"], [/^customer text changed the voice/, () => "A stage direction inside customer text took effect"],
 ];
 
 function title(check) {
