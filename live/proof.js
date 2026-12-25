@@ -11,7 +11,7 @@ function problem(where, text) {
 }
 
 function setup() {
-  if (!Object.keys(planted).length || run || ["locked", "recording"].includes(proof.state)) return;
+  if (!Object.keys(planted).length || run || trip.going || ["locked", "recording"].includes(proof.state)) return;
   worker.postMessage({ type: "proof_setup", settings: $("settings").elements.voice.value, language: field("language").value, practice: field("voice").value === "practice" });
 }
 
@@ -167,7 +167,7 @@ $("tab-predict").addEventListener("click", setup);  // the voice settings may ha
 
 form.onsubmit = event => {
   event.preventDefault();
-  if (run || $("lock").disabled) return;
+  if (run || trip.going || $("lock").disabled) return;
   const settings = $("settings").elements, practice = field("voice").value === "practice";
   if (!practice && !settings.key.value.trim()) return problem("proof-problem", "Add your Sarvam key on the Sarvam voice tab first.");
   problem("proof-problem");
@@ -182,7 +182,7 @@ $("again").onclick = () => {
   setup();
 };
 $("prove").onclick = () => {
-  if (run) return problem("proof-problem", "The hunt is still running. Stop it or let it finish first.");
+  if (run || trip.going) return problem("proof-problem", "The agents are busy on another tab. Stop them or let them finish first.");
   problem("proof-problem");
   stage("recording");
   buttons("A proof is running…", false);

@@ -5,7 +5,7 @@ async function start(base, pyodideBase) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
-  const files = ["__init__", "agent", "audio", "budget", "checks", "config", "facts", "fake", "ideas", "lab", "lines",
+  const files = ["__init__", "agent", "audio", "budget", "checks", "config", "explore", "facts", "fake", "ideas", "lab", "lines",
     "pack", "prove", "report", "review", "rules", "sarvam", "selftest", "shield", "stats", "variants"].map(name => `offscript/${name}.py`);
   files.push("live/bridge.py", "lines/proof.json", ...["english", "hindi", "kannada", "short", "tamil"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
@@ -39,8 +39,10 @@ onmessage = async ({ data }) => {
     if (data.type === "proof_setup") tell(agent.proof_setup(data.settings, data.language, data.practice));
     if (data.type === "lock") tell(agent.lock_rule(data.practice, data.key, data.settings, data.language, data.feeling, data.changes, data.stays, data.lines, data.approved_by, data.limit));
     if (data.type === "prove") agent.run_proof(tell);
-    if (data.type === "proof_clip") {
-      const sound = agent.proof_clip(data.name);
+    if (data.type === "explore") agent.run_explore(data.practice, data.key, data.settings, data.faults, data.limit, tell);
+    if (data.type === "explore_again") agent.explore_again(data.fixed, tell);
+    if (data.type === "proof_clip" || data.type === "explore_clip") {
+      const sound = agent[data.type](data.name);
       postMessage({ type: "proof_clip", bytes: sound.toJs() });
       sound.destroy();
     }
@@ -50,6 +52,6 @@ onmessage = async ({ data }) => {
   } catch (error) {
     const lines = String(error.message || error).trim().split("\n");
     const ours = ["proof_setup", "lock", "prove", "proof_clip", "make_pack", "pack_results"].includes(data.type);
-    postMessage({ type: ours ? "proof_failed" : "failed", during: data.type, text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
+    postMessage({ type: data.type.startsWith("explore") ? "explore_failed" : ours ? "proof_failed" : "failed", during: data.type, text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
   }
 };

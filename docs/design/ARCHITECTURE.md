@@ -94,7 +94,7 @@ The first two run on their own. The third needs a person to start it, because on
 
 **What "agentic" means here.** The system picks its next test from earlier results, digs into what looks wrong, finds the cause, and decides when to stop. Those choices are made by plain code, not by a language model. So a practice run can be repeated exactly, and no AI marks its own work.
 
-**If time allows:** let Sarvam 105B choose the next follow-up from a short, fixed list. It would see counts only, never transcripts. If its answer is not usable, code decides.
+**The explorer goes further.** Sarvam 105B suggests rival causes for a fault, and code runs the test that best tells them apart. The model sees counts only, never transcripts, and it never decides. If its answer is not usable, code suggests simple causes instead.
 
 ---
 
@@ -218,4 +218,4 @@ We ask three people per language so that two are left if one drops out.
 | Speech recognition makes the mistake | Listeners write what they heard, without seeing the text |
 | Results leak | Private folders, a leak check before every push, and the model owner sees them first |
 
-**Not doing:** AI rivals competing over rules, a map of all languages, naturalness scores, emotion-recognition models, a swarm of agents, or load tests.
+**Not doing:** letting AI write or score rule one, a map of all languages, naturalness scores, emotion-recognition models, a swarm of agents, or load tests.

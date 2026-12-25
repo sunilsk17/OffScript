@@ -17,6 +17,7 @@
 
 <nav role="tablist" aria-label="What to try">
   <button role="tab" id="tab-practice" aria-controls="practice" aria-selected="true">Free demo</button>
+  <button role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore</button>
   <button role="tab" id="tab-real" aria-controls="real" aria-selected="false" tabindex="-1">Sarvam voice</button>
   <button role="tab" id="tab-predict" aria-controls="predict" aria-selected="false" tabindex="-1">Predict</button>
   <button role="tab" id="tab-people" aria-controls="people" aria-selected="false" tabindex="-1">Listening test</button>
@@ -30,6 +31,41 @@
     <form id="faults"><div id="switches" class="switches"></div>
       <button class="go" type="submit" disabled>Loading, this can take a moment…</button>
     </form>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Let the agent work out what breaks the voice</h2>
+    <p class="wide">It looks around until something goes wrong, comes up with rival ideas about why, and runs the test that tells them apart. The idea that survives has to predict new messages before we record them.</p>
+    <form id="trip">
+      <div class="row two">
+        <label>Voice <select name="voice"><option value="practice">Practice voice (free)</option><option value="real">Sarvam voice (your key, English)</option></select></label>
+        <label id="faults-label">Faults we hide in it, picked at random <select name="faults"><option value="two">Two</option><option value="one">One</option><option value="three">Three</option><option value="none">None. Will it invent one?</option></select></label>
+      </div>
+      <p id="trip-note" class="before fine"></p>
+      <button class="do" type="submit" id="explore-go" disabled>Loading, this can take a moment…</button>
+      <button class="quiet" type="button" id="explore-stop" hidden>Stop</button>
+    </form>
+    <p id="trip-problem" class="before stop" role="alert" hidden></p>
+    <div id="trip-live" hidden>
+      <ol id="strip" class="strip" aria-label="Where the agent is"></ol>
+      <p id="trip-now" class="verdict" role="status"></p>
+      <div id="learned"></div>
+      <div id="again-box" hidden>
+        <h3>Check them again</h3>
+        <p>Every rule that held is kept as a test. Run them after each new version of the voice.</p>
+        <button type="button" class="quiet" id="again-same">Check this voice again</button>
+        <button type="button" class="quiet" id="again-fixed">Check a repaired voice</button>
+        <button type="button" class="quiet" id="save-memory">Save what it learned</button>
+        <div id="again-rows"></div>
+      </div>
+      <h3>The ideas</h3>
+      <p class="hint">The bar shows how much each idea is worth after the tests so far. Wrong ideas stay on the page.</p>
+      <div id="ideas"></div>
+      <h3>Where it has looked</h3>
+      <div class="scroll"><table id="map" class="map"></table></div>
+      <p class="hint">Orange: some takes went wrong. Green: tried, nothing wrong yet. Empty: not tried.</p>
+      <details id="trail-box"><summary>Every test, with its clips</summary><ol id="trail" class="trail"></ol></details>
+    </div>
   </section>
 
   <section id="real" role="tabpanel" aria-labelledby="tab-real" hidden>
@@ -172,5 +208,6 @@ price_per_1000 = 2.0
 </footer>
 <script src="live/app.js"></script>
 <script src="live/proof.js"></script>
+<script src="live/explore.js"></script>
 </body>
 </html>

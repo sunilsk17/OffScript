@@ -46,9 +46,12 @@ def voices():
 
 
 class FakeSarvam:
-    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact"):
-        """`obeys` is how it treats directions: exact, loose (also misspelt or in capitals), early (only near the start) or none."""
+    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None):
+        """`often` sets how often the digits, ending and loop bugs strike, instead of 0.4 to 0.6.
+
+        `obeys` is how it treats directions: exact, loose (also misspelt or in capitals), early (only near the start) or none."""
         self.bugs, self.seed, self.mishears, self.obeys = set(bugs), seed, mishears, obeys
+        self.often = often
         self.calls = Counter()
         self._said, self._lock = {}, threading.Lock()
 
@@ -100,7 +103,7 @@ class FakeSarvam:
                 elif name.lower() in SHAPE and "capitals" in bugs:
                     spoken.append(name.lower())
                 continue
-            if feeling == "angry" and "digits" in bugs and luck.random() < 0.6:
+            if feeling == "angry" and "digits" in bugs and luck.random() < (self.often or 0.6):
                 piece = re.sub(r"(?<=\d)(\d)(\d)(?!\d)(?![,.]\d)", "00", piece)
             db, lift = SHAPE[feeling]
             for word in piece.split():
@@ -110,9 +113,9 @@ class FakeSarvam:
                     continue
                 parts.append(self._tone(max(0.1, 0.06 * len(word)) / pace, pitch * lift, 0.09 * 10 ** (db / 20) * gain))
                 parts.append(np.zeros(int((0.35 if word[-1] in ".,!?।" else 0.03) * RATE)))
-        if "loop" in bugs and body["speaker"] == "ravi" and luck.random() < 0.4:
+        if "loop" in bugs and body["speaker"] == "ravi" and luck.random() < (self.often or 0.4):
             spoken, parts = spoken + spoken[-2:] * 4, parts + parts[-4:] * 4
-        lost = "ending" in bugs and feeling == "whisper" and len(spoken) > 1 and luck.random() < 0.6
+        lost = "ending" in bugs and feeling == "whisper" and len(spoken) > 1 and luck.random() < (self.often or 0.6)
         if "nothing" in bugs and not any(any(map(str.isalnum, word)) for word in spoken) and luck.random() < 0.7:
             spoken = ["so", "anyway", "where", "were", "we"]
             parts += [self._tone(0.3, pitch, 0.09 * gain), np.zeros(int(0.1 * RATE))] * 5

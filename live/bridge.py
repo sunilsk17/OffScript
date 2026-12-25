@@ -8,7 +8,7 @@ import shutil
 import tomllib
 from pathlib import Path
 
-from offscript import pack, prove, report, rules
+from offscript import explore, pack, prove, report, rules
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
@@ -302,6 +302,56 @@ def run_proof(tell):
 
 def proof_clip(name):
     return (PROOF / Path(name).name).read_bytes()
+
+
+# Exploring: the agent forms its own ideas and tries to prove them wrong.
+
+EXPLORE = Path("/explore")
+HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
+trip = {}
+
+
+def run_explore(practice, key, settings, faults, limit, tell):
+    trip.clear()
+    shutil.rmtree(EXPLORE, ignore_errors=True)
+    hidden = []
+    if practice:
+        hidden = random.sample(HIDEABLE, {"one": 1, "two": 2, "three": 3}.get(faults, 0))
+        lab, think = Lab(FakeSarvam(tuple(hidden), random.randrange(10**6), often=0.85), voices(), Budget(1e9), EXPLORE), None
+    else:
+        key, chosen = good_key(key), check_before(settings, "", "en-IN")
+        if not 0 < limit <= 50:
+            raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
+        lab = Lab(Sarvam(key, per_minute=90, http=Browser(key)), chosen, Budget(limit), EXPLORE)
+        think = lab.think
+    agent = explore.Explorer(lab, seed=random.randrange(10**6), think=think)
+
+    def say(kind, **more):
+        tell(dumps({"type": "explore", "kind": kind, "made": agent.made, "spent": lab.budget.spent, "map": agent.coverage(), **more}))
+
+    agent.tell = say
+    trip.update(agent=agent, practice=practice, hidden=hidden)
+    say("start", feelings=agent.feelings, places=len(agent.points))
+    why = agent.run()
+    say("done", why=why, memory=agent.memory, unexplained=agent.unexplained, hidden=[PLANTED[name] for name in hidden], practice=practice)
+
+
+def explore_again(fixed, tell):
+    """Runs every remembered fault again. `fixed` swaps in a practice voice without the planted faults."""
+    agent = trip.get("agent")
+    if not agent or not any(entry["held"] for entry in agent.memory):
+        raise ValueError("There is nothing to check again yet.")
+    if fixed and trip["practice"]:
+        agent.lab.api = FakeSarvam((), random.randrange(10**6))
+    elif trip["practice"]:
+        agent.lab.api.bugs = set(trip["hidden"])
+    agent.max_clips = agent.made + 200
+    rows = [explore.again(agent, entry) for entry in agent.memory if entry["held"]]
+    tell(dumps({"type": "explore", "kind": "again_done", "made": agent.made, "spent": agent.lab.budget.spent, "rows": rows}))
+
+
+def explore_clip(name):
+    return (EXPLORE / Path(name).name).read_bytes()
 
 
 # Listening: the page writes the files, and people send them to each other. Nothing passes through a server.

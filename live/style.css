@@ -98,6 +98,31 @@ tr.wrong td:last-child b { color: var(--accent); }
 .small { margin: 6px 6px 0 0; padding: 4px 10px; border: 1px solid var(--line); border-radius: 7px; background: none; color: inherit; font-size: 14px; }
 .steps { padding-left: 22px; }
 .steps li { margin-bottom: 10px; }
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 20px 0; padding: 0; list-style: none; font-size: 14px; }
+.strip li { padding: 9px 10px; border-top: 4px solid var(--line); color: var(--soft); }
+.strip li b { display: block; color: inherit; font-size: 15px; }
+.strip li.past { border-color: var(--good); }
+.strip li.now { border-color: var(--accent); color: var(--ink); }
+.idea-round { margin-bottom: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.idea-round > p { margin: 0 0 12px; max-width: none; }
+.idea { margin-bottom: 12px; font-size: 16px; }
+.idea small { color: var(--soft); font-size: 14px; }
+.idea meter { display: block; width: 100%; height: 10px; margin-top: 4px; }
+.idea.wrong > span { color: var(--soft); text-decoration: line-through; }
+.idea.survived > span { color: var(--good); font-weight: 600; }
+.levels { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.levels li { padding: 3px 11px; border: 1px dashed var(--line); border-radius: 99px; color: var(--soft); }
+.levels li.yes { border: 1px solid var(--good); color: var(--good); }
+.levels li.no { border: 1px solid var(--accent); color: var(--accent); }
+.map td, .map th { text-align: center; }
+.map th:first-child { text-align: left; }
+.map td { border: 1px solid var(--line); min-width: 90px; }
+.map td.bad { background: var(--wash); color: var(--accent); font-weight: 600; }
+.map td.ok { color: var(--good); }
+.trail { padding-left: 22px; font-size: 15px; }
+.trail li { margin-bottom: 14px; }
+.trail .take { margin: 6px 0 0; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+.trail .take.bad { border-color: var(--accent); }
 .listening main { max-width: 620px; padding-top: 16px; }
 .pair { display: grid; gap: 14px; margin: 18px 0; }
 .pair audio { display: block; width: 100%; margin-top: 6px; }
@@ -106,6 +131,7 @@ tr.wrong td:last-child b { color: var(--accent); }
 .choices button:not(:disabled):hover { border-color: var(--accent); }
 .choices button:disabled { opacity: .5; cursor: default; }
 @media (max-width: 640px) {
+  .strip { grid-template-columns: repeat(3, 1fr); }
   body { font-size: 16px; }
   header { padding-top: 32px; }
   header, nav, main, footer { padding-left: 16px; padding-right: 16px; }
