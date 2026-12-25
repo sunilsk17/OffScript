@@ -67,15 +67,59 @@ def _pitch(samples, rate, active, size):
     return (float(np.median(found)) if found else 0.0), (len(found) / tried if tried else 0.0)
 
 
+def _track(samples, rate, floor):
+    """Pitch every 10 ms, as (time, semitones), where the wave clearly repeats. Lone jumps are dropped."""
+    hop, window = int(0.01 * rate), int(0.04 * rate)
+    low, high = int(rate / 500), int(rate / 70)
+    fade, found = window / (window - np.arange(window)), []
+    for index in range(max(0, (len(samples) - window) // hop)):
+        chunk = samples[index * hop : index * hop + window]
+        if np.sqrt((chunk ** 2).mean()) < floor:
+            continue
+        chunk = chunk - chunk.mean()
+        match = np.fft.irfft(np.abs(np.fft.rfft(chunk, 2 * window)) ** 2)[:window] * fade
+        if match[0] <= 0:
+            continue
+        match = match / match[0]
+        best = low + int(np.argmax(match[low:high]))
+        # The first strong peak is the real pitch. Later ones are half or a third of it.
+        lag = next((n for n in range(low + 1, best) if match[n] > 0.88 * match[best] and match[n - 1] <= match[n] >= match[n + 1]), best)
+        if match[lag] > 0.55:
+            found.append((index * 0.01, 12 * np.log2(rate / lag / 100)))
+    if len(found) < 8:
+        return np.empty(0), np.empty(0)
+    times, tones = np.array(found).T
+    tones = np.array([np.median(tones[max(0, n - 2) : n + 3]) for n in range(len(tones))])
+    keep = [any(abs(times[m] - times[n]) < 0.035 and abs(tones[m] - tones[n]) < 2
+                for m in range(max(0, n - 2), min(len(tones), n + 3)) if m != n) for n in range(len(tones))]
+    return times[keep], tones[keep]
+
+
 def _ending(samples, rate):
-    """Pitch of the last half second, in Hz. Questions often rise here. 0 when it cannot be measured."""
-    last = samples[-int(0.45 * rate):]
-    size = int(FRAME * rate)
-    count = len(last) // size
-    if count < 5:
-        return 0.0
-    level = np.sqrt((last[: count * size].reshape(count, size) ** 2).mean(axis=1))
-    return _pitch(last, rate, level > level.max() * 0.15, size)[0]
+    """How the tune ends: the last pitch in Hz, and the rise (or fall, below zero) over the last half second in semitones.
+
+    The rise counts only if the voice also ends above its usual pitch. 0 and None when it cannot be measured.
+    """
+    spoken = np.abs(samples) > np.abs(samples).max() * 0.05
+    stop = len(samples) - int(np.argmax(spoken[::-1])) + int(0.1 * rate)  # the last sound may be very soft
+    loudest = max(np.sqrt((samples[n : n + int(0.04 * rate)] ** 2).mean()) for n in range(0, len(samples), int(0.04 * rate)))
+    floor = loudest * 10 ** (-25 / 20)
+    times, tones = _track(samples[max(0, stop - int(0.9 * rate)) : stop], rate, floor)
+    if len(tones) < 8:
+        return 0.0, None
+    last, before = float(np.median(tones[-5:])), tones[times >= times[-1] - 0.45][:-5]
+    hz = 100 * 2 ** (last / 12)
+    if len(before) < 4:
+        return hz, None
+    up, down = last - float(np.percentile(before, 10)), float(np.percentile(before, 90)) - last
+    if max(up, down) > 24:  # no voice jumps two octaves, so the pitch was misread
+        return 0.0, None
+    if down >= up:
+        return hz, -down
+    if up < 2:
+        return hz, up
+    usual = float(np.median(_track(samples, rate, floor)[1]))  # slow, so only when it matters
+    return hz, up if last - usual >= 1 else 1.0
 
 
 def halves(wav, share):
@@ -144,6 +188,7 @@ def measure(wav):
     where = np.flatnonzero(active)
     gaps = np.diff(where)
     pitch, voiced = _pitch(samples, rate, active, size)
+    ending, rise = _ending(samples, rate)
     return {
         "seconds": round(seconds, 3),
         "empty": False,
@@ -155,6 +200,7 @@ def measure(wav):
         "gap": round(float(gaps.max() - 1) * FRAME, 2) if len(gaps) else 0.0,
         # How loud the very end is compared with normal speech. A natural ending fades out.
         "end": round(float(20 * np.log10(np.sqrt((samples[-int(0.03 * rate):] ** 2).mean()) + 1e-7)) - loud, 1),
-        "ending": round(_ending(samples, rate), 1),
+        "ending": round(ending, 1),
+        "rise": None if rise is None else round(rise, 1),
         "clipped": round(float((np.abs(samples) > 0.999).mean()), 6),
     }

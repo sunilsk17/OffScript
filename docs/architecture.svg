@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 536" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">The Scout sends ideas to eight Testers. They send evidence to the Evaluator, which asks for more takes, checks with native listeners, and reports only what holds up.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b4431f"/></marker></defs>
+<rect width="1120" height="536" rx="18" fill="#faf7f2"/>
+<rect x="40" y="96" width="230" height="250" rx="14" fill="#ffffff" stroke="#b4431f" stroke-width="2"/>
+<text x="155.0" y="130" font-size="19" fill="#b4431f" font-weight="700" text-anchor="middle">SCOUT</text>
+<text x="155.0" y="155" font-size="15" fill="#6b655e" font-weight="400" text-anchor="middle">What should we try next?</text>
+<text x="155.0" y="196" font-size="15" fill="#1d1b19" font-weight="400" text-anchor="middle">Picks the next test from</text>
+<text x="155.0" y="220" font-size="15" fill="#1d1b19" font-weight="400" text-anchor="middle">what has looked shaky.</text>
+<text x="155.0" y="244" font-size="15" fill="#1d1b19" font-weight="400" text-anchor="middle">Asks for new lines.</text>
+<rect x="56" y="300" width="198" height="30" rx="8" fill="#f6e6dd" stroke="#f6e6dd" stroke-width="1.5"/>
+<text x="155.0" y="320" font-size="13.5" fill="#b4431f" font-weight="600" text-anchor="middle">Sarvam 105B</text>
+<rect x="850" y="96" width="230" height="250" rx="14" fill="#ffffff" stroke="#b4431f" stroke-width="2"/>
+<text x="965.0" y="130" font-size="19" fill="#b4431f" font-weight="700" text-anchor="middle">EVALUATOR</text>
+<text x="965.0" y="155" font-size="15" fill="#6b655e" font-weight="400" text-anchor="middle">Is it real?</text>
+<text x="965.0" y="196" font-size="15" fill="#1d1b19" font-weight="400" text-anchor="middle">Asks for fresh takes.</text>
+<text x="965.0" y="220" font-size="15" fill="#1d1b19" font-weight="400" text-anchor="middle">Runs the statistics.</text>
+<text x="965.0" y="244" font-size="15" fill="#1d1b19" font-weight="400" text-anchor="middle">Sends clips to people.</text>
+<rect x="866" y="300" width="198" height="30" rx="8" fill="#f6e6dd" stroke="#f6e6dd" stroke-width="1.5"/>
+<text x="965.0" y="320" font-size="13.5" fill="#b4431f" font-weight="600" text-anchor="middle">Saaras v4 · Prism</text>
+<rect x="380" y="96" width="360" height="250" rx="14" fill="#ffffff" stroke="#b4431f" stroke-width="2"/>
+<text x="560" y="130" font-size="19" fill="#b4431f" font-weight="700" text-anchor="middle">TESTERS</text>
+<text x="560" y="155" font-size="15" fill="#6b655e" font-weight="400" text-anchor="middle">One specialist for each kind of fault</text>
+<rect x="396" y="172" width="160" height="34" rx="8" fill="#faf7f2" stroke="#d9d0c3" stroke-width="1.2"/>
+<text x="476" y="194" font-size="14.5" fill="#1d1b19" font-weight="400" text-anchor="middle">Words</text>
+<rect x="564" y="172" width="160" height="34" rx="8" fill="#faf7f2" stroke="#d9d0c3" stroke-width="1.2"/>
+<text x="644" y="194" font-size="14.5" fill="#1d1b19" font-weight="400" text-anchor="middle">Feelings</text>
+<rect x="396" y="214" width="160" height="34" rx="8" fill="#faf7f2" stroke="#d9d0c3" stroke-width="1.2"/>
+<text x="476" y="236" font-size="14.5" fill="#1d1b19" font-weight="400" text-anchor="middle">Questions</text>
+<rect x="564" y="214" width="160" height="34" rx="8" fill="#faf7f2" stroke="#d9d0c3" stroke-width="1.2"/>
+<text x="644" y="236" font-size="14.5" fill="#1d1b19" font-weight="400" text-anchor="middle">Sound</text>
+<rect x="396" y="256" width="160" height="34" rx="8" fill="#faf7f2" stroke="#d9d0c3" stroke-width="1.2"/>
+<text x="476" y="278" font-size="14.5" fill="#1d1b19" font-weight="400" text-anchor="middle">Controls</text>
+<rect x="564" y="256" width="160" height="34" rx="8" fill="#faf7f2" stroke="#d9d0c3" stroke-width="1.2"/>
+<text x="644" y="278" font-size="14.5" fill="#1d1b19" font-weight="400" text-anchor="middle">Text safety</text>
+<rect x="396" y="298" width="160" height="34" rx="8" fill="#faf7f2" stroke="#d9d0c3" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="476" y="320" font-size="14.5" fill="#6b655e" font-weight="400" text-anchor="middle">Local language</text>
+<rect x="564" y="298" width="160" height="34" rx="8" fill="#faf7f2" stroke="#d9d0c3" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="644" y="320" font-size="14.5" fill="#6b655e" font-weight="400" text-anchor="middle">Same voice</text>
+<path d="M272 200 H372" fill="none" stroke="#b4431f" stroke-width="2" marker-end="url(#a)"/>
+<text x="322" y="190" font-size="14" fill="#6b655e" font-weight="400" text-anchor="middle">idea</text>
+<path d="M742 180 H842" fill="none" stroke="#b4431f" stroke-width="2" marker-end="url(#a)"/>
+<text x="792" y="170" font-size="14" fill="#6b655e" font-weight="400" text-anchor="middle">evidence</text>
+<path d="M848 262 H748" fill="none" stroke="#b4431f" stroke-width="2" marker-end="url(#a)"/>
+<text x="797" y="252" font-size="14" fill="#6b655e" font-weight="400" text-anchor="middle">more takes</text>
+<path d="M965 94 C965 44 940 40 900 40 H220 C180 40 155 44 155 88" fill="none" stroke="#b4431f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="560" y="30" font-size="14" fill="#6b655e" font-weight="400" text-anchor="middle">what we learned</text>
+<rect x="380" y="406" width="360" height="54" rx="14" fill="#1d1b19" stroke="#1d1b19" stroke-width="1.5"/>
+<text x="560" y="439" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle">The voice under test</text>
+<path d="M560 354 V398" fill="none" stroke="#b4431f" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="574" y="381" font-size="14" fill="#6b655e" font-weight="400" text-anchor="start">one paid door</text>
+<rect x="850" y="406" width="230" height="54" rx="14" fill="#ffffff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="965" y="439" font-size="16" fill="#1d1b19" font-weight="600" text-anchor="middle">Native listeners</text>
+<path d="M965 354 V398" fill="none" stroke="#b4431f" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="951" y="381" font-size="14" fill="#6b655e" font-weight="400" text-anchor="end">blind listening</text>
+<rect x="40" y="406" width="230" height="54" rx="14" fill="#ffffff" stroke="#d9d0c3" stroke-width="1.5"/>
+<text x="155" y="439" font-size="16" fill="#1d1b19" font-weight="600" text-anchor="middle">Bug report</text>
+<path d="M965 462 V494 H155 V468" fill="none" stroke="#b4431f" stroke-width="2" marker-end="url(#a)"/>
+<text x="560" y="486" font-size="14" fill="#6b655e" font-weight="400" text-anchor="middle">only what holds up</text>
+<text x="1080" y="520" font-size="12.5" fill="#6b655e" font-weight="400" text-anchor="end">Dashed boxes are still to come</text>
+</svg>

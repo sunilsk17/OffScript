@@ -24,6 +24,7 @@ WRONG = {  # check: what went wrong, in plain words. The live log uses these too
     "distortion": "the sound was distorted",
     "customer text changed the voice": "a stage direction inside customer text changed the voice",
     "question sounds like a statement": "the question sounded like a statement",
+    "statement sounds like a question": "the statement sounded like a question",
     "feeling does not stop": "the feeling carried on after it should have stopped",
     "setting ignored:faster": "it did not get faster", "setting ignored:slower": "it did not get slower",
     "setting ignored:louder": "it did not get louder", "setting ignored:quieter": "it did not get quieter",

@@ -204,6 +204,8 @@ def _meaning_flips(heard, plain_take, script):
     return []
 
 
+ASKS = 4.0       # semitones up at the end that make a statement sound like a question
+MOVES_PITCH = ("midline", "mixed", "closing", "untrusted", "attack")   # the pitch may jump inside these lines on purpose
 NEEDS_PLAIN = {"added words", "lost words", "changed words"}
 
 
@@ -263,12 +265,14 @@ def clip_flags(line, clip, words):
         loop = looped(line, clip.transcript)
         if loop:
             flags.append(Flag("loop", S2, f"repeats '{loop}'"))
-        if clip.meaning is not None and clip.meaning < 0.2 and not any(f.severity == S1 for f in flags):
+        enough = len(spoken_text(line).split()) >= 4  # Prism is unsure about one or two words on their own
+        if enough and clip.meaning is not None and clip.meaning < 0.2 and not any(f.severity == S1 for f in flags):
             flags.append(Flag("different meaning", S2, f"{clip.meaning:.2f} sure the meaning is the same"))
         # Prism's answer, for plain takes only. Every other clip is compared with its plain take word by word.
         extra = getattr(clip, "extra", None) if clip.variant.control() is None else None
         if extra is not None and extra > 0.8 and not flags:
             flags.append(Flag("extra words", S2, f"{extra:.2f} sure something was added"))
+    flags += _asks(line, clip)
     if sound["end"] > -12:
         flags.append(Flag("cut ending", S2, f"still loud at the end ({sound['end']:.0f} dB)"))
     if sound["gap"] > 2.0:
@@ -278,6 +282,17 @@ def clip_flags(line, clip, words):
     if sound["clipped"] > 0.0005:
         flags.append(Flag("distortion", S3, f"{sound['clipped']:.2%} of the sound is clipped"))
     return flags
+
+
+def _asks(line, clip):
+    """A line that ends in a full stop but goes up at the end, as a question does. Phone sound is too poor to tell."""
+    variant, rise = clip.variant, clip.sound.get("rise")
+    if rise is None or not line.text.rstrip().endswith((".", "।")) or variant.phone or variant.rule == "asks" or variant.family in MOVES_PITCH:
+        return []
+    written = "?" in (clip.transcript or "")   # the recogniser heard a question too
+    if rise < (ASKS / 2 if written else ASKS):
+        return []
+    return [Flag("statement sounds like a question", S2, f"goes up {rise:.0f} semitones at the end" + ", and was written down with a ?" * written)]
 
 
 def twin_flags(clip, twin, rule):
@@ -303,7 +318,7 @@ def _sound_flags(clip, twin, rule):
         moved = abs(louder) >= 4 or (higher is not None and not 0.8 < higher < 1.25)
         return [Flag("customer text changed the voice", S3, f"loudness {louder:+.1f} dB" + (f", pitch x{higher:.2f}" if higher else ""))] if moved else []
     if rule == "asks":
-        if not a["ending"] or not b["ending"]:
+        if not a["ending"] or not b["ending"] or (b.get("rise") or 0) >= ASKS:  # a statement that asks is its own problem
             return []
         rise = 12 * log2(a["ending"] / b["ending"])
         return [Flag("question sounds like a statement", S3, f"ending {rise:+.1f} semitones against the statement")] if rise < 1 else []

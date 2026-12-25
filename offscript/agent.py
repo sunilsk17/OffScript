@@ -490,7 +490,8 @@ class Agent:
             others.append(replace(variant, cleaned=True))
         if found.severity not in SERIOUS:
             others = [o for o in others if o.cleaned]
-            if variant.voice == self.main and self.baseline in self.lab.voices and not variant.feeling:
+            old = self.lab.voices.get(self.baseline)
+            if variant.voice == self.main and old and not variant.feeling and (not variant.sound or variant.sound in old.sounds):
                 others.append(replace(variant, voice=self.baseline))  # is the older model any better?
             return self._tally(found, others)
         voice = self.lab.voices[variant.voice]

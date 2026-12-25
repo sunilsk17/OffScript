@@ -18,11 +18,20 @@ QUESTIONS = {
     "asks": ("Is this person asking or telling?", [["asking", "Asking"], ["telling", "Telling"], ["unsure", "Not sure"]]),
     "mood": ("Does the mood change after the first sentence?", [["changes", "Yes, it changes"], ["same", "No, same mood"], ["unsure", "Not sure"]]),
 }
-WRONG = {"different", "extra", "broken", "telling", "same"}
+WRONG = {"different", "extra", "broken"}
 
 
 def question_for(check):
-    return {"question sounds like a statement": "asks", "feeling does not stop": "mood"}.get(check, "words")
+    return {"question sounds like a statement": "asks", "statement sounds like a question": "asks", "feeling does not stop": "mood"}.get(check, "words")
+
+
+def wrong_answers(kind, clip):
+    """The answers that mean a fault. They depend on what this clip should sound like, so a plain twin can differ from its suspect."""
+    if kind == "asks":
+        return ["telling" if clip.text.rstrip().endswith("?") else "asking"]
+    if kind == "mood":
+        return ["same" if clip.variant.family == "closing" else "changes"]
+    return sorted(WRONG)
 
 
 def queue(agent, passes=12, seed=0):
@@ -33,7 +42,8 @@ def queue(agent, passes=12, seed=0):
         known = taken.get((clip.id, kind))
         if not known:
             known = taken[clip.id, kind] = {"clip": clip.path.name, "line": clip.line.text, "language": clip.line.language,
-                                            "question": kind, "role": role, "finding": number, "also": []}
+                                            "question": kind, "role": role, "finding": number, "also": [],
+                                            "wrong": wrong_answers(kind, clip)}
             items.append(known)
         elif number and [role, number] != [known["role"], known["finding"]]:
             known["also"].append([role, number])    # heard once, counted for each finding that uses it
@@ -44,7 +54,7 @@ def queue(agent, passes=12, seed=0):
         kind = question_for(found.check)
         for clip in found.clips[:4]:
             add(clip, "suspect", number, kind)
-        for clip in found.control_clips[:2] if kind == "words" else []:
+        for clip in found.control_clips[:2]:
             add(clip, "twin", number, kind)
     happy = [c for c in agent.clips.values() if not c.flags and c.transcript]
     for clip in random.Random(seed).sample(happy, min(passes, len(happy))):
@@ -76,12 +86,12 @@ def tally(items, votes):
     counts, passed, answers = {}, [0, 0], {}
     for (clip, kind, _), vote in votes.items():
         if vote["answer"] != "unsure":
-            answers.setdefault((clip, kind), []).append(vote["answer"] in WRONG)
+            answers.setdefault((clip, kind), []).append(vote["answer"])
     for item in items:
         said = answers.get((item["clip"], item["question"]))
         if not said:
             continue
-        wrong = sum(said) > len(said) / 2
+        wrong = sum(answer in item.get("wrong", WRONG) for answer in said) > len(said) / 2
         if item["role"] == "passed":
             passed = [passed[0] + wrong, passed[1] + 1]
             continue
@@ -106,7 +116,8 @@ def verdict(row):
 def handler(run, folder):
     items = json.loads((folder / "review.json").read_text(encoding="utf8"))
     clips = {item["clip"] for item in items}
-    shown = [{k: item[k] for k in ("clip", "line", "language", "question")} for item in items]  # never the role
+    # Never the role. The written line is shown only where it is needed, because its full stop or ? gives the answer away.
+    shown = [{k: item[k] for k in ("clip", "line", "language", "question")} | ({} if item["question"] == "words" else {"line": ""}) for item in items]
 
     class Page(BaseHTTPRequestHandler):
         def _ours(self):

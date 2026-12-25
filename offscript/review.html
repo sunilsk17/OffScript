@@ -82,7 +82,7 @@ function show() {
   page.replaceChildren(
     make("header", {}, make("span", { textContent: `Clip ${at + 1} of ${items.length}` }), make("span", { textContent: languages[item.language] || item.language })),
     make("progress", { max: items.length, value: at }),
-    make("p", { className: "script", lang: item.language, textContent: item.line }),
+    ...(item.line ? [make("p", { className: "script", lang: item.language, textContent: item.line })] : []),
     player, make("h1", { textContent: question.ask }), ...buttons,
     make("label", { htmlFor: "note", textContent: "What did you hear? (optional)" }), note, error, ...(at ? [back] : []));
 }

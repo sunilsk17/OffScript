@@ -143,7 +143,11 @@ def _start(lab, lines, takes, tell, seed, keep=False, **more):
     lab.take = counted
     agent = Agent(lab, lines, max_takes=takes, workers=1, seed=seed, on_finding=found,
                   log=lambda text: tell(dumps({"type": "log", "text": text.strip()})), **more)
-    agent.run()
+    try:
+        agent.run()
+    except Exception as error:  # a mistake of ours must not cost the visitor the clips already paid for
+        agent.stopped = f"something went wrong in OffScript itself ({type(error).__name__})"
+        agent.errors.append(("the run", "", agent.stopped))
     page = report.save(agent, RUN, "live").read_text(encoding="utf8")
     page = re.sub(r"\n- (By ear|Try it again): .*", "", page)
     accepted = [name for name, _, good in agent.contract if not good]
