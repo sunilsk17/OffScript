@@ -185,12 +185,12 @@ function addCase(data) {
   data.plan = state.asked.length - 1;
   state.cases.push(data);
   $("n-tests").textContent = state.cases.length;
-  const first = data.clips.find(clip => clip.bad) || data.clips[0], wrong = wrongIn(data);
+  const first = data.clips.find(clip => clip.bad) || data.clips.find(clip => clip.doubt) || data.clips[0], wrong = wrongIn(data), unsure = !wrong && data.clips.some(clip => clip.doubt);
   if (!first) return;
   const link = `#test/${data.id}/${data.clips.indexOf(first)}`;
   const row = make("tr", { className: "row" + (wrong ? " bad" : "") }, make("td", {}, make("a", { href: link, className: "clamp", textContent: first.text }), make("small", { className: "clamp", textContent: first.english })),
     make("td", {}, spokenAs(data.point), make("small", { textContent: alsoAs(data.point) })),
-    make("td", {}, make("span", { className: "tag" + (wrong ? " bad" : ""), textContent: wrong ? `${wrong} of ${data.clips.length} wrong` : data.clips.some(clip => clip.doubt) ? "Not sure" : "Correct" }), data.stage === "proof" && make("small", { textContent: data.right ? "As predicted" : "Not as predicted" })));
+    make("td", {}, make("span", { className: "tag" + (wrong ? " bad" : unsure ? " off" : ""), textContent: wrong ? `${wrong} of ${data.clips.length} wrong` : unsure ? "Not sure" : "Correct" }), data.stage === "proof" && make("small", { textContent: data.right ? "As predicted" : "Not as predicted" })));
   row.onclick = event => { if (event.target.tagName !== "A") location.hash = link; };
   state.body.append(row);
 }
