@@ -8,7 +8,7 @@
 
 **[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: hide some bugs, press start, and see if the agents catch them. It takes one to three minutes and needs no key.
 
-Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in English, Tamil, Kannada and Hindi.
+Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in **all 11 languages Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
 
 [The problem](#the-problem) · [What you get](#what-you-get) · [How it works](#how-it-works) · [Sarvam inside](#sarvam-inside) · [Can you trust it?](#can-you-trust-it) · [Run it](#run-it) · [Limits and status](#limits-and-status)
 
@@ -81,9 +81,21 @@ The agents are plain Python with two small libraries. Models only do language wo
 
 </details>
 
+### One dose, 11 languages
+
+Read "2.5 ml" aloud, and many people in India say "two and a half", which is a single word in each language:
+
+| Hindi | Bengali | Gujarati | Kannada | Malayalam | Marathi | Odia | Punjabi | Tamil | Telugu |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ढाई | আড়াই | અઢી | ಎರಡೂವರೆ | രണ്ടര | अडीच | ଅଢ଼େଇ | ਢਾਈ | இரண்டரை | రెండున్నర |
+
+A checker that only knows "two point five" would call a correct dose wrong. OffScript reads amounts, halves and codes the way people say them, and it knows which small words turn a sentence around. In Bengali, নয় can mean "nine" or "is not".
+
+All of this sits in one file, [`languages.py`](offscript/languages.py), so adding a language does not touch the agents.
+
 ## Sarvam inside
 
-Sarvam is the voice, the ears and the second opinion. Five products, one job each:
+Sarvam is the voice, the ears and the second opinion. Six models, one job each:
 
 | Product | Its job here | Code |
 | --- | --- | --- |
@@ -92,21 +104,35 @@ Sarvam is the voice, the ears and the second opinion. Five products, one job eac
 | **Saaras v4** | Writes down every word it hears, exactly as spoken | [`sarvam.py`](offscript/sarvam.py) |
 | **Sarvam Prism** | Says how likely it is that the meaning is still the same | [`lab.py`](offscript/lab.py), [`checks.py`](offscript/checks.py) |
 | **Sarvam 105B** | Writes new test lines. Code throws away the ones that break the rules | [`ideas.py`](offscript/ideas.py) |
+| **Sarvam Translate** | Puts the English meaning next to each problem, so an engineer who cannot read Odia can still fix it | [`report.py`](offscript/report.py) |
+
+Sarvam 105B and Prism are called through **Token Factory**, Sarvam's API for language models.
+
+**Planned next, not built yet:**
+
+| Product | What we want to add |
+| --- | --- |
+| **Voice Agents** | Test a whole phone agent, not only its voice. Do the amount and the "no" survive a real conversation? |
+| **Document AI** | Read a rate card or a medicine leaflet, and turn its numbers into test lines |
+| **Dictate** | Let listeners say what they heard instead of typing it |
+| **Content Studio** | Check a dubbed video the same way: is every number still right in the new language? |
 
 ## Can you trust it?
 
 A tester that cries wolf is useless, so **we test the tester**. We built one practice voice with ten bugs planted on purpose and one healthy voice with none. The listener for both also mishears 2% of words, as a real one would.
 
-| In 8 rounds of about 600 clips per voice | Result |
+| In 24 rounds of about 600 clips per voice, with all 11 languages | Result |
 | --- | --- |
-| Planted bugs found | **72 of 80** |
+| Planted bugs found | **202 of 240** (84%) |
 | False bugs reported on the healthy voice | **0** |
-| Suspicions on the healthy voice that were checked and dismissed | 251 |
-| Weak signs on the healthy voice, listed apart as possible luck | 81 |
+| Suspicions on the healthy voice that were checked and dismissed | 790 |
+| Weak signs on the healthy voice, listed apart as possible luck | 123 |
 
-A test that trusts single clips could have reported those 251 suspicions as bugs. Our weakest spot is a feeling that carries on too long, found in 5 of 8 rounds.
+A test that trusts single clips could have reported those 790 suspicions as bugs. Our weakest spot is a hidden character that splits a number, found in 15 of 24 rounds.
 
-These numbers come from the practice voices, not from a Sarvam model. Check them yourself with `offscript score`, which takes a few minutes. Your counts will be close, not identical.
+The same 600 clips now cover 11 languages, so each gets fewer tries. With four languages we found 72 of 80. For a closer look, test a few languages at a time or raise `--takes`.
+
+These numbers come from the practice voices, not from a Sarvam model. Check them yourself with `offscript score --rounds 24`, which takes about five minutes. Your counts will be close, not identical.
 
 ## Run it
 
@@ -128,6 +154,7 @@ cp voices.example.toml voices.local.toml
 offscript hello        # one line, plain and with a feeling
 offscript plan         # what would run, and what it costs
 offscript run          # stops at ₹10 unless you raise --limit
+offscript run --languages te-IN bn-IN   # only these languages
 ```
 
 **3. Listen and report.**
@@ -158,14 +185,15 @@ Names like "Happy Singh" and text like "5 < 10" stay as they are. Pass your voic
 
 - It cannot tell if a voice sounds sad enough. It measures side effects, and people judge feelings.
 - It will often miss a bug that shows up once in fifty takes.
-- Some Tamil, Kannada and Hindi lines still need a native speaker's approval.
+- Most lines outside English still need a native speaker's approval. The lines in the seven newest languages (Bengali, Gujarati, Malayalam, Marathi, Odia, Punjabi and Telugu) have not been read by one yet.
 
 **Where we are**
 
 - [x] The full loop: look, prove, shorten, listen, report
 - [x] Live page, blind listening page and practice voice
 - [x] First short runs on the real model
-- [ ] Longer runs in all four languages
+- [x] One plain take of every line in the seven newest languages on Bulbul v4 Flash
+- [ ] Longer runs in all 11 languages
 - [ ] Bugs confirmed by native listeners and reported to Sarvam
 
 The model is not public yet, so we do not name it. Its audio, its details and any bugs stay out of this repo until Sarvam says we can share them. All people, banks and numbers in our lines are made up.
@@ -178,11 +206,12 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 | Scout | `agent.py` (picking), `ideas.py` (new lines) |
 | Testers | `variants.py` (ways to say a line), `agent.py` (cause and shortest text) |
 | Evaluator | `checks.py`, `facts.py`, `audio.py`, `stats.py`, `review.py` (listening page), `report.py` |
+| Languages | `languages.py` (numbers, digits, and ways to say no) |
 | Shared | `lab.py` (every paid request goes through here), `budget.py`, `sarvam.py`, `config.py` |
 | Safety | `shield.py` (cleans customer text), `guard.py` (looks for keys before a push) |
 | Practice voice | `fake.py`, `selftest.py` |
 
-`lines/` holds the test lines. `index.html` and `live/` are the live page, which runs the same Python code in your browser.
+`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the live page, which runs the same Python code in your browser.
 
 Tests: `pip install -e '.[dev]' && pytest`
 

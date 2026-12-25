@@ -53,7 +53,8 @@ flowchart TB
 
 | Part | Files in `offscript/` | Job | Status |
 |---|---|---|---|
-| **Lines** | `lines.py`, `../lines/` | Test lines, and the facts that must survive in each | Built. Hindi, Tamil and Kannada lines still need approval |
+| **Lines** | `lines.py`, `../lines/` | Test lines, and the facts that must survive in each | Built, in all 11 languages Bulbul speaks. Most lines outside English still need approval |
+| **Languages** | `languages.py` | Number words, digits and ways to say "not", for all 11 languages | Built |
 | **Twists** | `variants.py` | Every way to say a line: feelings, settings, phone line, odd text | Built |
 | **Hunting and proving** | `agent.py`, `stats.py` | Picks tests, takes fresh takes, finds the cause, shortens the text | Built |
 | **Idea writer** | `ideas.py` | Asks Sarvam 105B for lines, and drops those that break the format | Built |
@@ -62,7 +63,7 @@ flowchart TB
 | **Listening** | `review.py`, `review.html` | Plays clips blind and stores votes | Change |
 | **Rules** | `rules.py` | Records and locks a rule | New |
 | **Proof** | `prove.py` | Records unseen lines and scores the rule | New |
-| **Report** | `report.py` | Writes findings with counts and request IDs | Change |
+| **Report** | `report.py` | Writes findings with counts and request IDs. Sarvam Translate adds the English meaning of a line | Change |
 | **Verify** | `verify.py` | Re-checks results from saved clips, offline | New |
 | **Replay** | `cli.py`, `replay.py` | Repeats one finding, or all of them | One is built. All is new |
 | **Text cleaner** | `shield.py` | Makes customer text safe to speak | Built |
@@ -296,8 +297,8 @@ We ran the name test on the free practice voice to see what happens to a deliver
 | Test | What it shows | Status |
 |---|---|---|
 | **Unit tests** | 423 passed on 25 December, at commit `991d9c1` | Built |
-| **Planted faults** | 72 of 80 found on the practice voice | Built |
-| **Healthy voice** | 0 false bugs in 8 rounds. Delivery changes from customer text are not counted here (gap 6) | Built |
+| **Planted faults** | 202 of 240 found on the practice voice, with all 11 languages | Built |
+| **Healthy voice** | 0 false bugs in 24 rounds. Delivery changes from customer text are not counted here (gap 6) | Built |
 | **True and false rules** | A true rule holds and a false one breaks | New |
 | **Tampering** | Editing a locked rule, or a saved clip, is noticed | New |
 
