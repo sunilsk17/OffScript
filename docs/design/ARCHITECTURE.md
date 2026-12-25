@@ -154,7 +154,9 @@ When directions and words share one block of text, the voice may not know who wr
 | Text that ends an emotion the app itself asked for | To predict |
 | An ordinary name that is also a word for a feeling | To predict |
 
-These are questions, not results. All text is harmless and made up. We use our own account and low volumes. **We need the model owner's written approval before we run this proof on the early access voice or publish its results.**
+These are questions, not results. All text is harmless and made up. We use our own account and low volumes.
+
+**Testing goes ahead. Publishing waits.** The model's owner sees the results first, and we publish them only with their okay. One case waits for a yes before we even record it: brackets made to look like something else, because that is disguised text. The other five start now.
 
 ### After rule one
 
@@ -201,7 +203,7 @@ We ask three people per language so that two are left if one drops out.
 3. What blind listeners said.
 4. The full score, including every miss.
 
-**Playing the early access voice needs the model owner's permission.** Without it, we show the predictions and scores, and use the practice voice only to explain the method. The practice voice proves nothing about a real model, because we planted its faults ourselves.
+**We check with the model's owner before playing the early access voice or showing these results.** If no answer comes in time, we show the method, the fingerprint and the practice voice, and send the results to them privately. The practice voice proves nothing about a real model, because we planted its faults ourselves.
 
 ---
 

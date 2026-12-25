@@ -262,7 +262,7 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 5. Listen to important messages, not only their transcripts.
 6. Tell listeners that the voice is AI.
 
-**Test text rules:** harmless and made up. No real people, companies or customer data. Tests that try to take over the voice stay off unless the model's owner has agreed in writing.
+**Test text rules:** harmless and made up. No real people, companies or customer data. Ordinary customer text, including misspelt or translated directions, is tested now. Disguised text stays off until the model's owner agrees, and the `run` command enforces this with its own switch.
 
 ---
 
