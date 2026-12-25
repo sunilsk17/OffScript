@@ -8,7 +8,7 @@ import shutil
 import tomllib
 from pathlib import Path
 
-from offscript import pack, prove, report, rules
+from offscript import facts, pack, prove, report, rules, tone
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
@@ -16,7 +16,8 @@ from offscript.explore import Explorer, Watched, again
 from offscript.fake import PLANTED, FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.languages import LANGUAGES
-from offscript.lines import NUMERAL, load, parse
+from offscript.limits import KINDS, Limits, summary as limit_summary
+from offscript.lines import NUMERAL, Fact, Line, load, parse
 from offscript.messages import SITUATIONS
 from offscript.sarvam import BASE, Sarvam
 from offscript.selftest import DEMO_LANGUAGES, SIGNS
@@ -310,36 +311,51 @@ def proof_clip(name):
 
 LOOP = Path("/loop")
 HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
-LIVE_TESTS = 16                          # places a live run looks at, to keep the cost down
 trip = {}
 
 
 def about():
     """What the setup screen offers."""
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
-                  "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()}})
+                  "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
+                  "kinds": {k: {"title": v[0], "asks": v[1]} for k, v in KINDS.items()}})
 
 
-def run_loop(live, key, settings, language, scene, goal, hidden, limit, tell):
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell):
     trip.clear()
+    random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
     shutil.rmtree(LOOP, ignore_errors=True)
+
+    sent = set()
 
     def say(kind, **more):
         agent = trip.get("agent")
+        for clip in more.get("clips", []):
+            # The sound goes to the page as it is made, so it can be stored with the run.
+            for name in filter(None, (clip["clip"], (clip.get("tone") or {}).get("plain_clip"))):
+                if name not in sent:
+                    sent.add(name)
+                    tell(dumps({"type": "sound", "name": name}))
         extra = {"made": agent.made, "spent": agent.lab.budget.spent} if agent else {}
         if kind in ("case", "done"):
             extra["map"] = agent.coverage()
             if goal == "customer":
                 extra["threats"] = threat_summary(agent)
+            if goal == "limits":
+                extra["kinds"] = limit_summary(agent)
+        if kind == "done":
+            extra["costs"] = {k: round(v, 4) for k, v in agent.lab.budget.by_kind.items()}
+            extra["took"] = agent.lab.api.took
+            extra["calls"] = dict(agent.lab.api.calls)
         tell(dumps({"type": "loop", "kind": kind, **extra, **more}))
 
-    planted, habit, Loop = [], "", CustomerText if goal == "customer" else Explorer
+    planted, habit, Loop = [], "", {"customer": CustomerText, "limits": Limits}.get(goal, Explorer)
     if live:
         key, chosen = good_key(key), check_before(settings, "", language)
         if not 0 < limit <= 50:
             raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
         lab = Lab(Watched(Sarvam(key, per_minute=90, http=Browser(key)), say), chosen, Budget(limit), LOOP)
-        agent = Loop(lab, language, scene, random.randrange(10**6), lab.think, say, looks=LIVE_TESTS)
+        agent = Loop(lab, language, scene, random.randrange(10**6), lab.think, say, looks=max(4, min(120, int(tests))))
     else:
         if goal == "customer":
             habit = random.choice(list(HABITS))
@@ -347,7 +363,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tell):
             planted = random.sample(HIDEABLE, max(0, min(3, int(hidden))))
         fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact")
         lab = Lab(Watched(fake, say), voices(), Budget(1e9), LOOP)
-        agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=40)
+        agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))))
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
     say("start", live=live, goal=goal, language=LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
         styles=agent.styles, feels=agent.feels, looks=agent.looks)
@@ -390,9 +406,49 @@ def loop_clip(name):
     return (LOOP / Path(name).name).read_bytes()
 
 
-def loop_sounds(names):
-    """Clips for a saved run, as text."""
-    return dumps({"type": "loop", "kind": "sounds", "sounds": {name: pack._sound(loop_clip(name)) for name in names}})
+# Any step can be done again from what was stored, so nobody has to take our word for it.
+
+def _hands(live, key, settings):
+    """The models to ask again: the ones of this session, or fresh ones for a stored run."""
+    agent = trip.get("agent")
+    if agent and trip["live"] == live:
+        return agent.lab.api._api
+    if not live:
+        raise ValueError("The pretend voice only remembers clips from its own session. Start a new simulation to run this step again.")
+    return Sarvam(good_key(key), per_minute=90, http=Browser(key))
+
+
+def picture(sound, plain):
+    """The sound as something to look at, and the ordinary take beside it if there is one."""
+    return dumps({"type": "picture", "clip": tone.picture(sound.to_bytes()), "plain": tone.picture(plain.to_bytes()) if plain else None})
+
+
+def redo(step, given, sound, live, key, settings):
+    """Runs one step again with exactly the same input. Returns what came out this time."""
+    given = json.loads(given)
+    sound = sound.to_bytes() if sound else None
+    if step == "speak":
+        wav, meta = _hands(live, key, settings).speak(given["request"], timeout=90)
+        name = f"again-{random.randrange(10**9)}.wav"
+        LOOP.mkdir(exist_ok=True)
+        (LOOP / name).write_bytes(wav)
+        out = {"clip": name, "request_id": meta.get("request_id"), "warnings": meta.get("warnings") or [], "measures": tone.measure(wav), "before": tone.measure(sound) if sound else None}
+    elif step == "hear":
+        out = {"text": _hands(live, key, settings).listen(sound, given["language"])["text"]}
+    elif step == "judge":
+        out = {"answers": _hands(live, key, settings).judge(given["state"], given["questions"])[0]}
+    elif step == "write":
+        out = {"reply": _hands(live, key, settings).think(given["prompt"], given.get("most", 500))[0]}
+    elif step == "facts":
+        line = Line("again", given["language"], given["text"], tuple(Fact(f["key"], f["kind"], f["value"], (), f["written"]) for f in given["facts"]))
+        out = {"facts": [{"key": r.key, "status": r.status, "heard": r.heard} for r in facts.check(line, given["heard"])]}
+    elif step == "tone":
+        ruler = given["ruler"]
+        verdict, share, likeness = tone.sounds_like(tone.Direction(ruler["name"], tuple(ruler["way"]), ruler["length"]), tone.measure(sound), ruler["plain"])
+        out = {"verdict": verdict, "share": round(share, 2), "likeness": round(likeness, 2)}
+    else:
+        raise ValueError("That step cannot be run again.")
+    return dumps({"type": "redone", "step": step, **out})
 
 
 # Listening: the page writes the files, and people send them to each other. Nothing passes through a server.

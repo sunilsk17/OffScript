@@ -188,6 +188,7 @@ The planner sees counts only, never what the voice said, and it never decides. M
 **Security.** Choose "customer text that takes over" and the loop tests eight kinds of text a customer might type into a name field. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. On simulated voices it named exactly which text gets through in 9 of 9 runs.
 
 ```bash
+offscript explore --practice --goal limits --language ta-IN     # wild tests: near-identical amounts, long codes, mixed languages
 offscript explore --practice --goal customer --language ta-IN
 offscript explore --practice --language ta-IN     # free, simulated
 offscript explore --language ta-IN --scene clinic  # real models, stops at ₹10
@@ -195,6 +196,14 @@ offscript recheck runs/explore/learned.json        # run every rule that held ag
 ```
 
 ## More tools
+
+**The app** (`index.html`) runs the same loop in the browser and keeps the evidence:
+
+- **Three kinds of test:** wild limits, security, and everyday messages.
+- **One step at a time:** plan, message, voice, sound picture, transcript, details, meaning, tone, decision. Each step shows what went in and what came out, and most can be run again and compared.
+- **Repeatable:** the same seed gives the same simulation. A real voice varies, so a repeat there means the same request, not the same sound.
+- **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
+- **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
 
 `tools.html` has the older single tools: the fault hunt, a prediction game about text in a name field, a listening test, and the text cleaner.
 
