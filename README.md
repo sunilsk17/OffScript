@@ -65,6 +65,11 @@ Then one loop runs:
 
 When something goes wrong, the agent **repeats** it with fresh takes, **explains** it by testing rival causes from 105B against each other, **predicts** 8 new messages before recording them, and then **asks people**.
 
+Two checks keep it honest:
+
+- **A second forecaster.** Before the 8 messages are recorded, Prism makes its own sealed forecast. It sees the results so far, never our rule. Both are scored the same way, next to the simplest guess: one answer for every message. If Prism wins, the report says so.
+- **"Not sure" is an answer.** When the checks cannot settle a clip, it goes to a person. Those clips are mixed with ones the machine was sure of, so the answers also show how often the machine is right.
+
 The planner sees counts only, never what the voice said, and it never decides. Messages written by 105B still need a native speaker's approval.
 
 In the simulation, code does the planning, and the hearing and judging are simulated too. The steps are the same.
@@ -144,6 +149,7 @@ Sarvam is the voice, the ears and the second opinion. Six models, one job each:
 | **Bulbul v4 Flash** | The comparison. Is the problem new, or was it always there? | [`agent.py`](offscript/agent.py) |
 | **Saaras v4** | Writes down every word it hears, exactly as spoken | [`sarvam.py`](offscript/sarvam.py) |
 | **Sarvam Prism** | Says how likely it is that the meaning is still the same | [`lab.py`](offscript/lab.py), [`checks.py`](offscript/checks.py) |
+| | Forecasts which new messages will go wrong, before we record them | [`forecast.py`](offscript/forecast.py) |
 | **Sarvam 105B** | Plans the tests, writes the messages and suggests causes. Code turns down what breaks the rules | [`explore.py`](offscript/explore.py), [`limits.py`](offscript/limits.py), [`ideas.py`](offscript/ideas.py) |
 | **Sarvam Translate** | Puts the English meaning next to each problem, so an engineer who cannot read Odia can still fix it | [`report.py`](offscript/report.py) |
 
@@ -218,6 +224,8 @@ offscript explore --practice --goal customer --language ta-IN
 offscript explore --practice --language ta-IN     # free, simulated
 offscript explore --language ta-IN --scene clinic  # real models, stops at ₹10
 offscript recheck runs/explore/learned.json        # run every rule that held again
+offscript review --name explore                    # hear what the machine was not sure about
+offscript agree --name explore                     # how often do people agree with it?
 ```
 
 ## More tools
@@ -268,6 +276,7 @@ Names like "Happy Singh" and text like "5 < 10" stay as they are. Pass your voic
 - [x] The app: three kinds of test, step-by-step evidence, saved runs, analytics and a report
 - [x] First short runs on the real model
 - [x] One plain take of every line in the seven newest languages on Bulbul v4 Flash
+- [x] Prism as a second forecaster, and a queue for clips the machine is not sure about. Simulation only so far
 - [ ] Full wild and security runs on the real model
 - [ ] Longer runs in all 11 languages
 - [ ] Bugs confirmed by native listeners and reported to Sarvam
@@ -280,7 +289,7 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 | Role | Files in `offscript/` |
 | --- | --- |
 | The agent loop | `explore.py` (plan, explain, predict), `limits.py` (wild tests), `threats.py` (security), `tone.py` (did the feeling change?), `messages.py` |
-| Predictions and listeners | `rules.py` and `prove.py` (lock a rule, then score it), `pack.py` (listening files) |
+| Predictions and listeners | `rules.py` and `prove.py` (lock a rule, then score it), `forecast.py` (Prism's own forecast), `pack.py` (listening files) |
 | Scout | `agent.py` (picking), `ideas.py` (new lines) |
 | Testers | `variants.py` (ways to say a line), `agent.py` (cause and shortest text) |
 | Evaluator | `checks.py`, `facts.py`, `audio.py`, `stats.py`, `review.py` (listening page), `report.py` |

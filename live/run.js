@@ -190,7 +190,7 @@ function addCase(data) {
   const link = `#test/${data.id}/${data.clips.indexOf(first)}`;
   const row = make("tr", { className: "row" + (wrong ? " bad" : "") }, make("td", {}, make("a", { href: link, className: "clamp", textContent: first.text }), make("small", { className: "clamp", textContent: first.english })),
     make("td", {}, spokenAs(data.point), make("small", { textContent: alsoAs(data.point) })),
-    make("td", {}, make("span", { className: "tag" + (wrong ? " bad" : ""), textContent: wrong ? `${wrong} of ${data.clips.length} wrong` : "Correct" }), data.stage === "proof" && make("small", { textContent: data.right ? "As predicted" : "Not as predicted" })));
+    make("td", {}, make("span", { className: "tag" + (wrong ? " bad" : ""), textContent: wrong ? `${wrong} of ${data.clips.length} wrong` : data.clips.some(clip => clip.doubt) ? "Not sure" : "Correct" }), data.stage === "proof" && make("small", { textContent: data.right ? "As predicted" : "Not as predicted" })));
   row.onclick = event => { if (event.target.tagName !== "A") location.hash = link; };
   state.body.append(row);
 }
@@ -220,6 +220,8 @@ const drawKinds = table => covers("How hard we pushed", Object.entries(table).ma
 
 // Findings
 
+// Prism forecasts the same messages. Older saved runs have no forecast.
+const rivals = guess => guess ? `${guess.by[0].toUpperCase()}${guess.by.slice(1)} forecast the same messages without seeing our rule, and got ${guess.prism} of ${guess.of}. The same guess for every message gets ${guess.simple}.` : "";
 const level = (text, kind) => make("li", { className: kind, textContent: text });
 function finding(entry, index) {
   const heard = state.run.heard?.[index];
@@ -234,7 +236,7 @@ function finding(entry, index) {
   }
   $("findings").append(make("article", { className: "card" }, make("h3", { textContent: fault(entry.check) }),
     make("p", { textContent: entry.held ? `${entry.says}.` : `We thought: ${entry.says.toLowerCase()}. It did not hold on new messages, so the cause is still unknown.` }),
-    make("p", { className: "soft", textContent: `Before recording ${entry.of} new messages, the agent wrote down which would go wrong. It was right about ${entry.right}. Cause suggested by ${entry.by}. Sealed as ${entry.rule.fingerprint.slice(0, 16)}….` }), levels, actions, more));
+    make("p", { className: "soft", textContent: `Before recording ${entry.of} new messages, the agent wrote down which would go wrong. It was right about ${entry.right}. Cause suggested by ${entry.by}. Sealed as ${entry.rule.fingerprint.slice(0, 16)}….` }), entry.forecast && make("p", { className: "soft", textContent: rivals(entry.forecast) }), levels, actions, more));
   state.memory[index] = box;
 }
 function busyOn(box, type, data) {
@@ -302,6 +304,7 @@ const steps = {
     $("findings").append(make("article", { className: "card" }, make("h3", { textContent: fault(data.check) }), make("p", { textContent: `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` })));
   },
   locked(data) { state.dig.predict = "Sealed"; say("Checking the prediction on new messages…"); feed("The agent", `Wrote down what will happen to ${data.rule.tests.length} new messages, and sealed it before recording.`); },
+  forecast(data) { if (data.forecast) feed(data.forecast.by === "Prism" ? "Prism" : "Stand-in for Prism", "Made its own forecast for the same messages, sealed before recording. It saw our results, and not our rule."); },
   proof(data) { state.dig.predict = `${data.number} of ${data.of}`; },
   remember(data) {
     state.dig.predict = `${data.entry.right} of ${data.entry.of} right`;
@@ -314,7 +317,8 @@ const steps = {
     state.calls = data.calls || state.calls;
     const held = data.memory.filter(entry => entry.held).length, open = data.memory.length - held + data.unexplained.length;
     const early = { "clip limit": "It reached its clip limit before trying everything.", "spending limit": "It reached your spending limit before trying everything." }[data.why];
-    say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : "Finished. No serious fault kept coming back.", early].filter(Boolean).join(" "));
+    const unsure = new Set(state.cases.flatMap(test => test.clips).filter(clip => clip.doubt).map(clip => clip.clip)).size;
+    say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : "Finished. No serious fault kept coming back.", unsure && `The machine could not decide about ${many(unsure, "clip")}, so a person has to listen.`, early].filter(Boolean).join(" "));
     if (held) state.dig.people = "Your turn";
     if (!held && !open) $("findings").prepend(make("article", { className: "card calm" }, make("h3", { textContent: "Nothing serious kept coming back" }), make("p", { textContent: `${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")}. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
     if (!data.live) $("findings").prepend(make("article", { className: "card calm" }, make("p", { textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." })));

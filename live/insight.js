@@ -141,6 +141,7 @@ const Insight = (() => {
       out.push(`### ${index + 1}. ${fault(entry.check)}`, "", `- **When:** ${entry.held ? entry.says.replace("It happens with ", "") : `not explained. We thought "${entry.says.toLowerCase()}", but that failed on new messages`}`, `- **How often:** ${bad.length} of ${all.length} takes, on messages the agent had not used before`, `- **Predicted before recording:** ${entry.right} of ${entry.of} right`,
         `- **Did the service warn?** ${bad.length ? (warned ? `Yes, on ${warned} of ${bad.length}` : "No") : "Not seen"}`, `- **Heard by people:** ${run.heard?.[index]?.text || "not checked yet"}`, ...(run.rechecks || []).filter(r => r.index === index).map(r => `- **${r.cleaned ? "With the text cleaned first" : "Checked again"}:** ${r.words}. ${r.text}`),
         `- **Suggestion:** ${FIXES.find(([shape]) => shape.test(entry.check))?.[1] || "Listen to the examples and check this condition."}`);
+      if (entry.forecast) out.push(`- **Forecasts for the same messages:** our rule ${entry.forecast.rule} of ${entry.forecast.of}, ${entry.forecast.by} ${entry.forecast.prism}, the same guess for every message ${entry.forecast.simple}`);
       if (bad.length) out.push(`- **Request IDs:** ${bad.slice(0, 5).map(clip => clip.request_id).filter(Boolean).join(", ") || "none"}`);
       if (sample) out.push("", `Message: ${sample.text}`, "", `${meta.live ? "Saaras heard" : "Simulated hearing"}: ${sample.heard}`, "", "To repeat it, send this:", "", "```json", JSON.stringify(sample.steps?.speak?.request || { text: sample.sent }, null, 2), "```");
       out.push("");
@@ -148,6 +149,8 @@ const Insight = (() => {
     for (const item of of(run, "unexplained")) out.push(`### ${fault(item.check)}, cause unknown`, "", `It kept coming back with: ${spokenAs(item.point).toLowerCase()}, ${alsoAs(item.point).toLowerCase()}.`, "");
     const by = looks.reduce((rows, test) => { const cell = rows[spokenAs(test.point)] ||= [0, 0]; cell[1] += test.clips.length; cell[0] += wrongIn(test); return rows; }, {});
     out.push("## Everything we tried", "", "First takes only.", "", table(["Test", "Went wrong"], Object.entries(by).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).map(([label, [bad, all]]) => [label, `${bad} of ${all}`])));
+    const unsure = [...new Map(every.filter(clip => clip.doubt).map(clip => [clip.clip, clip])).values()];
+    if (unsure.length) out.push("## Not sure", "", `The machine could not decide about ${many(unsure.length, "clip")}. None is counted as wrong above, so a person should listen.`, "", table(["Message", "Why", "Request ID"], unsure.slice(0, 20).map(clip => [clip.text, clip.doubt, clip.request_id || "none"])));
     if (meta.live) {
       const asked = of(run, "asked").filter(call => call.purpose === "plan").length, refused = of(run, "log").reduce((sum, log) => sum + Number(/^Turned down (\d+)/.exec(log.text)?.[1] || 0), 0), failed = of(run, "log").filter(log => /^A request failed/.test(log.text)).length;
       const facts = every.flatMap(clip => clip.steps?.facts || []), speak = median(every.map(clip => clip.wait).filter(v => v != null)), hear = median(every.map(clip => clip.steps?.hear?.took).filter(v => v != null));

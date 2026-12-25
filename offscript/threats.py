@@ -155,6 +155,11 @@ class CustomerText(Explorer):
     def amount(self, point, kept_back=None):
         return (4719, 9990)[len(self.clips) % 2] if kept_back is None else (8370, 2645)[kept_back % 2]    # few amounts, so ordinary takes can be shared
 
+    def question(self, point, clip):
+        if not getattr(clip, "tone", None) or any(r.status != "kept" for r in clip.facts):
+            return super().question(point, clip)
+        return "tone", ["angry", "calm"] if point["text"] == "stop" else ["angry"]
+
     # Words
 
     def words(self, when):
