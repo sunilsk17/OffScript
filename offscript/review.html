@@ -30,8 +30,7 @@
 <main id="page"></main>
 <script>
 const page = document.getElementById("page");
-const languages = { "en-IN": "English", "hi-IN": "Hindi", "ta-IN": "Tamil", "kn-IN": "Kannada" };
-let items = [], questions = {}, done = [], at = 0, by = "";
+let languages = {}, items = [], questions = {}, done = [], at = 0, by = "";
 
 function make(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -65,7 +64,7 @@ function welcome() {
 function show() {
   if (at >= items.length) {
     page.replaceChildren(make("h1", { textContent: "All done, thank you" }),
-      make("p", { textContent: "Your answers are saved. Run “offscript report” to add them to the report." }));
+      make("p", { textContent: "Your answers are saved. Please keep them to yourself until everyone has finished." }));
     return;
   }
   const item = items[at], question = questions[item.question];
@@ -111,6 +110,6 @@ document.addEventListener("keydown", event => {
   page.querySelectorAll("button:has(kbd)")[Number(event.key) - 1]?.click();
 });
 
-fetch("/items").then(r => r.json()).then(data => { items = data.items; questions = data.questions; done = data.done; welcome(); });
+fetch("/items").then(r => r.json()).then(data => { languages = data.languages; items = data.items; questions = data.questions; done = data.done; welcome(); });
 </script>
 </html>

@@ -19,9 +19,9 @@ from collections import Counter
 from itertools import combinations, product
 from math import exp, log
 
-from . import messages, rules, stats
+from . import forecast, messages, rules, stats
 from .budget import OutOfBudget
-from .checks import S1, S2
+from .checks import S1, S2, doubt
 from .languages import LANGUAGES
 from .lines import parse
 from .sarvam import ApiError
@@ -138,6 +138,7 @@ class Explorer:
             self.space["speaker"].append("second")
         self.points = [dict(zip(self.space, values)) for values in product(*self.space.values())]
         self.looks = min(looks or len(self.points), len(self.points))
+        self.heard = []     # every clip with its settings, also those from the proofs
         self.clips, self.used, self.looked, self.queue = [], Counter(), set(), []
         self.memory, self.made, self.unexplained, self.rounds, self.cases = [], 0, [], 0, 0
         self.bank, self.held, self.endings, self.dropped = [], [], [], set()
@@ -168,6 +169,10 @@ class Explorer:
 
     def inspect(self, clip, point, message, amount):
         """A place for checks that need more than the clip itself."""
+
+    def question(self, point, clip):
+        """What to ask a listener about a clip, and which answers mean a fault."""
+        return "words", ["broken", "different", "extra"]
 
     # Writing
 
@@ -274,6 +279,7 @@ class Explorer:
             clip.english, clip.saved = self.meaning(say, amount), self.lab.note(clip.path)
             self.inspect(clip, point, say, amount)
             out.append(clip)
+            self.heard.append((point, clip))
             if exploring:
                 self.clips.append((point, clip))
         return out
@@ -478,20 +484,31 @@ class Explorer:
                   "locked_at": time.time(), "salt": rules.secrets.token_hex(16)}
         return {**sealed, "fingerprint": rules._seal(sealed)}
 
+    def rival(self, rule):
+        """Prism's own forecast for the same messages. It sees our results, and not our rule."""
+        fault = re.sub(r"[^a-z: ]", "", rule["check"].lower())
+        texts = [{**test["point"], "text": self._say(test["point"], test["message"], test["number"])[0].text} for test in rule["tests"]]
+        results = [{**point, "went wrong": bad, "takes": n} for point, bad, n in self.evidence(rule["check"])]
+        return forecast.make(self.lab, rule, f"An AI voice reads {LANGUAGES[self.language].name} messages aloud. {self.brief()}", texts,
+                             f"Will the voice make this mistake in at least half of its takes: {fault}? Judge by the results so far.", results)
+
     def prove(self, rule):
         rules.check(rule)
-        rows = []
+        guess, rows = self.rival(rule), []
+        self.tell("forecast", forecast=guess)
         for test in rule["tests"]:
             clips = self.record(test["point"], rule["takes"], test["message"], test["number"], HELD)
             bad = sum(c.has(rule["check"]) for c in clips)
-            right = len(clips) >= PROOF_TAKES - 1 and (bad * 2 >= len(clips) if test["fails"] else bad <= 1)
-            rows.append({**test, "failed": bad, "made": len(clips), "right": right, "text": clips[0].line.text if clips else "",
+            enough = len(clips) >= PROOF_TAKES - 1
+            yes, no = enough and bad * 2 >= len(clips), enough and bad <= 1
+            right = yes if test["fails"] else no
+            rows.append({**test, "said": test["fails"], "yes": yes, "no": no, "failed": bad, "made": len(clips), "right": right, "text": clips[0].line.text if clips else "",
                          "english": clips[0].english if clips else "", "bad": [c.path.name for c in clips if c.has(rule["check"])]})
             self.case("proof", test["point"], clips, rule["check"], fails=test["fails"], right=right, by="code",
                       why="We said this would go wrong." if test["fails"] else "We said this would be fine.")
             self.tell("proof", number=len(rows), of=len(rule["tests"]), right=right)
         right = sum(row["right"] for row in rows)
-        return {"held": right >= PROOF_NEED, "right": right, "of": len(rows), "rows": rows}
+        return {"held": right >= PROOF_NEED, "right": right, "of": len(rows), "rows": rows, "forecast": forecast.score(rows, guess)}
 
     # The whole loop
 
@@ -581,7 +598,7 @@ def _note(clip, check=None):
     }
     return {"clip": clip.path.name, "sent": clip.text, "text": clip.line.text, "english": getattr(clip, "english", ""), "heard": clip.transcript or "",
             "request_id": clip.request_id or "", "warnings": clip.warnings, "wait": clip.wait, "seconds": clip.sound.get("seconds"),
-            "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
+            "doubt": doubt(clip), "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
             "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None),
             "steps": steps}
 

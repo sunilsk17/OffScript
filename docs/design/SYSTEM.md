@@ -67,6 +67,8 @@ flowchart TB
 | **Messages** | `messages.py`, `../lines/messages.json` | Sarvam 105B writes test messages in 11 languages, and code checks them | Built. Need native approval |
 | **Rules** | `rules.py` | Records and locks a rule | Built, not used on a real voice yet |
 | **Proof** | `prove.py` | Records unseen lines and scores the rule | Built, not used on a real voice yet |
+| **Second forecaster** | `forecast.py` | Prism forecasts the same messages before recording, without seeing the rule, and is scored the same way | Built. Simulation only so far |
+| **Not sure** | `checks.py`, `review.py` | Clips the checks cannot settle go to people, mixed with clips the machine was sure of | Built. Nobody has listened yet |
 | **Listening file** | `pack.py`, `../listen.html` | One file per test, for listeners anywhere | Built |
 | **Report** | `report.py` | Writes findings with counts and request IDs. Sarvam Translate adds the English meaning of a line | Change |
 | **Verify** | `verify.py` | Re-checks results from saved clips, offline | New |
@@ -210,6 +212,7 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | `offscript recheck FILE` | Repeats every rule that held | Built |
 | `offscript rule FILE` | Checks a rule and locks it | Built |
 | `offscript prove FILE` | Records unseen lines and scores the rule | Built |
+| `offscript agree` | Shows how often listeners agree with the machine, and what they say about unsure clips | Built |
 | `offscript pack PROOF` | Makes a blind listening file and its answer key | Built |
 | `offscript verify` | Re-checks every result offline | New |
 | `offscript replay --all` | Repeats every finding | New |

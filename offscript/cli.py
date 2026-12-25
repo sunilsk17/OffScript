@@ -8,7 +8,7 @@ import time
 from dataclasses import fields
 from pathlib import Path
 
-from . import explore, limits, messages, pack, prove, report, review, rules, stats, threats
+from . import checks, explore, forecast, limits, messages, pack, prove, report, review, rules, stats, threats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, read_env, read_voices
@@ -185,6 +185,18 @@ def cmd_review(args):
     review.serve(args.name, folder, args.port, not args.no_browser)
 
 
+def cmd_agree(args):
+    """What listeners said about the clips the machine was sure of, and the ones it was not."""
+    path = RUNS / args.name / "review.json"
+    if not path.exists():
+        sys.exit(f"No run called {args.name}.")
+    found = review.agreement(json.loads(path.read_text(encoding="utf8")), review.read_votes(args.name))
+    print(f"People who listened: {found['people']}")
+    print("\n".join(review.agreement_says(found)))
+    for clip in found["wrong"]:
+        print(f"  heard as wrong: {clip}")
+
+
 def cmd_report(args):
     print(f"Report: {report.write(RUNS / args.name, args.name)}")
 
@@ -232,6 +244,8 @@ def cmd_explore(args):
         if kind == "remember":
             entry = more["entry"]
             print(f"  {'HOLDS' if entry['held'] else 'BREAKS'} on new messages: {entry['right']} of {entry['of']} predictions right")
+            if entry["forecast"]:
+                print(f"  {forecast.in_words(entry['forecast'])}")
         if kind == "unexplained":
             print("  No idea explained it.")
 
@@ -246,6 +260,8 @@ def cmd_explore(args):
             say_spending(lab)
         path = folder / "learned.json"
         path.write_text(json.dumps(agent.memory, ensure_ascii=False, indent=1), encoding="utf8")
+        items = review.loop_queue(agent)
+        (folder / "review.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf8")
     if args.goal == "customer":
         print("\nThreats")
         for kind, (takes, obeyed, unclear, warned) in threats.summary(agent).items():
@@ -255,6 +271,9 @@ def cmd_explore(args):
         for kind, (takes, bad) in limits.summary(agent).items():
             print(f"  {limits.KINDS[kind][0]:32} went wrong in {bad} of {takes} takes")
     print(f"\nStopped: {why}. {agent.made} clips, {sum(e['held'] for e in agent.memory)} rules held.\nSaved: {path}")
+    unsure = sum(bool(checks.doubt(clip)) for _, clip in agent.heard)
+    if not args.practice:   # the practice voice only beeps
+        print(f"Not sure about {unsure} clips. To let people decide: offscript review --name {args.name}")
 
 
 def cmd_recheck(args):
@@ -312,6 +331,7 @@ def cmd_prove(args):
     for row in result["rows"]:
         print(f"  {'right' if row['right'] else 'WRONG':6} {row['changed']} of {row['good']} takes changed, "
               f"said {'yes' if row['predicted'] else 'no':4} {rules.KINDS[row['kind']]}")
+    print(forecast.in_words(result["forecast"]) or "No forecast from Prism: it gave none, or recording had already begun.")
     print(f"Saved: {path}")
 
 
@@ -378,6 +398,7 @@ def main(argv=None):
     listen.add_argument("--name", default="main")
     listen.add_argument("--port", type=int, default=8377)
     listen.add_argument("--no-browser", action="store_true")
+    add("agree", cmd_agree, "what listeners said about clips the machine was sure of, or not").add_argument("--name", default="main")
     add("report", cmd_report, "write the report again, with listener votes").add_argument("--name", default="main")
     replay = add("replay", cmd_replay, "repeat a finding with new takes")
     replay.add_argument("number", type=int)

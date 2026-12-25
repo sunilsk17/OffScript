@@ -47,6 +47,8 @@ def voices():
 
 
 class FakeSarvam:
+    simulated = True
+
     def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None):
         """`often` sets how often the digits, ending and loop bugs strike, instead of 0.4 to 0.6.
 
@@ -159,6 +161,8 @@ class FakeSarvam:
         return {"text": heard}
 
     def judge(self, state, questions):
+        if "new messages" in state:
+            return {name: {"noul": self._forecast(state, re.search(r"message \d+", q["instructions"])[0])} for name, q in questions.items()}, 0
         script, heard = plain(state["script"]).split(), plain(state["heard"]).split()
         missing, extra = Counter(script) - Counter(heard), Counter(heard) - Counter(script)
         answers = {
@@ -170,6 +174,16 @@ class FakeSarvam:
                 detail = re.search(r"exact detail: (.*?)\. Does", question["instructions"]).group(1)
                 answers[name] = {"noul": 0.95 if plain(detail) in " ".join(heard) else 0.05}
         return answers, 0
+
+    @staticmethod
+    def _forecast(state, name):
+        """Stands in for Prism: looks at the most similar results. Without any, it takes every direction to work."""
+        message, results = state["new messages"][name], state["results so far"]
+        if not results:
+            return 0.9 if "{" in message else 0.1
+        alike = lambda row: sum(row.get(setting) == value for setting, value in message.items())
+        near = [row for row in results if alike(row) == max(map(alike, results))]
+        return sum(row["went wrong"] for row in near) / sum(row["takes"] for row in near)
 
     def think(self, prompt):
         number = re.search(r"must contain (.+?) written exactly", prompt)[1]

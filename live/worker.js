@@ -5,7 +5,7 @@ async function start(base, pyodideBase) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
-  const files = ["__init__", "agent", "audio", "budget", "checks", "config", "explore", "facts", "fake", "ideas", "lab", "languages", "limits", "lines",
+  const files = ["__init__", "agent", "audio", "budget", "checks", "config", "explore", "facts", "fake", "forecast", "ideas", "lab", "languages", "limits", "lines",
     "messages", "pack", "prove", "report", "review", "rules", "sarvam", "selftest", "shield", "stats", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
   files.push("live/bridge.py", "lines/proof.json", "lines/messages.json", "lines/limits.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);

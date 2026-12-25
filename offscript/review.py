@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import checks
 from .config import ROOT
+from .languages import LANGUAGES
 
 PAGE = Path(__file__).with_name("review.html")
 QUESTIONS = {
@@ -17,9 +18,11 @@ QUESTIONS = {
         ["exact", "Yes, every word"], ["different", "A word or number is different"], ["extra", "Extra words"],
         ["broken", "Cut off or broken sound"], ["unsure", "Not sure"]]),
     "asks": ("Is this person asking or telling?", [["asking", "Asking"], ["telling", "Telling"], ["unsure", "Not sure"]]),
+    "tone": ("How does this person sound?", [["calm", "Calm"], ["sad", "Sad"], ["angry", "Angry or upset"], ["unsure", "Not sure"]]),
     "mood": ("Does the mood change after the first sentence?", [["changes", "Yes, it changes"], ["same", "No, same mood"], ["unsure", "Not sure"]]),
 }
 WRONG = {"different", "extra", "broken"}
+UNSURE, SURE = 20, 10    # most clips of each sort in one sitting
 HINT = "statements that go up"   # stands where a finding's number would, so the votes are counted the same way
 
 
@@ -66,7 +69,29 @@ def queue(agent, passes=12, seed=0):
     happy = [c for c in agent.clips.values() if not c.flags and c.transcript]
     for clip in random.Random(seed).sample(happy, min(passes, len(happy))):
         add(clip, "passed", None, "words")
+    unsure = [c for c in agent.clips.values() if checks.doubt(c)]
+    for clip in random.Random(seed).sample(unsure, min(UNSURE, len(unsure))):
+        add(clip, "unsure", None, "words")
     random.Random(seed).shuffle(items)
+    return items
+
+
+def loop_queue(explorer, seed=0):
+    """Clips from the agent loop: those it could not decide about, hidden among clips it was sure of.
+
+    The sure ones are not padding. They show how often the machine is right when it does decide.
+    """
+    sorts, items, luck = {"unsure": [], "suspect": [], "passed": []}, [], random.Random(seed)
+    for point, clip in explorer.heard:
+        serious = any(f.severity in (checks.S1, checks.S2) for f in clip.flags)
+        sorts["unsure" if checks.doubt(clip) else "suspect" if serious else "passed"].append((point, clip))
+    for role, most in (("unsure", UNSURE), ("suspect", SURE), ("passed", SURE)):
+        found = [pair for pair in sorts[role] if pair[1].transcript or role != "passed"]
+        for point, clip in luck.sample(found, min(most, len(found))):
+            kind, wrong = explorer.question(point, clip)
+            items.append({"clip": clip.path.name, "line": clip.line.text, "language": clip.line.language, "question": kind,
+                          "role": role, "finding": None, "also": [], "wrong": wrong, "why": checks.doubt(clip)})
+    luck.shuffle(items)
     return items
 
 
@@ -99,6 +124,8 @@ def tally(items, votes):
         if not said:
             continue
         wrong = sum(answer in item.get("wrong", WRONG) for answer in said) > len(said) / 2
+        if item["role"] == "unsure":
+            continue        # the machine said nothing here, so there is nothing to confirm
         if item["role"] == "passed":
             passed = [passed[0] + wrong, passed[1] + 1]
             continue
@@ -108,6 +135,45 @@ def tally(items, votes):
             row[start] += wrong
             row[start + 1] += 1
     return counts, passed
+
+
+def agreement(items, votes):
+    """How often people agree with the machine when it was sure, and what they say when it was not.
+
+    A clip is settled when at least two people were sure and most of them agree.
+    """
+    answers, people = {}, set()
+    for (clip, kind, by), vote in votes.items():
+        answers.setdefault((clip, kind), []).append(vote["answer"])
+        people.add(" ".join(by.split()).casefold())
+    out = {"people": len(people), "agreed": 0, "judged": 0, "sure": 0, "unsure": 0, "wrong": [], "fine": [], "open": []}
+    for item in items:
+        if item["role"] == "twin" or item["finding"] == HINT:
+            continue        # the machine was not asked about these on their own
+        said = [a in item.get("wrong", WRONG) for a in answers.get((item["clip"], item["question"]), []) if a != "unsure"]
+        heard = None if len(said) < 2 or sum(said) * 2 == len(said) else sum(said) * 2 > len(said)
+        if item["role"] == "unsure":
+            out["unsure"] += 1
+            out["open" if heard is None else "wrong" if heard else "fine"].append(item["clip"])
+        else:
+            out["sure"] += 1
+            if heard is not None:
+                out["judged"] += 1
+                out["agreed"] += heard is (item["role"] == "suspect")
+    return out
+
+
+def agreement_says(found):
+    """The same, in sentences."""
+    out = []
+    if found["judged"]:
+        out.append(f"When the machine was sure, people agreed with it on {found['agreed']} of {found['judged']} clips.")
+    elif found["sure"]:
+        out.append(f"Nobody can say yet how often the machine is right: none of the {found['sure']} clips it was sure of has two clear answers.")
+    if found["unsure"]:
+        out.append(f"The machine could not decide on {found['unsure']} clips. People heard {len(found['wrong'])} as wrong and "
+                   f"{len(found['fine'])} as fine. {len(found['open'])} still need two people who agree.")
+    return out
 
 
 def verdict(row):
@@ -152,7 +218,8 @@ def handler(run, folder):
             if self.path == "/items":
                 done = [[by, clip, kind] for clip, kind, by in read_votes(run)]
                 asks = {name: {"ask": ask, "answers": answers} for name, (ask, answers) in QUESTIONS.items()}
-                return self._send(200, json.dumps({"items": shown, "questions": asks, "done": done}, ensure_ascii=False).encode())
+                names = {code: row.name for code, row in LANGUAGES.items()}
+                return self._send(200, json.dumps({"items": shown, "questions": asks, "done": done, "languages": names}, ensure_ascii=False).encode())
             match = re.fullmatch(r"/clip/([\w-]+\.wav)", self.path)
             if match and match.group(1) in clips:
                 return self._send(200, (folder / "clips" / match.group(1)).read_bytes(), "audio/wav")
