@@ -1,8 +1,8 @@
-# Research behind OffScript
+# Our research
 
 What we read in December 2026, what it changed, and what we may and may not claim.
 
-**How far we read:** most papers were read as extracts or summaries, not in full. Open the source before quoting any number.
+**How far we read:** abstracts for most papers, and parts of the full text for four: affective speech recognition, EvoBelief, SpeechArenaBench and the study that describes AutoCog. A few items at the end have no link and were not rechecked. Open the source before quoting any number.
 
 ---
 
@@ -16,6 +16,7 @@ What we read in December 2026, what it changed, and what we may and may not clai
 | 4 | AI judges are unreliable on tone of voice | People decide how something sounds |
 | 5 | Agents tend to overrate their own work | Code and people give every verdict |
 | 6 | Text models are now studied by finding and testing rules about their behaviour | We bring that idea to voices |
+| 7 | Speech recognition itself can struggle with emotional speech | A transcript error is a suspicion. People confirm it |
 
 ---
 
@@ -28,7 +29,9 @@ What we read in December 2026, what it changed, and what we may and may not clai
 | Preference between voices in 10 Indian languages | AI4Bharat, SpeechArenaBench (arXiv 2604.21481) |
 | Whether a voice follows an emotion or sound direction | EmergentTTS-Eval (2505.23009), MINT-Bench (2604.17958), NV-Bench (2603.15352) |
 | Getting voices to speak harmful text | HarmGen (2511.10913). We do not repeat this |
-| Attacks on AI systems that listen | garak, PyRIT, audio prompt injection (2607.28165) |
+| Whether listeners hear the style that was asked for | E-VOC (2509.13989) |
+| How voices handle numbers, dates, names and mixed language | Complex-text robustness (2609.11545), in Thai, Vietnamese, Swahili and Indonesian |
+| Attacks on AI systems that listen, and on voice agents | garak, PyRIT, audio prompt injection (2607.28165), ARENA (2608.15578), Aegis (2602.07379) |
 
 **Not covered, as far as we found:** holding one voice still, changing one thing, and measuring what else moves, in Indian languages, with native listeners.
 
@@ -38,13 +41,14 @@ What we read in December 2026, what it changed, and what we may and may not clai
 
 | Evidence | Source |
 |---|---|
-| Two of three emotional voices added or dropped more words than a standard one | ASR for Affective Speech, arXiv 2601.20319 |
+| Speech recognition made more errors on some emotional AI voices than others. Most were swapped words, not missing ones. The authors link this to expressiveness, not poor sound | ASR for Affective Speech, arXiv 2601.20319 |
+| Speech recognition can make many errors on emotional human speech, though not always more than on neutral speech | arXiv 2305.16065 |
 | Emotional speech gets worse when the feeling conflicts with the words | arXiv 2510.13293 |
-| Adding laughs and sighs made speech more expressive but less natural | arXiv 2605.25504 |
+| Adding laughs and sighs made speech more expressive, with a small loss in naturalness | arXiv 2605.25504 |
 | Pushing pitch, loudness or speed to extremes lowered trust | Trust study, IVA 2025 |
 | Mixing directions and content in one text channel is the root of prompt injection, and voice models inherit it | Simon Willison, March 2025 |
 
-None of these tested Indian languages. That is why we have to measure it ourselves.
+**What this does not show:** the first two are about recognition, so the voice itself may have been right. We found no Indian-language results in what we read, so we have to measure it ourselves.
 
 ---
 
@@ -53,13 +57,13 @@ None of these tested Indian languages. That is why we have to measure it ourselv
 | Work | What we take from it |
 |---|---|
 | POPPER, arXiv 2502.09858 | Design experiments meant to prove an idea wrong |
-| Unexpected side-effects, arXiv 2605.05090 | Find a side-effect on one set, check it on another |
+| Unexpected side-effects, arXiv 2605.05090 | Compare two versions and check the difference statistically |
 | Behavior discovery with error control, arXiv 2611.27104 | The more you test, the higher the bar must be |
-| EvoBelief, arXiv 2610.12789 | Lock the prediction before the experiment |
+| EvoBelief, arXiv 2610.12789 | Freeze the prediction before the experiment, then settle it on something unseen |
 | EffectPreconception, arXiv 2612.30312 | Keep a record of every prediction and how it turned out |
 | AutoCog, described in arXiv 2608.20344 | Run the experiment that separates rival explanations |
 
-All of these were built for text models, simulated worlds or human studies. **Using them on voices is our idea, and it may not carry over.**
+**The method is not ours.** EvoBelief already freezes predictions and lets rival ideas compete, for agents in simulated worlds. What we add is using it on an expressive voice, in Indian languages, with people listening. It may not carry over.
 
 ---
 
@@ -68,20 +72,22 @@ All of these were built for text models, simulated worlds or human studies. **Us
 | Lesson | Source | What we do |
 |---|---|---|
 | Separate the part that creates from the part that judges | Anthropic, harness design, March 2026 | AI suggests, code and people decide |
-| More agents can help or hurt a lot, depending on the task | Scaling agent systems, arXiv 2512.08296 | One loop, not a swarm |
+| More agents can help or hurt a lot, depending on the task | Scaling agent systems, arXiv 2512.08296 | One loop, one planner |
 | Teams of agents fail in many known ways | arXiv 2503.13657 | A fixed menu, with a fallback |
 | Models sometimes cheat the score they are given | METR, June 2025 | The AI never sees unseen lines or votes |
 | A run must survive a crash | Common practice | Every step is saved before it is paid for |
 
 ---
 
-## 6. Listening with only two people
+## 6. Listening with only a few people
 
 | Lesson | Source | What we do |
 |---|---|---|
-| Rating naturalness needs more than 30 listeners to settle | Wester and others, Interspeech 2015 | No naturalness scores. People compare pairs or type what they hear |
-| Mix in questions with known answers | ITU-T P.808 | Scored checks in every session |
-| The best AI judge was well below people when comparing speech | ParaPairAudioBench, arXiv 2606.24648 | AI never gives a verdict on sound |
+| Rating naturalness needs more than 30 listeners to settle | Wester and others, Interspeech 2015 | No naturalness scores. People compare pairs |
+| Mix in questions with known answers | ITU-T P.808 | 10 scored checks. A listener needs 8 right |
+| AI judges were about 32 points behind people when comparing speech | ParaPairAudioBench, arXiv 2606.24648 | AI never gives a verdict on sound |
+
+**Learned the hard way:** our first listening round had no instructions, and the listeners told us they were unsure what to do. We threw the votes away. The page now has instructions, practice clips and simpler questions.
 
 Two careful listeners can confirm that a change is audible. They cannot tell us what all of India thinks, and we will not say so.
 
@@ -91,8 +97,9 @@ Two careful listeners can confirm that a change is audible. They cannot tell us 
 
 | Source | What it covers | What it leaves open |
 |---|---|---|
+| Greshake and others, arXiv 2302.12173 | Instructions hidden in data can take over text-based AI apps | Voices |
 | Simon Willison, March 2025 | Why mixing directions and content is risky | No measurements |
-| Render Before Reading, arXiv 2609.36121 | How models handle instructions inside images and audio | Models that read or listen, not ones that speak |
+| Render Before Reading, arXiv 2609.36121 | Models follow hidden instructions more often as text than as images | Models that read or listen, not ones that speak |
 | OWASP Top 10 for Agentic Applications | Untrusted input taking over an agent's goal | General advice, not about voices |
 
 **Our question:** can ordinary customer text change how a voice performs, and does the service tell you? We use harmless text only.
@@ -120,12 +127,20 @@ Two careful listeners can confirm that a change is audible. They cannot tell us 
 | "Two native listeners heard it" | "Indian listeners think" |
 | "Not publicly documented by Sarvam" | "Sarvam does not test this" |
 | "0 of 48 failed, so it could still be about 6%" | "It is safe" |
+| "Text in a field can steer the voice", only once it is proven and cleared | "We hacked the voice" |
 
 ---
 
 ## 10. Sources
 
 - POPPER: https://arxiv.org/abs/2502.09858
+- Hidden instructions in data: https://arxiv.org/abs/2302.12173
+- Emotional speech recognition: https://arxiv.org/abs/2305.16065
+- E-VOC: https://arxiv.org/abs/2509.13989
+- Complex-text robustness: https://arxiv.org/abs/2609.11545
+- Aegis: https://arxiv.org/abs/2602.07379
+- ARENA: https://arxiv.org/abs/2608.15578
+- garak for voice agents: https://research.nvidia.com/ai-security/red-teaming-speech-speech-voice-agents-garak
 - Unexpected side-effects: https://arxiv.org/abs/2605.05090
 - Behavior discovery with error control: https://arxiv.org/abs/2611.27104
 - EvoBelief: https://arxiv.org/abs/2610.12789
@@ -148,4 +163,4 @@ Two careful listeners can confirm that a change is audible. They cannot tell us 
 - Anthropic, harness design: https://www.anthropic.com/research/harness-design-long-running-apps
 - Sarvam, Bulbul v3: https://www.sarvam.ai/blogs/bulbul-v3
 
-Named above without a link: METR on reward hacking (June 2025), Wester and others (Interspeech 2015), ITU-T P.808 (2021), the IVA 2025 trust study, the OWASP Top 10 for Agentic Applications, garak and PyRIT.
+Named above without a link: METR on reward hacking (June 2025), Wester and others (Interspeech 2015), ITU-T P.808 (2021), the IVA 2025 trust study, the OWASP Top 10 for Agentic Applications and PyRIT.
