@@ -208,7 +208,7 @@ Listeners open `listen.html` with one file and send one back. Clips never touch 
 The page is plain files, so any static host works. On Vercel, import the repo and pick the branch. `vercel.json` has the settings, and there are no keys to add: visitors use their own. To see the same files on your computer:
 
 ```bash
-node build.mjs
+node build.mjs            # add --local to use your own voices.local.toml, on this computer only
 python -m http.server 8000 --directory public
 ```
 
