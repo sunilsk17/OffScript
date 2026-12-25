@@ -17,6 +17,8 @@ What we read in December 2026, what it changed, and what we may and may not clai
 | 5 | Agents tend to overrate their own work | Code and people give every verdict |
 | 6 | Text models are now studied by finding and testing rules about their behaviour | We bring that idea to voices |
 | 7 | Speech recognition itself can struggle with emotional speech | A transcript error is a suspicion. People confirm it |
+| 8 | Emotion-recognition models are weak in Tamil and Kannada | We measure pitch and loudness, and ask people. We do not use these models |
+| 9 | Some voice services keep style directions in a separate field | It is one of the fixes we suggest |
 
 ---
 
@@ -33,7 +35,21 @@ What we read in December 2026, what it changed, and what we may and may not clai
 | How voices handle numbers, dates, names and mixed language | Complex-text robustness (2609.11545), in Thai, Vietnamese, Swahili and Indonesian |
 | Attacks on AI systems that listen, and on voice agents | garak, PyRIT, audio prompt injection (2607.28165), ARENA (2608.15578), Aegis (2602.07379) |
 
-**Not covered, as far as we found:** holding one voice still, changing one thing, and measuring what else moves, in Indian languages, with native listeners.
+**Not covered, as far as we found:** a rule about what an expressive voice will do, locked in advance, tested on unseen lines in Indian languages, and confirmed by native listeners.
+
+### Other public entries in this hackathon
+
+We read the public pages of five other voice-testing entries on 25 December, and searched their files for our main ideas.
+
+| Already done by others | So we |
+|---|---|
+| Speak a line, transcribe it, compare | Treat it as a basic tool |
+| Compare a tagged line with an untagged one, including pitch | Do not claim this as new. We look at what changes **outside** the intended part |
+| Report when the service gives no warning | Record it, but not as a headline |
+| An agent that breeds harder test lines and repairs them | Do not compete on this |
+| Kannada amounts read back wrongly, in Sarvam's released voices ([Pakka Takes](https://github.com/moksha-hub/pakka-takes)) | Credit them. We can add native listeners, which they say they have not had yet |
+
+We did not find locked predictions, a correction for luck, or confirmed native listening in those five. They may add them, so check again before submitting.
 
 ---
 
@@ -89,6 +105,8 @@ What we read in December 2026, what it changed, and what we may and may not clai
 
 **Learned the hard way:** our first listening round had no instructions, and the listeners told us they were unsure what to do. We threw the votes away. The page now has instructions, practice clips and simpler questions.
 
+**How big a pitch change matters?** A 1981 study in the Journal of the Acoustical Society of America suggests that only differences above 3 semitones count in conversation. We start from that figure. It did not use Indian languages, so our own ear check decides.
+
 Two careful listeners can confirm that a change is audible. They cannot tell us what all of India thinks, and we will not say so.
 
 ---
@@ -102,6 +120,15 @@ Two careful listeners can confirm that a change is audible. They cannot tell us 
 | Render Before Reading, arXiv 2609.36121 | Models follow hidden instructions more often as text than as images | Models that read or listen, not ones that speak |
 | OWASP Top 10 for Agentic Applications | Untrusted input taking over an agent's goal | General advice, not about voices |
 
+**How others keep directions and words apart**
+
+| Service | How |
+|---|---|
+| Google Gemini TTS | A separate `style` field. Short sounds still go inside the text |
+| Cartesia | An optional `emotion` setting. Tags inside the text also work |
+
+So a separate field is possible, but it does not remove the question while tags in the text still work.
+
 **Our question:** can ordinary customer text change how a voice performs, and does the service tell you? We use harmless text only.
 
 ---
@@ -114,6 +141,7 @@ Two careful listeners can confirm that a change is audible. They cannot tell us 
 | A swarm of agents | Harder to trust and debug, with no clear gain |
 | An existing agent framework | Our loop already saves its progress, and a new framework costs days |
 | AI judging how a clip sounds | Unreliable, as section 6 shows |
+| Emotion-recognition models | One test of 11 models averaged 31% accuracy in Tamil and 28% in Kannada (KuralHub) |
 | A general naturalness score | Needs far more listeners |
 
 ---
@@ -122,7 +150,7 @@ Two careful listeners can confirm that a change is audible. They cannot tell us 
 
 | Say | Do not say |
 |---|---|
-| "We found no tool that does this for an expressive voice in Indian languages" | "We are the first" |
+| "We found no tool that locks a rule about an expressive Indian-language voice and tests it on unseen lines" | "We are the first" |
 | "4 of 20 takes" | "It always does this" |
 | "Two native listeners heard it" | "Indian listeners think" |
 | "Not publicly documented by Sarvam" | "Sarvam does not test this" |
@@ -162,5 +190,11 @@ Two careful listeners can confirm that a change is audible. They cannot tell us 
 - Simon Willison: https://simonwillison.net/2025/Mar/20/new-openai-audio-models/
 - Anthropic, harness design: https://www.anthropic.com/research/harness-design-long-running-apps
 - Sarvam, Bulbul v3: https://www.sarvam.ai/blogs/bulbul-v3
+- Sarvam, word timings in Saaras v4: https://docs.sarvam.ai/changelog/2026/11/26
+- 't Hart, pitch differences in speech (1981): https://research.tue.nl/en/publications/a0bb04cf-ca60-48e5-95b3-8ffaf760bc26
+- KuralHub: https://aaivu.github.io/KuralHub/
+- OpenTimestamps: https://opentimestamps.org/
+- Google Gemini TTS guide: https://docs.cloud.google.com/gemini/platform/models/text-to-speech/prompting-guide
+- Cartesia emotion setting: https://docs.cartesia.ai/build-with-cartesia/capability-guides/volume-speed-emotion.md
 
 Named above without a link: METR on reward hacking (June 2025), Wester and others (Interspeech 2015), ITU-T P.808 (2021), the IVA 2025 trust study, the OWASP Top 10 for Agentic Applications and PyRIT.
