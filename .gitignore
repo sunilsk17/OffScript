@@ -1,0 +1,46 @@
+# Keys and local settings
+.env
+.env.*
+!.env.example
+*.local.*
+*.pem
+*.key
+
+# Generated audio and test runs stay on our machines
+clips/
+runs/
+out/
+cache/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.opus
+*.aac
+*.m4a
+*.pcm
+
+# Notes, listener votes and bugs we have not reported yet
+private/
+notes/
+votes/
+*.private.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.log
