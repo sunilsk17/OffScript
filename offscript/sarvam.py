@@ -35,6 +35,11 @@ class Answer:
     def ok(self):
         return 200 <= self.status < 300
 
+    @property
+    def made_id(self):
+        """The id of a dictionary that was just made. The service calls it dictionary_id, though requests take it as dict_id."""
+        return (self.body.get("dictionary_id") or self.body.get("dict_id")) if self.ok else None
+
 
 class Lost(ApiError):
     """No answer came back. The work may still have been done and billed."""
@@ -114,7 +119,7 @@ class Sarvam:
             if reply.status_code in NO_ACCESS and (strict or reply.status_code == 402):
                 raise NoAccess(f"{NO_ACCESS[reply.status_code]} ({reply.status_code})")
             try:
-                body = {} if binary else reply.json()
+                body = {} if binary and 200 <= reply.status_code < 300 else reply.json()     # a refusal comes in words on every route
             except ValueError:
                 body = {}
             return Answer(reply.status_code, body, dict(reply.headers), len(reply.content) if binary else 0)

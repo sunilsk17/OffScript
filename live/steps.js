@@ -79,7 +79,7 @@ const Steps = (() => {
     if (here !== take) return;
     $("evidence").replaceChildren(Evidence.slot(test, take));
     $("test-title").textContent = spokenAs(test.point);
-    $("test-sub").textContent = `${cap(alsoAs(test.point))}. ${GOALS[state.meta.goal]}, ${state.meta.language}.`;
+    $("test-sub").textContent = `${cap(alsoAs(test.point))}. ${GOALS[state.meta.goal]}${test.point.language ? "" : `, ${state.meta.language}`}.`;
     $("takes").replaceChildren(...test.clips.map((clip, n) => { const node = button(`Take ${n + 1}: ${clip.bad ? "wrong" : clip.doubt ? "not sure" : "correct"}`, () => { location.hash = `test/${test.id}/${n}/${now}`; }); node.setAttribute("aria-pressed", clip === take); return node; }));
     draw();
   }

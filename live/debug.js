@@ -25,8 +25,8 @@ const Debug = (() => {
     if (/failed$/.test(data.type)) return add("error", "engine", `${data.during || data.type} failed: ${data.text}`, { trace: data.trace });
     if (data.type !== "loop") return add("info", "engine", `Answer: ${data.type}`, data.type === "ready" ? undefined : data);
     const { type, kind, made, spent, evidence, ...rest } = data;
-    if (kind === "check") return add(["broke", "unclear"].includes(data.status) ? "warn" : "info", "check", `${data.id} ${data.status}: ${data.detail}`, { ...rest, requests: evidence?.length || 0, spent });
-    add(kind === "log" && /could not|dropped|no answer/i.test(data.text) ? "warn" : "info", "run", kind === "busy" ? `Calling: ${data.role}` : `${kind}${data.text ? `: ${data.text}` : data.why ? `: ${data.why}` : ""}`, kind === "busy" ? undefined : { ...rest, spent });
+    if (kind === "check") return add(["broke", "unclear", "invalid"].includes(data.status) ? "warn" : "info", "check", `${data.id} ${data.status}: ${data.detail}`, { ...rest, requests: evidence?.length || 0, spent });
+    add(kind === "log" && /could not|dropped|no answer/i.test(data.text) ? "warn" : "info", "run", kind === "busy" ? `Calling: ${data.role}` : kind === "doing" ? `Now: ${data.check || data.stage}${data.take ? `, take ${data.take} of ${data.of}` : ""}` : kind === "sending" ? `Sending: ${data.op}` : `${kind}${data.text ? `: ${data.text}` : data.why ? `: ${data.why}` : ""}`, kind === "busy" ? undefined : { ...rest, spent });
   }
   // Everything the page asks the worker for, without the keys
   function tap(worker) {

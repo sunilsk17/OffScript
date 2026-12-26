@@ -44,6 +44,7 @@ SAYS = {
 }
 PLANNED, SCREEN, FRESH, TAKES, PROOF_TAKES = 4, 2, 4, 4, 6
 GIVE_UP, GIVE_UP_LATER = 4, 8     # refusals in a row before we stop: from the start, and after something has worked
+POOL = 120                        # with several languages: how many of the tests left to choose the next ones from
 RIVALS, MOST_TESTS, ROUNDS, SURE = 3, 6, 3, 0.95
 INSIDE, OUTSIDE, LUCK = 0.75, 0.04, 0.25     # how often a take fails where an idea says so, where it does not, and by luck
 PROOF_SIDE, PROOF_NEED = 4, 7                # tests on each side, and how many of all eight must be right
@@ -52,7 +53,7 @@ FIRST, HELD, AGAIN, TWIN, SHORT = 20000, 30000, 40000, 50000, 60000     # take n
 
 
 def matches(when, point):
-    return all(point[factor] in values for factor, values in when.items())
+    return all(point.get(factor) in values for factor, values in when.items())     # a run in one language has no such setting
 
 
 def chance(idea, point):
@@ -73,7 +74,7 @@ def in_words(when, styles):
         if factor == "style" and len(values) == len(styles) and PLAIN not in values:
             parts.append("any style except plain")
         else:
-            parts.append(" or ".join(style_says(v) if factor == "style" else SAYS[factor][v] for v in values))
+            parts.append(" or ".join(style_says(v) if factor == "style" else LANGUAGES[v].name if factor == "language" else SAYS[factor][v] for v in values))
     return "It happens with " + " and ".join(parts)
 
 
@@ -156,6 +157,35 @@ class Explorer:
         self.memory, self.made, self.unexplained, self.rounds, self.cases = [], 0, [], 0, 0
         self.bank, self.held, self.endings, self.dropped = [], [], [], set()
         self.groups = {"style": [list(self.styles)]} if len(self.styles) > 1 else {}     # values that belong together in one cause
+        self.tongues, self.mixed = {}, False
+
+    # Several languages in one run
+
+    def mix(self, languages):
+        """Gives every test a language of its own. The language is then one more setting, so it can also turn out to be the cause."""
+        voice = self.lab.voices["new"]
+        self.space = {**self.space, "language": list(languages)}
+        self.points = [{**p, "language": code} for p in self.points for code in languages if p["speaker"] == "first" or voice.speaker(code, 1)]
+        self.mixed = True
+
+    def at(self, point):
+        """Turns to the language of this test, with its own messages. They are written the first time a language comes up."""
+        code = point.get("language", self.language)
+        if code == self.language:
+            return
+        self.tongues[self.language] = self.pages()
+        self.language = code
+        if code in self.tongues:
+            self.turn(self.tongues[code])
+        else:
+            self.load()
+
+    def pages(self):
+        return {"bank": self.bank, "held": self.held, "endings": self.endings}
+
+    def turn(self, pages):
+        for name, value in pages.items():
+            setattr(self, name, value)
 
     def words(self, when):
         return in_words(when, self.styles)
@@ -190,6 +220,10 @@ class Explorer:
     # Writing
 
     def prepare(self):
+        """What has to be ready before the first test."""
+        self.load()
+
+    def load(self):
         """Gets messages to test with, and keeps some back for the proof. The planner never sees those."""
         ready, kept_back, endings = messages.ready_made(self.language, self.situation)
         if self.think:
@@ -207,10 +241,13 @@ class Explorer:
     def plan(self):
         """The next few tests: what to say, how, and why. Sarvam 105B plans them if it can, and code checks each one."""
         left = [p for p in self.points if json.dumps(p) not in self.looked]
+        if self.mixed and len(left) > POOL:
+            left = self.random.sample(left, POOL)     # plenty to choose from, and quick to put in order
         room = min(PLANNED, self.looks - len(self.looked), len(left))
-        tests = self._planned(left)[:room] if self.think and room > 0 else []
+        tests = self._planned(left)[:room] if self.think and room > 0 and not self.mixed else []
         chosen = [t["point"] for t in tests]
         for point in self._spread([p for p in left if p not in chosen])[:max(0, room - len(tests))]:
+            self.at(point)
             tests.append({"point": point, "message": self.pick(point), "why": "Covers something we have not tried yet.", "by": "code"})
         if tests:
             self.rounds += 1
@@ -283,14 +320,16 @@ class Explorer:
             return line, Variant("setting", style, rule=style, speaker=speaker)
         return line, Variant("feeling", style, feeling=style, speaker=speaker)
 
-    def record(self, point, takes, message=None, number=None, first=FIRST):
+    def record(self, point, takes, message=None, number=None, first=FIRST, doing="look"):
         """Fresh takes at one point. Without a number, the message and amount come from the ones we explore with."""
+        self.at(point)
         out, exploring = [], number is None
-        for _ in range(takes):
+        for turn in range(1, takes + 1):
             if self.made >= self.max_clips:
                 raise OutOfClips
             say, amount = message or self.pick(point), self.amount(point) if number is None else number
             line, variant = self._say(point, say, amount)
+            self.tell("doing", stage=doing, point=point, text=line.text[:300], take=turn, of=takes, next=[t["point"] for t in self.queue[:4]] if doing == "look" else [])
             key = (line.text, variant)
             self.used[key] += 1
             self.made += 1
@@ -361,7 +400,7 @@ class Explorer:
         for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), -item[1])):
             if self._known(point, check) or (json.dumps(point), check) in self.dropped:
                 continue
-            again = self.record(point, FRESH)
+            again = self.record(point, FRESH, doing="again")
             bad = sum(c.has(check) for c in again)
             back = bad * 2 >= max(len(again), 1)
             self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
@@ -383,7 +422,7 @@ class Explorer:
     def _ranked(self, points):
         """The same tests, with the ones that can teach us most first, and enough of them on what the person asked for."""
         def worth(p):
-            value = self.notes.worth(self.GOAL, self.language, p[self.ROWS], p[self.COLUMNS], self.random) if self.notes else 0.5
+            value = self.notes.worth(self.GOAL, p.get("language", self.language), p[self.ROWS], p[self.COLUMNS], self.random) if self.notes else 0.5
             return 2 * value - 3 * any(matches(note["when"], p) for note in self.known)      # a known fault there would hide a new one
         values = {json.dumps(p): worth(p) for p in points}
         wanted = [p for p in points if self.focus and focus.covers(self.focus, p[self.ROWS], p.get("style", p.get("app")))]
@@ -413,7 +452,7 @@ class Explorer:
             for number, point in enumerate(self.random.sample(inside, min(3, len(inside)))):
                 if number == 2 and (not bad or bad * 2 >= takes):
                     break
-                clips = self.record(point, FRESH // 2)
+                clips = self.record(point, FRESH // 2, doing="recall")
                 here = sum(any(c.has(sign) for sign in note["signs"]) for c in clips)
                 bad, takes = bad + here, takes + len(clips)
                 self.case("recall", point, clips, None, by="code", why="An earlier run learned this. Is it still true?", fails=True, right=here > 0)
@@ -468,6 +507,8 @@ class Explorer:
         clips = {c.path.name: c for _, c in self.heard if c.path.name in bad}.values()
         signs = Counter(check for c in clips for check in {f.check for f in c.flags if f.severity in (S1, S2)})
         note = self.notes.learn(self.GOAL, self.language, entry["check"], [s for s, n in signs.items() if n * 2 >= len(clips)], entry["when"], entry["says"])
+        if self.mixed:      # it was tested in all of these
+            note["languages"] = sorted({*note["languages"], *(row["point"]["language"] for row in entry["rows"] if row["fails"])})
         self.known.append(note)
         self.tell("lesson", lesson=note)
         self.tell("notes", notes=self.notes.dump())
@@ -476,11 +517,11 @@ class Explorer:
         """Adds this run to the map. Faults a lesson explains do not count, because they say nothing new."""
         table, lessons = {}, [n for n in self.known if "id" in n]      # the rest of `known` is only resting, not explained
         for point, clip in self.clips:
-            cell = table.setdefault((point[self.ROWS], point[self.COLUMNS]), [0, 0])
+            cell = table.setdefault((point.get("language", self.language), point[self.ROWS], point[self.COLUMNS]), [0, 0])
             cell[0] += 1
             cell[1] += _serious(clip) and not any(matches(n["when"], point) and any(clip.has(sign) for sign in n["signs"]) for n in lessons)
-        for (row, column), (takes, bad) in table.items():
-            self.notes.count(self.GOAL, self.language, row, column, takes, bad)
+        for (language, row, column), (takes, bad) in table.items():
+            self.notes.count(self.GOAL, language, row, column, takes, bad)
         self.tell("notes", notes=self.notes.dump())
 
     def shorten(self, entry):
@@ -490,6 +531,7 @@ class Explorer:
         if not self.SHORTENS or not rows or self.made + (SHORTEN + 1) * TAKES > self.max_clips:
             return None
         row = min(rows, key=lambda r: len(r["text"]))
+        self.at(row["point"])
         line, variant = self._say(row["point"], row["message"], row["number"])
         words, tried, whole = line.text.split(), 0, {"text": line.text, "failed": row["failed"], "takes": row["made"]}
 
@@ -501,6 +543,7 @@ class Explorer:
                 return 0
             for n in range(takes):
                 self.made += 1
+                self.tell("doing", stage="shorten", point=row["point"], text=short.text[:300], take=n + 1, of=takes, next=[])
                 try:
                     bad += self.lab.take(short, variant, SHORT + 100 * tried + n).has(check)
                 except ApiError:
@@ -614,7 +657,7 @@ class Explorer:
                 where = self.sharpest(ideas, check)
                 if where is None:
                     break
-                clips = self.record(where, TAKES)
+                clips = self.record(where, TAKES, doing="test")
                 worth = beliefs(ideas, self.evidence(check))
                 self.case("test", where, clips, check, by="code", why="The rival causes disagree most here.")
                 self.tell("beliefs", round=round_, number=number, ideas=ideas, beliefs=worth, point=where,
@@ -626,7 +669,7 @@ class Explorer:
             best = ideas[worth.index(max(worth))]
             # One place against a strong idea may be bad luck. Look there once more before giving the idea up.
             if best["when"] and max(worth) >= SURE and len(odd := odd_places(best, evidence)) == 1:
-                clips = self.record(odd[0], TAKES * 2)
+                clips = self.record(odd[0], TAKES * 2, doing="test")
                 self.case("test", odd[0], clips, check, by="code", why="One place goes against the best cause. Was it bad luck?")
                 evidence = self.evidence(check)
                 worth = beliefs(ideas, evidence)
@@ -657,18 +700,22 @@ class Explorer:
         for side, places in ((True, inside), (False, close if len(close) >= PROOF_SIDE else outside)):
             for n in range(PROOF_SIDE):
                 point = places[n % len(places)]
+                self.at(point)
                 number = self.amount(point, n)
                 tests.append({"point": point, "message": self.kept(point, n), "number": number, "fails": side})
-        sealed = {"language": self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": PROOF_TAKES,
+        sealed = {"language": ",".join(sorted({t["point"]["language"] for t in tests})) if self.mixed else self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": PROOF_TAKES,
                   "locked_at": time.time(), "salt": rules.secrets.token_hex(16)}
         return {**sealed, "fingerprint": rules._seal(sealed)}
 
     def rival(self, rule):
         """Prism's own forecast for the same messages. It sees our results, and not our rule."""
         fault = re.sub(r"[^a-z: ]", "", rule["check"].lower())
-        texts = [{**test["point"], "text": self._say(test["point"], test["message"], test["number"])[0].text} for test in rule["tests"]]
+        texts = []
+        for test in rule["tests"]:
+            self.at(test["point"])
+            texts.append({**test["point"], "text": self._say(test["point"], test["message"], test["number"])[0].text})
         results = [{**point, "went wrong": bad, "takes": n} for point, bad, n in self.evidence(rule["check"])]
-        return forecast.make(self.lab, rule, f"An AI voice reads {LANGUAGES[self.language].name} messages aloud. {self.brief()}", texts,
+        return forecast.make(self.lab, rule, f"An AI voice reads {'Indian-language' if self.mixed else LANGUAGES[self.language].name} messages aloud. {self.brief()}", texts,
                              f"Will the voice make this mistake in at least half of its takes: {fault}? Judge by the results so far.", results)
 
     def prove(self, rule):
@@ -676,7 +723,7 @@ class Explorer:
         guess, rows = self.rival(rule), []
         self.tell("forecast", forecast=guess)
         for test in rule["tests"]:
-            clips = self.record(test["point"], rule["takes"], test["message"], test["number"], HELD)
+            clips = self.record(test["point"], rule["takes"], test["message"], test["number"], HELD, doing="proof")
             bad = sum(c.has(rule["check"]) for c in clips)
             enough = len(clips) >= PROOF_TAKES - 1
             yes, no = enough and bad * 2 >= len(clips), enough and bad <= 1
@@ -743,6 +790,8 @@ class Explorer:
 
     def coverage(self):
         """How much of the map we have looked at: {style: {number shape: [takes, places failing]}}."""
+        if self.ROWS not in self.space:
+            return {}       # it stopped before it knew what to test
         table = {f: {n: [0, 0] for n in self.space[self.COLUMNS]} for f in self.space[self.ROWS]}
         for point, clip in self.clips:
             cell = table[point[self.ROWS]][point[self.COLUMNS]]
@@ -762,12 +811,12 @@ class Explorer:
             twin = dict(row["point"])
             for factor, values in when.items():     # leave the rule by changing as little as we can
                 other = next((v for v in self.space[factor] if v not in values), None)
-                if other and factor != "number":    # the amount has to stay the same
+                if other and factor not in ("number", "language"):    # the message has to stay the same
                     twin[factor] = other
                     break
             else:
                 continue
-            good = [c.path.name for c in self.record(twin, 3, row["message"], row["number"], TWIN) if not c.has(entry["check"])]
+            good = [c.path.name for c in self.record(twin, 3, row["message"], row["number"], TWIN, doing="people") if not c.has(entry["check"])]
             real += [(a, b, row["text"]) for a, b in zip(good, row["bad"])]
             if len(good) >= 2:
                 same.append((good[0], good[1], row["text"]))

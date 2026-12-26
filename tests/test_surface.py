@@ -95,11 +95,11 @@ def test_the_loop_writes_follow_ups_from_what_it_found(tmp_path):
     told, prompts, fake = [], [], FakeSarvam(("wobble",), 3)
     lab = Lab(fake, voices(), Budget(1e9), tmp_path)
     slow = lambda title, pace: json.dumps([{"title": title, "asks": "?", "severity": "low", "steps": [{"op": "speak", "as": "a", "text": "Your parcel is here."},
-                                     {"op": "speak", "as": "b", "text": "Your parcel is here.", "settings": {"pace": pace}}], "must": [{"ratio": ["b", "a"], "max": 1.0}]}])
+                                     {"op": "speak", "as": "b", "text": "Your parcel is here.", "settings": {"pace": pace}}], "must": [{"ratio": ["b", "a"], "max": 1.5}]}])
 
     def think(prompt, most=500):
         prompts.append(prompt)
-        return slow("A slow pace is not longer", 0.5) if len(prompts) == 1 else slow("A slower pace is not longer", 0.4), {}
+        return slow("A slow pace is not longer", 0.5) if len(prompts) == 1 else slow("A slower pace is not longer", 0.51), {}
     Surface(lab, "hi-IN", "payment", 1, think, lambda kind, **more: told.append((kind, more)), other=None, queue={"rounds": 2}, share=True).run()
     assert len(prompts) == 2 and "What the checks so far found" in prompts[1] and "A slow pace is not longer: broke" in prompts[1]
     done = {more["id"]: more["status"] for kind, more in told if kind == "check" and more["id"].startswith("N-")}
@@ -116,7 +116,8 @@ def test_a_break_that_does_not_repeat_is_not_counted(tmp_path, monkeypatch):
     surface = Surface(Lab(fake, voices(), Budget(1e9), tmp_path), "hi-IN", "payment", 1, None, lambda kind, **more: told.append((kind, more)))
     answers = iter([spec.Result("broke", "once", [], []), spec.Result("held", "fine", [], [])])
     monkeypatch.setattr(spec, "run", lambda surface, idea: next(answers))
-    result = surface.confirmed(spec.from_code()[0])
+    idea = spec.from_code()[0]
+    result = surface.confirmed(idea["id"], lambda: spec.run(surface, idea))
     assert result.status == "unclear" and "not when repeated" in result.detail
 
 

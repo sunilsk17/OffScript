@@ -74,7 +74,7 @@ const Insight = (() => {
       }
     }
     // The API checks are hypotheses too. One counts as tested once it ran, whatever it found.
-    const ran = of(run, "check").filter(item => item.status !== "skipped").length;
+    const ran = of(run, "check").filter(item => !["skipped", "invalid"].includes(item.status)).length;
     return { proposed: proposed.size + of(run, "checks").reduce((sum, item) => sum + item.checks.length, 0), tested: tested.size + ran };
   }
 
@@ -233,7 +233,7 @@ const Insight = (() => {
       make("div", { className: "panels" }, ...[
         share("By kind of test", "Share of first tries that went wrong. Follow-up takes are left out, because we only repeat what looked wrong", group(({ test }) => spokenAs(test.point))),
         share("By style", "The feeling or speed we asked for", group(({ test }) => test.point.text ? null : styleName(test.point.push === "switch" ? "two feelings" : test.point.style))),
-        share("By language", "The same tests in different languages", group(({ run }) => start(run).language)),
+        share("By language", "The same tests in different languages", group(({ run, test }) => about.languages[test.point.language] || start(run).language)),
         share("By speaker", "The two voices we use in each language", group(({ test }) => `${cap(test.point.speaker)} speaker`)),
         lengths("What went wrong", "First tries, by kind of fault. One clip can have more than one", faults, value => many(value, "clip")),
         lengths("How long each model takes", "The middle value of all calls in real runs", Object.fromEntries(Object.entries(waits).map(([id, list]) => [id, median(list)])), value => `${value.toFixed(1)} s`),

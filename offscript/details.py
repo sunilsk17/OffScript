@@ -115,10 +115,13 @@ class Details(Limits):
         self.groups = {"style": [list(self.styles)], "push": [["clock", "railway"], ["dose", "percent"], ["phone", "masked"]]}
 
     def prepare(self):
+        self.load()
+        self.tell("kinds", kinds=self.space["push"])
+
+    def load(self):
         rows = [{"text": text, "english": english, "by": "our draft"} for text, english in zip(CARRIERS[self.language], CARRIERS["en-IN"])]
         self.bank, self.held = rows[:2], rows[2:]
         self.tell("written", messages=self.bank, held=len(self.held))
-        self.tell("kinds", kinds=self.space["push"])
 
     def brief(self):
         return "We want to find which dates, times, doses and other details it misreads."

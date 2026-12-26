@@ -7,7 +7,7 @@ const Evidence = (() => {
   const point = test => test.point;
   const asked = p => p.text ? p.app : p.push === "switch" ? "switch" : p.style;
   const isFeeling = style => about.styles.includes(style) && style !== "plain";
-  const code = () => Object.entries(about.languages).find(([, name]) => name === state.meta.language)?.[0] || "en-IN";
+  const code = () => Object.entries(about.languages).find(([, name]) => name === state.meta.language)?.[0] || state.run.settings?.cast?.languages[0] || "en-IN";
   const ears = () => state.run.ears ||= {};
 
   // Sound

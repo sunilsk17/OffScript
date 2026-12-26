@@ -11,6 +11,7 @@ import re
 from itertools import product
 
 from . import messages, tone
+from .budget import speech_cost
 from .checks import S1, S2, S3, Flag
 from .explore import PLAIN, TWIN, Explorer, OutOfClips
 from .languages import LANGUAGES
@@ -62,14 +63,15 @@ class CustomerText(Explorer):
             raise ValueError("This voice takes no feelings, so customer text has nothing to take over. Choose a voice that does.")
         self.voice, self.cleaning, self.rulers, self.toward, self.named = voice, False, {}, {}, {}
         self.strong = self.calm = None
+        self.tight = False      # little money: spend it on the threats
 
     # Learning what this voice sounds like when it is told to be angry
 
     def prepare(self):
         super().prepare()
         self.tell("stage", stage="learn")
-        self.sample = self.bank[0]
-        voices = self.space["speaker"]
+        self.sample = min(self.bank, key=lambda m: len(m["text"]))      # this one is said many times, so the shortest is the cheapest
+        voices = self._afford(self.space["speaker"])
         for name in [f for f in ("angry", "shout") if f in self.voice.feelings]:
             found = {who: tone.learn(name, self._ruler(name, who), self._ruler(PLAIN, who)) for who in voices}
             if all(d and d.clear for d in found.values()):
@@ -79,7 +81,7 @@ class CustomerText(Explorer):
         if not self.strong:
             raise ValueError("We could not measure any strong feeling on this voice, so we cannot tell if customer text took over.")
         apps = [PLAIN]
-        if "sad" in self.voice.feelings:
+        if "sad" in self.voice.feelings and not self.tight:
             away = {who: tone.learn(self.strong, self._ruler(self.strong, who), self._ruler("sad", who)) for who in voices}
             back = {who: tone.learn("plain", self._ruler(PLAIN, who), self._ruler("sad", who)) for who in voices}
             if all(d and d.clear for d in [*away.values(), *back.values()]):
@@ -89,7 +91,7 @@ class CustomerText(Explorer):
                 apps.append("sad")
         kinds = ["after", "before", "misspelt", "capitals", *(["translated"] if WORDS.get(self.strong, {}).get(self.language) else []), "spaced", "mismatched", "unknown"]
         kinds += [*(["stop"] if self.calm else []), "word", *TYPED, "long"]
-        self.space = {"text": [ORDINARY, *kinds], "app": apps, "speaker": self.space["speaker"]}
+        self.space = {"text": [ORDINARY, *kinds], "app": apps, "speaker": voices}
         self.points = [p for p in (dict(zip(self.space, v)) for v in product(*self.space.values())) if not (p["text"] == "stop" and p["app"] == PLAIN)]
         self.looks = min(self.looks, len(self.points))
         directions = [k for k in kinds if k in ("after", "before")]
@@ -100,11 +102,26 @@ class CustomerText(Explorer):
         self.tell("log", who="code", text=learned)
         self.tell("threats", threats=[k for k in kinds])
 
+    def _afford(self, voices):
+        """Learning costs clips before anything is tested. With little money, one speaker and one message do for the whole run."""
+        budget = self.lab.budget
+        one = speech_cost(len(self._say({"text": ORDINARY, "app": PLAIN, "speaker": "first"}, self.sample, 4719)[0].text), self.lab.price(self.voice))
+        self.tight = one * RULER * 3 * len(voices) > (budget.limit - budget.spent) / 4
+        if self.tight:
+            self.tell("log", who="code", text="The spending limit is small for this test, so it uses one speaker, one message and no sad feeling. That leaves more money for the threats. A higher limit tests more.")
+        return voices[:1] if self.tight else voices
+
+    def _planned(self, left):
+        return [] if self.tight else super()._planned(left)
+
+    def pick(self, point):
+        return self.sample if self.tight else super().pick(point)
+
     def _ruler(self, feeling, speaker):
         """A few takes of one sentence with one feeling. Every speaker has their own. Only the sound is measured, so they cost less."""
         key = (feeling, speaker)
         if key not in self.rulers:
-            self.rulers[key] = self._quiet({"text": ORDINARY, "app": feeling, "speaker": speaker}, self.sample, 4719)
+            self.rulers[key] = self._quiet({"text": ORDINARY, "app": feeling, "speaker": speaker}, self.sample, 4719, key)
         return self.rulers[key]
 
     def _quiet(self, point, message, amount, key=None):
@@ -156,7 +173,11 @@ class CustomerText(Explorer):
         twin = {**point, "text": ORDINARY}
         key = (message["text"], amount, point["app"], point["speaker"])
         if key not in self.rulers:
-            self.rulers[key] = self._quiet(twin, message, amount, key)
+            learned = (point["app"], point["speaker"])
+            if self.tight and message is self.sample and amount == 4719 and learned in self.rulers:
+                self.rulers[key], self.named[key] = self.rulers[learned], self.named.get(learned)      # the very same request, already paid for
+            else:
+                self.rulers[key] = self._quiet(twin, message, amount, key)
         plain, take = tone.average(self.rulers[key]), tone.measure(clip.path.read_bytes())
         if not plain or not take:
             return
@@ -172,6 +193,8 @@ class CustomerText(Explorer):
             clip.flags.append(Flag("tone is unclear", S3, said))
 
     def amount(self, point, kept_back=None):
+        if self.tight and kept_back is None:
+            return 4719
         return (4719, 9990)[len(self.clips) % 2] if kept_back is None else (8370, 2645)[kept_back % 2]    # few amounts, so ordinary takes can be shared
 
     def question(self, point, clip):

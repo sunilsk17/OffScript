@@ -1,7 +1,7 @@
 // The Settings page. Choices are kept in this browser only. Keys last for this tab unless you tick "remember".
 const Config = (() => {
   const CONFIG = "offscript-config", KEYS = "offscript-keys";
-  const FIELDS = ["voice", "limit", "rounds"], CHOICES = ["goal", "language", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas"];
+  const FIELDS = ["voice", "limit", "rounds"], CHOICES = ["goal", "language", "speaker", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas"];
   const read = (box, name) => { try { return JSON.parse(box.getItem(name)); } catch { return null; } };
   const write = (box, name, value) => { try { box.setItem(name, JSON.stringify(value)); } catch { /* storage may be off */ } };
   const saved = () => read(localStorage, CONFIG) || {};
@@ -90,7 +90,7 @@ const Config = (() => {
     const out = $("voice-check");
     if (!ready) { out.textContent = "The page is still loading."; return; }
     out.textContent = "Checking…";
-    worker.postMessage({ type: "check", settings: form().voice.value, text: "Please pay five hundred rupees.", language: form().language.value || "ta-IN" });
+    worker.postMessage({ type: "check", settings: form().voice.value, text: "Please pay five hundred rupees.", language: about.languages[form().language.value] ? form().language.value : "ta-IN" });
   }
   function checked(data) {
     $("voice-check").textContent = data.problem ? "Problem: " + data.problem : `These settings work. Model: ${modelName(data.model)}. ${data.feelings?.length ? "Feelings: " + data.feelings.join(", ") + "." : "It takes no feelings."}`;
@@ -118,5 +118,5 @@ const Config = (() => {
     $("cfg-listen").onchange = event => Hypotheses.setOption({ listen: event.target.checked });
   }
   function show() { status(); describeVoice(); }
-  return { init, wire, restoreChips, hasVoice, keep, status, show, checked, remembered };
+  return { saved, init, wire, restoreChips, hasVoice, keep, status, show, checked, remembered };
 })();

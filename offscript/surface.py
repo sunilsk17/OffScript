@@ -8,9 +8,10 @@ in this repository) that registers itself here through `install()` when it is pr
 """
 
 import json
+import random
 from collections import namedtuple
 
-from . import audio, spec
+from . import audio, repair, spec
 from .budget import OutOfBudget
 from .seeds import FIXES, SEEDS
 from .sarvam import ApiError, Lost, NoAccess
@@ -61,6 +62,9 @@ class Surface:
 
     def __init__(self, lab, language, situation, seed, think, tell, looks=30, other=None, owner_ok=False, queue=None, notes=None, wanted=None, share=False):
         self.lab, self.language, self.tell, self.other, self.owner_ok, self.think = lab, language, tell, other, owner_ok, think
+        self.now = None      # the check that is running
+        self.languages, self.random = [language], random.Random(seed)      # with several, every check draws one
+        self.spoken = {}
         self.share = share      # may the model that writes ideas see what real runs found?
         self.notes = notes      # a notebook and a plain-words focus belong to the other goals. This one has neither
         self.voice = lab.voices["new"]
@@ -75,6 +79,7 @@ class Surface:
         self.rounds = max(0, min(20 if self.auto else 5, int(queue.get("rounds", 2))))
         self.past = [item for item in queue.get("past", []) if isinstance(item, dict) and item.get("title")][:30]
         self.repeat, self.tally = max(1, min(5, int(queue.get("repeat", 1) or 1))), {}      # repeat: how many fresh runs a verdict must rest on
+        self.fixes = {key: fix for key, fix in (queue.get("fixes") or {}).items() if isinstance(fix, dict) and not repair.patch_problems(fix.get("patch") or {})}   # by check, or * for all
         self.queue = queue if queue.get("ids") or queue.get("specs") or queue.get("seeds") else None
         self.todo = [c for c in CHECKS if not self.queue or c.id in self.queue.get("ids", [])]
 
@@ -137,8 +142,8 @@ class Surface:
     def make_dictionary(self, words, api=None):
         """A dictionary of the account's own. It is deleted when the run ends, whatever happens."""
         reply = (api or self.lab.api).dict_create({self.language: words})
-        dict_id = reply.body.get("dict_id")
-        if reply.ok and dict_id:
+        dict_id = reply.made_id
+        if dict_id:
             self.owned.append((api or self.lab.api, dict_id))
         return reply, dict_id
 
@@ -151,8 +156,10 @@ class Surface:
     def clean_up(self):
         for api, dict_id in self.owned:
             try:
-                api.dict_delete(dict_id)
+                left = api.dict_delete(dict_id).status not in (200, 204, 404)
             except (ApiError, Lost, NoAccess):
+                left = True
+            if left:
                 self.tell("log", who="code", text=f"Could not delete the test dictionary {dict_id}. Delete it by hand.")
         self.owned.clear()
 
@@ -173,8 +180,12 @@ class Surface:
             for check in self.todo:
                 if not self.can(check):
                     continue
+                key = self.work(check)
+                if key not in self.results:
+                    self.draw()
+                self.language = self.spoken.setdefault(key, self.language)      # checks that share requests share the language
+                self.lab.fix = self.patch(check)
                 try:
-                    key = self.work(check)
                     if key not in self.results:
                         self.results[key] = self.tried(check, lambda: self.attempt(check))
                     result = self.results[key]
@@ -187,19 +198,41 @@ class Surface:
                     self.report(check, result)
                     break
                 self.report(check, result)
-            if why == "finished" and (self.rounds or self.queue) and (not self.queue or self.queue.get("specs") or self.queue.get("seeds")):
-                why = self.new_ideas()
+            ticked = self.queue and (self.queue.get("specs") or self.queue.get("seeds"))
+            if ticked and why in ("finished", "spending limit") or why == "finished" and self.rounds and not self.queue:
+                why = self.new_ideas(why)      # what a person ticked is always tried or reported, also when little money is left
         finally:
+            self.lab.fix = {}
             self.clean_up()
         return why
 
-    def new_ideas(self):
+    def draw(self):
+        self.language = self.random.choice(self.languages)
+
+    def patch(self, check):
+        """How this check's requests are changed, because somebody fixed them. Checks that share requests share the fix."""
+        same = [c.id for c in CHECKS if self.work(c) == self.work(check)] + ([f"idea:{check.title}"] if check.id in self.specs else [])
+        out = {}
+        for key in ("*", *same):
+            fix = self.fixes.get(key) or {}
+            for route, part in (fix.get("patch") or {}).items():
+                here = {name: value for name, value in part.items() if name not in ("speaker", "language_code") or fix.get("language", self.language) == self.language}
+                out[route] = {**out.get(route, {}), **here}
+        return {route: part for route, part in out.items() if part}
+
+    def misbuilt(self, check, steps):
+        """Was a request of this check refused for how we built it? Then its verdict means nothing."""
+        usual = {"model": self.voice.model, "speaker": self.voice.speaker(self.language), "language_code": self.language}
+        fix = self.patch(check)
+        return repair.diagnose(steps, {"speak": {**usual, "output_audio_codec": "wav", **fix.get("speak", {})}, "stream": {**usual, **fix.get("stream", {})}}, self.specs.get(check.id))
+
+    def new_ideas(self, why="finished"):
         """The loop: write new checks as data, vet them, queue them, run them, judge them, then write follow-ups from what came back.
 
         Nobody writes or approves them. A broken result is run once more before it counts. Rounds, the spending limit and the
         scope check bound it."""
         by = "DeepSeek" if self.think else "code"
-        known, number, why, empty = [c.title for c in CHECKS], 0, "finished", 0
+        known, number, empty = [c.title for c in CHECKS], 0, 0
         public = list(known)
         history = [(item.get("spec"), item.get("status", ""), item["title"], str(item.get("detail", ""))) for item in self.past]   # what earlier runs found
         known += [item["title"] for item in self.past if item["title"] not in known]
@@ -208,6 +241,8 @@ class Surface:
         queued = [dict(item) for item in (self.queue or {}).get("specs", [])]
         seeds = (self.queue or {}).get("seeds", [])
         for round_ in range(1, (1 if self.queue and not self.auto else self.rounds) + 1):
+            if self.think and not (round_ == 1 and self.queue and not seeds):
+                self.tell("doing", stage="write", round=round_)
             try:
                 if round_ == 1 and self.queue:
                     ideas = queued + (spec.from_model(self.think, public, self.cap(), seeds=seeds) if seeds and self.think else [])
@@ -216,12 +251,14 @@ class Surface:
                 else:
                     # What a real run found stays here unless someone chose to share it. The model that writes ideas belongs to someone else.
                     ideas = (spec.from_model(self.think, known if self.share else public, self.cap(), history=history if self.share else (), checks=checks) if self.think
-                             else spec.from_code([h for h in history if h[0]] if history else ()))
-            except (ApiError, Lost, OutOfBudget, NoAccess, OSError) as error:
+                             else spec.from_code([h for h in history if h[0] and h[1] != "invalid"] if history else ()))
+            except (ApiError, Lost, OutOfBudget, NoAccess, OSError, spec.NoIdeas) as error:
                 self.tell("log", who=by, text=f"Could not get new ideas ({type(error).__name__}: {error}). Stopping the loop.")
                 break
             ready = []
             forced = len(queued) if round_ == 1 and self.queue else 0   # what a person queued runs again even if it ran before
+            if self.think:      # an idea that cannot run goes back once. What a person queued stays as it is
+                ideas = ideas[:forced] + spec.rewrite(self.think, ideas[forced:], known if self.share else public, self.cap(), second=bool(self.other))
             for place, idea in enumerate(ideas):
                 number += 1
                 idea["id"] = f"N-{number}"
@@ -232,7 +269,7 @@ class Surface:
                     continue
                 seen.add(signature)
                 severity = idea.get("severity") if idea.get("severity") in ("low", "medium", "high", "critical") else "low"
-                seed = idea.get("seed") if idea.get("seed") in SEEDS else "new"
+                seed = spec.seed_of(idea)
                 check = Check(idea["id"], seed, idea["title"], idea["asks"], by, severity)
                 ready.append(check)
                 self.specs[check.id] = idea
@@ -245,20 +282,26 @@ class Surface:
             empty = 0
             self.tell("checks", checks=[{**c._asdict(), "spec": self.specs[c.id], "axis": self.specs[c.id].get("axis", "")} for c in ready], more=True, round=round_)
             for check in ready:
+                self.draw()
                 try:
-                    idea = self.specs[check.id]
-                    result = self.tried(check, lambda: spec.run(self, idea)) if self.repeat > 1 else self.confirmed(idea)
+                    idea, self.lab.fix = self.specs[check.id], self.patch(check)
+                    result = self.tried(check, lambda: spec.run(self, idea))
                 except OutOfBudget:
                     self.report(check, Result("skipped", "It would cost more than your spending limit."))
-                    return "spending limit"
+                    why = "spending limit"      # a cheaper one may still fit
+                    continue
                 except (ApiError, Lost):
                     result = Result("unclear", "The service gave no clear answer, so this could not be judged.")
-                self.report(check, result)
+                result = self.report(check, result)
                 history.append((self.specs[check.id], result.status, check.title, result.detail))
+            if why == "spending limit":
+                break
         return why
 
     def once(self, number, work):
         """One run of a check. Its requests are marked with the number, so the evidence shows which run they belong to."""
+        if self.now:
+            self.tell("doing", stage="service", check=self.now.id, title=self.now.title, asks=self.now.asks, run=number, of=self.repeat, language=self.language)
         start = len(self.trail or [])
         try:
             return work()
@@ -268,10 +311,9 @@ class Surface:
 
     def tried(self, check, work):
         """Runs a check from scratch as often as asked. The verdict only stands if every run agrees."""
+        self.now = check
         if self.repeat == 1:
-            result = self.once(1, work)
-            self.tally[self.work(check)] = (int(result.status == "broke"), 1)
-            return result
+            return self.confirmed(self.work(check), work)
         results = []
         for number in range(1, self.repeat + 1):
             try:
@@ -297,14 +339,19 @@ class Surface:
             words += f" The spending limit stopped it after {of} of {self.repeat} runs."
         return Result(status, words, rows, clips)
 
-    def confirmed(self, idea):
-        """Runs a check, and runs a broken one again from scratch. It only counts if it breaks both times."""
-        first = self.once(1, lambda: spec.run(self, idea))
-        self.tally[idea["id"]] = (int(first.status == "broke"), 1)
+    def confirmed(self, key, work):
+        """Runs a check, and a broken one again from scratch. It only counts if it breaks both times, because no two takes of a voice are alike."""
+        first = self.once(1, work)
+        self.tally[key] = (int(first.status == "broke"), 1)
         if first.status != "broke":
             return first
-        again = self.once(2, lambda: spec.run(self, idea))
-        self.tally[idea["id"]] = (1 + int(again.status == "broke"), 2)
+        self.clean_up()
+        try:
+            again = self.once(2, work)
+        except (OutOfBudget, ApiError, Lost) as error:
+            why = "the spending limit was reached" if isinstance(error, OutOfBudget) else "the service gave no clear answer"
+            return Result("unclear", f"It broke once, and could not be repeated because {why}. {first.detail}", first.rows, first.clips)
+        self.tally[key] = (1 + int(again.status == "broke"), 2)
         if again.status != "broke":
             return Result("unclear", f"It broke once ({first.detail}) but not when repeated, so it was not counted.", first.rows, first.clips)
         return Result("broke", f"{first.detail} It broke again when repeated.", first.rows, first.clips)
@@ -328,9 +375,17 @@ class Surface:
 
     def report(self, check, result):
         steps, judge = self.evidence(check, result)
-        self.tell("check", evidence=steps, judge=judge, id=check.id, seed=check.seed, title=check.title, asks=check.asks, status=result.status,
+        fault, fix = self.misbuilt(check, steps) if result.status != "skipped" else None, self.patch(check)
+        if fault:
+            result = Result("invalid", fault["why"], result.rows, result.clips)
+            judge.update(verdict="not valid", reason=fault["why"])
+            judge.pop("broke_in", None), judge.pop("runs", None)
+        if fix and result.status != "skipped":
+            judge["fix"] = fix      # a verdict from changed requests always says so
+        self.tell("check", evidence=steps, judge=judge, fault=fault, id=check.id, seed=check.seed, title=check.title, asks=check.asks, status=result.status, language=self.language,
                   severity=check.severity if result.status == "broke" else "", detail=result.detail,
                   rows=[list(r) for r in result.rows], clips=list(result.clips))
+        return result
 
     # The length limit
 
@@ -366,7 +421,7 @@ class Surface:
             return Result("unclear", "A request was refused, so the two could not be compared.", clips=clips)
         ratio = max(first, second) / min(first, second)
         rows = [["First request", f"{first:.1f} s"], ["Second request", f"{second:.1f} s"], ["Longer against shorter", f"{ratio:.2f}×"]]
-        if ratio > 1.3:
+        if ratio > 1.5:      # two takes of the same words were seen to differ by 1.4
             return Result("broke", f"The same request came back {ratio:.1f}× longer the second time.", rows, clips)
         return Result("held", "Both came back about equally long.", rows, clips)
 

@@ -28,6 +28,94 @@ const Trail = (() => {
       dict_delete: () => `${start} -X DELETE ${quote(`${dicts}?dict_id=${id(args[0])}`)}` }[item.op]?.() || "";
   }
 
+  // When the request was wrong and not the service: say what is wrong, change the request, and run the check again.
+  const fixing = new Map(), vetting = new Map();
+  const answer = (waiting, data) => { waiting.get(data.id)?.(data); waiting.delete(data.id); };
+  const fixed = data => answer(fixing, data), vetted = data => answer(vetting, data);
+  const said = value => value === null ? "left out" : typeof value === "object" ? JSON.stringify(value) : String(value);
+  const ROUTES = { speak: "speech", stream: "streaming" };
+
+  // What a fix changes, one line per field, against what was sent.
+  function changes(fix, spec, steps) {
+    const out = Object.entries(fix.patch || {}).flatMap(([route, part]) => Object.entries(part).map(([name, value]) => [`${name}, ${ROUTES[route] || route} requests`, said(steps.find(step => step.op === route)?.request?.[name] ?? "not sent"), said(value)]));
+    if (fix.spec && spec) {
+      const old = spec.steps || [], now = Array.isArray(fix.spec.steps) ? fix.spec.steps : [];
+      for (let i = 0; i < Math.max(old.length, now.length); i++) if (JSON.stringify(old[i]) !== JSON.stringify(now[i])) out.push([`Step ${i + 1}`, old[i] ? JSON.stringify(old[i]) : "none", now[i] ? JSON.stringify(now[i]) : "removed"]);
+      if (JSON.stringify(spec.must) !== JSON.stringify(fix.spec.must)) out.push(["What must hold", JSON.stringify(spec.must), JSON.stringify(fix.spec.must)]);
+    }
+    return out;
+  }
+
+  async function repair(box, item, id) {
+    const run = await find(id);
+    if (!run) return;
+    const was = run.events.filter(event => event.kind === "checks").flatMap(event => event.checks).findLast(check => check.id === item.id)?.spec, spec = was && (Hypotheses.specOf(item.title) || was);
+    const key = spec ? `idea:${item.title}` : item.id, saved = Hypotheses.fixes()[key], everywhere = Hypotheses.fixes()["*"], steps = item.evidence || [], fault = item.fault, f = setup();
+    const live = isLive(run), hasKey = Boolean(f.key.value.trim() || f.ideas.value.trim()), language = item.language || run.settings?.language || "";
+    const out = make("p", { role: "status", hidden: true }), says = (text, mood = "soft") => { out.className = mood; out.textContent = text; out.hidden = !text; };
+    const wish = make("textarea", { rows: 2, maxLength: 600, placeholder: "Optional. For example: ask the streaming route for mp3", ariaLabel: "Tell the AI what is wrong or what to change" });
+    const table = make("div"), by = { name: "you", why: "" }, every = make("input", { type: "checkbox" });
+    const patchBox = make("textarea", { className: "code", rows: 5, spellcheck: false, ariaLabel: "Changes to the request" }), specBox = spec && make("textarea", { className: "code", rows: 12, spellcheck: false, ariaLabel: "The check, as data" });
+    const empty = { speak: {}, stream: {} };
+    const read = () => {
+      let patch, changed;
+      try { patch = JSON.parse(patchBox.value || "{}"); changed = specBox ? JSON.parse(specBox.value) : null; } catch (error) { throw new Error(`That is not valid JSON: ${error.message}`); }
+      patch = patch && typeof patch === "object" && !Array.isArray(patch) ? Object.fromEntries(Object.entries(patch).filter(([, part]) => !part || typeof part !== "object" || Object.keys(part).length)) : patch;
+      if (changed) changed = { ...changed, title: spec.title };      // results are kept under the title
+      return { patch, spec: changed && JSON.stringify(changed) !== JSON.stringify(spec) ? changed : null };
+    };
+    const compare = () => {
+      let rows = [];
+      try { rows = changes(read(), spec, steps); } catch { /* still being typed */ }
+      table.replaceChildren(rows.length ? make("table", { className: "diff" }, make("thead", {}, make("tr", {}, ["Change", "Before", "After"].map(textContent => make("th", { textContent })))), make("tbody", {}, rows.map(row => make("tr", {}, row.map(textContent => make("td", { textContent })))))) : "");
+      again.disabled = only.disabled = !rows.length;
+    };
+    const fill = fix => { patchBox.value = pretty({ ...empty, ...fix?.patch }); if (specBox) specBox.value = pretty(fix?.spec || spec); by.name = fix?.by || "you"; by.why = fix?.why || ""; compare(); };
+    const propose = data => {
+      ask.disabled = false;
+      if (data.text) return says(data.text, "problem");
+      fill(data);
+      says(data.problem || `${data.why || "Fix ready."} Suggested by ${data.by}. Check the change below, then run it.`, data.problem ? "problem" : "note");
+    };
+    const ask = button("Fix with AI", () => {
+      if (!ready || state?.going) return says(ready ? "A run is going on. Wait for it to finish, or stop it." : "The engine is still loading.", "problem");
+      ask.disabled = true;
+      says(hasKey ? "DeepSeek is reading the request and the answer…" : "Looking for a rule that fixes this…");
+      fixing.set(item.id, propose);
+      worker.postMessage({ type: "fix", id: item.id, wish: wish.value, live, second: live ? Boolean(f.key2.value.trim()) : true, key: f.key.value.trim(), ideas: f.ideas.value.trim(), settings: f.voice.value,
+        item: JSON.stringify({ id: item.id, title: item.title, asks: item.asks, status: item.status, detail: item.detail, fault, evidence: steps, spec, patch: saved?.patch }) });
+    }, { className: "main" });
+    const store = then => () => {
+      if (!ready || state?.going) return says(ready ? "A run is going on. Wait for it to finish, or stop it." : "The engine is still loading.", "problem");
+      let fix;
+      try { fix = read(); } catch (error) { return says(error.message, "problem"); }
+      vetting.set(item.id, data => {
+        if (data.problem) return says(data.problem, "problem");
+        Hypotheses.saveFix(key, { ...fix, by: by.name, why: by.why, language, every: every.checked }, spec);
+        if (!then) { says("Saved. Every later run of this check uses it.", "note"); return undo.hidden = false; }
+        const no = Hypotheses.verify(item.id, fix.spec || spec, run, 1);
+        if (no) says(no, "problem");
+      });
+      worker.postMessage({ type: "vet", id: item.id, patch: JSON.stringify(fix.patch), spec: fix.spec ? JSON.stringify(fix.spec) : "", live, second: live ? Boolean(f.key2.value.trim()) : true, settings: f.voice.value });
+    };
+    const again = button(live ? "Save the fix and run again (spends credits)" : "Save the fix and run again", store(true), { className: "main" }), only = button("Save only", store(false), { className: "second" });
+    const undo = button("Undo this check's fix", () => { Hypotheses.dropFix(key); undo.hidden = true; fill(null); says("Undone. Later runs send the original request.", "note"); }, { className: "text", hidden: !saved });
+    const wide = button("Undo the fix used in every check", () => { Hypotheses.dropFix("*"); wide.hidden = true; says("Undone for every check.", "note"); }, { className: "text", hidden: !everywhere });
+    patchBox.oninput = () => { by.name = "you"; by.why = ""; compare(); };
+    if (specBox) specBox.oninput = patchBox.oninput;
+    const broken = item.status === "invalid";
+    box.append(make("details", { className: `repair${broken ? " wrong" : ""}`, open: broken }, make("summary", { textContent: broken ? "This test needs fixing" : "Was the request wrong? Fix this test" }),
+      make("p", { textContent: fault?.why || (broken ? item.detail : "Use this when the check failed because of how the request was built, such as its audio format, speaker or a setting. It cannot change what the check has to show.") }),
+      fault?.message && make("p", { className: "soft" }, `Sarvam answered ${fault.status}: “${fault.message}”`),
+      make("label", { className: "block" }, "Tell the AI what to change", wish), make("div", { className: "line" }, ask, make("span", { className: "soft", textContent: hasKey ? "Sends this check, its requests and Sarvam's answers to DeepSeek, without keys, ids, sound or the model's name. Costs a few paise." : "No key is set, so built-in rules look for the fix. They cannot read the box above. Add a key in Settings to use DeepSeek." })),
+      out, table,
+      make("details", {}, make("summary", { textContent: "Edit it by hand" }), make("label", { className: "block" }, "Request fields to change, by route. Use null to leave one out", patchBox), specBox && make("label", { className: "block" }, "The check itself", specBox)),
+      make("label", { className: "tick" }, every, "Use the changed request fields in every service check"),
+      make("div", { className: "line" }, again, only, undo, wide)));
+    fill(fault?.fix ? { ...fault.fix, by: "built-in rules" } : saved && { ...saved, spec: null });
+    if (fault?.fix) says(`${fault.fix.why} Suggested by a built-in rule. Run it, or ask the AI.`, "note");
+  }
+
   // Three ways to check a verdict: test the judge, repeat the check, and say what you think.
   const asked = new Map();
   function calibrated(data) { asked.get(data.id)?.(data); asked.delete(data.id); }
@@ -48,7 +136,7 @@ const Trail = (() => {
         says(data.caught.length ? `It passed. A healthy voice held, and it broke on ${data.caught.length} of ${data.tried} planted faults: ${data.caught.join("; ")}. The others are not its job.`
           : `Half proven. A healthy voice held, but none of the ${data.tried} planted faults makes it break, so nothing shows it can catch a real one.`);
       });
-      worker.postMessage({ type: "calibrate", id: item.id, spec: spec ? JSON.stringify(spec) : "", language: run.settings?.language || "hi-IN" });
+      worker.postMessage({ type: "calibrate", id: item.id, spec: spec ? JSON.stringify(spec) : "", language: item.language || run.settings?.language || "hi-IN" });
     });
     const repeat = button(live ? "Run it 3 more times on the real voice (spends credits)" : "Run it 3 more times (simulation, free)", () => says(Hypotheses.verify(item.id, spec, run)));
     const mine = run.reviews?.[item.id], note = make("input", { type: "text", placeholder: "Why? Optional", value: mine?.note || "", ariaLabel: "Your note" }), choices = make("div", { className: "seg", role: "group", ariaLabel: "Your verdict" });
@@ -89,12 +177,16 @@ const Trail = (() => {
   function draw(box, item, run) {
     const steps = item.evidence || [];
     const judge = item.judge;
+    const mend = make("div");
+    box.append(mend);
+    if (!["waiting", "skipped"].includes(item.status)) repair(mend, item, run);
     box.append(make("h4", { textContent: `Evidence: ${steps.length} ${steps.length === 1 ? "request" : "requests"}` }));
     if (!steps.length) box.append(make("p", { className: "soft", textContent: item.status === "skipped" ? "Nothing was sent, because this check was skipped." : "This run did not keep the requests. Run it again to record them." }));
     steps.forEach((entry, index) => box.append(step(run, entry, index)));
     if (judge) {
       box.append(make("h4", { textContent: "The verdict" }), make("dl", {}, [
         ["Question", judge.question], ["Verdict", judge.verdict], ["Why", judge.reason], ["Judged by", judge.judged_by], ...(judge.runs ? [["Fresh runs", judge.runs > 1 ? `Broke in ${judge.broke_in} of ${judge.runs}` : "1, not repeated yet"]] : []),
+        ...(judge.fix ? [["Request changed by a fix", pretty(judge.fix)]] : []),
         ...(judge.rules ? [["Rules it had to meet", pretty(judge.rules)]] : []),
       ].filter(([, value]) => value).map(([label, value]) => [make("dt", { textContent: label }), make("dd", { textContent: value })])));
     }
@@ -118,5 +210,5 @@ const Trail = (() => {
     saveFile(await bundle(item, run, title), `offscript-evidence-${name}.json`);
   }
 
-  return { draw, save, bundle, calibrated, command };
+  return { draw, save, bundle, calibrated, fixed, vetted, command };
 })();

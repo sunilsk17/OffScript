@@ -25,9 +25,10 @@ def plain(value):
 
 
 class Recorded:
-    def __init__(self, api, account="first", trail=None):
+    def __init__(self, api, account="first", trail=None, before=None):
         self._inner, self._account = api, account
         self.trail = trail if trail is not None else []
+        self._before = before      # told about each request as it goes out, so a person can follow along
 
     def __getattr__(self, name):
         found = getattr(self._inner, name)
@@ -39,6 +40,8 @@ class Recorded:
             if name == "listen" and args and isinstance(args[0], (bytes, bytearray)):
                 entry["_wav"] = bytes(args[0])      # the sound that was listened to, saved beside the transcript
             self.trail.append(entry)
+            if self._before:
+                self._before(name, self._account, entry["request"])
             started = time.time()
             try:
                 answer = found(*args, **more)
