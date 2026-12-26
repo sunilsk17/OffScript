@@ -247,7 +247,7 @@ $("start").onsubmit = event => {
   event.preventDefault();
   const form = setup(), live = form.mode.value === "live";
   if (!ready || state?.going) return;
-  if (live && !form.key.value.trim()) return problem("setup-problem", "Add your Sarvam API key in Settings, or choose the simulation.");
+  if (live && !form.key.value.trim()) return problem("setup-problem", "This browser has no Sarvam key yet. Paste it in Settings, and tick Remember to use it in other tabs too. Or choose the simulation.");
   problem("setup-problem");
   const exact = repeat || Hypotheses.exact(), lots = { ...drawLots(), ...(exact && { language: exact.cast?.languages.join(",") || exact.language || form.language.value, scene: form.scene.value, speakers: exact.speakers || [], shuffle: false, random: [] }) };
   const settings = { live, language: lots.language, speakers: lots.speakers, random: lots.random, scene: lots.scene, goal: form.goal.value, hidden: Number(form.hidden.value), limit: Number(form.limit.value), tests: Number(form.tests.value), seed: Number(form.seed.value) || newSeed(),
