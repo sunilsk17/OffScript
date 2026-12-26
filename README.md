@@ -73,7 +73,14 @@ Then one loop runs:
 | **Judge** | Code, then Prism | Code compares amounts and codes. Prism settles what code cannot, and says if the meaning changed |
 | **Decide** | Code | Moves on, or digs in. The results go back to 105B, which plans the next round |
 
-When something goes wrong, the agent **repeats** it with fresh takes, **explains** it by testing rival causes from 105B against each other, **predicts** 8 new messages before recording them, and then **asks people**.
+When something goes wrong, four more steps decide if it is a real fault:
+
+| Step | What happens |
+| --- | --- |
+| **Repeat** | New takes of the same message, until the answer is clear: 4 when it is obvious, up to 16 when it is not. One slip is never called a fault |
+| **Explain** | Rival causes, some from Sarvam 105B and some from code, are tested against each other. The agent learns how often the fault strikes, and records next where the causes disagree most. "Just luck" is always one of the rivals |
+| **Predict** | The agent writes down which of 8 new messages will go wrong, and how many takes must fail to count. It seals that before recording. A fault that strikes less often gets more takes |
+| **Ask people** | A blind test for people who speak the language, in one file you can send. For a wrong amount, they type what they hear **before** they see the message, so a mistake of speech recognition cannot pass as a fault. Some questions have an answer we already know, and careless listeners do not count |
 
 ### It learns between runs
 
@@ -93,12 +100,14 @@ Code writes the notebook. No model can edit it or change how anything is scored.
 | Kinds of fault we did use | 45 of 80 found | **54 of 80** found, ahead on 9, behind on 2 |
 | False alarms | 0 | 0 |
 
+One kind it almost never explains is English words that go missing from a mixed sentence: 3 of 20 with the notebook.
+
 This is a simulation with nine kinds of planted fault. It does not show that the notebook helps on a real voice. Run it yourself with `offscript compare`, or press **Try it here** on the Learning page.
 
 Two checks keep it honest:
 
 - **A second forecaster.** Before the 8 messages are recorded, Prism makes its own sealed forecast. It sees the results so far, never our rule. Both are scored the same way, next to the simplest guess: one answer for every message. If Prism wins, the report says so.
-- **"Not sure" is an answer.** When the checks cannot settle a clip, it goes to a person. Those clips are mixed with ones the machine was sure of, so the answers also show how often the machine is right.
+- **"Not sure" is an answer.** When the checks cannot settle a clip, it goes to a person. Those clips are mixed with ones the machine was sure of, so the answers also show how often the machine is right. That test can be sent to people anywhere too.
 
 The planner sees counts only, never what the voice said, and it never decides. Messages written by 105B still need a native speaker's approval.
 
@@ -136,11 +145,23 @@ Two or more changes the right way, and more right than wrong, is a yes. No chang
 
 ### How it did
 
-**Everyday messages, on simulated voices** with faults we planted: it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
+**Everyday messages, on simulated voices** with faults we planted: it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. When the same faults strike in only 2 takes of 5, it explained 29 of 33.
 
-**Security, on simulated voices.** It tries seventeen kinds of text a customer might type into a name field, such as an emoji, web page tags or a number. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. With the first eight kinds, it named exactly which text gets through in 9 of 9 runs.
+Faults that come and go are the hard ones, so we measured them on 24 new pretend voices for each row:
 
-**Feelings, and dates and details, on simulated voices.** Each planted fault was traced to its true cause, and healthy voices gave no false alarms: one language for feelings, all 11 for details. Neither has run on a real voice yet, and the sentences around the details are our own drafts.
+| The fault strikes in | Exact cause found, first version | Now |
+| --- | --- | --- |
+| 30% of takes | 0 of 24 | **20 of 24** |
+| 40% of takes | 1 of 24 | **21 of 24** |
+| 50% of takes | 4 of 24 | **23 of 24** |
+| 70% of takes | 23 of 24 | **24 of 24** |
+| 90% of takes | 24 of 24 | 24 of 24 |
+
+It found nothing wrong on healthy voices, as long as the listener heard well. When we made the listener mishear 2% of words, 2 of 24 healthy voices got a false "extra words" finding. Both carried the note that a person has to confirm them.
+
+**Security, on simulated voices.** It tries seventeen kinds of text a customer might type into a name field, such as an emoji, web page tags or a number. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. With all the kinds, it named exactly which text gets through in 18 of 18 runs.
+
+**Feelings, and dates and details, on simulated voices.** Each planted fault was traced to its true cause, and healthy voices gave no false alarms: two languages for feelings, all 11 for details. Neither has run on a real voice yet, and the sentences around the details are our own drafts.
 
 **API checks.** A fourth goal runs plain-rule checks on the service itself, with nothing transcribed. The public repository ships three generic examples (a length limit, empty text, a repeated request) and the engine around them: a list of checks, a judge that applies plain rules, a queue, a loop that writes follow-ups from the results, and a scope check every new idea must pass. The real checks, seeds and results are kept private in `private/` (gitignored). Put a `private/pack.py` there and it is loaded automatically; without it everything still runs on the examples. Run the public tests with `pytest` and the private ones with `pytest private/tests`.
 
