@@ -132,7 +132,7 @@ figure { margin: 16px 0; } figcaption { margin-bottom: 6px; font-size: 14px; col
 .chart { display: block; width: 100%; max-width: 720px; } .chart text { font: 13px system-ui, sans-serif; fill: var(--soft); } .chart .grid { stroke: var(--line); } .chart polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; } .chart polyline.fresh { stroke: var(--mark-off); } .chart polyline.learns { stroke: var(--bar); } .chart circle.fresh { fill: var(--mark-off); } .chart circle.learns { fill: var(--bar); } .chart .name { font-weight: 600; fill: var(--ink); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; } .stat { padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); } .stat b { display: block; font-size: 22px; line-height: 1.4; } .stat span { font-size: 14px; color: var(--soft); }
 .panels { columns: 2; column-gap: 16px; } .panel { break-inside: avoid; margin-bottom: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); min-width: 0; } .panel h2 { margin-bottom: 4px; font-size: 17px; } .panel > p { font-size: 14px; color: var(--soft); }
-#report-text { padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
+#report-text, #shared-text { padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; } footer a { color: inherit; }
 
 @media (max-width: 860px) {
