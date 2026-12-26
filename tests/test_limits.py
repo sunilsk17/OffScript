@@ -90,7 +90,7 @@ class Sound(bytes):
 def run(bridge, folder, monkeypatch, goal="limits", seed=11, tests=8):
     monkeypatch.setattr(bridge, "LOOP", folder)
     told = []
-    bridge.run_loop(False, "", "", "ta-IN", "payment", goal, 1, 5, tests, seed, "", False, "", "", lambda text: told.append(json.loads(text)))
+    bridge.run_loop(False, "", "", "ta-IN", "payment", goal, 1, 5, tests, seed, lambda text: told.append(json.loads(text)))
     return told
 
 

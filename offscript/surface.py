@@ -56,10 +56,12 @@ def install(checks=(), methods=None, seeds=None, fixes=None, why=None, needs=Non
 class Surface:
     """Runs the checks one after another. It has the same shape as the other agents, so the page can run it."""
 
+    GOAL = "api"
     styles, feels = [], []
 
-    def __init__(self, lab, language, situation, seed, think, tell, looks=30, other=None, owner_ok=False, queue=None):
+    def __init__(self, lab, language, situation, seed, think, tell, looks=30, other=None, owner_ok=False, queue=None, notes=None, wanted=None):
         self.lab, self.language, self.tell, self.other, self.owner_ok, self.think = lab, language, tell, other, owner_ok, think
+        self.notes = notes      # a notebook and a plain-words focus belong to the other goals. This one has neither
         self.voice = lab.voices["new"]
         self.looks, self.memory, self.unexplained = len(CHECKS), [], []
         self.owned, self.clips, self.results, self.specs = [], 0, {}, {}
@@ -77,6 +79,9 @@ class Surface:
 
     def coverage(self):
         return {}
+
+    def finish(self):
+        """Nothing to write up. The other goals add to their notebook here."""
 
     # Helpers
 
