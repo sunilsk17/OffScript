@@ -204,9 +204,13 @@ def test_listeners_get_a_wrong_clip_beside_a_right_one(tmp_path, bug):
     x = agent(tmp_path, (bug,), finds=1)
     x.run()
     made, key = pack.from_loop(x, x.memory[0], lambda name: (tmp_path / name).read_bytes())
-    assert len(made["trials"]) == 13 and all(t["text"] for t in made["trials"]) and "wrong" not in json.dumps({**made, "trials": []})
-    sheets = [{"offscript": "votes", "id": key["id"], "listener": n, "votes": {c: a["upset"] or "same" for c, a in key["answers"].items()}} for n in "AB"]
-    assert pack.results(key, sheets)["verdict"] == "heard"
+    pairs, typed = ([t for t in made["trials"] if (t.get("kind") == "write") is kind] for kind in (False, True))
+    assert len(pairs) == 18 and all(t["text"] for t in pairs) and "wrong" not in json.dumps({**made, "trials": []})
+    assert len(typed) == (8 if bug == "digits" else 0) and not any("text" in t for t in typed)
+    answer = lambda a: ("9900" if a["suspect"] else a["value"]) if a["sort"] == "write" else a["upset"] or "same"
+    sheets = [{"offscript": "votes", "id": key["id"], "listener": n, "votes": {c: answer(a) for c, a in key["answers"].items()}} for n in "AB"]
+    found = pack.results(key, sheets)
+    assert found["verdict"] == "heard" and found["checked"]
 
 
 def test_ruled_out_ideas_do_not_come_back(tmp_path):
