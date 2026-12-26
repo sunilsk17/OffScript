@@ -261,6 +261,8 @@ def cmd_explore(args):
         if kind == "remember":
             entry = more["entry"]
             print(f"  {'HOLDS' if entry['held'] else 'BREAKS'} on new messages: {entry['right']} of {entry['of']} predictions right")
+            if entry["ears"]:
+                print("  Only our listener says so, and one misheard word is enough for that. A person has to confirm it.")
             if entry["forecast"]:
                 print(f"  {forecast.in_words(entry['forecast'])}")
         if kind == "unexplained":
