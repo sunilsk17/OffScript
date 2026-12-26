@@ -51,7 +51,7 @@ const Trail = (() => {
     if (!run) return;
     const was = run.events.filter(event => event.kind === "checks").flatMap(event => event.checks).findLast(check => check.id === item.id)?.spec, spec = was && (Hypotheses.specOf(item.title) || was);
     const key = spec ? `idea:${item.title}` : item.id, saved = Hypotheses.fixes()[key], everywhere = Hypotheses.fixes()["*"], steps = item.evidence || [], fault = item.fault, f = setup();
-    const live = isLive(run), hasKey = Boolean(f.key.value.trim() || f.ideas.value.trim()), language = item.language || run.settings?.language || "";
+    const live = isLive(run), team = Server.may().team && !f.key.value.trim() ? Server.key() : "", hasKey = Boolean(team || f.key.value.trim() || f.ideas.value.trim()), language = item.language || run.settings?.language || "";
     const out = make("p", { role: "status", hidden: true }), says = (text, mood = "soft") => { out.className = mood; out.textContent = text; out.hidden = !text; };
     const wish = make("textarea", { rows: 2, maxLength: 600, placeholder: "Optional. For example: ask the streaming route for mp3", ariaLabel: "Tell the AI what is wrong or what to change" });
     const table = make("div"), by = { name: "you", why: "" }, every = make("input", { type: "checkbox" });
@@ -82,7 +82,7 @@ const Trail = (() => {
       ask.disabled = true;
       says(hasKey ? "DeepSeek is reading the request and the answer…" : "Looking for a rule that fixes this…");
       fixing.set(item.id, propose);
-      worker.postMessage({ type: "fix", id: item.id, wish: wish.value, live, second: live ? Boolean(f.key2.value.trim()) : true, key: f.key.value.trim(), ideas: f.ideas.value.trim(), settings: f.voice.value,
+      worker.postMessage({ type: "fix", id: item.id, wish: wish.value, live, second: live ? Boolean(f.key2.value.trim()) : true, key: team || f.key.value.trim(), ideas: f.ideas.value.trim(), settings: f.voice.value,
         item: JSON.stringify({ id: item.id, title: item.title, asks: item.asks, status: item.status, detail: item.detail, fault, evidence: steps, spec, patch: saved?.patch }) });
     }, { className: "main" });
     const store = then => () => {

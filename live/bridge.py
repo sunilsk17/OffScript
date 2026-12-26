@@ -61,9 +61,15 @@ class Reply:
 
 
 class Browser:
-    """Sends requests from the visitor's own browser straight to Sarvam."""
+    """Sends requests from the visitor's own browser straight to Sarvam.
+
+    A key like "house|address|code" is not a key. It means our own server, which adds the real one."""
 
     def __init__(self, key, base=BASE, bearer=False):
+        self.house = key.startswith("house|")
+        if self.house:
+            _, server, key = key.split("|")
+            base = f"{server}/sarvam{base.removeprefix(BASE)}"
         self.key, self.base, self.bearer = key, base, bearer
 
     def post(self, path, timeout=60, json=None, data=None, files=None):
@@ -78,7 +84,10 @@ class Browser:
         request.open(method, self.base + path + (f"?{urlencode(params)}" if params else ""), False)
         if binary:
             request.responseType = "arraybuffer"
-        request.setRequestHeader(*(("Authorization", f"Bearer {self.key}") if self.bearer else ("api-subscription-key", self.key)))
+        if not self.house:
+            request.setRequestHeader(*(("Authorization", f"Bearer {self.key}") if self.bearer else ("api-subscription-key", self.key)))
+        elif self.key:
+            request.setRequestHeader("x-offscript-code", self.key)
         body, url, started = None, self.base + path, time.time()
         shown = plain(json) if json is not None else {"fields": plain(data or {}), "files": {name: plain(list(file)) for name, file in (files or {}).items()}} if files is not None else {}
         note(f"{method} {url}: sent", sent=shown, params=plain(params or {}))      # headers hold the key, so they are never logged
@@ -100,7 +109,20 @@ class Browser:
         good = 200 <= reply.status_code < 300
         note(f"{method} {url}: {reply.status_code}", "info" if good else "warn", status=reply.status_code, took=round(time.time() - started, 2),
              answer=f"<{len(reply.content)} bytes>" if binary and good else reply.text[:300 if good else 2000] or reply.content[:2000].decode("utf8", "replace"))
+        if self.house and not good and not binary:
+            why = ours(reply.text)
+            if why:
+                raise NoAccess(why)      # our server said no, and would say it again
         return reply
+
+
+def ours(text):
+    """The reason, if it was our own server that refused and not Sarvam."""
+    try:
+        error = json.loads(text)["error"]
+        return error["message"] if error.get("by") == "offscript" else None
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
 
 
 def dumps(value):

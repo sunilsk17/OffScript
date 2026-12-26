@@ -82,7 +82,7 @@ const Hypotheses = (() => {
 
   // Scout
   function scoutNow() {
-    const f = setup(), o = options(), live = f.mode.value === "live";
+    const f = setup(), o = options(), live = isReal();
     if (!ready) return problem("hyp-problem", "The page is still loading.");
     problem("hyp-problem");
     busy = true;
@@ -150,7 +150,7 @@ const Hypotheses = (() => {
     if (goal === "api") return where.replaceChildren();
     const rows = feelings ? about.styles.filter(id => id !== "plain").map(id => [id, `${styleName(id)} sounds ${id === "shout" ? "like shouting" : id === "whisper" ? "like a whisper" : id}`, "Does it change next to the plain take, the way that feeling usually does?"])
       : Object.entries(about.kinds).filter(([, kind]) => kind.goal === goal).map(([id, kind]) => [id, kind.title, kind.asks]);
-    const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = setup().mode.value === "live" ? modelId() : pretendName(setup());
+    const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = isReal() ? modelId() : pretendName(setup());
     const shown = allVoice ? rows : [...rows.filter(([id]) => picked.includes(id)), ...rows.filter(([id]) => !picked.includes(id))].slice(0, Math.max(FEW, picked.length));
     where.replaceChildren(make("h4", { textContent: "About the voice" }), rows.length ? make("p", { className: "soft", textContent: picked.length ? `${picked.length} ticked. ${plan.share}% of the tests stay on them.` : "Nothing ticked, so the agent looks at all of them." }) : make("p", { className: "soft", textContent: goal === "customer" ? `The security test tries all ${Object.keys(about.threats).length} kinds of customer text.` : "Everyday messages use their own list of tests." }),
       rows.length ? make("ul", {}, shown.map(([id, title, asks]) => {
@@ -211,6 +211,6 @@ const Hypotheses = (() => {
   // A request in plain words can point at checks of the service too.
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
-  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, setup().mode.value === "live"); draw(); }
+  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); draw(); }
   return { show: refresh, refresh, draw, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, queueText, options, setOption, note: draw, scouted, scoutFailed, fixes, specOf, saveFix, dropFix };
 })();

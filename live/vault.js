@@ -7,7 +7,10 @@ const Vault = (() => {
   const SHARED = "Offscript-team/voice-runs";      // owner/name of the team's dataset, so that visitors can see it once it is public. The name gives no access
   const typed = () => $("start").elements.vault.value.trim().replace(/^https:\/\/huggingface\.co\/datasets\//, "").replace(/\/+$/, "");
   const where = () => typed() || SHARED;
+  // A token typed on this device goes straight to Hugging Face. Otherwise our server, which has its own, if it lets us.
   const token = () => $("start").elements.vaultkey.value.trim();
+
+  const helped = () => !token() && where() === SHARED && Server.may().results;
 
   class Problem extends Error {}
   const WHY = { 401: "Hugging Face did not accept the token. Copy it again.", 403: "This token may not write to the dataset. Give it write access to this dataset.", 404: "Hugging Face cannot find this dataset, or the token may not see it. Check the name and the token.",
@@ -15,7 +18,7 @@ const Vault = (() => {
 
   async function ask(path, more = {}) {
     let reply;
-    try { reply = await fetch(HUB + path, { cache: "no-store", credentials: "omit", ...more, headers: { ...(token() && { Authorization: `Bearer ${token()}` }), ...more.headers } }); }
+    try { reply = await fetch((helped() ? `${Server.url}/hub` : HUB) + path, { cache: "no-store", credentials: "omit", ...more, headers: { ...(helped() ? Server.code() && { "x-offscript-code": Server.code() } : token() && { Authorization: `Bearer ${token()}` }), ...more.headers } }); }
     catch { throw new Problem("No answer from Hugging Face. Either there is no connection, or it does not allow this from a web page."); }
     Debug.add(reply.ok ? "info" : "warn", "store", `${more.method || "GET"} ${path.split("?")[0]}: ${reply.status}`);
     if (!reply.ok) throw Object.assign(new Problem(WHY[reply.status] || `Hugging Face answered ${reply.status}.`), { status: reply.status });
@@ -58,7 +61,7 @@ const Vault = (() => {
   // Does everything a real run needs, once, with the same code: store, list, open, compare, delete. `say` gets each step as it is done.
   async function check(say) {
     if (!/^[\w.-]+\/[\w.-]+$/.test(where())) throw new Problem("Write the dataset as owner/name, for example my-team/voice-runs.");
-    if (!token()) throw new Problem("Add your Hugging Face token first.");
+    if (!canStore()) throw new Problem("Add your team code or your Hugging Face token first.");
     const about = await (await ask(`/api/datasets/${where()}`)).json();
     if (about.private !== true) throw new Problem("Stopped: this dataset is public, so anyone could see what is stored. Make it private on Hugging Face first.");
     say("Found the dataset, and it is private.");
@@ -97,7 +100,7 @@ const Vault = (() => {
   }
   const LOOKS_SECRET = /\bhf_[A-Za-z0-9]{20,}|\bsk_[A-Za-z0-9_-]{16,}/;
   function safe(text, names) {
-    const secrets = ["key", "key2", "ideas", "vaultkey"].map(name => $("start").elements[name].value.trim()).filter(value => value.length > 5);
+    const secrets = ["key", "key2", "ideas", "vaultkey", "teamcode"].map(name => $("start").elements[name].value.trim()).concat(Server.code()).filter(value => value.length > 5);
     if (LOOKS_SECRET.test(text) || secrets.some(secret => text.includes(secret))) throw new Problem("Stopped: a key turned up in this run, so it was not sent.");
     if (names.some(name => text.toLowerCase().includes(`"${name.toLowerCase()}"`))) throw new Problem("Stopped: a listener's name turned up in this run, so it was not sent.");
   }
@@ -163,7 +166,7 @@ const Vault = (() => {
     line = line.then(() => send(id)).then(() => tell(id), error => { Debug.add("error", "store", `Could not store ${id}: ${error.message}`, { trace: error.stack }); tell(id, { failed: error instanceof Problem ? error.message : "Something went wrong. The debug log has the details." }); });
     return line;
   }
-  const canStore = () => Boolean(where() && token());
+  const canStore = () => Boolean(where() && (token() || (helped() && Server.may().store)));
   // When a run ends. A visitor with only a Sarvam key has no token here, so nothing of theirs is ever sent.
   function auto(run) { if (canStore() && $("start").elements.autostore.checked && isLive(run)) store(run.id); }
   addEventListener("beforeunload", event => { if ([...doing.values()].some(one => !one.failed)) event.preventDefault(); });

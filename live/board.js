@@ -26,7 +26,7 @@ const Board = (() => {
 
   // Who writes new ideas, and how
   function scoutPanel() {
-    const o = options(), f = setup(), live = f.mode.value === "live", api = f.goal.value === "api", auto = o.mode === "auto";
+    const o = options(), f = setup(), live = isReal(), api = f.goal.value === "api", auto = o.mode === "auto";
     const engine = f.ideas.value.trim() ? "DeepSeek" : f.key.value.trim() ? "DeepSeek via Sarvam" : "Built-in code";
     const seg = (label, on, pick) => make("button", { type: "button", ariaPressed: String(on), textContent: label, onclick: pick });
     const target = value => () => { const radio = [...document.querySelectorAll('#start [name="mode"]')].find(node => node.value === value); radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); };
