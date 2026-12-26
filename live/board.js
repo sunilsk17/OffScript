@@ -27,7 +27,7 @@ const Board = (() => {
   // Who writes new ideas, and how
   function scoutPanel() {
     const o = options(), f = setup(), live = isReal(), api = f.goal.value === "api", auto = o.mode === "auto";
-    const engine = f.ideas.value.trim() ? "DeepSeek" : f.key.value.trim() ? "DeepSeek via Sarvam" : "Built-in code";
+    const engine = f.ideas.value.trim() ? "DeepSeek" : ideaKey() ? "DeepSeek via Sarvam" : "Built-in code";
     const seg = (label, on, pick) => make("button", { type: "button", ariaPressed: String(on), textContent: label, onclick: pick });
     const target = value => () => { const radio = [...document.querySelectorAll('#start [name="mode"]')].find(node => node.value === value); radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); };
     const picker = make("select", { ariaLabel: "How many ideas", onchange: event => setOption({ count: Number(event.target.value) }) }, [3, 5, 10].map(n => make("option", { value: n, textContent: `${n} ideas`, selected: n === o.count })));
@@ -36,11 +36,11 @@ const Board = (() => {
       : `The agent writes ideas, tests them, judges the results and follows up, until you press Stop or it reaches your limit.${api ? " Press Start below." : " It needs the kind “The service only”."}`;
     $("hyp-scout").replaceChildren(
       make("div", {}, make("b", {}, "Scout ", make("span", { className: "engine", textContent: engine })), make("p", { className: "soft", textContent: copy }),
-        engine === "Built-in code" ? make("p", { className: "soft" }, "Built-in code only knows a few ideas. ", make("a", { href: "#settings", textContent: "Add a key" }), " and DeepSeek writes them.") : make("p", { className: "soft", textContent: `Each burst costs a few paise of your ${engine === "DeepSeek" ? "DeepSeek" : "Sarvam"} credits${live ? "" : ", also while testing a simulation"}.` }),
+        engine === "Built-in code" ? make("p", { className: "soft" }, "Built-in code only knows a few ideas. ", make("a", { href: "#settings", textContent: "Add a key" }), " and DeepSeek writes them.") : make("p", { className: "soft", textContent: `Each burst costs a few paise of ${engine === "DeepSeek" ? "your DeepSeek" : f.key.value.trim() ? "your Sarvam" : "the team's Sarvam"} credits${live ? "" : ", also while testing a simulation"}.` }),
         note ? make("p", { className: "scouted", role: "status", textContent: note }) : ""),
       make("div", { className: "scout-side" },
         make("div", { className: "line" }, make("div", { className: "seg", role: "group", ariaLabel: "How Scout works" }, seg("Manual (burst)", !auto, () => setOption({ mode: "manual" })), seg("Auto", auto, () => setOption({ mode: "auto" }))),
-          make("div", { className: "seg", role: "group", ariaLabel: "Test on" }, seg("Simulation", !live, target("sim")), seg("Real Sarvam models", live, target("live")))),
+          make("div", { className: "seg", role: "group", ariaLabel: "Test on" }, seg("Simulation", !live, target("sim")), Server.may().tests ? seg("Real voice, on us", isHouse(), target("house")) : "", seg("Real Sarvam models", live && !isHouse(), target("live")))),
         make("div", { className: "scout-actions" }, ...(auto ? [api ? "" : ready] : [picker, make("button", { className: "go", type: "button", textContent: busy ? "Writing…" : "Write new ideas", disabled: busy, onclick: scoutNow })]),
           make("label", { className: "text file" }, "Add ideas from a file", make("input", { type: "file", accept: ".json,application/json", onchange: importScout }))),
         make("label", { className: "tick" }, make("input", { type: "checkbox", checked: o.listen, onchange: event => setOption({ listen: event.target.checked }) }), "Listen to each clip with Saaras, for ideas about what was said")));
