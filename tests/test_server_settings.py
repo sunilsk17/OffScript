@@ -56,3 +56,9 @@ def test_the_voices_are_the_same_in_both_places():
     server = set(re.findall(r'"([^"]+)"', re.search(r"const VOICES = \[(.*?)\]", (ROOT / "server/worker.js").read_text())[1]))
     page = set(re.findall(r'"([^"]+)":', re.search(r"const KNOWN = \{(.*?)\}", (ROOT / "live/run.js").read_text())[1]))
     assert server == page - {"practice-new"}
+
+
+def test_the_page_may_reach_the_server_it_names():
+    page = (ROOT / "index.html").read_text(encoding="utf8")
+    address = re.search(r'name="offscript-server" content="([^"]*)"', page)[1]
+    assert not address or f" {address};" in page or f" {address} " in re.search(r"connect-src ([^;]*);", page)[0]
