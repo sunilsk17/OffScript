@@ -64,6 +64,7 @@ flowchart TB
 | **Agent loop** | `explore.py` | Plans rounds, judges, finds the cause, predicts, and remembers. This is the front page of the app | Built. One short real run so far |
 | **Feelings** | `feelings.py` | Compares each take with a plain take of the same sentence, and says if it moved the way that feeling usually goes | Built. Simulation only so far. Cut-offs not yet tested on people's recordings |
 | **Dates and details** | `details.py` | Ten kinds of detail with one right answer each, in 11 languages. The sentences are our drafts | Built. Simulation only so far |
+| **Odds** | `odds.py` | The sums behind repeat, explain and predict. It never assumes how often a fault strikes: the takes decide | Built. Simulation only so far |
 | **Notebook** | `notebook.py` | Keeps causes that predicted new messages, tests them again in the next run, and retires the ones that stop coming true | Built. Simulation only so far |
 | **Focus** | `focus.py` | Turns a request in plain words into a plan. The request is data: it can only choose from our lists | Built. Sarvam 105B has not read a real request yet |
 | **Comparison** | `compare.py` | Runs the loop with and without the notebook on the same pretend voices | Built |
@@ -74,7 +75,7 @@ flowchart TB
 | **Proof** | `prove.py` | Records unseen lines and scores the rule | Built, not used on a real voice yet |
 | **Second forecaster** | `forecast.py` | Prism forecasts the same messages before recording, without seeing the rule, and is scored the same way | Built. Simulation only so far |
 | **Not sure** | `checks.py`, `review.py` | Clips the checks cannot settle go to people, mixed with clips the machine was sure of | Built. Nobody has listened yet |
-| **Listening file** | `pack.py`, `../listen.html` | One file per test, for listeners anywhere | Built |
+| **Listening file** | `pack.py`, `../listen.html` | One file per test, for listeners anywhere: type the amount, pick the wrong clip, or judge one clip. Some answers are known, to catch careless listeners | Built |
 | **Report** | `report.py` | Writes findings with counts and request IDs. Sarvam Translate adds the English meaning of a line | Change |
 | **Verify** | `verify.py` | Re-checks results from saved clips, offline | New |
 | **Replay** | `cli.py`, `replay.py` | Repeats one finding, or all of them | One is built. All is new |
