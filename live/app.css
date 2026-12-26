@@ -250,3 +250,5 @@ table.hyp td:last-child { white-space: nowrap; padding-right: 20px; }
 .hyp-filters input[type="search"] { min-width: 220px; }
 .hyp-tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 @media (max-width: 900px) { .hyp-flow { grid-template-columns: repeat(2, 1fr); } .hyp-scout { grid-template-columns: 1fr; } }
+#vault-steps { margin: 12px 0 0; padding-left: 20px; } #vault-steps:empty { display: none; } #vault-steps .yes { color: var(--good); font-weight: 600; } #vault-steps .no { color: var(--bad); font-weight: 600; }
+.hyp-bar button.main { border-color: transparent; background: var(--accent); color: var(--on); font-weight: 600; }

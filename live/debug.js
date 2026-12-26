@@ -6,7 +6,7 @@ const Debug = (() => {
 
   // Keys are never logged on purpose. This also removes one that turns up inside some other text.
   function clean(text) {
-    for (const name of ["key", "key2", "ideas"]) { const value = document.getElementById("start")?.elements[name]?.value.trim(); if (value?.length > 5) keys.add(value); }
+    for (const name of ["key", "key2", "ideas", "vaultkey"]) { const value = document.getElementById("start")?.elements[name]?.value.trim(); if (value?.length > 5) keys.add(value); }
     for (const key of keys) text = text.replaceAll(key, "[key removed]");
     return text;
   }
@@ -71,7 +71,7 @@ const Debug = (() => {
     $("debug-bar").replaceChildren(
       select("Log of", "run", [["", "This session"], ...runs.map(run => [run.id, `${GOALS[run.settings?.goal] || "Run"}, ${when(run.created)}`])], show),
       select("Show", "level", [["", "Everything"], ["warn", "Warnings and errors"], ["error", "Errors only"]]),
-      select("Part", "area", [["", "All"], ["http", "Requests to services"], ["check", "Check verdicts"], ["run", "Run steps"], ["engine", "Engine"], ["page", "Page"]]),
+      select("Part", "area", [["", "All"], ["http", "Requests to services"], ["store", "Storing runs"], ["check", "Check verdicts"], ["run", "Run steps"], ["engine", "Engine"], ["page", "Page"]]),
       make("label", {}, "Search", make("input", { type: "search", value: picks.text, oninput: event => { picks.text = event.target.value; draw(); } })),
       button("Copy", async event => { const node = event.target; try { await navigator.clipboard.writeText(report()); node.textContent = "Copied"; } catch { node.textContent = "Could not copy. Download it"; } setTimeout(() => { node.textContent = "Copy"; }, 1800); }, { className: "plain" }),
       button("Download", () => saveFile(report(), `offscript-debug-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.txt`, "text/plain"), { className: "plain" }));

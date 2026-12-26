@@ -1,7 +1,7 @@
 // The Settings page. Choices are kept in this browser only. Keys last for this tab unless you tick "remember".
 const Config = (() => {
   const CONFIG = "offscript-config", KEYS = "offscript-keys";
-  const FIELDS = ["voice", "limit", "rounds"], CHOICES = ["goal", "language", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas"];
+  const FIELDS = ["voice", "limit", "rounds", "vault"], CHOICES = ["goal", "language", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas", "vaultkey"];
   const read = (box, name) => { try { return JSON.parse(box.getItem(name)); } catch { return null; } };
   const write = (box, name, value) => { try { box.setItem(name, JSON.stringify(value)); } catch { /* storage may be off */ } };
   const saved = () => read(localStorage, CONFIG) || {};
@@ -98,7 +98,8 @@ const Config = (() => {
 
   function wire() {
     $("start").addEventListener("change", keep);
-    $("start").addEventListener("input", event => { if (event.target.closest("#view-settings")) keep(); });
+    // These fields belong to the form but sit outside it, so their events never pass through it.
+    for (const kind of ["input", "change"]) $("view-settings").addEventListener(kind, event => { if (event.target.form === $("start")) keep(); });
     $("cfg-remember").onchange = keep;
     $("cfg-forget").onclick = forget;
     $("cfg-testmode").onchange = event => {
@@ -113,6 +114,7 @@ const Config = (() => {
     $("cfg-import").onchange = bring;
     $("cfg-reset").onclick = reset;
     $("cfg-check").onclick = validate;
+    $("vault-test").onclick = Vault.test;
     $("cfg-mode").onchange = event => { Hypotheses.setOption({ mode: event.target.value }); status(); };
     $("cfg-count").onchange = event => Hypotheses.setOption({ count: Number(event.target.value) });
     $("cfg-listen").onchange = event => Hypotheses.setOption({ listen: event.target.checked });
