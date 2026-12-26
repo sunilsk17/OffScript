@@ -41,7 +41,8 @@ SAYS = {
     "speaker": {"first": "the first speaker", "second": "the second speaker"},
     "length": {"short": "a short message", "long": "a long message"},
 }
-PLANNED, SCREEN, FRESH, TAKES, PROOF_TAKES = 4, 2, 4, 4, 6
+PLANNED, SCREEN, FRESH, TAKES = 4, 2, 4, 4
+PROOF_TAKES = (6, 8, 10, 12)      # takes for each new message: more when the fault strikes less often
 GIVE_UP, GIVE_UP_LATER = 4, 8     # refusals in a row before we stop: from the start, and after something has worked
 RIVALS, MOST_TESTS, ROUNDS, SURE = 3, 8, 4, 0.95
 MOST_THERE, LITTLE = 12, 0.01                # most takes at one place while explaining, and when a test would teach us too little
@@ -444,7 +445,7 @@ class Explorer:
             if self.notes and not note:
                 self.notes.suppose(self.GOAL, self.language, check, idea["when"], idea["says"], "unfinished")
             raise
-        entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, **result}
+        entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, "ears": check in OPINIONS, **result}
         self.memory.append(entry)
         self.tell("remember", entry=entry)
         if self.notes and entry["held"]:
@@ -660,7 +661,7 @@ class Explorer:
     # Proving
 
     def lock(self, idea, check):
-        """Picks new messages and numbers, writes down what will happen, and seals it before recording."""
+        """Picks new messages and numbers, writes down what will happen and what would count, and seals it before recording."""
         luck = random.Random(self.random.random())
         inside = [p for p in self.points if matches(idea["when"], p)]
         outside = [p for p in self.points if not matches(idea["when"], p) and not self._known(p, check)]
@@ -670,13 +671,16 @@ class Explorer:
         luck.shuffle(inside), luck.shuffle(outside)
         outside.sort(key=near)
         close = [p for p in outside if near(p) == near(outside[0])]
+        view = _odds(idea, self.evidence(check))
+        takes, least, power = odds.plan(view, PROOF_SIDE, PROOF_NEED, PROOF_TAKES)
         tests = []
         for side, places in ((True, inside), (False, close if len(close) >= PROOF_SIDE else outside)):
             for n in range(PROOF_SIDE):
                 point = places[n % len(places)]
                 number = self.amount(point, n)
                 tests.append({"point": point, "message": self.kept(point, n), "number": number, "fails": side})
-        sealed = {"language": self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": PROOF_TAKES,
+        sealed = {"language": self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": takes, "least": least,
+                  "rate": round(view.rate(), 2), "power": round(power, 2),
                   "locked_at": time.time(), "salt": rules.secrets.token_hex(16)}
         return {**sealed, "fingerprint": rules._seal(sealed)}
 
@@ -686,7 +690,7 @@ class Explorer:
         texts = [{**test["point"], "text": self._say(test["point"], test["message"], test["number"])[0].text} for test in rule["tests"]]
         results = [{**point, "went wrong": bad, "takes": n} for point, bad, n in self.evidence(rule["check"])]
         return forecast.make(self.lab, rule, f"An AI voice reads {LANGUAGES[self.language].name} messages aloud. {self.brief()}", texts,
-                             f"Will the voice make this mistake in at least half of its takes: {fault}? Judge by the results so far.", results)
+                             f"Will the voice make this mistake in at least {rule['least']} of {rule['takes']} takes: {fault}? Judge by the results so far.", results)
 
     def prove(self, rule):
         rules.check(rule)
@@ -695,8 +699,8 @@ class Explorer:
         for test in rule["tests"]:
             clips = self.record(test["point"], rule["takes"], test["message"], test["number"], HELD)
             bad = sum(c.has(rule["check"]) for c in clips)
-            enough = len(clips) >= PROOF_TAKES - 1
-            yes, no = enough and bad * 2 >= len(clips), enough and bad <= 1
+            enough = len(clips) >= rule["takes"] - 1
+            yes, no = enough and bad >= rule["least"], enough and bad <= 1
             right = yes if test["fails"] else no
             rows.append({**test, "said": test["fails"], "yes": yes, "no": no, "failed": bad, "made": len(clips), "right": right, "text": clips[0].line.text if clips else "",
                          "english": clips[0].english if clips else "", "bad": [c.path.name for c in clips if c.has(rule["check"])]})
