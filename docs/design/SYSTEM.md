@@ -265,7 +265,7 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 
 | Risk | Control |
 |---|---|
-| **The key leaks** | It stays in `.env`, which git ignores. `guard` searches files and history |
+| **The key leaks** | It stays in `.env`, which git ignores, or in GitHub's repository secrets. The check that uses the secret starts only by hand, so a pull request cannot reach it. `guard` searches files and history |
 | **The early access model's name leaks** | It stays in `.env` and `voices.local.toml`. `guard` looks for it, and for how it writes directions |
 | **Unreported results leak** | `runs/`, `votes/` and `private/` are ignored by git |
 | **Customer text takes over the voice** | `clean` removes hidden characters and known directions, and keeps ordinary names |

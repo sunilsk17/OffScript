@@ -274,18 +274,31 @@ pip install -e .
 offscript demo
 ```
 
-**2. Test a real voice.** Add your Sarvam API key and model ID to `.env`, and your voices to `voices.local.toml`.
+**2. Add your Sarvam key.** It is the only thing you need. [Create one here](https://indus.sarvam.ai/key-management), put it in `.env`, and try it with every Sarvam product we use. That costs less than ₹1.
 
 ```bash
-cp .env.example .env
-cp voices.example.toml voices.local.toml
-offscript hello        # one line, plain and with a feeling
+cp .env.example .env   # then fill in SARVAM_API_KEY
+offscript connect      # Bulbul v4 Flash, Saaras v4, Prism, 105B and Translate
+```
+
+| Where you run it | Where the key goes |
+| --- | --- |
+| **On your computer** | `.env`, which git ignores. An environment variable called `SARVAM_API_KEY` works too |
+| **On GitHub, nothing to install** | In your fork: Settings, then Secrets and variables, then Actions. Add a repository secret called `SARVAM_API_KEY`. Then open the Actions tab, choose **Sarvam check** and press **Run workflow** |
+| **In [the app](https://sunilsk17.github.io/OffScript/)** | Paste it into the page. It goes to Sarvam and nowhere else |
+
+The GitHub check only starts by hand, so a pull request can never read the key or spend the credits.
+
+**3. Test a real voice.** With only a key, this tests Bulbul v4 Flash. To test another model, copy `voices.example.toml` to `voices.local.toml`, describe the voice there, and put its model ID in `.env`.
+
+```bash
+offscript hello        # one line, and again with a feeling if the voice has them
 offscript plan         # what would run, and what it costs
 offscript run          # stops at ₹10 unless you raise --limit
 offscript run --languages te-IN bn-IN   # only these languages
 ```
 
-**3. Listen and report.**
+**4. Listen and report.**
 
 ```bash
 offscript review       # the blind listening page
