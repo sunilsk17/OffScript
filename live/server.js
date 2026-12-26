@@ -22,6 +22,7 @@ const Server = (() => {
     const f = setup();
     $("team-box").hidden = !URL_;
     $("mode-house").hidden = !may.tests;
+    $("cfg-house").hidden = $("cfg-house").disabled = !may.tests;
     if (!may.tests && f.mode.value === "house") { f.mode.value = "sim"; Hypotheses.refresh(); }
     $("team-state").textContent = !typed() && !may.team ? "" : may.team ? "✓ This code works. Runs can be stored, and real tests need no key." : "The server did not accept this code.";
     if (may.tests && !settled) { settled = true; if (Config.wanted() === "house") { f.mode.value = "house"; Hypotheses.refresh(); } }      // chosen before this page was reloaded
@@ -45,6 +46,7 @@ const Server = (() => {
     await check();
     if (!may.team) { leave(); $("team-box").hidden = false; $("team-state").textContent = "The server did not accept this team link. Ask for a new one."; return; }
     setup().autostore.checked = may.store;
+    if (may.tests) { setup().mode.value = "house"; Hypotheses.refresh(); }      // nothing runs until someone presses Start
     Config.keep();
     $("team-box").scrollIntoView({ block: "center" });
   }
@@ -64,5 +66,7 @@ const Server = (() => {
 const isHouse = () => setup().mode.value === "house";
 const isReal = () => setup().mode.value !== "sim";
 const sarvamKey = (house = isHouse()) => house ? Server.key() : setup().key.value.trim();
+// DeepSeek runs on a Sarvam key too, through Sarvam. So it needs no key of its own, and the team code is enough.
+const ideaKey = () => setup().key.value.trim() || (Server.may().team ? Server.key() : "");
 // Guests test the voice this page comes with, whatever is typed in Settings. The server refuses any other.
 const voiceSettings = (house = isHouse()) => house && !Server.may().team ? setup().voice.defaultValue : setup().voice.value;

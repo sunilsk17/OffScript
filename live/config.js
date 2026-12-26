@@ -30,7 +30,7 @@ const Config = (() => {
     const f = form(), live = isReal(), o = Hypotheses.options();
     $("vault-see").hidden = !Vault.canStore();
     $("cfg-testmode").value = f.mode.value;
-    const keys = [["Sarvam", "key"], ["second", "key2"], [f.ideas.value.trim() || !f.key.value.trim() ? "DeepSeek" : "DeepSeek via Sarvam", "ideas"]].map(([label, name]) => `${label} ${f[name].value.trim() || (name === "ideas" && f.key.value.trim()) ? "✓" : "–"}`).join(", ");
+    const keys = !f.key.value.trim() && Server.may().team ? "from our server, DeepSeek included" : [["Sarvam", "key"], ["second", "key2"], [f.ideas.value.trim() || !f.key.value.trim() ? "DeepSeek" : "DeepSeek via Sarvam", "ideas"]].map(([label, name]) => `${label} ${f[name].value.trim() || (name === "ideas" && f.key.value.trim()) ? "✓" : "–"}`).join(", ");
     const id = voiceSettings().match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1], model = id ? modelName(id) : "";
     $("using").replaceChildren("Using: ", make("b", { textContent: isHouse() ? "Real voice, on us" : live ? "Real Sarvam models" : "Simulation" }), `${model ? ", " + model : ""}, limit ₹${f.limit.value}, keys ${keys}, scout ${o.mode}. `, make("a", { href: "#settings", textContent: "Change in Settings" }));
   }

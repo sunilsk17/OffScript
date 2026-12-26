@@ -88,7 +88,7 @@ const Hypotheses = (() => {
     busy = true;
     note = "";
     Board.render();
-    worker.postMessage({ type: "scout", live, ideas: f.ideas.value.trim(), settings: f.voice.value, count: o.count, second: live ? Boolean(f.key2.value.trim()) : true, past: JSON.stringify(cache.past), key: f.key.value.trim(), share: f.share.checked, have: JSON.stringify(get(IDEAS, []).map(item => item.spec.title)) });
+    worker.postMessage({ type: "scout", live, ideas: f.ideas.value.trim(), settings: voiceSettings(), count: o.count, second: live ? Boolean(f.key2.value.trim()) : true, past: JSON.stringify(cache.past), key: ideaKey(), share: f.share.checked, have: JSON.stringify(get(IDEAS, []).map(item => item.spec.title)) });
   }
   function scouted(data) {
     busy = false;
