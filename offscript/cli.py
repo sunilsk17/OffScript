@@ -328,7 +328,8 @@ def cmd_compare(args):
     total = compare.summary(rows)
     for side, name in (("fresh", "Starts fresh each time"), ("learns", "Keeps a notebook")):
         print(f"  {name:24} {total[side]['found']} of {total['planted']} planted faults, {total[side]['per_100']} per 100 clips, false alarms: {total[side]['false']}")
-    print(f"The notebook won {total['wins']} of {total['pairs']} pairs, lost {total['losses']} and tied {total['ties']}. Luck alone would do this well {'less than 0.1%' if total['luck'] < 0.001 else f"{total['luck']:.1%}"} of the time.")
+    luck = "less than 0.1%" if total["luck"] < 0.001 else f"{total['luck']:.1%}"
+    print(f"The notebook won {total['wins']} of {total['pairs']} pairs, lost {total['losses']} and tied {total['ties']}. Luck alone would do this well {luck} of the time.")
     if args.save:
         saved = {"faults": "practice" if args.practice_faults else "held out", "runs": compare.RUNS, "clips": compare.CLIPS, "seed": args.seed, **total,
                  "curves": {side: compare.curve(rows, side) for side in ("fresh", "learns")}, "rows": rows}
