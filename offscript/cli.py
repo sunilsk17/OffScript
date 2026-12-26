@@ -257,14 +257,16 @@ def cmd_explore(args):
             print(f"\nRound {more['round']}: " + "; ".join(f"{', '.join(t['point'].values())} ({t['by']})" for t in more["tests"]))
         if kind == "settled":
             for idea in more["ideas"]:
-                print(f"  {'survived ' if idea['state'] == 'survived' else 'ruled out'} {idea['says']} ({idea['by']})")
+                print(f"  { {'survived': 'survived ', 'open': 'still open'}.get(idea['state'], 'ruled out') } {idea['says']} ({idea['by']})")
         if kind == "remember":
             entry = more["entry"]
             print(f"  {'HOLDS' if entry['held'] else 'BREAKS'} on new messages: {entry['right']} of {entry['of']} predictions right")
+            if entry["ears"]:
+                print("  Only our listener says so, and one misheard word is enough for that. A person has to confirm it.")
             if entry["forecast"]:
                 print(f"  {forecast.in_words(entry['forecast'])}")
         if kind == "unexplained":
-            print("  No idea explained it.")
+            print(f"  It happens in about {more['everywhere']:.0%} of takes, whatever the setting." if more["everywhere"] else "  No idea explained it.")
         if kind == "recall":
             print(f"  From the notebook: {more['lesson']['says']}. {'Still true' if more['held'] else 'Not this time' if more['state'] == 'active' else 'Not true any more, so it is retired'}")
         if kind == "shortest":
@@ -328,7 +330,8 @@ def cmd_compare(args):
     total = compare.summary(rows)
     for side, name in (("fresh", "Starts fresh each time"), ("learns", "Keeps a notebook")):
         print(f"  {name:24} {total[side]['found']} of {total['planted']} planted faults, {total[side]['per_100']} per 100 clips, false alarms: {total[side]['false']}")
-    print(f"The notebook won {total['wins']} of {total['pairs']} pairs, lost {total['losses']} and tied {total['ties']}. Luck alone would do this well {'less than 0.1%' if total['luck'] < 0.001 else f"{total['luck']:.1%}"} of the time.")
+    luck = "less than 0.1%" if total["luck"] < 0.001 else f"{total['luck']:.1%}"
+    print(f"The notebook won {total['wins']} of {total['pairs']} pairs, lost {total['losses']} and tied {total['ties']}. Luck alone would do this well {luck} of the time.")
     if args.save:
         saved = {"faults": "practice" if args.practice_faults else "held out", "runs": compare.RUNS, "clips": compare.CLIPS, "seed": args.seed, **total,
                  "curves": {side: compare.curve(rows, side) for side in ("fresh", "learns")}, "rows": rows}

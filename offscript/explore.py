@@ -20,11 +20,10 @@ import re
 import time
 from collections import Counter
 from itertools import combinations, product
-from math import exp, log
 
-from . import focus, forecast, messages, rules, stats
+from . import focus, forecast, messages, odds, rules, stats
 from .budget import OutOfBudget
-from .checks import S1, S2, doubt
+from .checks import OPINIONS, S1, S2, doubt, even
 from .languages import LANGUAGES
 from .lines import parse
 from .notebook import family
@@ -42,10 +41,11 @@ SAYS = {
     "speaker": {"first": "the first speaker", "second": "the second speaker"},
     "length": {"short": "a short message", "long": "a long message"},
 }
-PLANNED, SCREEN, FRESH, TAKES, PROOF_TAKES = 4, 2, 4, 4, 6
+PLANNED, SCREEN, FRESH, TAKES = 4, 2, 4, 4
+PROOF_TAKES = (6, 8, 10, 12)      # takes for each new message: more when the fault strikes less often
 GIVE_UP, GIVE_UP_LATER = 4, 8     # refusals in a row before we stop: from the start, and after something has worked
-RIVALS, MOST_TESTS, ROUNDS, SURE = 3, 6, 3, 0.95
-INSIDE, OUTSIDE, LUCK = 0.75, 0.04, 0.25     # how often a take fails where an idea says so, where it does not, and by luck
+RIVALS, MOST_TESTS, ROUNDS, SURE = 3, 8, 4, 0.95
+MOST_THERE, LITTLE = 12, 0.01                # most takes at one place while explaining, and when a test would teach us too little
 PROOF_SIDE, PROOF_NEED = 4, 7                # tests on each side, and how many of all eight must be right
 SHORTEN = 6                                  # most versions to try when looking for the shortest text that fails
 FIRST, HELD, AGAIN, TWIN, SHORT = 20000, 30000, 40000, 50000, 60000     # take numbers no other part uses
@@ -55,9 +55,8 @@ def matches(when, point):
     return all(point[factor] in values for factor, values in when.items())
 
 
-def chance(idea, point):
-    """How often this idea says a take will fail here."""
-    return LUCK if idea["when"] is None else INSIDE if matches(idea["when"], point) else OUTSIDE
+def _odds(idea, evidence):
+    return odds.Idea(None if idea["when"] is None else lambda point: matches(idea["when"], point), evidence)
 
 
 def style_says(style):
@@ -79,10 +78,7 @@ def in_words(when, styles):
 
 def beliefs(ideas, evidence):
     """How much each idea is worth after the evidence: a list that adds up to 1."""
-    scores = [sum(bad * log(chance(i, p)) + (n - bad) * log(1 - chance(i, p)) for p, bad, n in evidence) for i in ideas]
-    top = max(scores)
-    weights = [exp(s - top) for s in scores]
-    return [w / sum(weights) for w in weights]
+    return odds.weigh([_odds(i, evidence) for i in ideas])
 
 
 def fits(idea, evidence):
@@ -92,7 +88,7 @@ def fits(idea, evidence):
 
 def odd_places(idea, evidence):
     """Places where the results go against the idea."""
-    return [p for p, bad, n in evidence if n >= TAKES and not ((bad * 2 >= n) if matches(idea["when"], p) else bad <= max(1, n // 4))]
+    return [evidence[i][0] for i in _odds(idea, evidence).odd(TAKES)]
 
 
 class Watched:
@@ -300,6 +296,7 @@ class Explorer:
                 self.turned_down(problem)
                 continue
             self.went_through()
+            even(clip)
             clip.english, clip.saved = self.meaning(say, amount), self.lab.note(clip.path)
             self.inspect(clip, point, say, amount)
             out.append(clip)
@@ -358,12 +355,15 @@ class Explorer:
     def _repeat(self, point, clips):
         """Does a fault seen here come back in fresh takes? Returns (check, point) if it does."""
         serious = Counter(f.check for c in clips for f in {f.check: f for f in c.flags}.values() if f.severity in (S1, S2))
-        for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), -item[1])):
+        for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), item[0] in OPINIONS, -item[1])):
             if self._known(point, check) or (json.dumps(point), check) in self.dropped:
                 continue
-            again = self.record(point, FRESH)
-            bad = sum(c.has(check) for c in again)
-            back = bad * 2 >= max(len(again), 1)
+            again, back = [], None
+            while back is None:      # a clear answer stops early, and a fault that strikes now and then gets more takes
+                more = self.record(point, 1 if len(again) >= FRESH else FRESH)
+                again += more
+                bad = sum(c.has(check) for c in again)
+                back = odds.settled(bad, len(again))      # a failed request says nothing, so ask again. Too many in a row end the run
             self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
             if back:
                 return check, point
@@ -417,7 +417,7 @@ class Explorer:
                 here = sum(any(c.has(sign) for sign in note["signs"]) for c in clips)
                 bad, takes = bad + here, takes + len(clips)
                 self.case("recall", point, clips, None, by="code", why="An earlier run learned this. Is it still true?", fails=True, right=here > 0)
-            held = bad * 2 >= max(takes, 1)
+            held = odds.real(bad, takes) > 1       # these takes look more like the fault than like a slip of our checks
             state = self.notes.score(note, held, self.language)
             if held:
                 self.known.append(note)
@@ -443,7 +443,7 @@ class Explorer:
             if self.notes and not note:
                 self.notes.suppose(self.GOAL, self.language, check, idea["when"], idea["says"], "unfinished")
             raise
-        entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, **result}
+        entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, "ears": check in OPINIONS, **result}
         self.memory.append(entry)
         self.tell("remember", entry=entry)
         if self.notes and entry["held"]:
@@ -542,9 +542,8 @@ class Explorer:
         singles = [{f: [point[f]]} for f in self.space if len(self.space[f]) > 1]
         singles += [{f: values} for f, groups in self.groups.items() for values in groups if point[f] in values]
         pairs = [{**a, **b} for a, b in combinations(singles, 2) if set(a) != set(b)]
-        score = lambda when: sum(bad * log(INSIDE if matches(when, p) else OUTSIDE) + (n - bad) * log(1 - (INSIDE if matches(when, p) else OUTSIDE))
-                                 for p, bad, n in evidence)
-        return sorted(singles + pairs, key=lambda when: (-round(score(when), 1), len(when)))
+        score = {json.dumps(when): _odds({"when": when}, evidence).score for when in singles + pairs}
+        return sorted(singles + pairs, key=lambda when: (-round(score[json.dumps(when)], 1), len(when)))
 
     def _ask(self, evidence, point, check, tried):
         """Ideas from Sarvam 105B, if it is there and its answer can be used."""
@@ -572,13 +571,16 @@ class Explorer:
             self.tell("log", who="code", text=f"Sarvam 105B gave no usable ideas ({type(problem).__name__}), so code suggested them.")
             return []
 
-    def guess(self, check, point, tried):
+    def guess(self, check, point, tried, best=None):
+        """Rival causes to test. The best one so far stays in, beside others that nobody has ruled out yet."""
         evidence, ideas = self.evidence(check), []
         offers = [(when, why, "Sarvam 105B") for when, why in self._ask(evidence, point, check, tried)]
         if self.notes:
             offers += [(when, "", "an earlier run") for when in self.notes.hints(self.GOAL, check)]
         offers += [(when, "", "code") for when in self._own_ideas(evidence, point)]
-        reach = lambda when: [p for p in self.points if matches(when, p)]      # two ideas about the same places are one idea
+        if best:
+            offers.insert(0, (best["when"], best["why"], best["by"]))
+        reach = lambda when: self._reach(when, check)      # two ideas about the same places are one idea
         for when, why, by in offers:
             offered, when = when, self._allowed(when, point)
             if by == "Sarvam 105B" and not when:
@@ -593,22 +595,34 @@ class Explorer:
     # Testing
 
     def sharpest(self, ideas, check):
-        """The place where the ideas we still believe disagree most. Looking there teaches us the most."""
+        """The place where new takes should tell us most about which idea is right."""
         evidence = self.evidence(check)
-        weights, done = beliefs(ideas, evidence), {json.dumps(p): n for p, _, n in evidence}
+        views, done = [_odds(i, evidence) for i in ideas], {json.dumps(p): n for p, _, n in evidence}
+        weights = odds.weigh(views)
+        open_ = [p for p in self.random.sample(self.points, len(self.points)) if done.get(json.dumps(p), 0) < MOST_THERE and not self._learned(p, check)]
+        alike = {}       # places the ideas see the same way teach us the same, so each sort is worked out once
+        for p in open_:
+            alike.setdefault(tuple(i["when"] is not None and matches(i["when"], p) for i in ideas), p)
+        worth = [(odds.gain(views, weights, p, TAKES), p) for p in alike.values()]
+        best = max(worth, key=lambda row: row[0], default=None)
+        return best[1] if best and best[0] > LITTLE else None
 
-        def gap(point):
-            middle = sum(w * chance(i, point) for w, i in zip(weights, ideas))
-            return sum(w * (chance(i, point) - middle) ** 2 for w, i in zip(weights, ideas))
-        fresh = [p for p in self.random.sample(self.points, len(self.points)) if done.get(json.dumps(p), 0) < TAKES and not self._learned(p, check)]
-        best = max(fresh, key=gap, default=None)
-        return best if best and gap(best) > 1e-4 else None
+    def _reach(self, when, check):
+        """The places an idea speaks about, without those a lesson already explains: we do not test there, so they cannot tell ideas apart."""
+        return [p for p in self.points if matches(when, p) and not self._learned(p, check)]
+
+    def _challenger(self, best, check, point):
+        """A cause nobody put forward that explains the results nearly as well. Then it is too early to choose."""
+        evidence = self.evidence(check)
+        others = [when for when in (self._allowed(w, point) for w in self._own_ideas(evidence, point))
+                  if when and self._reach(when, check) != self._reach(best["when"], check)]
+        return next((when for when in others if beliefs([best, {"when": when}], evidence)[0] < SURE), None)
 
     def explain(self, check, point):
-        """Rounds of rival ideas and tests, until one idea fits everything we have seen."""
-        tried = []
+        """Rounds of rival ideas and tests, until one idea fits everything we have seen and no other comes close."""
+        tried, best, self.everywhere = [], None, None
         for round_ in range(1, ROUNDS + 1):
-            ideas = self.guess(check, point, tried)
+            ideas = self.guess(check, point, tried, best)
             self.tell("ideas", round=round_, check=check, point=point, ideas=ideas, beliefs=beliefs(ideas, self.evidence(check)))
             for number in range(1, MOST_TESTS + 1):
                 where = self.sharpest(ideas, check)
@@ -623,27 +637,33 @@ class Explorer:
                     break
             evidence = self.evidence(check)
             worth = beliefs(ideas, evidence)
-            best = ideas[worth.index(max(worth))]
+            top = ideas[worth.index(max(worth))]
             # One place against a strong idea may be bad luck. Look there once more before giving the idea up.
-            if best["when"] and max(worth) >= SURE and len(odd := odd_places(best, evidence)) == 1:
+            if top["when"] and max(worth) >= SURE and len(odd := odd_places(top, evidence)) == 1:
                 clips = self.record(odd[0], TAKES * 2)
                 self.case("test", odd[0], clips, check, by="code", why="One place goes against the best cause. Was it bad luck?")
                 evidence = self.evidence(check)
                 worth = beliefs(ideas, evidence)
-                best = ideas[worth.index(max(worth))]
-            good = best["when"] is not None and max(worth) >= SURE and fits(best, evidence)
+                top = ideas[worth.index(max(worth))]
+            sure = top["when"] is not None and max(worth) >= SURE and fits(top, evidence)
+            good = sure and self._challenger(top, check, point) is None
             for idea, w in zip(ideas, worth):
-                idea["state"] = "survived" if idea is best and good else "wrong"
+                idea["state"] = "survived" if idea is top and good else "open" if w >= 1 - SURE else "wrong"
             self.tell("settled", round=round_, ideas=ideas, beliefs=worth, survived=good)
             if good:
-                return best
-            tried += [i["when"] for i in ideas if i["when"]]
+                return top
+            if top["when"] is None and max(worth) >= SURE and fits(top, evidence):
+                self.everywhere = round(_odds(top, evidence).rate(None), 2)      # no setting matters, so there is no cause to look for
+                return None
+            # Only what the takes speak against is ruled out. The rest can come back, beside new rivals.
+            tried += [i["when"] for i, w in zip(ideas, worth) if i["when"] and w < 1 - SURE]
+            best = top if sure else None
         return None
 
     # Proving
 
     def lock(self, idea, check):
-        """Picks new messages and numbers, writes down what will happen, and seals it before recording."""
+        """Picks new messages and numbers, writes down what will happen and what would count, and seals it before recording."""
         luck = random.Random(self.random.random())
         inside = [p for p in self.points if matches(idea["when"], p)]
         outside = [p for p in self.points if not matches(idea["when"], p) and not self._known(p, check)]
@@ -653,13 +673,16 @@ class Explorer:
         luck.shuffle(inside), luck.shuffle(outside)
         outside.sort(key=near)
         close = [p for p in outside if near(p) == near(outside[0])]
+        view = _odds(idea, self.evidence(check))
+        takes, least, power = odds.plan(view, PROOF_SIDE, PROOF_NEED, PROOF_TAKES)
         tests = []
         for side, places in ((True, inside), (False, close if len(close) >= PROOF_SIDE else outside)):
             for n in range(PROOF_SIDE):
                 point = places[n % len(places)]
                 number = self.amount(point, n)
                 tests.append({"point": point, "message": self.kept(point, n), "number": number, "fails": side})
-        sealed = {"language": self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": PROOF_TAKES,
+        sealed = {"language": self.language, "says": idea["says"], "when": idea["when"], "check": check, "tests": tests, "takes": takes, "least": least,
+                  "rate": round(view.rate(), 2), "power": round(power, 2),
                   "locked_at": time.time(), "salt": rules.secrets.token_hex(16)}
         return {**sealed, "fingerprint": rules._seal(sealed)}
 
@@ -669,7 +692,7 @@ class Explorer:
         texts = [{**test["point"], "text": self._say(test["point"], test["message"], test["number"])[0].text} for test in rule["tests"]]
         results = [{**point, "went wrong": bad, "takes": n} for point, bad, n in self.evidence(rule["check"])]
         return forecast.make(self.lab, rule, f"An AI voice reads {LANGUAGES[self.language].name} messages aloud. {self.brief()}", texts,
-                             f"Will the voice make this mistake in at least half of its takes: {fault}? Judge by the results so far.", results)
+                             f"Will the voice make this mistake in at least {rule['least']} of {rule['takes']} takes: {fault}? Judge by the results so far.", results)
 
     def prove(self, rule):
         rules.check(rule)
@@ -678,8 +701,8 @@ class Explorer:
         for test in rule["tests"]:
             clips = self.record(test["point"], rule["takes"], test["message"], test["number"], HELD)
             bad = sum(c.has(rule["check"]) for c in clips)
-            enough = len(clips) >= PROOF_TAKES - 1
-            yes, no = enough and bad * 2 >= len(clips), enough and bad <= 1
+            enough = len(clips) >= rule["takes"] - 1
+            yes, no = enough and bad >= rule["least"], enough and bad <= 1
             right = yes if test["fails"] else no
             rows.append({**test, "said": test["fails"], "yes": yes, "no": no, "failed": bad, "made": len(clips), "right": right, "text": clips[0].line.text if clips else "",
                          "english": clips[0].english if clips else "", "bad": [c.path.name for c in clips if c.has(rule["check"])]})
@@ -702,7 +725,8 @@ class Explorer:
                 self.tell("stage", stage="recall")
                 self.recall()
                 self.try_guesses()
-            while len(self.memory) + len(self.unexplained) < self.finds:
+            # A sign that one misheard word can cause does not use up a place that a clear fault may need.
+            while sum(entry["check"] not in OPINIONS for entry in self.memory + self.unexplained) < self.finds:
                 self.tell("stage", stage="notice")
                 found = self.notice()
                 if not found:
@@ -712,10 +736,11 @@ class Explorer:
                 idea = self.explain(check, point)
                 if idea is None:
                     # Leave this place alone from now on, or the loop would meet it again.
-                    self.unexplained.append({"check": check, "when": {f: [v] for f, v in point.items()}})
-                    self.tell("unexplained", check=check, point=point)
+                    here = {f: [v] for f, v in point.items()}
+                    self.unexplained.append({"check": check, "when": here if self.everywhere is None else {}})      # {} is every place
+                    self.tell("unexplained", check=check, point=point, everywhere=self.everywhere, ears=check in OPINIONS)
                     if self.notes:
-                        self.notes.leave_open(self.GOAL, self.language, check, self.unexplained[-1]["when"])
+                        self.notes.leave_open(self.GOAL, self.language, check, here)
                     continue
                 self._settle(idea, check)
             return "found enough"
@@ -826,5 +851,5 @@ def again(explorer, entry, takes=4):
             bad = sum(c.has(entry["check"]) for c in clips)
             failed, total = failed + bad, total + len(clips)
             rows.append({"text": clips[0].line.text if clips else "", "failed": bad, "takes": len(clips)})
-    verdict = "cannot tell" if total < takes * 2 or 0 < failed < total / 4 else "still there" if failed else "looks fixed"
+    verdict = "cannot tell" if total < takes * 2 or (failed and odds.real(failed, total) < 3) else "still there" if failed else "looks fixed"
     return {"says": entry["says"], "verdict": verdict, "failed": failed, "takes": total, "could_be": stats.could_miss(total) if not failed else None, "rows": rows}
