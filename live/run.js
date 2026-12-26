@@ -39,8 +39,8 @@ const FAULTS = [[/^customer text changed the tone$/, "Customer text takes over t
 const fault = check => FAULTS.find(([shape]) => shape.test(check))?.[1] || cap(check);
 
 // Models anyone can use. Any other name stays off the screen, so a screenshot cannot give it away.
-const RELEASED = { "bulbul:v4-flash": "Bulbul v4 Flash", "bulbul:v3": "Bulbul v3", "practice-new": "Pretend voice" };
-const modelName = id => RELEASED[id] || "Early access voice";
+const KNOWN = { "bulbul:v4-pro": "Bulbul v4 Pro", "bulbul:v4-flash": "Bulbul v4 Flash", "bulbul:v3": "Bulbul v3", "practice-new": "Pretend voice" };
+const modelName = id => KNOWN[id] || "Unnamed voice";
 
 // Pages
 

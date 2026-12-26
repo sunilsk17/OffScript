@@ -227,7 +227,7 @@ Sarvam is the voice, the ears and the second opinion. Six models, one job each:
 
 | Product | Its job here | Code |
 | --- | --- | --- |
-| **Sarvam's latest TTS model** (early access) | The voice we test | [`lab.py`](offscript/lab.py) |
+| **Bulbul v4 Pro**, Sarvam's latest TTS model | The voice we test | [`lab.py`](offscript/lab.py) |
 | **Bulbul v4 Flash** | The comparison. Is the problem new, or was it always there? | [`agent.py`](offscript/agent.py) |
 | **Saaras v4** | Writes down every word it hears, exactly as spoken | [`sarvam.py`](offscript/sarvam.py) |
 | **Sarvam Prism** | Says how likely it is that the meaning is still the same | [`lab.py`](offscript/lab.py), [`checks.py`](offscript/checks.py) |
@@ -359,9 +359,9 @@ Real runs can go to a **private dataset on Hugging Face**, with every clip, piec
 
 **What is never sent:** simulations, runs by visitors (they have no token), keys, and listeners' names. If a key turns up in a run, or the dataset is public, nothing is sent.
 
-**Who can see them:** people with a token, at `#shared`. Everyone else reads "These results are not open yet".
+**Who can see them:** people with a token, in the **Evidence Library**, at `#shared`. Everyone else reads "These results are not open yet".
 
-**To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Findings from real runs** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
+**To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Evidence Library** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
 
 ## Text safety for apps
 
@@ -397,7 +397,7 @@ Names like "Happy Singh" and text like "5 < 10" stay as they are. Pass your voic
 - [ ] Longer runs in all 11 languages
 - [ ] Bugs confirmed by native listeners and reported to Sarvam
 
-The model is not public yet, so we do not name it. Its audio, its details and any bugs stay out of this repo until Sarvam says we can share them. All people, banks and numbers in our lines are made up.
+We test Bulbul v4 Pro, with early access from Sarvam. Its audio and any bugs we find stay out of this repo until Sarvam says we can share them. All people, banks and numbers in our lines are made up.
 
 <details>
 <summary><b>Where things are in the code</b></summary>

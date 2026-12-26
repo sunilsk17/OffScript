@@ -59,6 +59,21 @@ def test_private_value_in_a_new_file(repo, content, code):
     assert leaks(repo) == ["private value in file: notes.txt"]
 
 
+def test_a_model_we_may_name(repo):
+    (repo / ".env").write_text(f"SARVAM_API_KEY={KEY}\nNEW_MODEL=bulbul:v4-pro\n")
+    (repo / "page.html").write_text('model = "bulbul:v4-pro", glee = <glee>, [HICCUP]')
+    assert leaks(repo) == []
+    (repo / "notes.txt").write_text(KEY)      # keys are still private
+    assert leaks(repo) == ["private value in file: notes.txt"]
+
+
+def test_one_private_model_beside_a_public_one(repo):
+    (repo / ".env").write_text(f"NEW_MODEL=bulbul:v4-pro\nNEXT_MODEL={MODEL}\n")
+    (repo / "voices.local.toml").write_text('[voices.next]\nmodel_env = "NEXT_MODEL"\n[voices.next.feelings]\nglee = ["<glee>", ""]\n')
+    (repo / "notes.txt").write_text("say <glee>hi")
+    assert leaks(repo) == ["private value in file: notes.txt"]
+
+
 def test_file_names(repo):
     (repo / f"வணக்கம் {KEY}\n.txt").write_text("fine")
     (repo / "தமிழ்.txt").write_text(KEY)  # git quotes names like this one unless asked not to

@@ -42,11 +42,12 @@
         <label>Language <select name="language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="ta-IN">Tamil</option><option value="kn-IN">Kannada</option><option value="te-IN">Telugu</option><option value="ml-IN">Malayalam</option><option value="mr-IN">Marathi</option><option value="bn-IN">Bengali</option><option value="gu-IN">Gujarati</option><option value="pa-IN">Punjabi</option><option value="od-IN">Odia</option></select></label>
       </div>
       <label>Your lines, one per row (leave empty to use ours) <textarea name="text" rows="3" placeholder="Your EMI of ₹9,990 is due on 3 January."></textarea></label>
-      <details id="voice-settings"><summary>Voice settings: Bulbul v4 Flash. Open to test another model or speaker.</summary>
+      <details id="voice-settings"><summary>Voice settings: Bulbul v4 Pro. Open to change the speakers or the price.</summary>
       <label>Model, speakers and price <textarea name="voice" rows="16" spellcheck="false" class="code">[voices.new]
-model = "bulbul:v4-flash"
-max_chars = 2500
-price_per_1000 = 2.0
+model = "bulbul:v4-pro"
+max_chars = 500
+timeout = 90
+price_per_1000 = 2.0    # check this against Sarvam's price for v4 Pro: your spending limit depends on it
 
 [voices.new.speakers]
 "en-IN" = ["simran_en_customer"]
@@ -61,9 +62,18 @@ price_per_1000 = 2.0
 "pa-IN" = ["anand_pa_customer"]
 "od-IN" = ["ipsita_or_customer"]
 
-# If the model takes stage directions, write them its way, without the # signs:
-# [voices.new.feelings]
-# angry = ["{angry}", "{/angry}"]</textarea></label>
+# The tags of v4 Pro stand alone, so there is no closing one.
+[voices.new.feelings]
+happy = ["<happy>", ""]
+sad = ["<sad>", ""]
+angry = ["<angry>", ""]
+fear = ["<fear>", ""]
+whisper = ["<whisper>", ""]
+shout = ["<shout>", ""]
+
+[voices.new.sounds]
+laugh = "[LAUGH]"
+sigh = "[SIGH]"</textarea></label>
       <p class="hint">Speaker names come from <a href="https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/voices">Sarvam's public voice list</a>.</p></details>
       <p id="before" class="before" role="status" hidden></p>
       <p class="hint">The agents add up estimated prices as they go and stop before your limit. You can listen to every clip and save them all. They stay in this tab only, so save them before you close it.</p>

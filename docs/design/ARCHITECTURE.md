@@ -15,7 +15,7 @@ An agentic test harness for expressive AI voices, with people in the loop.
 | [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md) | How a rule is written, locked and scored |
 | [RESEARCH.md](RESEARCH.md) | What we read, and what we may claim |
 
-This file is public. It leaves out the early access model's name, how its directions are written, and any unreported result.
+This file is public. It leaves out any unreported result.
 
 ---
 
@@ -203,7 +203,7 @@ We ask three people per language so that two are left if one drops out.
 3. What blind listeners said.
 4. The full score, including every miss.
 
-**We check with the model's owner before playing the early access voice or showing these results.** If no answer comes in time, we show the method, the fingerprint and the practice voice, and send the results to them privately. The practice voice proves nothing about a real model, because we planted its faults ourselves.
+**We check with the model's owner before playing Bulbul v4 Pro or showing these results.** If no answer comes in time, we show the method, the fingerprint and the practice voice, and send the results to them privately. The practice voice proves nothing about a real model, because we planted its faults ourselves.
 
 ---
 
