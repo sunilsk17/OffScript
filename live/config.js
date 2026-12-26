@@ -52,6 +52,21 @@ const Config = (() => {
     for (const name of ["goal", "tests", "hidden"]) if (data[name] !== undefined) f[name].value = data[name];
     status();
   }
+  // Another tab changed something. Without this, the next change here would save this tab's old values over it, and wipe remembered keys.
+  function follow(event) {
+    if (event.storageArea !== localStorage || ![CONFIG, KEYS].includes(event.key)) return;
+    const data = saved(), f = form(), set = (name, value) => { if (f[name] !== document.activeElement && f[name].value !== value) f[name].value = value; };
+    if (event.key === CONFIG) {
+      for (const name of FIELDS) if (data[name]) set(name, data[name]);
+      $("cfg-remember").checked = Boolean(data.remember);
+      f.autostore.checked = Boolean(data.autostore);
+      f.owner.checked = Boolean(data.owner);
+    } else {
+      const secrets = read(localStorage, KEYS) || {};      // nothing there means another tab forgot them
+      for (const name of SECRETS) set(name, secrets[name] || "");
+    }
+    describeVoice(); setupReady();
+  }
   // Language and scene chips appear once the page is ready.
   function restoreChips() {
     const data = saved(), f = form();
@@ -102,6 +117,7 @@ const Config = (() => {
   }
 
   function wire() {
+    addEventListener("storage", follow);
     $("start").addEventListener("change", keep);
     // These fields belong to the form but sit outside it, so their events never pass through it.
     for (const kind of ["input", "change"]) $("view-settings").addEventListener(kind, event => { if (event.target.form === $("start")) keep(); });
