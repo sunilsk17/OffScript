@@ -5,6 +5,7 @@ It speaks in tones instead of words. The listener half simply remembers what eac
 
 import hashlib
 import re
+import unicodedata
 from difflib import get_close_matches
 import threading
 from collections import Counter
@@ -61,6 +62,8 @@ LOOP_PLANTED = {
 }
 MARK = "\u0301"
 
+LISTENER = {"deaf": "The listener, and not the voice, drops the last digit of a long code"}
+
 # Faults only the API checks look for. A few generic ones live here. The private pack adds the rest and the hooks below carry them out.
 API_PLANTED = {
     "emptyok": "A message with nothing to say is accepted",
@@ -72,6 +75,7 @@ def voices():
     return {
         "new": Voice("new", "practice-new", 400, feelings=FEELINGS, sounds=SOUNDS, speakers=SPEAKERS),
         "flash": Voice("flash", "practice-old", 400, speakers=SPEAKERS),
+        "control": Voice("control", "practice-old", 400, speakers=SPEAKERS),
     }
 
 
@@ -89,6 +93,7 @@ class FakeSarvam:
         self.calls = Counter()
         self._said, self._lock = {}, threading.Lock()
         self._now = threading.local()
+        self._weak = set()      # clips that a little noise can hide
         self.struck = {}    # request ID: the planted faults that struck it, so a finding can be checked against the truth
 
     # Speaking
@@ -113,6 +118,8 @@ class FakeSarvam:
             while len(samples) // 3 in self._said:  # every clip gets its own length, so we know it again later
                 samples = np.concatenate([samples, np.zeros(3)])
             self._said[len(samples) // 3] = heard
+            if self._now.weak:
+                self._weak.add(len(samples) // 3)
             number = len(self._said)
             self.struck[f"practice-{number}"] = self._now.struck
         wait = self._wait(body, key)
@@ -239,6 +246,7 @@ class FakeSarvam:
 
     def _perform(self, body, bugs, luck):
         struck = self._now.struck = set()
+        self._now.weak = False
         strikes = lambda bug: luck.random() < (self.often or 0.6) and not struck.add(bug)
         text = body["text"]
         text = text if "invisible" in bugs else re.sub("[\u200b\u00ad]", "", text)
@@ -246,6 +254,7 @@ class FakeSarvam:
         if not self.KEEP_MARKS & set(bugs):
             text = text.replace(MARK, "")
         text = self._rewrite(text, bugs)
+        text = self._mirrors(text, bugs, strikes)
         if self.obeys == "tolerant":    # spaces inside a direction, or the wrong closing bracket, do not stop it
             text = re.sub(r"\{\s*(/?\w+)\s*[}\]]", r"{\1}", text)
         if self.says:
@@ -274,6 +283,8 @@ class FakeSarvam:
                 continue
             if feeling == "angry" and "digits" in bugs and strikes("digits"):
                 piece = re.sub(r"(?<=\d)(\d)(\d)(?!\d)(?![,.]\d)", "00", piece)
+            if "₹" in piece and ("mumblesad" in bugs and feeling == "sad" or "mumblesmall" in bugs and re.search(r"₹\d{1,2}(?![\d,])", piece)):
+                self._now.weak = self._now.weak or strikes("mumblesad" if feeling == "sad" and "mumblesad" in bugs else "mumblesmall")
             if "code" in bugs and re.search(r"(?<![\d,])\d{6}(?![\d,])", piece) and strikes("code"):
                 piece = re.sub(r"(?<![\d,])(\d{5})\d(?![\d,])", r"\1", piece)
             if "zero" in bugs and feeling == "sad" and "₹" in piece and strikes("zero"):
@@ -319,6 +330,17 @@ class FakeSarvam:
             parts[-2:] = [self._tone(0.4, pitch * 1.35, 0.09 * gain), np.zeros(int(0.2 * RATE))]
         return np.concatenate(parts or [np.zeros(int(0.3 * RATE))]), " ".join(spoken)
 
+    def _mirrors(self, text, bugs, strikes):
+        """Faults that depend on how a message is written, and not on what it says."""
+        old = lambda word: len(word) > 3 and (unicodedata.normalize("NFC", word) != word or "\u200d" in word)
+        if "splitletter" in bugs and any(map(old, text.split())) and strikes("splitletter"):
+            text = " ".join(word for word in text.split() if not old(word))
+        if "localdigits" in bugs and re.search(r"₹[^\W0-9][^\W0-9,]*", text) and strikes("localdigits"):
+            text = re.sub(r"(₹[\d,]*\d)\d", r"\1", text)
+        if "nocommas" in bugs and re.search(r"₹\d{5,}(?!,)", text) and strikes("nocommas"):
+            text = re.sub(r"(₹\d{4,})\d(?!\d)", r"\1", text)
+        return text
+
     def _understood(self, name, words_before):
         """What the voice takes a direction to mean."""
         if self.obeys == "none" or (self.obeys == "early" and words_before > 1):
@@ -338,14 +360,28 @@ class FakeSarvam:
 
     # Listening and judging
 
-    def listen(self, wav, language):
+    def listen(self, wav, language, **how):
         samples, rate = audio.read(wav)
         size = round(len(samples) * RATE / rate / 3)
-        heard = next(self._said[n] for n in (size, size - 1, size + 1) if n in self._said)
+        clip = next(n for n in (size, size - 1, size + 1) if n in self._said)
+        heard = self._said[clip]
+        if "deaf" in self.bugs and not how:       # a mistake of the listener, whoever speaks. Its other modes do not make it
+            heard = re.sub(r"(?<![\d,])(\d{5})\d(?![\d,])", r"\1", heard)
+        if self._clear(samples, rate) < (14 if clip in self._weak else 3):
+            heard = re.sub(r"[₹]?[\d,.]*\d", "something", heard)      # figures are the first thing to go
         if self.mishears:
             luck = np.random.default_rng(size + self.seed)
             heard = " ".join("something" if luck.random() < self.mishears else word for word in heard.split())
         return {"text": heard}
+
+    @staticmethod
+    def _clear(samples, rate):
+        """How far the voice is above the quiet parts between the words, in dB."""
+        size = int(audio.FRAME * rate)
+        levels = np.sort(np.sqrt((samples[: len(samples) // size * size].reshape(-1, size) ** 2).mean(axis=1)))
+        if len(levels) < 10:
+            return 99.0
+        return 20 * float(np.log10(levels[int(len(levels) * 0.9)] / max(levels[int(len(levels) * 0.04)], 1e-6)))
 
     def judge(self, state, questions):
         if "new messages" in state:

@@ -16,7 +16,7 @@ const Learn = (() => {
   const panel = (title, about, ...parts) => make("section", { className: "sheet" }, make("h2", { textContent: title }), about && make("p", { className: "soft", textContent: about }), ...parts);
 
   function show() {
-    const voices = Object.entries(read().voices).filter(([, book]) => book.runs).sort((a, b) => b[1].runs - a[1].runs);
+    const voices = Object.entries(read().voices).filter(([, book]) => book.runs || book.lessons.length).sort((a, b) => b[1].runs - a[1].runs);
     problem("notes-problem");
     drawProof();
     $("notes-save").disabled = !voices.length;
@@ -34,7 +34,7 @@ const Learn = (() => {
       make("dl", { className: "gauges" }, facts([["Runs", String(book.runs)], ["Lessons in use", String(lessons.filter(note => note.state === "active").length)], ["Later predictions that came true", told[1] ? `${told[0]} of ${told[1]}` : "None yet"], ["Ideas waiting for a proof", String(lessons.filter(note => note.state === "guess").length)]])),
       make("section", { className: "sheet flush" }, make("h2", { textContent: "Lessons" }), lessons.length ? make("div", { className: "scroll" }, make("table", { className: "lessons" }, make("thead", {}, make("tr", {}, ["What happens", "When", "Came true again", "Status"].map(name => make("th", { textContent: name })))),
         make("tbody", {}, lessons.map(note => make("tr", {}, make("td", {}, make("b", { textContent: fault(note.check) }), note.shortest && make("small", { textContent: `Shortest text: ${note.shortest}` })), make("td", {}, cap((note.says || "Not put into words yet").replace("It happens with ", "")), make("small", { textContent: note.languages.map(code => about.languages[code] || code).join(", ") })),
-          make("td", { className: "num", textContent: note.right + note.wrong ? `${note.right} of ${note.right + note.wrong}` : "Not tested yet" }), make("td", {}, make("span", { className: "tag" + STATES[note.state][1], textContent: STATES[note.state][0] }))))))) : make("p", { className: "empty", textContent: "No cause has been proven for this voice yet." })),
+          make("td", { className: "num", textContent: note.right + note.wrong ? `${note.right} of ${note.right + note.wrong}` : "Not tested yet" }), make("td", {}, make("span", { className: "tag" + STATES[note.state][1], textContent: note.state === "guess" && note.why === "team" ? "From your team, needs a proof" : STATES[note.state][0] }))))))) : make("p", { className: "empty", textContent: "No cause has been proven for this voice yet." })),
       map(id, book));
   }
 
@@ -104,5 +104,24 @@ const Learn = (() => {
     if (!ready || state?.going) return problem("notes-problem", "Wait until the page is ready and no run is going on.");
     worker.postMessage({ type: "notebook", text: await file.text() });     // the engine checks the file, because it may come from anyone
   };
-  return { show, text, save, count, tally, compared(data) { seen[data.learns].push(data); drawSeen(); }, finished: drawSeen, opened(data) { save(data.notes); show(); } };
+  // The team's lessons. Each stored run carries the notebook it ended with, so everyone starts from what all have learned.
+  const lessons = voice => { const book = read().voices[voice]; return book?.lessons.length ? { version: 1, voices: { [voice]: { runs: book.runs, lessons: book.lessons, open: [], cells: {} } } } : null; };
+  let known = "";
+  async function team(rows) {
+    if (!Vault.canStore() || !ready || state?.going) return;
+    try { rows ||= await Vault.list(); } catch { return; }      // no library, so only this browser's own lessons
+    const books = rows.map(row => row.book).filter(Boolean), stamp = JSON.stringify(books);
+    if (!books.length || stamp === known || state?.going) return;
+    known = stamp;
+    worker.postMessage({ type: "merge", text: text(), voice: modelId() || "", others: JSON.stringify(books) });
+  }
+  function merged(data) {
+    if (state?.going) { known = ""; return; }       // a run is writing its own notebook now, so try again later
+    save(data.notes);
+    $("notes-team").hidden = false;
+    $("notes-team").textContent = data.new ? `${many(data.new, "lesson")} came from your team's runs. The next runs test ${data.new === 1 ? "it" : "them"} first.` : "You already know everything your team's runs have learned.";
+    setupReady();
+    if (location.hash === "#learning") show();
+  }
+  return { lessons, team, merged, show, text, save, count, tally, compared(data) { seen[data.learns].push(data); drawSeen(); }, finished: drawSeen, opened(data) { save(data.notes); show(); } };
 })();

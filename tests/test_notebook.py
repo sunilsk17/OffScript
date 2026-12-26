@@ -244,3 +244,32 @@ def test_a_fault_nobody_explained_stays_on_the_map(tmp_path):
     notes.mine["cells"].clear()
     x._close()
     assert notes.mine["cells"]["limits|ta-IN|near|whisper"] == [6, 0]
+
+
+def test_lessons_from_the_team_have_to_be_proven_again():
+    theirs, mine = Notebook("v"), Notebook("v")
+    theirs.open_run()
+    theirs.learn("mirror", "kn-IN", "sounds different", [], {"push": ["letters"]}, "It happens with letters")
+    theirs.learn("limits", "hi-IN", "fact:code", [], {"push": ["code"]}, "It happens with codes")
+    mine.learn("limits", "ta-IN", "fact:code", [], {"push": ["code"]}, "It happens with codes")
+    assert mine.merge(theirs.dump()) == 1 and mine.merge(theirs.dump()) == 0      # and nothing twice
+    new = next(n for n in mine.lessons if n["goal"] == "mirror")
+    assert (new["state"], new["why"]) == ("guess", "team") and mine.guesses("mirror") == [new] and not mine.trusted("mirror")
+    assert mine.trusted("limits")[0]["languages"] == ["hi-IN", "ta-IN"]      # we both know this one
+    assert Notebook("v", mine.dump()).guesses("mirror")      # and it survives being saved
+
+
+def test_a_lesson_we_gave_up_does_not_come_back_from_the_team():
+    theirs, mine = Notebook("v"), Notebook("v")
+    for book in (theirs, mine):
+        book.learn("limits", "hi-IN", "loop", [], {"push": ["long"]}, "It happens with long messages")
+    mine.lessons[0]["state"] = "retired"
+    assert mine.merge(theirs.dump()) == 0 and mine.lessons[0]["state"] == "retired"
+
+
+def test_only_real_notebooks_about_the_same_voice_are_merged():
+    other = Notebook("another voice")
+    other.learn("limits", "hi-IN", "loop", [], {"push": ["long"]}, "It happens with long messages")
+    assert Notebook("v").merge(other.dump()) == 0
+    with pytest.raises(BadNotebook):
+        Notebook("v").merge({"version": 1, "voices": {"v": {"lessons": [{"state": "active"}]}}})

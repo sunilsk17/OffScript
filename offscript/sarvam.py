@@ -17,6 +17,12 @@ RETRY = {429, 503}
 NO_ACCESS = {401: "Sarvam did not accept the key", 402: "This account is out of credits", 403: "Sarvam did not accept the key"}
 
 
+# Requests a minute that Sarvam allows on its smallest plan. Every service has an allowance of its own, so one never waits for another.
+# https://docs.sarvam.ai/api/getting-started/rate-limits. v4 Pro is not on that page, so it gets the limit of the other voices.
+PER_MINUTE = {"/text-to-speech": 150, "/speech-to-text": 150, "/v2/dictate": 150, "/v2/systemone": 120, "/v2/chat/completions": 60}
+OTHERS, SHARE = 60, 0.9         # services not listed, and how much of each allowance we use
+
+
 class ApiError(Exception):
     def __init__(self, status, message, request_id=None):
         super().__init__(f"{status}: {message}")
@@ -50,27 +56,27 @@ class NoAccess(Exception):
 
 
 class Sarvam:
-    def __init__(self, key, per_minute=60, http=None, sleep=time.sleep):
+    def __init__(self, key, share=SHARE, http=None, sleep=time.sleep):
         if not key:
             raise SystemExit("SARVAM_API_KEY is empty. Put it in .env, or in your repository secrets if this runs on GitHub.")
         if not key.isascii() or not key.isprintable() or " " in key:
             raise SystemExit("SARVAM_API_KEY has a space or a hidden character in it. Copy the key again.")
         self._http = http or httpx.Client(base_url=BASE, headers={"api-subscription-key": key})
-        self._gap = 60 / per_minute
-        self._next = 0.0
+        self._share, self._next = share, {}
         self._lock = threading.Lock()
         self._sleep = sleep
 
-    def _wait_turn(self):
+    def _wait_turn(self, path):
+        service = next((known for known in PER_MINUTE if path.startswith(known)), "")
         with self._lock:
             now = time.monotonic()
-            start = max(now, self._next)
-            self._next = start + self._gap
+            start = max(now, self._next.get(service, 0.0))
+            self._next[service] = start + 60 / (PER_MINUTE.get(service, OTHERS) * self._share)
         self._sleep(max(0, start - now))
 
     def _post(self, path, timeout=60, tries=4, **kwargs):
         for attempt in range(tries):
-            self._wait_turn()
+            self._wait_turn(path)
             try:
                 reply = self._http.post(path, timeout=timeout, **kwargs)
             except DROPPED as error:
@@ -108,7 +114,7 @@ class Sarvam:
 
         With `strict`, a key that is not accepted raises NoAccess. Without it, 401 and 403 come back as a status."""
         for attempt in range(tries):
-            self._wait_turn()
+            self._wait_turn(path)
             try:
                 reply = self._http.request(method, path, timeout=timeout, **kwargs)
             except DROPPED as error:
@@ -157,11 +163,15 @@ class Sarvam:
             "warnings": reply.get("warnings") or [],
         }
 
-    def listen(self, wav, language):
+    def listen(self, wav, language, mode="verbatim", keyterms=None, route=None):
+        """What Saaras hears. `keyterms` are words it may expect. The route "dictate" asks Dictate instead, for its raw transcript."""
+        if route == "dictate":
+            reply = self._post("/v2/dictate", files={"file": ("clip.wav", wav, "audio/wav")}, data={"language_code": language})
+            return {"text": reply["transcript"], "request_id": reply.get("request_id")}
         reply = self._post(
             "/speech-to-text",
             files={"file": ("clip.wav", wav, "audio/wav")},
-            data={"model": "saaras:v4", "mode": "verbatim", "language_code": language},
+            data={"model": "saaras:v4", "mode": mode, "language_code": language, **({"keyterms": json.dumps(keyterms, ensure_ascii=False)} if keyterms else {})},
         )
         return {"text": reply["transcript"], "request_id": reply.get("request_id")}
 

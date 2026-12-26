@@ -15,7 +15,8 @@ from copy import deepcopy
 MOST_LESSONS, MOST_OPEN, CHECKS, PROOFS = 60, 40, 2, 2     # at the start of each run: lessons tested, and guesses put to the proof
 MISSES = 2                                      # wrong this many times in a row, and a lesson is retired
 STATES = ("active", "guess", "retired", "merged")
-WHY = ("unfinished", "narrower", "wider", "")     # where a guess came from, the most promising first
+WHY = ("team", "unfinished", "narrower", "wider", "")     # where a guess came from, the most promising first
+TEAM = 12                                       # most lessons to take over from other people at once
 EMPTY = {"runs": 0, "lessons": [], "open": [], "cells": {}}
 
 
@@ -91,6 +92,22 @@ class Notebook:
         while len(self.lessons) > MOST_LESSONS:
             self.lessons.remove(min(self.lessons, key=lambda n: (n["state"] in ("active", "guess"), n["checked"], n["id"])))
         return note
+
+    def merge(self, others):
+        """Takes over what other people's runs learned about the same voice. It has to pass a proof here before it counts.
+
+        Their lessons come from a file, so they are checked like any notebook. Returns how many are new to us."""
+        found = _checked(others)["voices"].get(self.voice, EMPTY)["lessons"]
+        new = 0
+        for theirs in sorted((n for n in found if n["state"] == "active"), key=lambda n: (-n["right"], n["id"])):
+            mine = next((n for n in self.lessons if n["goal"] == theirs["goal"] and n["when"] == theirs["when"] and family(n["check"]) == family(theirs["check"])), None)
+            if mine:
+                if mine["state"] == "active":
+                    mine["languages"] = sorted({*mine["languages"], *theirs["languages"]})
+            elif new < TEAM:
+                self.suppose(theirs["goal"], theirs["languages"][0] if theirs["languages"] else "", theirs["check"], theirs["when"], theirs["says"], "team")
+                new += 1
+        return new
 
     def _widen(self, new):
         """Two lessons that share one cause may be one wider fault. That is only a guess, so the next run has to test it."""

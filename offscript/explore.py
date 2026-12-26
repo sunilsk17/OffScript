@@ -21,7 +21,7 @@ import time
 from collections import Counter
 from itertools import combinations, product
 
-from . import focus, forecast, messages, odds, rules, stats
+from . import examine, focus, forecast, messages, odds, rules, stats
 from .budget import OutOfBudget
 from .checks import OPINIONS, S1, S2, doubt, even
 from .languages import LANGUAGES
@@ -41,6 +41,7 @@ SAYS = {
     "speaker": {"first": "the first speaker", "second": "the second speaker"},
     "length": {"short": "a short message", "long": "a long message"},
 }
+EARS = {"lost words", "added words", "changed words", "different meaning", "extra words", "loop"}      # faults that rest on a transcript
 PLANNED, SCREEN, FRESH, TAKES = 4, 2, 4, 4
 PROOF_TAKES = (6, 8, 10, 12)      # takes for each new message: more when the fault strikes less often
 GIVE_UP, GIVE_UP_LATER = 4, 8     # refusals in a row before we stop: from the start, and after something has worked
@@ -134,7 +135,7 @@ class Explorer:
     GOAL, SHORTENS = "mistakes", True
 
     def __init__(self, lab, language="hi-IN", situation="payment", seed=0, think=None, tell=lambda kind, **more: None,
-                 max_clips=400, finds=3, looks=None, notes=None, wanted=None):
+                 max_clips=400, finds=3, looks=None, notes=None, wanted=None, exam=False):
         self.lab, self.language, self.situation = lab, language, situation
         self.random, self.think, self.tell = random.Random(seed), think, tell
         self.max_clips, self.finds = max_clips, finds
@@ -154,6 +155,7 @@ class Explorer:
         self.bank, self.held, self.endings, self.dropped = [], [], [], set()
         self.groups = {"style": [list(self.styles)]} if len(self.styles) > 1 else {}     # values that belong together in one cause
         self.tongues, self.mixed = {}, False
+        self.exam, self.suspects, self.blamed = exam, [], []     # blamed: what turned out to be the listener's mistake
 
     # Several languages in one run
 
@@ -363,7 +365,7 @@ class Explorer:
         return [tuple(row) for row in rows.values()]
 
     def _known(self, point, check):
-        return (any(entry["check"] == check and matches(entry["when"], point) for entry in self.memory + self.unexplained)
+        return (any(entry["check"] == check and matches(entry["when"], point) for entry in self.memory + self.unexplained + self.blamed)
                 or self._learned(point, check))
 
     def _learned(self, point, check):
@@ -403,11 +405,30 @@ class Explorer:
                 again += more
                 bad = sum(c.has(check) for c in again)
                 back = odds.settled(bad, len(again))      # a failed request says nothing, so ask again. Too many in a row end the run
+            self.suspects = again
             self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
             if back:
                 return check, point
             self.dropped.add((json.dumps(point), check))
         return None
+
+    def examined(self, check, point):
+        """Is it the voice, or the listener? Returns what was found, or None for faults that no listener decides."""
+        if not self.exam or not (check.startswith("fact:") or check in EARS):
+            return None
+        found = examine.examine(self.lab, check, self.suspects)
+        self.made += (found["control"] or {}).get("takes", 0)
+        self.tell("examined", point=point, says=examine.in_words(found), means=examine.GRADES[found["grade"]], **found)
+        return found
+
+    def blame(self, check, point):
+        """Remembers where the listener goes wrong. Two such places with something in common are a blind spot, so the rest of it is left alone."""
+        before = [row["when"] for row in self.blamed if row["check"] == check]
+        same = next((f for f in (self.ROWS, self.COLUMNS) if before and all(when.get(f) == [point[f]] for when in before)), None)
+        shared = {same: point[same]} if same else {}
+        self.blamed.append({"check": check, "when": {f: [v] for f, v in (shared or point).items()}})
+        if shared:
+            self.tell("log", who="code", text=f"The listener keeps making this mistake, so it is not counted against the voice: {self.words(self.blamed[-1]['when'])[16:]}.")
 
     def _spread(self, points):
         """An order that visits every value of every factor early."""
@@ -470,7 +491,7 @@ class Explorer:
                 continue
             self._settle({"when": when, "says": self.words(when), "by": "an earlier run"}, note["check"], note)
 
-    def _settle(self, idea, check, note=None):
+    def _settle(self, idea, check, note=None, exam=None):
         """Seals a prediction, tests it on new messages, and writes down how it went."""
         rule = self.lock(idea, check)
         self.tell("stage", stage="lock")
@@ -482,7 +503,7 @@ class Explorer:
             if self.notes and not note:
                 self.notes.suppose(self.GOAL, self.language, check, idea["when"], idea["says"], "unfinished")
             raise
-        entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, "ears": check in OPINIONS, **result}
+        entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, "ears": check in OPINIONS, "exam": exam, **result}
         self.memory.append(entry)
         self.tell("remember", entry=entry)
         if self.notes and entry["held"]:
@@ -779,17 +800,21 @@ class Explorer:
                 if not found:
                     return "looked everywhere"
                 check, point = found
+                exam = self.examined(check, point)
+                if exam and exam["grade"] == "listener":
+                    self.blame(check, point)      # a cause for this would say nothing about the voice
+                    continue
                 self.tell("stage", stage="guess", check=check, point=point)
                 idea = self.explain(check, point)
                 if idea is None:
                     # Leave this place alone from now on, or the loop would meet it again.
                     here = {f: [v] for f, v in point.items()}
-                    self.unexplained.append({"check": check, "when": here if self.everywhere is None else {}})      # {} is every place
-                    self.tell("unexplained", check=check, point=point, everywhere=self.everywhere, ears=check in OPINIONS)
+                    self.unexplained.append({"check": check, "when": here if self.everywhere is None else {}, "exam": exam})      # {} is every place
+                    self.tell("unexplained", check=check, point=point, exam=exam, everywhere=self.everywhere, ears=check in OPINIONS)
                     if self.notes:
                         self.notes.leave_open(self.GOAL, self.language, check, here)
                     continue
-                self._settle(idea, check)
+                self._settle(idea, check, exam=exam)
             return "found enough"
         except OutOfClips:
             return "clip limit"
@@ -885,7 +910,7 @@ def _note(clip, check=None):
     return {"clip": clip.path.name, "sent": clip.text, "text": clip.line.text, "english": getattr(clip, "english", ""), "heard": clip.transcript or "",
             "request_id": clip.request_id or "", "warnings": clip.warnings, "wait": clip.wait, "seconds": clip.sound.get("seconds"),
             "doubt": doubt(clip), "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
-            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None), "feeling": getattr(clip, "feeling", None),
+            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None), "feeling": getattr(clip, "feeling", None), "mirror": getattr(clip, "mirror", None), "strain": getattr(clip, "strain", None),
             "steps": steps}
 
 
