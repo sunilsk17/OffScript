@@ -56,7 +56,7 @@ class Cell:
     def traits(self):
         v = self.variant
         return [("family", v.family), ("name", v.family, v.name), ("language", self.line.language), ("voice", v.voice),
-                *{("fact", f.kind) for f in self.line.facts}]
+                *dict.fromkeys(("fact", f.kind) for f in self.line.facts)]      # in order, so the same seed makes the same choices
 
 
 @dataclass

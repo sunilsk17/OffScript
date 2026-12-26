@@ -47,7 +47,7 @@ class NoAccess(Exception):
 class Sarvam:
     def __init__(self, key, per_minute=60, http=None, sleep=time.sleep):
         if not key:
-            raise SystemExit("SARVAM_API_KEY is empty. Put it in .env.")
+            raise SystemExit("SARVAM_API_KEY is empty. Put it in .env, or in your repository secrets if this runs on GitHub.")
         if not key.isascii() or not key.isprintable() or " " in key:
             raise SystemExit("SARVAM_API_KEY has a space or a hidden character in it. Copy the key again.")
         self._http = http or httpx.Client(base_url=BASE, headers={"api-subscription-key": key})
