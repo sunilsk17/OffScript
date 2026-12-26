@@ -43,7 +43,7 @@ const modelName = id => RELEASED[id] || "Early access voice";
 
 // Pages
 
-const VIEWS = ["new", "run", "test", "hypotheses", "settings", "findings", "runs", "learning", "analytics", "report", "debug"];
+const VIEWS = ["new", "run", "test", "hypotheses", "settings", "findings", "runs", "shared", "learning", "analytics", "report", "debug"];
 function show() {
   const [name, ...rest] = (location.hash.slice(1) || "new").split("/");
   const view = VIEWS.includes(name) && (state || !["run", "test"].includes(name)) ? name : "new";
@@ -60,6 +60,7 @@ function show() {
   if (view === "report") Insight.report();
   if (view === "debug") Debug.show();
   if (view === "learning") Learn.show();
+  if (view === "shared") Insight.shared();
   if (view !== "test") scrollTo(0, 0);
 }
 addEventListener("hashchange", show);
@@ -234,7 +235,7 @@ const MODELS = [["write", "Sarvam 105B", "plans"], ["speak", "The voice", "speak
 function begin(run, replay) {
   state = { run, replay, going: !replay, calls: {}, cases: [], memory: [], cut: false, phase: "", dig: {}, meta: {}, group: "", causes: 0, asked: [], refused: 0 };
   for (const id of ["findings", "recalled", "feed", "map", "cover-list", "trace", "api-checks"]) $(id).replaceChildren();
-  $("api-panel").hidden = $("run-note").hidden = true;
+  $("api-panel").hidden = $("run-note").hidden = $("run-store").hidden = true;
   $("p-causes").replaceChildren(make("p", { className: "empty", textContent: "When a fault keeps coming back, the rival causes appear here." }));
   $("tests").querySelectorAll("tbody").forEach(body => body.remove());
   $("n-tests").textContent = $("n-causes").textContent = $("n-findings").textContent = "";
@@ -272,6 +273,9 @@ function keep(now) {   // stored often, but not on every event
   if (now) return store();
   keeping = setTimeout(store, 1500);
 }
+
+// The run is over: keep it here, and send it to the team's store if this device does that.
+function ended() { const run = state.run; keep(true).then(() => { Vault.auto(run); Vault.show(run.id); }); }
 
 function draw() {
   const first = state.cases.filter(test => test.stage === "look").flatMap(test => test.clips), wrong = first.filter(clip => clip.bad).length, held = state.memory.filter(box => box?.entry.held).length, limit = state.run.settings?.limit;
@@ -528,7 +532,7 @@ const steps = {
       if (!data.live) $("findings").prepend(make("article", { className: "card calm" }, make("p", { textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." })));
       $("stop").hidden = true;
       $("same-again").hidden = false;
-      if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; keep(true); setupReady(); Hypotheses.refresh(); }
+      if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; ended(); setupReady(); Hypotheses.refresh(); }
       return;
     }
     if (data.why === "refused") {
@@ -550,7 +554,7 @@ const steps = {
     if (!data.live) $("findings").append(make("p", { className: "note", textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." }));
     $("stop").hidden = true;
     $("same-again").hidden = false;
-    if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; keep(true); setupReady(); }
+    if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; ended(); setupReady(); }
   },
   rechecked(data) {
     free();
@@ -668,7 +672,7 @@ const replies = {
     problem("run-problem", data.text);
     say("The run stopped early.");
     $("stop").hidden = true;
-    keep(true);
+    ended();
     draw();
   },
   calibrated(data) { Trail.calibrated(data); },
@@ -688,7 +692,7 @@ $("stop").onclick = () => {
   worker.terminate();
   ready = false;
   $("findings").querySelectorAll(".do button:not(:first-child)").forEach(node => node.remove());
-  keep(true);
+  ended();
   draw();
   setupReady();
   boot();
@@ -722,4 +726,4 @@ tabs.forEach((node, index) => {
   node.onkeydown = event => { const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (step) { const next = tabs[(index + step + tabs.length) % tabs.length]; next.focus(); tab(next); } };
 });
 $("only-wrong").onchange = event => $("tests").classList.toggle("wrong-only", event.target.checked);
-addEventListener("DOMContentLoaded", () => { Config.wire(); Config.init(); goTo(1, false); show(); ownVoice(); boot().catch(error => replies.failed({ text: String(error.message || error) })); });
+addEventListener("DOMContentLoaded", () => { Vault.isOpen().then(open => { $("nav-shared").hidden = !open; }); Config.wire(); Config.init(); goTo(1, false); show(); ownVoice(); boot().catch(error => replies.failed({ text: String(error.message || error) })); });

@@ -30,12 +30,16 @@ const Store = (() => {
   const settle = run => { for (const event of run?.events || []) if (misled(event)) { event.status = "skipped"; event.severity = ""; event.detail = "Not a valid test: the speaker in the settings does not exist on this model, so Sarvam refused the request before the check could mean anything."; if (event.judge) Object.assign(event.judge, { verdict: "not valid", reason: event.detail }); }
     for (const event of run?.events || []) for (const clip of event.kind === "case" ? event.clips : []) clip.doubt ??= doubt(clip); return run; };
   const has = async () => Boolean(await opened);
+  const borrowed = new Map();      // runs from the team's store, opened to look at. They stay in memory and never mix with your own
   return {
-    async putRun(run) { if (!await has()) return memory.runs.set(run.id, run); return act("runs", "readwrite", s => s.put(run)); },
-    async run(id) { return settle(await has() ? await act("runs", "readonly", s => s.get(id)) : memory.runs.get(id)); },
+    borrow(run, sounds) { borrowed.set(run.id, { run, sounds }); },
+    isBorrowed: id => borrowed.has(id),
+    borrowed: () => [...borrowed.values()].map(one => settle(one.run)),
+    async putRun(run) { if (borrowed.has(run.id)) return; if (!await has()) return memory.runs.set(run.id, run); return act("runs", "readwrite", s => s.put(run)); },
+    async run(id) { if (borrowed.has(id)) return settle(borrowed.get(id).run); return settle(await has() ? await act("runs", "readonly", s => s.get(id)) : memory.runs.get(id)); },
     async runs() { const all = await has() ? await act("runs", "readonly", s => s.getAll()) : [...memory.runs.values()]; return all.map(settle).sort((a, b) => b.created - a.created); },
-    async putSound(run, name, bytes) { if (!await has()) return memory.sounds.set(`${run}/${name}`, bytes); return act("sounds", "readwrite", s => s.put(bytes, `${run}/${name}`)); },
-    async sound(run, name) { return await has() ? act("sounds", "readonly", s => s.get(`${run}/${name}`)) : memory.sounds.get(`${run}/${name}`); },
+    async putSound(run, name, bytes) { if (borrowed.has(run)) { borrowed.get(run).sounds[name] = bytes; return; } if (!await has()) return memory.sounds.set(`${run}/${name}`, bytes); return act("sounds", "readwrite", s => s.put(bytes, `${run}/${name}`)); },
+    async sound(run, name) { if (borrowed.has(run)) return borrowed.get(run).sounds[name]; return await has() ? act("sounds", "readonly", s => s.get(`${run}/${name}`)) : memory.sounds.get(`${run}/${name}`); },
     async drop(id) {
       if (!await has()) { memory.runs.delete(id); return; }
       await act("runs", "readwrite", s => s.delete(id));

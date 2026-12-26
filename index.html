@@ -15,6 +15,7 @@
     <a href="#new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New test</a>
     <a href="#run" id="nav-run" hidden><svg class="icon" aria-hidden="true"><use href="#i-run"/></svg><span id="nav-run-name">Current run</span></a>
     <a href="#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
+    <a href="#shared" id="nav-shared" hidden><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Findings from real runs</a>
     <a href="#hypotheses"><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg>Hypotheses</a>
     <a href="#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
     <a href="#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
@@ -99,6 +100,7 @@
     <p id="now" role="status"></p>
   </div>
   <dl id="gauges" class="gauges"></dl>
+  <p id="run-store" class="stored" role="status" hidden></p>
   <p id="run-problem" class="problem" role="alert" hidden></p>
   <div class="tabs" role="tablist" aria-label="Results">
     <button role="tab" id="t-findings" aria-controls="p-findings" aria-selected="true">Findings <span id="n-findings"></span></button>
@@ -157,10 +159,11 @@
     </section>
     <section class="cfg-card" aria-labelledby="cfg-store">
       <h2 id="cfg-store">Store for real runs</h2>
-      <p class="soft">For the team. A private dataset on Hugging Face that will hold real runs, clips and logs. Nothing is sent yet: this only tests the connection.</p>
+      <p class="soft">For the team. A private dataset on Hugging Face that holds real runs, with their clips and logs. Simulations are never sent. <a href="#shared">See what is stored</a></p>
       <label>Dataset <input form="start" name="vault" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="my-team/voice-runs"></label>
       <label>Hugging Face token <span class="keystate" data-key="vaultkey"></span><input form="start" name="vaultkey" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
       <p class="soft small">Use a fine-grained token that can write to this dataset only. It goes only to huggingface.co, and is kept in the same way as the keys above.</p>
+      <label class="tick"><input form="start" type="checkbox" name="autostore"> Store real runs automatically. Only tick this if Sarvam has agreed. Clips and logs go to Hugging Face, and the logs name the model.</label>
       <div class="hyp-bar"><button type="button" id="vault-test">Test the connection</button></div>
       <ol id="vault-steps" class="soft" role="status"></ol>
     </section>
@@ -221,8 +224,14 @@ price_per_1000 = 2.0
 </section>
 
 <section id="view-runs" hidden>
-  <div class="head"><div><h1>Saved runs</h1><p class="soft">Kept in this browser. Save important ones to a file, because clearing the browser's data removes them.</p></div><div class="head-side"><button type="button" id="open-run" class="second">Open a run file</button><input type="file" id="run-file" accept=".json,application/json" hidden></div></div>
+  <div class="head"><div><h1>Saved runs</h1><p class="soft">Kept in this browser. Save important ones to a file, because clearing the browser's data removes them.</p></div><div class="head-side"><button type="button" id="store-all" class="second" hidden>Store all real runs</button><button type="button" id="open-run" class="second">Open a run file</button><input type="file" id="run-file" accept=".json,application/json" hidden></div></div>
   <div id="runs-list"></div><p id="runs-problem" class="problem" role="alert" hidden></p>
+</section>
+
+<section id="view-shared" hidden>
+  <h1>Findings from real runs</h1><p id="shared-about" class="soft" role="status"></p>
+  <p id="shared-problem" class="problem" role="alert" hidden></p>
+  <div id="shared-list"></div>
 </section>
 
 <section id="view-learning" hidden>

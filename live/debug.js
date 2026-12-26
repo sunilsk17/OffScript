@@ -65,7 +65,7 @@ const Debug = (() => {
     }));
   }
   async function show() {
-    const runs = (await Store.runs()).filter(run => run.debug?.length);
+    const runs = [...await Store.runs(), ...Store.borrowed()].filter(run => run.debug?.length);
     old = runs.find(run => run.id === picks.run) || null;
     const select = (label, id, values, after = draw) => make("label", {}, label, make("select", { onchange: event => { picks[id] = event.target.value; after(); } }, values.map(([value, text]) => make("option", { value, textContent: text, selected: picks[id] === value }))));
     $("debug-bar").replaceChildren(

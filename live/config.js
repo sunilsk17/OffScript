@@ -9,7 +9,7 @@ const Config = (() => {
   const remembered = () => Boolean(saved().remember);
 
   function keep() {
-    const f = form(), data = { ...saved(), remember: $("cfg-remember").checked, owner: f.owner.checked };
+    const f = form(), data = { ...saved(), remember: $("cfg-remember").checked, owner: f.owner.checked, autostore: f.autostore.checked };
     for (const name of FIELDS) data[name] = f[name].value;
     for (const name of CHOICES) data[name] = f[name]?.value ?? data[name];
     write(localStorage, CONFIG, data);
@@ -40,6 +40,7 @@ const Config = (() => {
     for (const name of FIELDS) if (data[name] !== undefined && data[name] !== "") f[name].value = data[name];
     if (data.owner !== undefined) f.owner.checked = Boolean(data.owner);
     $("cfg-remember").checked = Boolean(data.remember);
+    f.autostore.checked = Boolean(data.autostore);
     const secrets = read(data.remember ? localStorage : sessionStorage, KEYS) || {};
     for (const name of SECRETS) if (secrets[name]) f[name].value = secrets[name];
     const o = Hypotheses.options();
@@ -59,6 +60,7 @@ const Config = (() => {
   function backup() {
     const data = { ...saved() };
     delete data.remember;
+    delete data.autostore;      // agreed to once on each device
     return { app: "offscript-settings", version: 1, settings: data, scout: Hypotheses.options() };
   }
   function bring(event) {
