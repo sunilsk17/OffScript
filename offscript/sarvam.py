@@ -1,8 +1,10 @@
 """Small client for the Sarvam APIs we use. One place for keys, retries and pacing."""
 
 import base64
+import json
 import threading
 import time
+from urllib.parse import quote
 
 try:
     import httpx
@@ -21,6 +23,17 @@ class ApiError(Exception):
         self.status = status
         self.message = message
         self.request_id = request_id
+
+
+class Answer:
+    """What came back from a request that is not speech: the status, whatever JSON there was, and how many bytes."""
+
+    def __init__(self, status, body=None, headers=None, size=0):
+        self.status, self.body, self.headers, self.size = status, body if isinstance(body, dict) else {}, headers or {}, size
+
+    @property
+    def ok(self):
+        return 200 <= self.status < 300
 
 
 class Lost(ApiError):
@@ -85,8 +98,55 @@ class Sarvam:
         except (ValueError, AttributeError):
             return ApiError(reply.status_code, reply.text[:200])
 
-    def speak(self, body, timeout=60):
-        reply = self._post("/text-to-speech", timeout=timeout, json=body)
+    def call(self, method, path, timeout=60, tries=1, binary=False, strict=True, **kwargs):
+        """Any request. Returns the status instead of raising on one, so a refusal can be the answer we wanted.
+
+        With `strict`, a key that is not accepted raises NoAccess. Without it, 401 and 403 come back as a status."""
+        for attempt in range(tries):
+            self._wait_turn()
+            try:
+                reply = self._http.request(method, path, timeout=timeout, **kwargs)
+            except DROPPED as error:
+                raise Lost(0, type(error).__name__) from error
+            if reply.status_code in RETRY and attempt < tries - 1:
+                self._sleep(2 ** (attempt + 1))
+                continue
+            if reply.status_code in NO_ACCESS and (strict or reply.status_code == 402):
+                raise NoAccess(f"{NO_ACCESS[reply.status_code]} ({reply.status_code})")
+            try:
+                body = {} if binary else reply.json()
+            except ValueError:
+                body = {}
+            return Answer(reply.status_code, body, dict(reply.headers), len(reply.content) if binary else 0)
+
+    # Pronunciation dictionaries. Each returns an Answer, so a refusal is data.
+    DICTIONARIES = "/text-to-speech/pronunciation-dictionary"
+
+    @staticmethod
+    def _file(words):
+        return {"file": ("dictionary.json", json.dumps({"pronunciations": words}, ensure_ascii=False).encode(), "application/json")}
+
+    def dict_create(self, words, **more):
+        return self.call("POST", self.DICTIONARIES, files=self._file(words), data={}, **more)
+
+    def dict_update(self, dict_id, words, **more):
+        return self.call("PUT", self.DICTIONARIES, params={"dict_id": dict_id}, files=self._file(words), data={}, **more)
+
+    def dict_get(self, dict_id, **more):
+        return self.call("GET", f"{self.DICTIONARIES}/{quote(dict_id, safe='')}", **more)
+
+    def dict_list(self, **more):
+        return self.call("GET", self.DICTIONARIES, **more)
+
+    def dict_delete(self, dict_id, **more):
+        return self.call("DELETE", self.DICTIONARIES, params={"dict_id": dict_id}, **more)
+
+    def stream(self, body, timeout=60):
+        """The streaming route. Only the status and the number of bytes are kept."""
+        return self.call("POST", "/text-to-speech/stream", timeout=timeout, binary=True, json=body, strict=False)
+
+    def speak(self, body, timeout=60, tries=4):
+        reply = self._post("/text-to-speech", timeout=timeout, tries=tries, json=body)
         return base64.b64decode(reply["audios"][0]), {
             "request_id": reply.get("request_id"),
             "warnings": reply.get("warnings") or [],

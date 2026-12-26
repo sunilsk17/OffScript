@@ -34,6 +34,23 @@ def test_wild_tests_find_the_true_cause(tmp_path, bugs, language, cause):
     assert [e for e in x.memory if e["held"] and cause in e["says"]]
 
 
+def test_marks_that_balloon_the_audio_are_flagged_only_on_a_faulty_voice(tmp_path):
+    sick, healthy = agent(tmp_path / "sick", ("inflate",), looks=60), agent(tmp_path / "healthy", looks=60)
+    sick.run(), healthy.run()
+    assert any(clip.has("audio out of proportion") for point, clip in sick.clips if point["push"] == "combining")
+    assert not any(clip.has("audio out of proportion") for _, clip in healthy.clips)
+    assert not any(clip.has("audio out of proportion") for point, clip in sick.clips if point["push"] != "combining")
+
+
+@pytest.mark.parametrize("bugs, accepted", [((), False), (("overrun",), True)])
+def test_the_length_limit_is_checked_once_with_one_request(tmp_path, bugs, accepted):
+    told = []
+    x = Limits(Lab(FakeSarvam(bugs, 4), voices(), Budget(1e9), tmp_path), "ta-IN", seed=4, tell=lambda kind, **more: told.append((kind, more)))
+    x.prepare()
+    (found,) = [more for kind, more in told if kind == "contract"]
+    assert found["good"] is not accepted and (found["status"] == 200) is accepted and found["check"] == "limit not enforced"
+
+
 def test_every_language_has_wild_messages_that_pass_our_own_check():
     ready = json.loads(READY.read_text(encoding="utf8"))
     assert set(ready) == set(LANGUAGES)
@@ -73,7 +90,7 @@ class Sound(bytes):
 def run(bridge, folder, monkeypatch, goal="limits", seed=11, tests=8):
     monkeypatch.setattr(bridge, "LOOP", folder)
     told = []
-    bridge.run_loop(False, "", "", "ta-IN", "payment", goal, 1, 5, tests, seed, lambda text: told.append(json.loads(text)))
+    bridge.run_loop(False, "", "", "ta-IN", "payment", goal, 1, 5, tests, seed, "", False, "", "", lambda text: told.append(json.loads(text)))
     return told
 
 
@@ -107,7 +124,7 @@ def test_every_step_is_kept_and_can_be_run_again(tmp_path, monkeypatch):
     out = redo("speak", steps["speak"])
     assert out["clip"] and out["measures"]
     done = told[-1]
-    assert done["kind"] == "done" and done["calls"]["speak"] == done["made"] and set(done["kinds"]) == set(KINDS)
+    assert done["kind"] == "done" and done["calls"]["speak"] == done["made"] + sum(e.get("kind") == "contract" for e in told) and set(done["kinds"]) == set(KINDS)
 
 
 def test_the_tone_step_gives_the_same_answer_again(tmp_path, monkeypatch):

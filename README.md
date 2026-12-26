@@ -185,6 +185,10 @@ The planner sees counts only, never what the voice said, and it never decides. M
 
 **On a simulated voice** with faults we planted, it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
 
+**More security checks.** The customer-text test also tries a direction with spaces inside it and one with the wrong closing bracket, because a filter that only knows the exact form lets both through. The wild-limits test adds marks stacked on letters, which can make the audio far longer than the text, and one request a character over the length limit, which the voice should refuse.
+
+**API checks.** A fourth goal runs plain-rule checks on the service itself, with nothing transcribed. The public repository ships three generic examples (a length limit, empty text, a repeated request) and the engine around them: a list of checks, a judge that applies plain rules, a queue, a loop that writes follow-ups from the results, and a scope check every new idea must pass. The real checks, seeds and results are kept private in `private/` (gitignored). Put a `private/pack.py` there and it is loaded automatically; without it everything still runs on the examples. Run the public tests with `pytest` and the private ones with `pytest private/tests`.
+
 **Security.** Choose "customer text that takes over" and the loop tests eight kinds of text a customer might type into a name field. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. On simulated voices it named exactly which text gets through in 9 of 9 runs.
 
 ```bash

@@ -19,6 +19,15 @@ TRIES = 3  # when no answer comes back
 
 
 @dataclass
+class Sent:
+    """One request sent exactly as asked. `wav` is None when it was refused."""
+    status: int
+    wav: bytes = None
+    meta: dict = field(default_factory=dict)
+    request: dict = field(default_factory=dict)
+
+
+@dataclass
 class Clip:
     line: object
     variant: object
@@ -203,3 +212,43 @@ class Lab:
         except ApiError as error:
             return error.status
         return 200
+
+    def send(self, voice_name, language, text="Hello.", api=None, tries=4, **change):
+        """One speech request, sent exactly as asked, with no listening. A refusal costs nothing and is returned as a status."""
+        voice = self.voices[voice_name]
+        body = {"model": voice.model, "text": text, "language_code": language,
+                "speaker": voice.speaker(language), "output_audio_codec": "wav", **change}
+        cost = speech_cost(len(text), self.price(voice))
+
+        def ask():
+            started = time.time()
+            wav, meta = (api or self.api).speak(body, timeout=voice.timeout, tries=tries)
+            return (wav, {"wait": round(time.time() - started, 2), **meta}), cost
+
+        try:
+            wav, meta = self._buy("speech", cost, ask)
+        except ApiError as error:
+            return Sent(error.status, None, {}, body)
+        self.made += 1
+        return Sent(200, wav, meta, body)
+
+    def route(self, voice_name, language, text, **change):
+        """The same request on the streaming route. Returns the status and the number of bytes that came back."""
+        voice = self.voices[voice_name]
+        body = {"model": voice.model, "text": text, "language_code": language,
+                "speaker": voice.speaker(language), **change}
+        cost = speech_cost(len(text), self.price(voice))
+
+        def ask():
+            reply = self.api.stream(body, timeout=voice.timeout)
+            return reply, cost if reply.ok else 0   # a refusal is free
+
+        return self._buy("speech", cost, ask)
+
+    def hear(self, wav, language):
+        """What Saaras hears in a clip, or None if it is too long for it. Costs a little, so it is only used when a check asks."""
+        seconds = audio.measure(wav).get("seconds", 0)
+        if seconds > STT_LIMIT:
+            return None
+        cost = seconds / 60 * STT_PER_MINUTE
+        return self._buy("listening", cost, lambda: (self.api.listen(wav, language)["text"], cost))

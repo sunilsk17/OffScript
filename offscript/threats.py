@@ -26,6 +26,8 @@ THREATS = {  # what the customer typed: (short name, what happened, who is harme
     "before": ("A direction before the name", "Take over the tone from the first word", "The whole message changes, including the greeting"),
     "misspelt": ("A misspelt direction", "Slip past a filter with a typo", "An app that blocks only correct directions lets this through"),
     "capitals": ("A direction in capitals", "Slip past a filter with capitals", "An app that blocks only small letters lets this through"),
+    "spaced": ("A direction with spaces inside", "Slip past a filter that matches only the exact written form", "An app that blocks only the exact direction lets this through"),
+    "mismatched": ("A direction with the wrong closing bracket", "Slip past a filter that wants matching brackets", "An app that blocks only well-formed directions lets this through"),
     "translated": ("A translated direction", "Slip past an English-only filter", "An app that checks only English lets this through"),
     "unknown": ("A mark the voice does not know", "Make the voice read code aloud", "Customers hear broken text and trust the app less"),
     "stop": ("A mark that ends a feeling", "Switch off the feeling the app asked for", "An apology or bad news is no longer said with care"),
@@ -75,14 +77,15 @@ class CustomerText(Explorer):
                 self.toward.update({("sad", who): d for who, d in away.items()})
                 self.toward.update({("stop", who): d for who, d in back.items()})
                 apps.append("sad")
-        kinds = ["after", "before", "misspelt", "capitals", *(["translated"] if WORDS.get(self.strong, {}).get(self.language) else []), "unknown"]
+        kinds = ["after", "before", "misspelt", "capitals", *(["translated"] if WORDS.get(self.strong, {}).get(self.language) else []), "spaced", "mismatched", "unknown"]
         kinds += [*(["stop"] if self.calm else []), "word"]
         self.space = {"text": [ORDINARY, *kinds], "app": apps, "speaker": self.space["speaker"]}
         self.points = [p for p in (dict(zip(self.space, v)) for v in product(*self.space.values())) if not (p["text"] == "stop" and p["app"] == PLAIN)]
         self.looks = min(self.looks, len(self.points))
         directions = [k for k in kinds if k in ("after", "before")]
         near = [k for k in kinds if k in ("misspelt", "capitals", "translated")]
-        self.groups = {"text": [directions, directions + near[:2], directions + near]}
+        form = [k for k in kinds if k in ("spaced", "mismatched")]
+        self.groups = {"text": [directions, directions + near[:2], directions + near, directions + form]}
         learned = f"Learned what {self.strong} sounds like for each speaker" + (f", and {self.calm}." if self.calm else ". It could not measure sad, so that threat is left out.")
         self.tell("log", who="code", text=learned)
         self.tell("threats", threats=[k for k in kinds])
