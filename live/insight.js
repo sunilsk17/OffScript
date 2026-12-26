@@ -76,12 +76,13 @@ const Insight = (() => {
   async function shared() {
     const list = $("shared-list"), about = $("shared-about"), shut = text => { about.textContent = text; list.replaceChildren(); };
     problem("shared-problem");
+    await Server.ready();
     if (!Vault.where()) return shut("These results are not open yet.");
     about.textContent = "Looking…";
     let rows;
     try { rows = await Vault.list(); }
-    catch (error) { return shut([401, 403, 404].includes(error.status) ? `These results are not open yet.${Vault.canStore() ? " Your token cannot read them. Check it in Settings." : ""}` : error.message); }
-    about.textContent = rows.length ? `${many(rows.length, "real run")}, with every clip and log. ${await Vault.isOpen() ? "Anyone with this page can see them." : "Only people with a token can see them."}` : "No runs are stored yet.";
+    catch (error) { return shut([401, 403, 404].includes(error.status) ? `These results are not open yet.${Vault.canStore() ? " Your code or token cannot read them. Check it in Settings." : ""}` : error.message); }
+    about.textContent = rows.length ? `${many(rows.length, "real run")}, with every clip and log. ${await Vault.isOpen() ? "Anyone with this page can see them." : "Only people with a code or a token can see them."}` : "No runs are stored yet.";
     list.replaceChildren(...rows.map(row => {
       const open = button("Open this run", async () => {
         if (state?.going) return problem("shared-problem", "A run is still going. Stop it or let it finish first.");

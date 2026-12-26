@@ -361,6 +361,35 @@ Real runs can go to a **private dataset on Hugging Face**, with every clip, piec
 
 **To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Findings from real runs** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
 
+## Let others test without a key
+
+GitHub Pages cannot keep a secret: whatever the page uses, visitors can read. So a small server, a Cloudflare Worker in [`server/`](server/worker.js), holds the keys. You enter them once, in GitHub Secrets, and a GitHub job sends them to the server. The page only ever has a code.
+
+| Who | Can see stored runs | Can test a real voice | Can store runs |
+| --- | --- | --- | --- |
+| **Team code**, typed in Settings | Yes | Yes, any voice | Yes |
+| **Guest code**, in the secret link | Yes | Yes, released voices, within the limits | No |
+| **Everyone** | Only when `SHOW_RESULTS` is `on` | Only when `OPEN_TESTS` is `on`, within the limits | No |
+
+**Set it up once**
+
+1. Make a free Cloudflare account. Copy the account ID, and make an API token from the template **Edit Cloudflare Workers**.
+2. In this repository, open **Settings > Secrets and variables > Actions** and add these **secrets**:
+   - `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+   - `JUDGE_SARVAM_API_KEY`: from a separate Sarvam account with a small balance. Without it, `SARVAM_API_KEY` is used. `SARVAM_API_KEY_2` and `_3` are optional, and take over when one runs out of credit
+   - `HF_TOKEN`: may read and write the one dataset only
+   - `TEAM_CODE` and `GUEST_CODE`: two different random codes of at least 16 letters, digits, `-` or `_`
+3. Open **Actions > Server > Run workflow**. The end of its log shows the server's address.
+4. In `index.html`, put that address in `offscript-server` and in `connect-src`, and push.
+
+**The secret link** is `https://sunilsk17.github.io/OffScript/#shared/` followed by the guest code. Whoever has it can pass it on and copy what they see. Change `GUEST_CODE` and run the job again to close every old link.
+
+**To open it to everyone**, add the **variables** `SHOW_RESULTS` and `OPEN_TESTS` with the value `on`, and run the job again. The dataset can stay private.
+
+**Limits** are variables too, in rupees: `VISITOR_RUPEES` a day for each visitor (15), `DAY_RUPEES` for all visitors in a day (150) and `TOTAL_RUPEES` (500). They are estimates, a little high on purpose. The balance of the Sarvam account is the only hard limit.
+
+Anyone who can push to this repository can use its secrets.
+
 ## Text safety for apps
 
 Text that looks normal on screen can still trip a voice. A hidden character inside `₹9,990` may split it into two numbers. A stage direction pasted into a customer's message may change the whole performance. We test for both, and we include a fix:

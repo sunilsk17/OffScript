@@ -31,7 +31,7 @@ const Board = (() => {
   }
 
   function scoutPanel() {
-    const o = options(), f = setup(), live = f.mode.value === "live", engine = live && f.ideas.value.trim() ? "DeepSeek" : live && f.key.value.trim() ? "DeepSeek via Sarvam" : "Built-in code";
+    const o = options(), f = setup(), live = isReal(), engine = live && f.ideas.value.trim() ? "DeepSeek" : live && f.key.value.trim() ? "DeepSeek via Sarvam" : "Built-in code";
     const seg = (label, mode) => make("button", { type: "button", ariaPressed: String(o.mode === mode), textContent: label, onclick: () => setOption({ mode }) });
     const pick = (label, value) => make("button", { type: "button", ariaPressed: String(f.mode.value === value), textContent: label, onclick: () => {
       const radio = [...document.querySelectorAll('#start [name="mode"]')].find(node => node.value === value);

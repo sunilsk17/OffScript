@@ -1,0 +1,44 @@
+# Sends the small server and the keys in this repository's secrets to Cloudflare.
+# Settings > Secrets and variables > Actions. README.md, "Let others test without a key", lists what to add.
+# Run it again after changing a secret or a switch.
+name: Server
+
+# Only by hand, so a pull request never sees the keys.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+concurrency: server
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Send the server and its keys
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SARVAM_API_KEY: ${{ secrets.JUDGE_SARVAM_API_KEY || secrets.SARVAM_API_KEY }}
+          SARVAM_API_KEY_2: ${{ secrets.SARVAM_API_KEY_2 }}
+          SARVAM_API_KEY_3: ${{ secrets.SARVAM_API_KEY_3 }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TEAM_CODE: ${{ secrets.TEAM_CODE }}
+          GUEST_CODE: ${{ secrets.GUEST_CODE }}
+          SHOW_RESULTS: ${{ vars.SHOW_RESULTS || 'off' }}
+          OPEN_TESTS: ${{ vars.OPEN_TESTS || 'off' }}
+          VISITOR_RUPEES: ${{ vars.VISITOR_RUPEES || '15' }}
+          DAY_RUPEES: ${{ vars.DAY_RUPEES || '150' }}
+          TOTAL_RUPEES: ${{ vars.TOTAL_RUPEES || '500' }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          python3 server/settings.py "$RUNNER_TEMP/settings.json"
+          trap 'rm -f "$RUNNER_TEMP/settings.json"' EXIT
+          npx --yes wrangler@4.177.0 deploy --config server/wrangler.toml --secrets-file "$RUNNER_TEMP/settings.json" \
+            --var "SHOW_RESULTS:$SHOW_RESULTS" --var "OPEN_TESTS:$OPEN_TESTS" \
+            --var "VISITOR_RUPEES:$VISITOR_RUPEES" --var "DAY_RUPEES:$DAY_RUPEES" --var "TOTAL_RUPEES:$TOTAL_RUPEES"

@@ -6,7 +6,8 @@ const Debug = (() => {
 
   // Keys are never logged on purpose. This also removes one that turns up inside some other text.
   function clean(text) {
-    for (const name of ["key", "key2", "ideas", "vaultkey"]) { const value = document.getElementById("start")?.elements[name]?.value.trim(); if (value?.length > 5) keys.add(value); }
+    for (const name of ["key", "key2", "ideas", "vaultkey", "teamcode"]) { const value = document.getElementById("start")?.elements[name]?.value.trim(); if (value?.length > 5) keys.add(value); }
+    if (typeof Server !== "undefined" && Server.code()) keys.add(Server.code());
     for (const key of keys) text = text.replaceAll(key, "[key removed]");
     return text;
   }

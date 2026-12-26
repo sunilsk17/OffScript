@@ -103,12 +103,12 @@ const Steps = (() => {
     const out = make("output"), start = button("Run this step again", () => {
       if (!ready || state.going) return out.replaceChildren(ready ? "Wait until the run has finished." : "The page is still loading.");
       if (!live() && state.replay && !again.free) return out.replaceChildren("The pretend voice only remembers its own run. Use “Run again with the same settings” on the run page: the same seed gives the same result.");
-      const key = setup().key.value.trim();
+      const house = Boolean(state.run.settings?.house), key = sarvamKey(house);
       if (live() && !again.free && !key) return out.replaceChildren("Add your Sarvam key on the Settings page first. This step asks a real model.");
       start.disabled = true;
       out.replaceChildren("Running it again…");
       redoing = { out, start, say: again.say };
-      worker.postMessage({ type: "redo", step: again.step, given: JSON.stringify(again.given), sound: again.sound ? sounds.clip : null, live: live(), key, settings: setup().voice.value });
+      worker.postMessage({ type: "redo", step: again.step, given: JSON.stringify(again.given), sound: again.sound ? sounds.clip : null, live: live(), key, settings: voiceSettings(house) });
     });
     return make("div", { className: "again" }, start, " ", make("span", { className: "soft", textContent: again.free || !live() ? "Same input, no cost" : "Same input, costs a little" }), out);
   }
@@ -175,7 +175,7 @@ const Steps = (() => {
     clip(bytes) { wanted?.replaceChildren(sound(bytes)); },
     redone(data) { if (!redoing) return; if (redoing.good) { redoing.good(data); return; } redoing.start.disabled = false; redoing.out.replaceChildren(...[redoing.say(data)].flat(3).filter(Boolean)); },
     failed(text) { if (redoing?.bad) { redoing.bad(text); return; } if (redoing?.start.disabled) { redoing.start.disabled = false; redoing.out.replaceChildren(make("p", { className: "problem", textContent: text })); } else wanted?.replaceChildren(make("p", { className: "problem", textContent: text })); },
-    ask(what, good, bad) { redoing = { good, bad }; worker.postMessage({ type: "redo", step: what.step, given: JSON.stringify(what.given), sound: what.sound, live: live(), key: setup().key.value.trim(), settings: setup().voice.value }); },
+    ask(what, good, bad) { redoing = { good, bad }; worker.postMessage({ type: "redo", step: what.step, given: JSON.stringify(what.given), sound: what.sound, live: live(), key: sarvamKey(Boolean(state.run.settings?.house)), settings: voiceSettings(Boolean(state.run.settings?.house)) }); },
     stop() { document.querySelectorAll("#step audio, #evidence audio").forEach(node => node.pause()); },
   };
 })();
