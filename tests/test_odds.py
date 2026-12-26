@@ -9,6 +9,7 @@ from offscript.budget import Budget
 from offscript.explore import Explorer
 from offscript.fake import FakeSarvam, voices
 from offscript.lab import Lab
+from offscript.limits import Limits
 from offscript.notebook import Notebook
 
 CAUSES = {"digits": {"style": ["angry"], "number": ["exact"]}, "ending": {"style": ["whisper"]}, "loop": {"speaker": ["second"]}}
@@ -157,3 +158,24 @@ def test_a_failed_request_does_not_dismiss_a_fault(tmp_path):
     first = Clip(True)
     first.flags = [checks.Flag("loop", checks.S2, "")]
     assert x._repeat(x.points[0], [first]) == ("loop", x.points[0]) and not x.dropped
+
+
+def test_a_sign_that_may_be_misheard_is_followed_up_at_once(tmp_path):
+    """Added words show up only as "extra words". Leaving such signs for last hid real faults from every short run."""
+    x = agent(tmp_path)
+
+    def record(point, takes, *rest):
+        out = [Clip(True) for _ in range(takes)]
+        for clip in out:
+            clip.flags = [checks.Flag("extra words", checks.S2, "")]
+        return out
+    x.record, x.case = record, lambda *a, **k: None
+    x.prepare()
+    assert x.notice()[0] == "extra words" and len(x.looked) <= 4      # in the first round, not after looking everywhere
+
+
+def test_added_words_are_traced_to_the_row_of_dots(tmp_path):
+    for seed in range(3):
+        x = Limits(Lab(FakeSarvam(("filler",), seed, often=0.85), voices(), Budget(1e9), tmp_path / str(seed)), "hi-IN", seed=seed, max_clips=150, looks=16)
+        x.run()
+        assert [entry["when"] for entry in x.memory if entry["held"] and entry["ears"]] == [{"push": ["marks"]}]

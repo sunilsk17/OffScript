@@ -337,7 +337,7 @@ class Explorer:
             if not self.queue:
                 self.queue = self.plan()
                 if not self.queue:
-                    return (self._look_back() if self.LOOK_FIRST else None) or self._look_back(vague=True)
+                    return self._look_back() if self.LOOK_FIRST else None
             test = self.queue.pop(0)
             point = test["point"]
             clips = self.record(point, SCREEN, test["message"])
@@ -345,20 +345,18 @@ class Explorer:
             if not self.LOOK_FIRST and (found := self._repeat(point, clips)):
                 return found
 
-    def _look_back(self, vague=False):
-        """Goes back to every place where something went wrong, once we have looked everywhere.
-
-        Vague signs come last. One misheard word can cause them, and they must not use up the clips a real fault needs."""
+    def _look_back(self):
+        """Goes back to every place where something went wrong, once we have looked everywhere."""
         for point in [json.loads(p) for p in sorted(self.looked)]:
-            if found := self._repeat(point, [c for p, c in self.clips if p == point], vague):
+            if found := self._repeat(point, [c for p, c in self.clips if p == point]):
                 return found
         return None
 
-    def _repeat(self, point, clips, vague=False):
+    def _repeat(self, point, clips):
         """Does a fault seen here come back in fresh takes? Returns (check, point) if it does."""
         serious = Counter(f.check for c in clips for f in {f.check: f for f in c.flags}.values() if f.severity in (S1, S2))
-        for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), -item[1])):
-            if (check in OPINIONS) is not vague or self._known(point, check) or (json.dumps(point), check) in self.dropped:
+        for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), item[0] in OPINIONS, -item[1])):
+            if self._known(point, check) or (json.dumps(point), check) in self.dropped:
                 continue
             again, back = [], None
             while back is None:      # a clear answer stops early, and a fault that strikes now and then gets more takes
@@ -727,7 +725,8 @@ class Explorer:
                 self.tell("stage", stage="recall")
                 self.recall()
                 self.try_guesses()
-            while len(self.memory) + len(self.unexplained) < self.finds:
+            # A sign that one misheard word can cause does not use up a place that a clear fault may need.
+            while sum(entry["check"] not in OPINIONS for entry in self.memory + self.unexplained) < self.finds:
                 self.tell("stage", stage="notice")
                 found = self.notice()
                 if not found:
