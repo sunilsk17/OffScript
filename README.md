@@ -75,7 +75,14 @@ Then one loop runs:
 | **Judge** | Code, then Prism | Code compares amounts and codes. Prism settles what code cannot, and says if the meaning changed |
 | **Decide** | Code | Moves on, or digs in. The results go back to 105B, which plans the next round |
 
-When something goes wrong, the agent **repeats** it with fresh takes, **explains** it by testing rival causes from 105B against each other, **predicts** 8 new messages before recording them, and then **asks people**.
+When something goes wrong, four more steps decide if it is a real fault:
+
+| Step | What happens |
+| --- | --- |
+| **Repeat** | New takes of the same message, until the answer is clear: 4 when it is obvious, up to 16 when it is not. One slip is never called a fault |
+| **Explain** | Rival causes, some from Sarvam 105B and some from code, are tested against each other. The agent learns how often the fault strikes, and records next where the causes disagree most. "Just luck" is always one of the rivals |
+| **Predict** | The agent writes down which of 8 new messages will go wrong, and how many takes must fail to count. It seals that before recording. A fault that strikes less often gets more takes |
+| **Ask people** | A blind test for people who speak the language, in one file you can send. For a wrong amount, they type what they hear **before** they see the message, so a mistake of speech recognition cannot pass as a fault. Some questions have an answer we already know, and careless listeners do not count |
 
 ### It learns between runs
 
@@ -91,16 +98,18 @@ Code writes the notebook. No model can edit it or change how anything is scored.
 
 | 20 pretend voices, 4 planted faults each | Starts fresh | With the notebook |
 | --- | --- | --- |
-| Kinds of fault we did not use while building it | 35 of 80 found | **54 of 80** found, ahead on 16, behind on none |
-| Kinds of fault we did use | 45 of 80 found | **54 of 80** found, ahead on 10, behind on 3 |
+| Kinds of fault we did not use while building it | 38 of 80 found | **59 of 80** found, ahead on 16, behind on none |
+| Kinds of fault we did use | 45 of 80 found | **54 of 80** found, ahead on 9, behind on 2 |
 | False alarms | 0 | 0 |
+
+One kind it almost never explains is English words that go missing from a mixed sentence: 3 of 20 with the notebook.
 
 This is a simulation with nine kinds of planted fault. It does not show that the notebook helps on a real voice. Run it yourself with `offscript compare`, or press **Try it here** on the Learning page.
 
 Two checks keep it honest:
 
 - **A second forecaster.** Before the 8 messages are recorded, Prism makes its own sealed forecast. It sees the results so far, never our rule. Both are scored the same way, next to the simplest guess: one answer for every message. If Prism wins, the report says so.
-- **"Not sure" is an answer.** When the checks cannot settle a clip, it goes to a person. Those clips are mixed with ones the machine was sure of, so the answers also show how often the machine is right.
+- **"Not sure" is an answer.** When the checks cannot settle a clip, it goes to a person. Those clips are mixed with ones the machine was sure of, so the answers also show how often the machine is right. That test can be sent to people anywhere too.
 
 The planner sees counts only, never what the voice said, and it never decides. Messages written by 105B still need a native speaker's approval.
 
@@ -132,16 +141,29 @@ Two or more changes the right way, and more right than wrong, is a yes. No chang
 - **One step at a time:** plan, message, voice, sound picture, transcript, details, meaning, tone, decision. Each step shows what went in and what came out, and most can be run again and compared.
 - **Repeatable:** the same seed gives the same simulation. A real voice varies, so a repeat there means the same request, not the same sound.
 - **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
+- **A private store for the team, optional:** real runs can also go to a private dataset. See [Keep real runs for the team](#keep-real-runs-for-the-team).
 - **Learning:** what the notebook holds, how often it came true, and where to look next.
 - **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
 
 ### How it did
 
-**Everyday messages, on simulated voices** with faults we planted: it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
+**Everyday messages, on simulated voices** with faults we planted: it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. When the same faults strike in only 2 takes of 5, it explained 29 of 33.
 
-**Security, on simulated voices.** It tries seventeen kinds of text a customer might type into a name field, such as an emoji, web page tags or a number. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. With the first eight kinds, it named exactly which text gets through in 9 of 9 runs.
+Faults that come and go are the hard ones, so we measured them on 24 new pretend voices for each row:
 
-**Feelings, and dates and details, on simulated voices.** Each planted fault was traced to its true cause, and healthy voices gave no false alarms: one language for feelings, all 11 for details. Neither has run on a real voice yet, and the sentences around the details are our own drafts.
+| The fault strikes in | Exact cause found, first version | Now |
+| --- | --- | --- |
+| 30% of takes | 0 of 24 | **20 of 24** |
+| 40% of takes | 1 of 24 | **21 of 24** |
+| 50% of takes | 4 of 24 | **23 of 24** |
+| 70% of takes | 23 of 24 | **24 of 24** |
+| 90% of takes | 24 of 24 | 24 of 24 |
+
+It found nothing wrong on healthy voices, as long as the listener heard well. When we made the listener mishear 2% of words, 2 of 24 healthy voices got a false "extra words" finding. Both carried the note that a person has to confirm them.
+
+**Security, on simulated voices.** It tries seventeen kinds of text a customer might type into a name field, such as an emoji, web page tags or a number. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. With all the kinds, it named exactly which text gets through in 18 of 18 runs.
+
+**Feelings, and dates and details, on simulated voices.** Each planted fault was traced to its true cause, and healthy voices gave no false alarms: two languages for feelings, all 11 for details. Neither has run on a real voice yet, and the sentences around the details are our own drafts.
 
 **API checks.** A fourth goal runs plain-rule checks on the service itself, with nothing transcribed. The public repository ships three generic examples (a length limit, empty text, a repeated request) and the engine around them: a list of checks, a judge that applies plain rules, a queue, a loop that writes follow-ups from the results, and a scope check every new idea must pass. The real checks, seeds and results are kept private in `private/` (gitignored). Put a `private/pack.py` there and it is loaded automatically; without it everything still runs on the examples. Run the public tests with `pytest` and the private ones with `pytest private/tests`.
 
@@ -255,18 +277,31 @@ pip install -e .
 offscript demo
 ```
 
-**2. Test a real voice.** Add your Sarvam API key and model ID to `.env`, and your voices to `voices.local.toml`.
+**2. Add your Sarvam key.** It is the only thing you need. [Create one here](https://indus.sarvam.ai/key-management), put it in `.env`, and try it with every Sarvam product we use. That costs less than ₹1.
 
 ```bash
-cp .env.example .env
-cp voices.example.toml voices.local.toml
-offscript hello        # one line, plain and with a feeling
+cp .env.example .env   # then fill in SARVAM_API_KEY
+offscript connect      # Bulbul v4 Flash, Saaras v4, Prism, 105B and Translate
+```
+
+| Where you run it | Where the key goes |
+| --- | --- |
+| **On your computer** | `.env`, which git ignores. An environment variable called `SARVAM_API_KEY` works too |
+| **On GitHub, nothing to install** | In your fork: Settings, then Secrets and variables, then Actions. Add a repository secret called `SARVAM_API_KEY`. Then open the Actions tab, choose **Sarvam check** and press **Run workflow** |
+| **In [the app](https://sunilsk17.github.io/OffScript/)** | Paste it into the page. It goes to Sarvam and nowhere else |
+
+The GitHub check only starts by hand, so a pull request can never read the key or spend the credits.
+
+**3. Test a real voice.** With only a key, this tests Bulbul v4 Flash. To test another model, copy `voices.example.toml` to `voices.local.toml`, describe the voice there, and put its model ID in `.env`.
+
+```bash
+offscript hello        # one line, and again with a feeling if the voice has them
 offscript plan         # what would run, and what it costs
 offscript run          # stops at ₹10 unless you raise --limit
 offscript run --languages te-IN bn-IN   # only these languages
 ```
 
-**3. Listen and report.**
+**4. Listen and report.**
 
 ```bash
 offscript review       # the blind listening page
@@ -313,6 +348,20 @@ The page is plain files, so any static host works. On Vercel, import the repo an
 node build.mjs            # add --local to use your own voices.local.toml, on this computer only
 python -m http.server 8000 --directory public
 ```
+
+## Keep real runs for the team
+
+Real runs can go to a **private dataset on Hugging Face**, with every clip, piece of evidence and log. No server is needed. Only do this if the voice's owner has agreed, because the logs name the model.
+
+1. Create a private dataset, and a fine-grained token that can write to that dataset only.
+2. In **Settings**, under **Store for real runs**, add both and press **Test the connection**. It stores a made-up run, finds it, opens it, compares it and deletes it.
+3. Tick **Store real runs automatically**, or press **Store** beside a run in **Saved runs**.
+
+**What is never sent:** simulations, runs by visitors (they have no token), keys, and listeners' names. If a key turns up in a run, or the dataset is public, nothing is sent.
+
+**Who can see them:** people with a token, at `#shared`. Everyone else reads "These results are not open yet".
+
+**To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Findings from real runs** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
 
 ## Text safety for apps
 
@@ -367,7 +416,7 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 | Safety | `shield.py` (cleans customer text), `guard.py` (looks for keys before a push) |
 | Practice voice | `fake.py`, `selftest.py` |
 
-`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the app, which runs the same Python code in your browser: `run.js` (the run), `evidence.js` (hear a take next to what was asked), `steps.js` (one step at a time), `store.js` (saved runs), `insight.js` (analytics and the report) and `learn.js` (the notebook).
+`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the app, which runs the same Python code in your browser: `run.js` (the run), `evidence.js` (hear a take next to what was asked), `steps.js` (one step at a time), `store.js` (saved runs), `vault.js` (the team's private store), `insight.js` (analytics and the report) and `learn.js` (the notebook).
 
 Tests: `pip install -e '.[dev]' && pytest`
 

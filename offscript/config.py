@@ -41,10 +41,17 @@ def read_env(path=None):
     return {**values, **{k: v for k, v in os.environ.items() if k in values or k == "SARVAM_API_KEY"}}
 
 
+def public_voice():
+    """Bulbul v4 Flash, which anyone with a Sarvam key can use."""
+    raw = tomllib.loads((ROOT / "voices.example.toml").read_text(encoding="utf8"))["voices"]["flash"]
+    return Voice(name="new", **raw)
+
+
 def read_voices(env, path=None):
+    """The voices to test. Without your own voices.local.toml, that is the public one, so a key is all you need."""
+    if path is None and not (ROOT / "voices.local.toml").exists():
+        return {"new": public_voice()}
     path = Path(path or ROOT / "voices.local.toml")
-    if not path.exists():
-        raise SystemExit("voices.local.toml is missing. Copy voices.example.toml and fill it in.")
     voices = {}
     for name, raw in tomllib.loads(path.read_text(encoding="utf8"))["voices"].items():
         raw = dict(raw)

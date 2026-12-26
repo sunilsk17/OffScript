@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A test harness that pushes Indian-language AI voices to their limits, with evidence for every step.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai https://api.deepseek.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai https://api.deepseek.com https://huggingface.co; base-uri 'none'; form-action 'none'">
 <title>OffScript: push an Indian-language voice to its limits</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="live/app.css">
@@ -15,6 +15,7 @@
     <a href="#new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New test</a>
     <a href="#run" id="nav-run" hidden><svg class="icon" aria-hidden="true"><use href="#i-run"/></svg><span id="nav-run-name">Current run</span></a>
     <a href="#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
+    <a href="#shared" id="nav-shared" hidden><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Findings from real runs</a>
     <a href="#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
     <a href="#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
     <a href="#analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Analytics</a>
@@ -103,6 +104,7 @@
     <div id="doing" class="doing" hidden></div>
   </div>
   <dl id="gauges" class="gauges"></dl>
+  <p id="run-store" class="stored" role="status" hidden></p>
   <p id="run-problem" class="problem" role="alert" hidden></p>
   <div class="tabs" role="tablist" aria-label="Results">
     <button role="tab" id="t-findings" aria-controls="p-findings" aria-selected="true">Findings <span id="n-findings"></span></button>
@@ -112,7 +114,7 @@
     <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
     <button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Log</button></div>
   <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Ideas about the service</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
-  <div id="p-listen" role="tabpanel" aria-labelledby="t-listen" hidden><p id="ears" class="soft" role="status"></p><p id="beeps" class="note" hidden></p><div id="listen-filter" class="chips small" role="group" aria-label="Which takes to show"></div><div id="listen-list"></div></div>
+  <div id="p-listen" role="tabpanel" aria-labelledby="t-listen" hidden><p id="ears" class="soft" role="status"></p><p id="beeps" class="note" hidden></p><div id="ask-unsure" class="ask" hidden></div><div id="listen-filter" class="chips small" role="group" aria-label="Which takes to show"></div><div id="listen-list"></div></div>
   <div id="p-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
     <div class="sheet"><div class="trace-head"><h2>Every take we judged, in order</h2><p class="key-marks"><span class="ok">Correct</span><span class="off">Not sure</span><span class="bad">Wrong</span></p></div><div id="trace" role="img" aria-label="No takes yet"></div></div>
     <label class="only"><input type="checkbox" id="only-wrong"> Only tests that went wrong</label>
@@ -148,6 +150,16 @@
       <label class="tick"><input form="start" type="checkbox" name="share"> Let DeepSeek see what real runs found, so it can follow up. Only tick this if Sarvam has agreed.</label>
       <label class="tick"><input type="checkbox" id="cfg-remember"> Remember these keys on this device. They are kept unencrypted in this browser. Off means they last only until this tab closes.</label>
       <div class="hyp-bar"><button type="button" id="cfg-forget">Forget keys now</button></div>
+    </section>
+    <section class="cfg-card" aria-labelledby="cfg-store">
+      <h2 id="cfg-store">Store for real runs</h2>
+      <p class="soft">For the team. A private dataset on Hugging Face that holds real runs, with their clips and logs. Simulations are never sent. <a href="#shared" id="vault-see" hidden>See what is stored</a></p>
+      <label>Dataset <input form="start" name="vault" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Offscript-team/voice-runs"></label>
+      <label>Hugging Face token <span class="keystate" data-key="vaultkey"></span><input form="start" name="vaultkey" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
+      <p class="soft small">Use a fine-grained token that can write to this dataset only. It goes only to huggingface.co, and is kept in the same way as the keys above.</p>
+      <label class="tick"><input form="start" type="checkbox" name="autostore"> Store real runs automatically. Only tick this if Sarvam has agreed. Clips and logs go to Hugging Face, and the logs name the model.</label>
+      <div class="hyp-bar"><button type="button" id="vault-test">Test the connection</button></div>
+      <ol id="vault-steps" class="soft" role="status"></ol>
     </section>
     <section class="cfg-card" aria-labelledby="cfg-limits">
       <h2 id="cfg-limits">Spending and permission</h2>
@@ -206,8 +218,14 @@ price_per_1000 = 2.0
 </section>
 
 <section id="view-runs" hidden>
-  <div class="head"><div><h1>Saved runs</h1><p class="soft">Kept in this browser. Save important ones to a file, because clearing the browser's data removes them.</p></div><div class="head-side"><button type="button" id="open-run" class="second">Open a run file</button><input type="file" id="run-file" accept=".json,application/json" hidden></div></div>
+  <div class="head"><div><h1>Saved runs</h1><p class="soft">Kept in this browser. Save important ones to a file, because clearing the browser's data removes them.</p></div><div class="head-side"><button type="button" id="store-all" class="second" hidden>Store all real runs</button><button type="button" id="open-run" class="second">Open a run file</button><input type="file" id="run-file" accept=".json,application/json" hidden></div></div>
   <div id="runs-list"></div><p id="runs-problem" class="problem" role="alert" hidden></p>
+</section>
+
+<section id="view-shared" hidden>
+  <h1>Findings from real runs</h1><p id="shared-about" class="soft" role="status"></p>
+  <p id="shared-problem" class="problem" role="alert" hidden></p>
+  <div id="shared-list"></div>
 </section>
 
 <section id="view-learning" hidden>
@@ -233,6 +251,6 @@ price_per_1000 = 2.0
 </section>
 <footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/insight.js"></script><script src="live/learn.js"></script>
+<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/insight.js"></script><script src="live/learn.js"></script>
 </body>
 </html>

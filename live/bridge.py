@@ -639,10 +639,15 @@ def loop_again(index, repaired, tell):
 
 
 def loop_pack(index):
-    """A listening test for one finding."""
-    agent, entry = _entry(index)
-    agent.max_clips = agent.made + 60
-    made, answers = pack.from_loop(agent, entry, loop_clip)
+    """A listening test for one finding, or with index -1 for the clips the machine could not decide about."""
+    if index == -1:
+        if not trip.get("agent"):
+            raise ValueError("Those clips belong to an earlier run. Start a new one.")
+        made, answers = pack.from_unsure(trip["agent"], loop_clip)
+    else:
+        agent, entry = _entry(index)
+        agent.max_clips = agent.made + 60
+        made, answers = pack.from_loop(agent, entry, loop_clip)
     return dumps({"type": "loop", "kind": "packed", "index": index, "pack": pack.dumps(made), "key": pack.dumps(answers), "id": made["id"], "pairs": len(made["trials"])})
 
 
@@ -717,6 +722,7 @@ def make_pack(calm, upset):
 
 def pack_results(key, sheets):
     try:
-        return dumps({"type": "pack_results", **pack.results(json.loads(key), [json.loads(sheet) for sheet in sheets])})
+        found = pack.results(json.loads(key), [json.loads(sheet) for sheet in sheets])
+        return dumps({"type": "pack_results", **found, "written_says": pack.written_says(found["written"])})
     except json.JSONDecodeError:
         raise ValueError("One of these files is damaged, or is not one of ours.") from None

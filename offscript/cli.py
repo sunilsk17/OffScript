@@ -8,10 +8,10 @@ import time
 from dataclasses import fields
 from pathlib import Path
 
-from . import checks, compare, details, explore, feelings, focus, forecast, limits, messages, notebook, pack, prove, report, review, rules, stats, threats
+from . import audio, checks, compare, details, explore, feelings, focus, forecast, limits, messages, notebook, pack, prove, report, review, rules, stats, threats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
-from .config import ROOT, read_env, read_voices
+from .config import ROOT, public_voice, read_env, read_voices
 from .guard import find_leaks
 from .lab import Lab
 from .languages import LANGUAGES
@@ -97,6 +97,47 @@ def build(args, lab, lines):
                  families=args.only, attack=args.owner_said_yes)
 
 
+def cmd_connect(args):
+    """Try your key with every Sarvam product we use, for less than a rupee.
+
+    It only uses public models, never the early access voice, because the log of a public repository is public too."""
+    lab, _ = open_lab("connect", 1.0)
+    lab.voices = {"new": public_voice()}
+    line = next(x for x in load(sorted((ROOT / "lines").glob("*.jsonl")), [args.language]) if x.facts)
+    clip = {}
+
+    def speak():
+        sent = lab.send("new", line.language, line.text)
+        if sent.wav is None:
+            raise ApiError(sent.status, sent.meta["refused"])
+        clip["wav"] = sent.wav
+        return f"spoke for {audio.measure(sent.wav)['seconds']:.1f} seconds"
+
+    def judge():
+        sure = lab.judge({"script": line.text, "heard": clip["heard"]}, checks.questions(line, ()))["meaning"]["noul"]
+        return f"{sure:.0%} sure the meaning is the same"
+
+    def hear():
+        clip["heard"] = lab.hear(clip["wav"], line.language)
+        return f"heard: {clip['heard']}"
+
+    print(f"Message: {line.text}")
+    failed = 0
+    try:
+        for product, job in (("Bulbul v4 Flash", speak), ("Saaras v4", hear), ("Sarvam Prism", judge),
+                             ("Sarvam 105B", lambda: lab.think("Name one thing a payment reminder must get right. Five words at most.").strip()),
+                             ("Sarvam Translate", lambda: lab.meaning(line))):
+            try:
+                print(f"  works   {product:17} {job()}")
+            except (ApiError, KeyError) as problem:
+                failed += 1
+                print(f"  FAILED  {product:17} {problem if isinstance(problem, ApiError) else 'needs the step above'}")
+    finally:
+        say_spending(lab)
+    if failed:
+        sys.exit(1)
+
+
 def cmd_hello(args):
     """One line, plain and with a feeling."""
     lab, _ = open_lab("hello", 2.0, args.practice)
@@ -105,7 +146,7 @@ def cmd_hello(args):
         sys.exit(f"No line called {args.line}")
     feeling = args.feeling or next(iter(lab.voices["new"].feelings), "")
     try:
-        for variant in (Variant("plain", "plain"), Variant("feeling", feeling, feeling=feeling)):
+        for variant in (Variant("plain", "plain"), *([Variant("feeling", feeling, feeling=feeling)] if feeling else [])):
             clip = lab.take(line, variant, args.take)
             print(f"\n{variant.label()}: {clip.path}\n  heard: {clip.transcript}")
             for fact in clip.facts:
@@ -257,14 +298,16 @@ def cmd_explore(args):
             print(f"\nRound {more['round']}: " + "; ".join(f"{', '.join(t['point'].values())} ({t['by']})" for t in more["tests"]))
         if kind == "settled":
             for idea in more["ideas"]:
-                print(f"  {'survived ' if idea['state'] == 'survived' else 'ruled out'} {idea['says']} ({idea['by']})")
+                print(f"  { {'survived': 'survived ', 'open': 'still open'}.get(idea['state'], 'ruled out') } {idea['says']} ({idea['by']})")
         if kind == "remember":
             entry = more["entry"]
             print(f"  {'HOLDS' if entry['held'] else 'BREAKS'} on new messages: {entry['right']} of {entry['of']} predictions right")
+            if entry["ears"]:
+                print("  Only our listener says so, and one misheard word is enough for that. A person has to confirm it.")
             if entry["forecast"]:
                 print(f"  {forecast.in_words(entry['forecast'])}")
         if kind == "unexplained":
-            print("  No idea explained it.")
+            print(f"  It happens in about {more['everywhere']:.0%} of takes, whatever the setting." if more["everywhere"] else "  No idea explained it.")
         if kind == "recall":
             print(f"  From the notebook: {more['lesson']['says']}. {'Still true' if more['held'] else 'Not this time' if more['state'] == 'active' else 'Not true any more, so it is retired'}")
         if kind == "shortest":
@@ -328,7 +371,8 @@ def cmd_compare(args):
     total = compare.summary(rows)
     for side, name in (("fresh", "Starts fresh each time"), ("learns", "Keeps a notebook")):
         print(f"  {name:24} {total[side]['found']} of {total['planted']} planted faults, {total[side]['per_100']} per 100 clips, false alarms: {total[side]['false']}")
-    print(f"The notebook won {total['wins']} of {total['pairs']} pairs, lost {total['losses']} and tied {total['ties']}. Luck alone would do this well {'less than 0.1%' if total['luck'] < 0.001 else f"{total['luck']:.1%}"} of the time.")
+    luck = "less than 0.1%" if total["luck"] < 0.001 else f"{total['luck']:.1%}"
+    print(f"The notebook won {total['wins']} of {total['pairs']} pairs, lost {total['losses']} and tied {total['ties']}. Luck alone would do this well {luck} of the time.")
     if args.save:
         saved = {"faults": "practice" if args.practice_faults else "held out", "runs": compare.RUNS, "clips": compare.CLIPS, "seed": args.seed, **total,
                  "curves": {side: compare.curve(rows, side) for side in ("fresh", "learns")}, "rows": rows}
@@ -439,6 +483,8 @@ def main(argv=None):
     score.add_argument("--rounds", type=int, default=8)
     score.add_argument("--takes", type=int, default=600)
     score.add_argument("--mishears", type=float, default=0.02, help="share of words the practice listener gets wrong")
+    connect = add("connect", cmd_connect, "try your key with every Sarvam product we use, for less than a rupee")
+    connect.add_argument("--language", default="ta-IN", choices=list(LANGUAGES), metavar="CODE", help=", ".join(LANGUAGES))
     hello = add("hello", cmd_hello, "one line, plain and with a feeling")
     hello.add_argument("--line", default="en-emi")
     hello.add_argument("--feeling")
