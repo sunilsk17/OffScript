@@ -27,13 +27,18 @@ def offered_speakers(message):
 
 def speakers_for(language, message):
     """Two of the listed speakers that speak this language. Names carry a language code, such as _ta_, except on older models."""
-    names, code = offered_speakers(message), language.split("-")[0]
+    return speaking(language, offered_speakers(message))[:2]
+
+
+def speaking(language, names):
+    """Which of these speakers speak this language, the plainest manner first."""
+    code = language.split("-")[0]
     codes = {code, "or"} if code == "od" else {code}
     own = [n for n in names if codes & set(n.split("_")[1:])]
     if not own and names and not any("_" in n for n in names):
         own = names         # these speakers are not tied to a language
     order = ("customer", "conversation", "narration", "")     # the plainest manner first, because an advert is lively to begin with
-    return sorted(own, key=lambda n: next(i for i, style in enumerate(order) if style in n))[:2]
+    return sorted(own, key=lambda n: next(i for i, style in enumerate(order) if style in n))
 
 
 @dataclass
@@ -77,6 +82,7 @@ class Lab:
         self.folder.mkdir(parents=True, exist_ok=True)
         self.unknown_price = unknown_price
         self.made = 0
+        self.fix = {}       # changes to how requests are built, by route, while one check runs (see repair.py)
         self._locks, self._guard = {}, threading.Lock()
 
     def price(self, voice):
@@ -228,6 +234,37 @@ class Lab:
         cost = len(line.text) * TRANSLATE_PER_1000 / 1000
         return self._buy("translation", cost, lambda: (self.api.translate(line.text, line.language), cost))
 
+    def cast(self, languages, luck=None):
+        """Who speaks in a run with several languages, or with a random speaker. Returns the languages this model has a speaker for.
+
+        One request with a speaker nobody has is refused for free, and the refusal lists every speaker. With `luck` two of them are drawn
+        for each language, otherwise the ones in Settings are kept where the model knows them. Without a list, Settings are tried out."""
+        voice = self.voices["new"]
+        body = {"model": voice.model, "text": "Hello.", "language_code": languages[0], "speaker": "nobody_xx_nothing", "speech_sample_rate": RATE,
+                "output_audio_codec": "wav", "enable_cached_responses": False}
+        cost, offered = speech_cost(len(body["text"]), self.price(voice)), []
+        try:
+            self._buy("speech", cost, lambda: (self.api.speak(body, timeout=voice.timeout), cost))
+        except ApiError as problem:
+            offered = offered_speakers(problem.message)
+        speakers = {}
+        for code in languages:
+            mine = list(voice.speakers.get(code) or [])
+            pool = speaking(code, offered) if offered else mine
+            speakers[code] = luck.sample(pool, min(2, len(pool))) if luck else [n for n in mine if n in pool] or pool[:2]
+        self.voices["new"] = replace(voice, speakers={**voice.speakers, **{code: names for code, names in speakers.items() if names}})
+        able, last = [code for code in languages if speakers[code]], None
+        if not offered:
+            for code in list(able):
+                try:
+                    self.ready(code)
+                except ApiError as problem:
+                    able.remove(code)
+                    last = problem
+            if last and not able:
+                raise last
+        return able
+
     def ready(self, language):
         """Says one word with each speaker before anything else, so a wrong setting is found for a few paise.
 
@@ -252,11 +289,16 @@ class Lab:
                 right = {code: names if set(names) <= known else speakers_for(code, problem.message) or names for code, names in voice.speakers.items()}
                 voice = self.voices["new"] = replace(voice, speakers={**right, language: offered})
 
+    def built(self, route, body, change):
+        """The request as it goes out: our usual fields, then a fix if this check has one, then what the check chose itself."""
+        fix = self.fix.get(route, {})
+        return {name: value for name, value in {**body, **fix, **change}.items() if value is not None or name in change}
+
     def refuses(self, voice_name, language, **change):
         """Send a request that should be turned down. Returns the status we got, 200 if it was accepted, 0 if none came."""
         voice = self.voices[voice_name]
-        body = {"model": voice.model, "text": "Hello.", "language_code": language,
-                "speaker": voice.speaker(language), "output_audio_codec": "wav", **change}
+        body = self.built("speak", {"model": voice.model, "text": "Hello.", "language_code": language,
+                                    "speaker": voice.speaker(language), "output_audio_codec": "wav"}, change)
         cost = speech_cost(len(body["text"]), self.price(voice))
         try:
             self._buy("speech", cost, lambda: (self.api.speak(body, timeout=voice.timeout), cost))
@@ -267,8 +309,8 @@ class Lab:
     def send(self, voice_name, language, text="Hello.", api=None, tries=4, **change):
         """One speech request, sent exactly as asked, with no listening. A refusal costs nothing and is returned as a status."""
         voice = self.voices[voice_name]
-        body = {"model": voice.model, "text": text, "language_code": language,
-                "speaker": voice.speaker(language), "output_audio_codec": "wav", **change}
+        body = self.built("speak", {"model": voice.model, "text": text, "language_code": language,
+                                    "speaker": voice.speaker(language), "output_audio_codec": "wav"}, change)
         cost = speech_cost(len(text), self.price(voice))
 
         def ask():
@@ -286,8 +328,7 @@ class Lab:
     def route(self, voice_name, language, text, **change):
         """The same request on the streaming route. Returns the status and the number of bytes that came back."""
         voice = self.voices[voice_name]
-        body = {"model": voice.model, "text": text, "language_code": language,
-                "speaker": voice.speaker(language), **change}
+        body = self.built("stream", {"model": voice.model, "text": text, "language_code": language, "speaker": voice.speaker(language)}, change)
         cost = speech_cost(len(text), self.price(voice))
 
         def ask():

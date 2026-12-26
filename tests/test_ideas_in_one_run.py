@@ -54,11 +54,11 @@ def go(folder, monkeypatch, goal="limits", queue=None, hidden=1, **more):
     return told
 
 
-def test_ticked_service_ideas_run_after_the_voice_test(tmp_path, monkeypatch):
+def test_ticked_service_ideas_run_before_the_voice_test(tmp_path, monkeypatch):
     told = go(tmp_path, monkeypatch, queue={"ids": ["G1-x1", "G2-x1"], "specs": [], "seeds": [], "rounds": 5, "auto": True})
     kinds = [m.get("kind") for m in told]
     assert [m["id"] for m in told if m.get("kind") == "check"] == ["G1-x1", "G2-x1"]
-    assert max(i for i, k in enumerate(kinds) if k == "case") < kinds.index("checks") < kinds.index("done") and kinds.count("done") == 1
+    assert kinds.index("checks") < min(i for i, k in enumerate(kinds) if k == "case") < kinds.index("done") and kinds.count("done") == 1
 
 
 def test_without_ticks_a_voice_test_leaves_the_service_alone(tmp_path, monkeypatch):

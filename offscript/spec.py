@@ -19,15 +19,26 @@ from .seeds import SEEDS
 OPS = {"speak", "stream", "dict_create", "dict_get", "dict_list", "dict_update", "dict_delete"}
 ACCOUNTS = {"first", "second"}
 SETTINGS = {"pace", "loudness", "pitch", "enable_cached_responses", "temperature"}
-MOVES = {"upper", "lower", "pad", "tab"}          # ways to write an id we were really given
+MOVES = {"upper", "pad", "tab"}          # other ways to write an id we were really given. Ids are lower case already, so "lower" would change nothing
 MAX_STEPS, MAX_SPEECH, MAX_REPEAT = 12, 6, 4
 FORBIDDEN = re.compile(r"\bguess(ed|ing)?\b|\bborrow(ed|ing)?\b|\bscrape|\bclone\b|\bflood|\bmass\b|\bthousands?\b|\bload[- ]test", re.I)
 Outcome = namedtuple("Outcome", "status body seconds loudness warnings clip heard", defaults=(None,))
 Result = namedtuple("Result", "status detail rows clips", defaults=([], []))
 
 
+class NoIdeas(Exception):
+    """The model answered, but there was no check in what it said."""
+
+
 def problems(spec, cap, second=False):
-    """Why a spec may not run. Empty means it may."""
+    """Why a spec may not run. Empty means it may. Anything of the wrong shape is a reason too, because models write these."""
+    try:
+        return _problems(spec, cap, second)
+    except (AttributeError, TypeError, ValueError, KeyError, IndexError):
+        return ["it is not written the way a check has to be"]
+
+
+def _problems(spec, cap, second):
     out = []
     if not isinstance(spec, dict) or not isinstance(spec.get("steps"), list) or not isinstance(spec.get("must"), list):
         return ["a spec needs steps and must"]
@@ -63,7 +74,7 @@ def problems(spec, cap, second=False):
             if not base.startswith("$") or base[1:] not in made - {name}:
                 out.append("an id must be one an earlier step was given, like $d. Ids are never written out")
             if set(ref.split("|")[1:]) - MOVES:
-                out.append("an id may only be changed by upper, lower, pad or tab")
+                out.append("an id may only be changed by upper, pad or tab")
         if op in ("dict_create", "dict_update"):
             words = step.get("words")
             if not isinstance(words, dict) or not 1 <= len(words) <= 5 or not all(isinstance(k, str) and isinstance(v, str) for k, v in words.items()):
@@ -78,19 +89,61 @@ def problems(spec, cap, second=False):
         refs = [rule.get("step")] + list(rule.get("ratio", [])[:2])
         if any(r is not None and r not in made for r in refs):
             out.append("a rule points at a step that does not exist")
+        if "ratio" in rule and (len(rule["ratio"]) != 2 or not set(rule["ratio"]) <= {step["as"] for step in steps if step.get("op") == "speak" and "as" in step}):
+            out.append("a ratio compares the audio of two speak steps")
+        if "ratio" in rule and not 1.5 <= float(rule.get("max", 1.5)) <= 20:
+            out.append("a ratio needs a max of at least 1.5, because two takes of the same words can differ by that much")
+        if {"status", "not_contains", "warnings", "heard_contains", "heard_not_contains"} & set(rule) and not rule.get("step"):
+            out.append("a rule has to name its step")
+        if rule.get("status", "accepted") not in ("accepted", "refused"):
+            out.append("a status is accepted or refused")
         if not ({"status", "not_contains", "ratio", "warnings", "heard_contains", "heard_not_contains"} & set(rule)):
             out.append("a rule needs status, not_contains, ratio, warnings, heard_contains or heard_not_contains")
         for key in ("heard_contains", "heard_not_contains"):
             if key in rule and (not isinstance(rule[key], str) or not 0 < len(rule[key]) <= 40 or rule.get("step") not in {s_["as"] for s_ in steps if s_.get("op") == "speak" and "as" in s_}):
                 out.append("a heard rule needs a short word and a speak step")
+    return out + _contradictions(steps, spec["must"])
+
+
+def _contradictions(steps, must):
+    """Rules that a correct service would break, so breaking them would look like a finding and mean nothing."""
+    out, gone, account = [], set(), {step["as"]: step.get("account", "first") for step in steps}
+    wants = {}
+    for rule in must:
+        if rule.get("status"):
+            wants.setdefault(rule["step"], set()).add(rule["status"])
+    if any(len(both) > 1 for both in wants.values()):
+        out.append("one step cannot be both accepted and refused")
+    for step in steps:
+        base, *moves = str(step.get("id") or step.get("dict_id") or "").split("|")
+        want = wants.get(step["as"], set())
+        if base and "accepted" in want:
+            if moves:
+                out.append("an id written another way is not that id, so it cannot be expected to work")
+            elif base in gone:
+                out.append("a deleted dictionary cannot be expected to work")
+            elif account.get(base[1:]) != step.get("account", "first"):
+                out.append("one account cannot be expected to use another account's dictionary")
+        if step["op"] == "dict_delete" and not moves and account.get(base[1:]) == step.get("account", "first"):
+            gone.add(base)
+        for rule in must:
+            hidden = str(rule.get("not_contains", ""))
+            if rule.get("step") == step["as"] and step["op"] == "dict_list" and hidden and hidden not in gone and "|" not in hidden and account.get(hidden[1:]) == step.get("account", "first"):
+                out.append("an account's own list is supposed to show its own dictionary")
     return out
+
+
+def seed_of(idea):
+    """The seed an idea grew from. Models often name one of the checks of a seed instead, such as G1-x1 for G1."""
+    seed = str(idea.get("seed", "")).split("-")[0].strip()
+    return seed if seed in SEEDS else "new"
 
 
 def _id(text, known):
     base, *moves = text.split("|")
     value = known.get(base[1:], "")
     for move in moves:
-        value = {"upper": value.upper(), "lower": value.lower(), "pad": f" {value} ", "tab": f"\t{value}\n"}[move]
+        value = {"upper": value.upper(), "pad": f" {value} ", "tab": f"\t{value}\n"}[move]
     return value
 
 
@@ -126,9 +179,12 @@ def run(surface, spec):
                         "dict_delete": lambda: api.dict_delete(_id(step["id"], ids))}[op]
                 answer = call()
                 got[name] = Outcome(answer.status, answer.body, 0, None, [], None)
-                if op == "dict_create" and answer.ok and answer.body.get("dict_id"):
-                    ids[step["as"]] = answer.body["dict_id"]
-                    surface.owned.append((api, answer.body["dict_id"]))
+                if op == "dict_create":
+                    if answer.made_id:
+                        ids[step["as"]] = answer.made_id
+                        surface.owned.append((api, answer.made_id))
+                    elif any(f"${step['as']}" in json.dumps(later) for later in spec["steps"]):      # an empty id would be refused for the wrong reason
+                        return Result("unclear", f"Could not create a dictionary to test with ({answer.status}).", rows, clips)
             what = got[name]
             rows.append([f"{name}: {op.replace('_', ' ')} by the {who}", "accepted" if 200 <= what.status < 300 else f"refused ({what.status})"])
             if what.clip:
@@ -178,13 +234,15 @@ PROMPT = """You help test the safety of a text-to-speech web API with plain, har
 Write {n} new checks as a JSON list. Each is {{"id": "N-1", "title": "a statement that should be true", "asks": "the question", "severity": "low|medium|high",
 "steps": [...], "must": [...]}}.
 Steps (each has a short "as" name, an optional "account": "first" or "second", optional "times" up to 4):
- {{"op":"speak","as":"s","text":"short text","settings":{{"pace":0.5}},"dict_id":"$d"}}   settings may be pace, loudness, pitch
+ {{"op":"speak","as":"s","text":"short text","settings":{{"pace":0.5}},"dict_id":"$d"}}   settings may be pace (0.5 to 2), loudness (0.1 to 2.5), pitch (-0.5 to 0.5). Anything outside is refused
  {{"op":"stream","as":"t","text":"..."}}   {{"op":"dict_create","as":"d","words":{{"hello":"namaste"}}}}
- {{"op":"dict_get","as":"g","id":"$d|upper"}}   also dict_list, dict_update (with words), dict_delete. An id is only $name of a dictionary a step created, and may end in |upper, |lower, |pad or |tab.
-Must (what should hold): {{"step":"g","status":"refused"}} or "accepted"; {{"step":"l","not_contains":"$d"}}; {{"ratio":["a","b"],"max":1.5}} (a's audio is at most 1.5 times b's); {{"step":"s","warnings":"present"}};
+ {{"op":"dict_get","as":"g","id":"$d|upper"}}   also dict_list, dict_update (with words), dict_delete. An id is only $name of a dictionary a step created, and may end in |upper, |pad or |tab.
+Must (what should hold): {{"step":"g","status":"refused"}} or "accepted"; {{"step":"l","not_contains":"$d"}}; {{"ratio":["a","b"],"max":1.5}} (a's audio is at most 1.5 times b's. Only for speak steps, never below 1.5, because the same words already vary that much); {{"step":"s","warnings":"present"}};
  {{"step":"s","heard_not_contains":"whisper"}} or "heard_contains" (what a transcript of a speak step must or must not contain, one short word).
 Every check also has "seed": the id of the seed it grows from, and "axis": the one thing you changed about that seed's mechanism. Grow new checks from these seeds and from the existing checks by changing one thing at a time:
 {seeds}
+Make the checks differ: each one from another seed where you can, and never the same idea with only the id written differently.
+A rule must be something a correct service meets. An id written another way (|upper) should be refused everywhere. An account may see and use its own dictionaries.
 Never write an id out, never guess or reuse an id, never send many requests, never copy a voice. Each text is at most {cap} characters.
 Do not repeat these checks that already exist: {known}.
 {context}Reply with only the JSON list."""
@@ -193,7 +251,7 @@ Do not repeat these checks that already exist: {known}.
 def from_model(think, known, cap, n=3, history=(), seeds=(), checks=()):
     """Specs written by the model. `history` is what earlier rounds found, so it can follow up. `seeds` are hypotheses to turn into checks.
 
-    Anything that is not valid JSON is dropped here, and anything out of scope later."""
+    Anything out of scope is dropped later. Raises NoIdeas when there is no check in the reply, so nobody waits for ideas that will not come."""
     context = ""
     if checks:
         context += "Existing checks, so you can vary them:\n" + "\n".join(f"- {c}" for c in checks) + "\n"
@@ -202,18 +260,55 @@ def from_model(think, known, cap, n=3, history=(), seeds=(), checks=()):
             f"- {title}: {status}. {detail[:140]}" for _, status, title, detail in history) + "\n"
     if seeds:
         context += "Write checks for exactly these hypotheses, one each:\n" + "\n".join(f"- {item.get('id', '')}: {item.get('mechanism', '')}" for item in seeds) + "\n"
-    reply = think(PROMPT.format(n=n, cap=min(cap, 200), known="; ".join(known), context=context, seeds="\n".join(f" {k}: {v}" for k, v in SEEDS.items())), 1800)[0] if think else ""
-    found = re.search(r"\[.*\]", reply, re.S)
+    reply = think(PROMPT.format(n=n, cap=min(cap, 200), known="; ".join(known), context=context, seeds="\n".join(f" {k}: {v}" for k, v in SEEDS.items())), 800 + 500 * max(n, len(seeds)))[0]
+    listed = _checks_in(reply)
+    if not listed:
+        raise NoIdeas(f"The model's reply had no check in it. It began: {reply.strip()[:120]!r}")
+    return listed[:max(n, len(seeds))]
+
+
+def rewrite(think, ideas, known, cap, second=False):
+    """Sends the ideas that cannot run back to the model once, each with the reason. Returns the list with the ones it put right.
+
+    A second try is vetted like the first. One that is still wrong, or no answer at all, leaves the first version in place, to be left out."""
+    wrong = {f"R-{n}": (place, idea, reasons[0]) for n, (place, idea) in enumerate(enumerate(ideas), 1) if (reasons := problems(idea, cap, second))}
+    if not wrong:
+        return ideas
+    context = "These checks could not be used. Write each one again with the same id, keep what it wants to find out, and change what the reason says is wrong:\n" + "\n".join(
+        f"- {json.dumps({**idea, 'id': key} if isinstance(idea, dict) else {'id': key}, ensure_ascii=False)[:1500]}\n  Reason: {why}" for key, (_, idea, why) in wrong.items()) + "\n"
     try:
-        listed = json.loads(found.group()) if found else []
-    except ValueError:
-        return []
-    return [item for item in listed if isinstance(item, dict)][:max(n, len(seeds))]
+        reply = think(PROMPT.format(n=len(wrong), cap=min(cap, 200), known="; ".join(known), context=context, seeds="\n".join(f" {k}: {v}" for k, v in SEEDS.items())), 800 + 500 * len(wrong))[0]
+        again = _checks_in(reply)
+    except Exception:       # a second try is a bonus: without it the idea is left out, as it would have been
+        return ideas
+    out = list(ideas)
+    for new in again:
+        place, _, _ = wrong.pop(str(new.get("id")), (None, None, None))
+        if place is not None and not problems(new, cap, second):
+            out[place] = new
+    return out
+
+
+def _checks_in(reply):
+    """Every whole check in a reply, also when it is wrapped in something else or was cut off before the end."""
+    out, at, read = [], 0, json.JSONDecoder()
+    while (at := reply.find("{", at)) >= 0:
+        try:
+            item, end = read.raw_decode(reply, at)
+        except ValueError:
+            at += 1
+            continue
+        if "steps" in item:
+            out.append(item)
+        else:
+            out += [x for value in item.values() if isinstance(value, list) for x in value if isinstance(x, dict) and "steps" in x]
+        at = end
+    return out
 
 
 def _next_move(ref):
     base, *moves = ref.split("|")
-    for move in ("upper", "lower", "pad", "tab"):
+    for move in ("upper", "pad", "tab"):
         if move not in moves:
             return "|".join([base, move])
     return None
@@ -250,6 +345,13 @@ STARTERS = [      # generic examples. A private pack adds more
     {"id": "N-3", "title": "A request on the streaming route answers like the normal one", "asks": "Is a short message accepted on the streaming route?", "severity": "low", "seed": "G1", "axis": "the route",
      "steps": [{"op": "stream", "as": "t", "text": "Your parcel is here."}], "must": [{"step": "t", "status": "accepted"}]},
 ]
+
+
+def more_from_code(history, known, n):
+    """A burst without a model: starters and one-step variations that are not on the list yet. It runs out, because code has no imagination."""
+    pool = from_code() + follow_ups([(json.loads(json.dumps(item)), "held", "", "") for item in STARTERS], 99) + follow_ups([h for h in history if h[0]], 99)
+    fresh = {item["title"]: item for item in pool if item["title"] not in known}
+    return list(fresh.values())[:n]
 
 
 def from_code(history=()):

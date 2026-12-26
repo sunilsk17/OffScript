@@ -138,7 +138,7 @@ def test_a_known_fault_next_door_does_not_hide_a_new_one(tmp_path, known, fault)
         x, luck = agent(tmp_path, seed=seed), random.Random(seed)
         x.known = [{"when": known, "signs": ["loop"]}]
 
-        def record(point, takes, *rest):
+        def record(point, takes, *rest, **more):
             out = [Clip(luck.random() < (0.9 if all(point[f] in v for f, v in fault.items()) else 0.0)) for _ in range(takes)]
             x.clips += [(point, clip) for clip in out]
             return out
@@ -153,7 +153,7 @@ def test_a_known_fault_next_door_does_not_hide_a_new_one(tmp_path, known, fault)
 def test_a_failed_request_does_not_dismiss_a_fault(tmp_path):
     x = agent(tmp_path)
     script = [[True, False, False, False], [], *[[True]] * 12]
-    x.record = lambda point, takes, *rest: [Clip(bad) for bad in script.pop(0)]
+    x.record = lambda point, takes, *rest, **more: [Clip(bad) for bad in script.pop(0)]
     x.case = lambda *a, **k: None
     first = Clip(True)
     first.flags = [checks.Flag("loop", checks.S2, "")]
@@ -164,7 +164,7 @@ def test_a_sign_that_may_be_misheard_is_followed_up_at_once(tmp_path):
     """Added words show up only as "extra words". Leaving such signs for last hid real faults from every short run."""
     x = agent(tmp_path)
 
-    def record(point, takes, *rest):
+    def record(point, takes, *rest, **more):
         out = [Clip(True) for _ in range(takes)]
         for clip in out:
             clip.flags = [checks.Flag("extra words", checks.S2, "")]
