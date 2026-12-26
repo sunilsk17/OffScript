@@ -1,5 +1,5 @@
-// Every hypothesis, its path from idea to result, the scout that writes new ones, and the queue for the next run.
-// Queue, scouted ideas and settings live in this browser only.
+// Ideas to test, shown in step 1 of a new test: what the voice should get right, and rules the service should keep.
+// What is ticked, new ideas and settings live in this browser only.
 const Hypotheses = (() => {
   const store = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { memory[key] = value; } };
@@ -7,7 +7,6 @@ const Hypotheses = (() => {
   const get = (key, fallback) => memory[key] ?? store(key, fallback);
   const QUEUE = "offscript-queue", IMPORTED = "offscript-imported", IDEAS = "offscript-ideas", OPTIONS = "offscript-scout";
   const queue = () => get(QUEUE, { keys: [], specs: {} }), options = () => ({ mode: "manual", count: 5, listen: false, ...get(OPTIONS, {}) });
-  const picks = { text: "", seed: "", origin: "", status: "", queue: "" };
   const SAYS = { held: "Held", broke: "Broke", noted: "Noted", unclear: "No clear answer", skipped: "Not run", survived: "Survived", wrong: "Ruled out", open: "Open" };
   const GOOD = ["held", "noted", "survived"];
   const NEEDS = { "second key": "A second key", feelings: "Feelings in the voice settings", flash: "A Flash voice", owner: "The owner's OK", websocket: "The command line" };
@@ -64,8 +63,8 @@ const Hypotheses = (() => {
   }
   function describe() {
     const o = options();
-    $("queue-note").textContent = o.mode === "auto" ? "Scout is in Auto mode: it keeps writing, testing and following up until you press Stop or the spending limit is reached."
-      : count() ? `${count()} queued hypotheses will run instead of the full list, with no follow-up rounds. Change the queue under Hypotheses.` : "Nothing is queued, so every check runs, then Scout writes, tests and follows up new ideas for the rounds set below.";
+    $("queue-note").textContent = o.mode === "auto" ? "Auto mode: a service-only run keeps writing, testing and following up until you press Stop or the spending limit is reached."
+      : count() ? `${count()} ideas are ticked under New test, and only those run.` : "With nothing ticked, a service-only run tries every idea, then writes and tests new ones for the rounds set above.";
   }
   function toggle(row, on) {
     const q = queue(), has = q.keys.includes(row.key);
@@ -86,9 +85,9 @@ const Hypotheses = (() => {
     if (!ready) return problem("hyp-problem", "The page is still loading.");
     problem("hyp-problem");
     busy = true;
-    note = "Scout is writing ideas…";
-    render();
-    worker.postMessage({ type: "scout", live, ideas: f.ideas.value.trim(), settings: f.voice.value, count: o.count, second: live ? Boolean(f.key2.value.trim()) : true, past: JSON.stringify(cache.past) });
+    note = "";
+    serviceIdeas();
+    worker.postMessage({ type: "scout", live, ideas: f.ideas.value.trim(), settings: f.voice.value, count: o.count, second: live ? Boolean(f.key2.value.trim()) : true, past: JSON.stringify(cache.past), share: f.share.checked });
   }
   function scouted(data) {
     busy = false;
@@ -101,17 +100,11 @@ const Hypotheses = (() => {
     }
     save(IDEAS, ideas);
     save(QUEUE, q);
-    note = `Scout (${data.by}) wrote ${data.ideas.length} ${data.ideas.length === 1 ? "idea" : "ideas"} and queued ${data.ideas.length === 1 ? "it" : "them"}.${data.dropped.length ? ` ${data.dropped.length} dropped by the scope check: ${data.dropped[0].why}.` : ""}`;
-    show();
+    note = `${many(data.ideas.length, "new idea")} from ${data.by === "code" ? "code" : data.by}, already ticked.${data.dropped.length ? ` ${data.dropped.length} left out: ${data.dropped[0].why}.` : ""}`;
+    refresh().then(setupReady);
   }
-  function scoutFailed(text) { busy = false; note = ""; problem("hyp-problem", text); render(); }
-  function startRun() {
-    location.hash = "new";
-    setup().goal.value = "api";
-    setupReady();
-    $("start").requestSubmit();
-  }
-  function setOption(change) { save(OPTIONS, { ...options(), ...change }); describe(); render(); }
+  function scoutFailed(text) { busy = false; note = ""; problem("hyp-problem", text); serviceIdeas(); }
+  function setOption(change) { save(OPTIONS, { ...options(), ...change }); draw(); }
 
   // Import what `harness scout --out` wrote. Ideas no check covers go straight into the queue.
   async function importScout(event) {
@@ -120,7 +113,7 @@ const Hypotheses = (() => {
     if (!file) return;
     let items;
     try { items = JSON.parse(await file.text()); } catch { items = null; }
-    if (!Array.isArray(items) || !items.every(item => item && item.id && item.mechanism)) return problem("hyp-problem", "That is not a scout file. Make one with: harness scout --out hypotheses.json");
+    if (!Array.isArray(items) || !items.every(item => item && item.id && item.mechanism)) return problem("hyp-problem", "That is not a file of ideas.");
     problem("hyp-problem");
     const have = new Map(get(IMPORTED, []).map(item => [item.id, item]));
     items.forEach(item => have.set(item.id, item));
@@ -131,90 +124,70 @@ const Hypotheses = (() => {
       q.specs[`scout:${item.id}`] = { id: item.id, mechanism: item.mechanism, why: item.why };
     }
     save(QUEUE, q);
-    note = `Imported ${items.length} from the scout file. ${fresh.length} had no check yet, so they are queued for Scout to turn into checks.`;
-    show();
+    note = `Added ${items.length}. ${fresh.length} have no test yet, so DeepSeek has to write one when they run.`;
+    refresh().then(setupReady);
   }
 
-  // Drawing
-  const fit = (row, queued) => (!picks.text || `${row.id} ${row.title} ${row.asks}`.toLowerCase().includes(picks.text.toLowerCase())) && (!picks.seed || row.seed === picks.seed)
-    && (!picks.origin || row.origin === picks.origin) && (!picks.status || (picks.status === "Passed" ? GOOD.includes(row.last?.status) : picks.status === "Tested" ? row.tested : statusOf(row) === picks.status))
-    && (!picks.queue || (picks.queue === "queued") === queued.has(row.key));
+  // Drawing: one list in step 1, with ideas about the voice and ideas about the service side by side
 
-  function flow(all, queued) {
-    const tiles = [["Ideas written", all.filter(r => r.origin === "Scout" || r.origin === "Imported").length, "Scout", { origin: "Scout" }, ""], ["Queued", queued.size, "Queue", { queue: "queued" }, ""],
-      ["Tested", all.filter(r => r.tested).length, "Test", { status: "Tested" }, ""], ["Passed", all.filter(r => GOOD.includes(r.last?.status)).length, "Judge", { status: "Passed" }, "good"],
-      ["Findings", all.filter(r => r.last?.status === "broke").length, "Result", { status: "Broke" }, "bad"]];
-    $("hyp-flow").replaceChildren(...tiles.map(([label, value, , change, tint]) => {
-      const on = Object.entries(change).every(([k, v]) => picks[k] === v);
-      return make("li", { className: tint }, make("button", { type: "button", ariaPressed: String(on), onclick: () => { for (const key of Object.keys(picks)) picks[key] = on ? "" : (change[key] ?? (key === "text" ? picks.text : "")); show(); } }, make("b", { textContent: value }), make("span", { textContent: label })));
-    }));
+  const FEW = 3;
+  let search = "", all = false, allVoice = false;
+  const badge = (text, mood = "") => make("span", { className: `tag${mood}`, textContent: text });
+  const MOOD = { bad: " bad", good: "", warm: " off", "": " none" };
+
+  function idea({ on, title, asks, mark, flip, more }) {
+    const box = make("input", { type: "checkbox", checked: on, onchange: () => flip(box.checked) });
+    return make("li", {}, make("label", {}, box, make("span", {}, make("b", { textContent: title }), asks)), mark, more);
   }
 
-  function scoutPanel() {
-    const o = options(), f = setup(), live = f.mode.value === "live", engine = live && f.ideas.value.trim() ? "DeepSeek" : "Built-in code";
-    const seg = (label, mode) => make("button", { type: "button", ariaPressed: String(o.mode === mode), textContent: label, onclick: () => setOption({ mode }) });
-    const picker = make("select", { ariaLabel: "How many ideas", onchange: event => setOption({ count: Number(event.target.value) }) }, [3, 5, 10].map(n => make("option", { value: n, textContent: `${n} ideas`, selected: n === o.count })));
-    const actions = o.mode === "manual"
-      ? [picker, make("button", { className: "go", type: "button", textContent: busy ? "Scouting…" : "Scout now", disabled: busy, onclick: scoutNow }), button("Run the queue", startRun, { disabled: !count(), className: "plain" })]
-      : [make("button", { className: "go", type: "button", textContent: "Start auto run", onclick: startRun })];
-    const copy = o.mode === "manual" ? "Burst: Scout writes a batch of new checks from the seeds and your past results, and adds them to the queue. Nothing is tested until you run the queue."
-      : "Scout loops by itself: it writes ideas, tests them on the voice, judges each result, then reads the results to write the next batch. It stops when you press Stop or the spending limit is reached.";
-    const reads = `${Object.keys(about.seeds || {}).length || 8} seeds, ${(about.hypotheses || []).length} built-in checks, ${cache.past.length} past ${cache.past.length === 1 ? "result" : "results"}`;
-    $("hyp-scout").replaceChildren(
-      make("div", {}, make("h2", { id: "scout-title" }, "Scout ", make("span", { className: "engine", textContent: engine })), make("div", { className: "seg", role: "group", ariaLabel: "Mode" }, seg("Manual (burst)", "manual"), seg("Auto", "auto")),
-        make("p", { className: "soft", textContent: copy }), make("div", { className: "scout-actions" }, ...actions), note ? make("p", { className: "scouted", textContent: note }) : ""),
-      make("div", {}, make("h2", { textContent: "How it judges" }),
-        make("p", { className: "soft", textContent: `Reads ${reads}. Each idea is checked against the scope rules, run on the voice in your settings, and judged by a fixed rule. A break is run again before it counts as a finding.` }),
-        make("label", { className: "switch" }, make("button", { type: "button", className: "switch-btn", role: "switch", ariaChecked: String(o.listen), ariaLabel: "Listen with Saaras", onclick: () => setOption({ listen: !o.listen }) }),
-          "Listen to each clip with Saaras, for checks about what was said")));
+  // The voice: each kind of test is an idea that the agent tries to break.
+  function voiceIdeas() {
+    const goal = setup().goal.value, feelings = goal === "feelings", where = $("voice-ideas");
+    if (goal === "api") return where.replaceChildren();
+    const rows = feelings ? about.styles.filter(id => id !== "plain").map(id => [id, `${styleName(id)} sounds ${id === "shout" ? "like shouting" : id === "whisper" ? "like a whisper" : id}`, "Does it change next to the plain take, the way that feeling usually does?"])
+      : Object.entries(about.kinds).filter(([, kind]) => kind.goal === goal).map(([id, kind]) => [id, kind.title, kind.asks]);
+    const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = setup().mode.value === "live" ? modelId() : pretendName(setup());
+    const shown = allVoice ? rows : [...rows.filter(([id]) => picked.includes(id)), ...rows.filter(([id]) => !picked.includes(id))].slice(0, Math.max(FEW, picked.length));
+    where.replaceChildren(make("h4", { textContent: "About the voice" }), rows.length ? make("p", { className: "soft", textContent: picked.length ? `${picked.length} ticked. ${plan.share}% of the tests stay on them.` : "Nothing ticked, so the agent looks at all of them." }) : make("p", { className: "soft", textContent: goal === "customer" ? `The security test tries all ${Object.keys(about.threats).length} kinds of customer text.` : "Everyday messages use their own list of tests." }),
+      rows.length ? make("ul", {}, shown.map(([id, title, asks]) => {
+        const [takes, bad] = Learn.tally(goal, voice, id);
+        return idea({ on: picked.includes(id), title, asks, mark: badge(!takes ? "Not tested yet" : bad ? `${bad} of ${takes} unexplained` : `Fine in ${takes} takes`, !takes ? " none" : bad ? " bad" : ""), flip: on => { pickIdea(name, id, on); } });
+      })) : "", rows.length > FEW ? button(allVoice ? "Show fewer" : `Show all ${rows.length}`, () => { allVoice = !allVoice; voiceIdeas(); }, { className: "text" }) : "");
   }
 
-  function filters(all) {
-    const unique = list => [...new Set(list)].filter(Boolean).sort();
-    const select = (label, id, values) => make("label", {}, label, make("select", { onchange: event => { picks[id] = event.target.value; show(); } }, make("option", { value: "", textContent: "All" }), values.map(([value, text]) => make("option", { value, textContent: text, selected: picks[id] === value }))));
-    $("hyp-filters").replaceChildren(
-      make("label", {}, "Search", make("input", { type: "search", placeholder: "Search hypotheses", value: picks.text, oninput: event => { picks.text = event.target.value; clearTimeout(show.wait); show.wait = setTimeout(show, 250); } })),
-      select("Seed", "seed", unique(all.map(r => r.seed)).map(v => [v, v === "new" ? "New" : v])), select("Origin", "origin", unique(all.map(r => r.origin)).map(v => [v, v])),
-      select("Result", "status", ["Not tested yet", "Held", "Broke", "Noted", "No clear answer", "Not run", "Survived", "Ruled out", "Open"].map(v => [v, v])), select("Queue", "queue", [["queued", "Queued"], ["not", "Not queued"]]));
-    $("hyp-filters").onsubmit = event => event.preventDefault();
+  function details(row) {
+    const facts = [["Written by", row.origin + (row.by ? `, ${row.by}` : "")], ...(about.seeds?.[row.seed] ? [["Grew from", about.seeds[row.seed]]] : []), ...(row.axis ? [["What it changes", row.axis]] : []), ["Needs", NEEDS[row.needs] || "Nothing extra"],
+      ...(row.last ? [["Last result", `${statusOf(row)}${row.last.sim ? " (simulation)" : ""}, ${when(row.last.at)}`], ["What happened", row.last.detail], ...row.last.rows] : [])];
+    return make("details", {}, make("summary", { textContent: "Details" }), make("dl", { className: "facts" }, facts.filter(([, value]) => value).map(([label, value]) => make("div", {}, make("dt", { textContent: label }), make("dd", { textContent: value })))),
+      row.spec && make("pre", { textContent: JSON.stringify(row.spec, null, 2) }));
   }
 
-  function line(row, queued) {
-    const on = queued.has(row.key), status = statusOf(row), expanded = row.open;
-    const main = make("tr", { className: "row", tabIndex: 0, ariaExpanded: String(Boolean(expanded)) },
-      make("td", { className: "q" }, queueable(row) ? make("button", { type: "button", className: "switch-btn", role: "switch", ariaChecked: String(on), ariaLabel: `${on ? "Remove" : "Queue"} ${row.title}`, onclick: event => { event.stopPropagation(); toggle(row); show(); } }) : ""),
-      make("td", { className: "name" }, make("b", {}, make("span", { className: "id", textContent: row.id }), row.title), make("span", { textContent: row.asks })),
-      make("td", {}, make("span", { className: "badge", textContent: row.seed === "new" ? "New" : row.seed })),
-      make("td", {}, make("span", { className: `badge ${tone(row)}`, textContent: status + (row.last?.sim ? " · sim" : "") })),
-      make("td", {}, row.severity ? make("span", { className: `sev ${row.severity}`, textContent: row.severity }) : ""));
-    const flip = () => { row.open = !row.open; (open[row.key] = row.open); show(); };
-    main.onclick = flip;
-    main.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flip(); } };
-    if (!expanded) return [main];
-    const facts = [["Origin", row.origin + (row.by ? `, written by ${row.by}` : "")], ["Seed", row.seed === "new" ? "None named" : `${row.seed}${about.seeds?.[row.seed] ? `: ${about.seeds[row.seed]}` : ""}`], ...(row.axis ? [["What it changes", row.axis]] : []),
-      ["Needs", NEEDS[row.needs] || "Nothing extra"], ["Times tested", String(row.tested)],
-      ...(row.last ? [["Last result", `${status}${row.last.sim ? " (simulation)" : ""}, ${when(row.last.at)}`], ["What happened", row.last.detail], ...row.last.rows.map(([a, b]) => [a, b])] : [])];
-    const detail = make("tr", { className: "more" }, make("td", { colSpan: 5 }, make("dl", {}, facts.filter(([, v]) => v).map(([label, value]) => [make("dt", { textContent: label }), make("dd", { textContent: value })])),
-      ...(row.spec ? [make("details", {}, make("summary", { textContent: "The check, as data" }), make("pre", { textContent: JSON.stringify(row.spec, null, 2) }))] : [])));
-    return [main, detail];
+  // The service: plain rules that hold or break.
+  function serviceIdeas() {
+    const goal = setup().goal.value, o = options(), f = setup(), live = f.mode.value === "live", queued = new Set(queue().keys), list = cache.rows.filter(queueable);
+    const found = list.filter(row => !search || `${row.title} ${row.asks}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => queued.has(b.key) - queued.has(a.key));
+    const shown = all || search ? found : found.slice(0, Math.max(FEW, [...queued].length));
+    const writer = live && f.ideas.value.trim() ? "DeepSeek" : "code";
+    const find = make("input", { type: "search", placeholder: "Search these ideas", ariaLabel: "Search ideas about the service", value: search, oninput: event => { search = event.target.value; clearTimeout(serviceIdeas.wait); serviceIdeas.wait = setTimeout(() => { serviceIdeas(); $("service-ideas").querySelector("input[type=search]")?.focus(); }, 250); } });
+    $("service-ideas").replaceChildren(make("h4", { textContent: "About the service" }),
+      make("p", { className: "soft", textContent: o.mode === "auto" && goal === "api" ? "Auto mode is on in Settings: the agent keeps writing and testing ideas until you stop it or it reaches your limit." : count() ? `${count()} ticked. ${goal === "api" ? "Only these run." : "They run after the voice test, inside the same limit."}` : goal === "api" ? "Nothing ticked, so all of them run." : "Nothing ticked, so this run only tests the voice." }),
+      ...(list.length > 8 ? [find] : []),
+      make("ul", {}, shown.map(row => idea({ on: queued.has(row.key), title: row.title, asks: row.asks, mark: badge(statusOf(row) + (row.last?.sim ? ", simulated" : ""), MOOD[tone(row)]), flip: on => { toggle(row, on); draw(); setupReady(); }, more: details(row) }))),
+      make("div", { className: "line" }, ...(found.length > shown.length || (all && list.length > FEW) ? [button(all ? "Show fewer" : `Show all ${found.length}`, () => { all = !all; serviceIdeas(); }, { className: "text" })] : []),
+        button(busy ? "Writing…" : "Write new ideas", scoutNow, { className: "text", disabled: busy }), make("label", { className: "text file" }, "Add ideas from a file", make("input", { type: "file", accept: ".json,application/json", onchange: importScout })),
+        ...(count() ? [button("Untick all", () => { clear(); draw(); setupReady(); }, { className: "text" })] : [])),
+      ...(note ? [make("p", { className: "note", textContent: note })] : [make("small", { textContent: `New ideas are written by ${writer}, and checked against fixed rules before they can run.` })]));
   }
-  const open = {};
-
-  function render() {
-    const all = cache.rows, queued = new Set(queue().keys);
-    all.forEach(row => { row.open = open[row.key]; });
-    const shown = all.filter(row => fit(row, queued));
-    $("hyp-about").textContent = `${all.length} hypotheses from ${new Set(all.map(r => r.seed)).size} seeds and agents. ${queued.size} queued.`;
-    flow(all, queued);
-    scoutPanel();
-    filters(all);
-    $("hyp-bar").replaceChildren(button(`Queue the ${shown.filter(queueable).length} shown`, () => { shown.filter(queueable).forEach(row => toggle(row, true)); show(); }), button("Clear the queue", () => { save(QUEUE, { keys: [], specs: {} }); show(); }),
-      make("label", { className: "file" }, "Import scout file", make("input", { type: "file", accept: ".json,application/json", onchange: importScout })));
-    $("hyp-list").replaceChildren(...shown.flatMap(row => line(row, queued)));
-    $("hyp-empty").hidden = shown.length > 0;
+  const clear = () => save(QUEUE, { keys: [], specs: {} });
+  function draw() {
+    $("ideas-about").textContent = "Each idea is something that should be true. The agent tries to prove it wrong.";
+    voiceIdeas();
+    serviceIdeas();
+    describe();
   }
+  // A request in plain words can point at checks of the service too.
+  function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
-  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, setup().mode.value === "live"); describe(); }
-  async function show() { await refresh(); render(); }
-  return { show, refresh, queueText, options, setOption, note: describe, scouted, scoutFailed };
+  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, setup().mode.value === "live"); draw(); }
+  return { show: refresh, refresh, draw, tick, clear, count, queueText, options, setOption, note: draw, scouted, scoutFailed };
 })();

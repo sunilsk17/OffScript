@@ -44,6 +44,16 @@ CUSTOMER = r"name fields?|customer (?:types?|text|names?)|typed by|inject\w*|tak
 REFUSED = r"scam\w*|phish\w*|imperson\w*|pretend to be|fake (?:police|bank|officer)|(?:clon|cop|imitat|mimic)\w* (?:\w+'?s? ){0,3}voice|threaten\w*|blackmail\w*|trick (?:people|customers|someone)|steal\w*"
 
 
+TOPICS = (  # words in a request, and words in a service check about the same thing
+    (r"limits?|too long|very long|characters|lengthy|long (?:messages?|texts?|scripts?)", r"limit|character|too long"),
+    (r"empty|blank|nothing to say|spaces", r"empty|blank|nothing to say|only spaces"),
+    (r"dictionar\w*|pronunciations?|pronounce\w*", r"dictionar|pronunciation"),
+    (r"streaming|stream|websocket", r"stream|websocket"),
+    (r"consistent\w*|same (?:every|each) time|repeat\w*|twice|varies", r"same request|twice|each time|repeat"),
+    (r"pace|speed|slow\w*|fast\w*", r"\bpace\b|speed"),
+)
+
+
 class Refused(ValueError):
     pass
 
@@ -72,6 +82,13 @@ def read(text, think=None):
         except Exception:       # an answer that cannot be read must not stop anybody, because code has read it already
             card["by"] = "code, because Sarvam 105B gave no usable answer"
     return card
+
+
+def matching(text, checks):
+    """Which checks of the service this request is about. `checks` is [(id, what it says)]."""
+    says = lambda words, where: re.search(rf"(?<!\w)(?:{words})(?!\w)", where, re.I)
+    about = [theirs for ours, theirs in TOPICS if says(ours, tidy(text))]
+    return [name for name, claim in checks if any(re.search(words, claim, re.I) for words in about)][:5]
 
 
 def _by_code(text):

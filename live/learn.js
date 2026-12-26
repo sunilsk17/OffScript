@@ -9,6 +9,8 @@ const Learn = (() => {
     try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch { problem("run-problem", "The notebook could not be stored in this browser."); }
   }
   const count = (goal, voice) => (read().voices[voice]?.lessons || []).filter(note => note.goal === goal && note.state === "active").length;
+  // How one kind of test went so far, in every language: [takes, takes that went wrong for a reason we cannot explain].
+  const tally = (goal, voice, kind) => Object.entries(read().voices[voice]?.cells || {}).reduce((sum, [key, [takes, fresh]]) => { const [g, , row] = key.split("|"); return g === goal && row === kind ? [sum[0] + takes, sum[1] + fresh] : sum; }, [0, 0]);
   const voiceName = id => { const own = id.match(/^pretend voice (\d+), (\d+) hidden$/); return own ? `Pretend voice ${own[1]}, ${many(Number(own[2]), "hidden fault")}` : modelName(id); };
   const STATES = { active: ["In use", ""], guess: ["Needs a proof", " off"], retired: ["No longer true", " off"], merged: ["Part of a wider lesson", " off"] };
   const panel = (title, about, ...parts) => make("section", { className: "sheet" }, make("h2", { textContent: title }), about && make("p", { className: "soft", textContent: about }), ...parts);
@@ -102,5 +104,5 @@ const Learn = (() => {
     if (!ready || state?.going) return problem("notes-problem", "Wait until the page is ready and no run is going on.");
     worker.postMessage({ type: "notebook", text: await file.text() });     // the engine checks the file, because it may come from anyone
   };
-  return { show, text, save, count, compared(data) { seen[data.learns].push(data); drawSeen(); }, finished: drawSeen, opened(data) { save(data.notes); show(); } };
+  return { show, text, save, count, tally, compared(data) { seen[data.learns].push(data); drawSeen(); }, finished: drawSeen, opened(data) { save(data.notes); show(); } };
 })();

@@ -59,8 +59,9 @@ class Surface:
     GOAL = "api"
     styles, feels = [], []
 
-    def __init__(self, lab, language, situation, seed, think, tell, looks=30, other=None, owner_ok=False, queue=None, notes=None, wanted=None):
+    def __init__(self, lab, language, situation, seed, think, tell, looks=30, other=None, owner_ok=False, queue=None, notes=None, wanted=None, share=False):
         self.lab, self.language, self.tell, self.other, self.owner_ok, self.think = lab, language, tell, other, owner_ok, think
+        self.share = share      # may the model that writes ideas see what real runs found?
         self.notes = notes      # a notebook and a plain-words focus belong to the other goals. This one has neither
         self.voice = lab.voices["new"]
         self.looks, self.memory, self.unexplained = len(CHECKS), [], []
@@ -165,6 +166,7 @@ class Surface:
         scope check bound it."""
         by = "DeepSeek" if self.think else "code"
         known, number, why, empty = [c.title for c in CHECKS], 0, "finished", 0
+        public = list(known)
         history = [(item.get("spec"), item.get("status", ""), item["title"], str(item.get("detail", ""))) for item in self.past]   # what earlier runs found
         known += [item["title"] for item in self.past if item["title"] not in known]
         seen = {json.dumps([item["spec"].get("steps"), item["spec"].get("must")], sort_keys=True) for item in self.past if isinstance(item.get("spec"), dict)}
@@ -174,11 +176,12 @@ class Surface:
         for round_ in range(1, (1 if self.queue and not self.auto else self.rounds) + 1):
             try:
                 if round_ == 1 and self.queue:
-                    ideas = queued + (spec.from_model(self.think, known, self.cap(), seeds=seeds) if seeds and self.think else [])
+                    ideas = queued + (spec.from_model(self.think, public, self.cap(), seeds=seeds) if seeds and self.think else [])
                     if seeds and not self.think:
                         self.tell("log", who="code", text="Scout hypotheses without a check need a DeepSeek key to be turned into checks. Skipped.")
                 else:
-                    ideas = (spec.from_model(self.think, known, self.cap(), history=history, checks=checks) if self.think
+                    # What a real run found stays here unless someone chose to share it. The model that writes ideas belongs to someone else.
+                    ideas = (spec.from_model(self.think, known if self.share else public, self.cap(), history=history if self.share else (), checks=checks) if self.think
                              else spec.from_code([h for h in history if h[0]] if history else ()))
             except (ApiError, Lost, OutOfBudget, NoAccess, OSError) as error:
                 self.tell("log", who=by, text=f"Could not get new ideas ({type(error).__name__}). Stopping the loop.")

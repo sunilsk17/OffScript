@@ -130,8 +130,10 @@ class Feelings(Explorer):
                 self.made += 1
                 try:
                     clip = self.lab.take(*self._say({**point, "style": PLAIN}, message, amount), TWIN + 700 + n, listen=False)
-                except ApiError:
+                except ApiError as problem:
+                    self.turned_down(problem)
                     continue
+                self.went_through()
                 if sound := measure(clip.path.read_bytes()):
                     sounds.append(sound)
                     name = name or clip.path.name

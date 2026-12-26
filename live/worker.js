@@ -50,11 +50,11 @@ onmessage = async ({ data }) => {
     if (data.type === "proof_setup") tell(agent.proof_setup(data.settings, data.language, data.practice));
     if (data.type === "lock") tell(agent.lock_rule(data.practice, data.key, data.settings, data.language, data.feeling, data.changes, data.stays, data.lines, data.approved_by, data.limit));
     if (data.type === "prove") agent.run_proof(tell);
-    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.goal, data.hidden, data.limit, data.tests, data.seed, tell, data.notes || "", data.wanted || "", data.voice || 0, data.key2 || "", data.owner || false, data.ideas || "", data.queue || "");
+    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.goal, data.hidden, data.limit, data.tests, data.seed, tell, data.notes || "", data.wanted || "", data.voice || 0, data.key2 || "", data.owner || false, data.ideas || "", data.queue || "", data.share || false);
     if (data.type === "focus") tell(agent.read_focus(data.text, data.live, data.key, data.settings));
     if (data.type === "notebook") tell(agent.read_notebook(data.text));
     if (data.type === "compare") agent.compare_once(data.seed, tell);
-    if (data.type === "scout") tell(agent.scout(data.live, data.ideas || "", data.settings, data.count, data.second, data.past));
+    if (data.type === "scout") tell(agent.scout(data.live, data.ideas || "", data.settings, data.count, data.second, data.past, data.share || false));
     if (data.type === "loop_again") agent.loop_again(data.index, data.repaired, tell);
     if (data.type === "loop_pack") tell(agent.loop_pack(data.index));
     if (data.type === "picture") tell(agent.picture(data.sound, data.plain || null));

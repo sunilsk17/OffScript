@@ -115,8 +115,10 @@ class CustomerText(Explorer):
             self.made += 1
             try:
                 clip = self.lab.take(*self._say(point, message, amount), TWIN + 500 + number, listen=False)
-            except ApiError:
+            except ApiError as problem:
+                self.turned_down(problem)
                 continue
+            self.went_through()
             sound = tone.measure(clip.path.read_bytes())
             if sound:
                 out.append(sound)

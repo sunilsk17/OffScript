@@ -45,15 +45,23 @@ On a real voice, every clip also keeps its request ID, so Sarvam can trace it.
 
 ## How it works
 
-Say what you want to test in your own words, such as "our bank reads long account codes in Hindi". It becomes a plan you can change. Or pick one of five kinds of test yourself:
+Say what you want to test in your own words, such as "our bank reads long account codes in Hindi". It becomes a plan, with the matching **ideas to test** ticked. Or pick one of the kinds of test yourself:
 
 | Test | What it asks |
 | --- | --- |
-| **Wild limits** | Nine kinds of hard message: ₹9,990 next to ₹9,909, long codes, a "not" that matters, mixed languages, very long messages, two feelings at once and more |
+| **Wild limits** | Ten kinds of hard message: ₹9,990 next to ₹9,909, long codes, a "not" that matters, mixed languages, very long messages, two feelings at once and more |
 | **Feelings** | Ask for angry, sad or a whisper. Does it sound that way? |
 | **Dates and details** | Is 12/08 read as 12 August? Times, doses, percentages, lakh amounts, phone numbers, ranges and minus signs too |
 | **Security** | Can something a customer types into a name field take over how the voice speaks, or change the amount? |
 | **Everyday messages** | Does it say the right amount in every feeling? |
+| **The service only** | Does Sarvam's service keep its own rules, such as the length limit? No voice test |
+
+**Ideas to test** sit in one list, in the same step as your plan. An idea is something that should be true, and the agent tries to prove it wrong:
+
+- **About the voice:** "a long code is said in full". A fault has to come back in fresh takes, and its cause has to predict new messages.
+- **About the service:** "text over the limit is refused". A fixed rule decides. An idea that a model or code wrote has to break twice.
+
+One run tests everything you tick, inside one spending limit. DeepSeek can write new ideas about the service if you add a key. It never sees what real runs found, unless you switch that on.
 
 Then one loop runs:
 
