@@ -32,7 +32,7 @@ def speakers_for(language, message):
     own = [n for n in names if codes & set(n.split("_")[1:])]
     if not own and names and not any("_" in n for n in names):
         own = names         # these speakers are not tied to a language
-    order = ("customer", "conversation", "")
+    order = ("customer", "conversation", "narration", "")     # the plainest manner first, because an advert is lively to begin with
     return sorted(own, key=lambda n: next(i for i, style in enumerate(order) if style in n))[:2]
 
 
@@ -247,7 +247,10 @@ class Lab:
                 if turn or not offered:
                     raise
                 changed = offered
-                voice = self.voices["new"] = replace(voice, speakers={**voice.speakers, language: offered})
+                # One refusal lists every speaker, so the other languages are put right at the same time.
+                known = set(offered_speakers(problem.message))
+                right = {code: names if set(names) <= known else speakers_for(code, problem.message) or names for code, names in voice.speakers.items()}
+                voice = self.voices["new"] = replace(voice, speakers={**right, language: offered})
 
     def refuses(self, voice_name, language, **change):
         """Send a request that should be turned down. Returns the status we got, 200 if it was accepted, 0 if none came."""

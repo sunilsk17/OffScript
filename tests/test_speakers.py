@@ -43,7 +43,7 @@ def test_the_list_is_read_whole_and_the_best_two_are_taken():
 def test_wrong_speakers_are_replaced_and_the_new_ones_are_tried(tmp_path):
     x = lab(tmp_path, Picky((), 1))
     assert x.ready("ta-IN") == ["devi_ta_customer", "chitra_ta_conversational"]
-    assert x.voices["new"].speaker("ta-IN", 1) == "chitra_ta_conversational" and x.voices["new"].speaker("hi-IN") == "asha"
+    assert x.voices["new"].speaker("ta-IN", 1) == "chitra_ta_conversational" and x.voices["new"].speaker("hi-IN") == "ana_hi_conversational"
     assert x.api.asked == 3         # one refusal, then one word from each new speaker
 
 
@@ -86,3 +86,17 @@ def test_the_page_uses_the_right_speakers_or_says_why_not(tmp_path, monkeypatch,
     go()
     assert next(m for m in told if m["type"] == "speakers")["speakers"] == ["devi_ta_customer", "chitra_ta_conversational"]
     assert told[-1]["why"] != "refused" and any(m.get("clips") for m in told)
+
+
+def test_one_refusal_puts_every_language_right(tmp_path):
+    x = lab(tmp_path, Picky((), 1))
+    x.ready("ta-IN")
+    speakers = x.voices["new"].speakers
+    assert speakers["hi-IN"] == ["ana_hi_conversational"] and speakers["ta-IN"] == ["devi_ta_customer", "chitra_ta_conversational"]
+    assert speakers["kn-IN"] == ["asha", "ravi"]        # none offered, so it stays as it was and says so when chosen
+    asked = x.api.asked
+    assert x.ready("hi-IN") is None and x.api.asked == asked + 1
+
+
+def test_a_plain_manner_comes_before_an_advert():
+    assert speakers_for("ta-IN", "Available speakers are: a_ta_ads, b_ta_narration, c_ta_narration") == ["b_ta_narration", "c_ta_narration"]
