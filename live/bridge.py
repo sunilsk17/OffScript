@@ -13,15 +13,15 @@ from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
 from offscript.deepseek import BASE as DEEPSEEK, DeepSeek
-from offscript.explore import Explorer, Watched, again
+from offscript.explore import Explorer, Watched, again, refusal
 from offscript.fake import API_PLANTED, FLAT, HARDER, LOOP_PLANTED, PLANTED, FakeSarvam, voices
-from offscript.lab import Lab
+from offscript.lab import Lab, offered_speakers
 from offscript.languages import LANGUAGES
 from offscript.limits import KINDS, Limits, summary as limit_summary
 from offscript.lines import NUMERAL, Fact, Line, load, parse
 from offscript.messages import SITUATIONS
 from offscript.notebook import Notebook
-from offscript.sarvam import BASE, Sarvam
+from offscript.sarvam import BASE, ApiError, Sarvam
 from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
 from offscript.seeds import FIXES, SEEDS
@@ -408,6 +408,12 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             other, ideas_key = Sarvam(second_key, per_minute=90, http=Browser(second_key)) if second_key else None, ideas_key.strip()
             ideas = DeepSeek(ideas_key, Browser(ideas_key, DEEPSEEK, bearer=True)).think if ideas_key else None     # only writes checks of the service
         lab = Lab(Watched(Sarvam(key, per_minute=90, http=Browser(key)), say), chosen, Budget(limit), LOOP)
+        try:
+            found = lab.ready(language)
+        except ApiError as problem:
+            raise ValueError(_why_not(problem, lab.voices["new"].model, language)) from None
+        if found:
+            tell(dumps({"type": "speakers", "language": language, "speakers": found}))
         think = lab.think
         if goal == "api":   # new check ideas are written by DeepSeek. Without its key, code writes them
             think, more = ideas, {"queue": json.loads(queue) if queue else None, "other": other, "owner_ok": bool(owner), "share": bool(share)}
@@ -443,6 +449,19 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         if service.run() == "spending limit":
             why = "spending limit"
     say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **FLAT, **details.FAULTS}[name] for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
+
+
+def _why_not(problem, model, language):
+    """What to tell somebody whose voice cannot start. Nothing has been tested at this point."""
+    name, known = LANGUAGES[language].name, offered_speakers(problem.message)
+    if known:
+        codes = {part for speaker in known for part in speaker.split("_")[1:]}
+        others = [row.name for code, row in LANGUAGES.items() if {code[:2], "or" if code == "od-IN" else ""} & codes]
+        return f"This model has no {name} speaker, so nothing was tested. " + (f"It speaks {', '.join(others)}. Choose one of those in step 2." if others else "Check the speakers in Settings.")
+    no = refusal(problem, model)
+    if not no["status"]:
+        return "Sarvam did not answer, so nothing was tested. Check your connection and try again."
+    return f"The voice refused a one-word test, so nothing was tested. It answered {no['status']}" + (f": {no['says']}" if no["says"] else ".") + " Check the model and the speakers in Settings."
 
 
 def scout(live, ideas_key, settings, count, second, past, share=False):
