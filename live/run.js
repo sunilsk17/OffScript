@@ -455,7 +455,7 @@ const steps = {
     feed(data.ideas.some(idea => idea.by === "Sarvam 105B") ? "Sarvam 105B" : "Code", `Possible causes: ${data.ideas.filter(idea => idea.when).map(idea => idea.says.replace("It happens with ", "")).join("; ")}.`);
   },
   beliefs(data) { drawCauses(data); },
-  settled(data) { drawCauses(data); const best = data.ideas.find(idea => idea.state === "survived"); feed("The agent", best ? `Only one cause fits every result: ${best.says.replace("It happens with ", "")}.` : "None of those causes fits. Trying new ones.", best ? "good" : ""); },
+  settled(data) { drawCauses(data); const best = data.ideas.find(idea => idea.state === "survived"); feed("The agent", best ? `Only one cause fits every result: ${best.says.replace("It happens with ", "")}.` : data.ideas.some(idea => idea.when && idea.state === "open") ? "Not settled yet. More rival causes to test." : "None of those causes fits. Trying new ones.", best ? "good" : ""); },
   checks(data) {
     $("api-panel").hidden = false;
     const added = Object.fromEntries(data.checks.map(check => [check.id, drawCheck(check, { status: "waiting" })]));
@@ -482,8 +482,9 @@ const steps = {
     $("findings").append(make("article", { className: "card" }, make("h3", { textContent: fault(data.check) }), make("p", { textContent: `We sent ${data.name}. The voice answered ${data.status} instead of refusing. ${data.detail}` })));
   },
   unexplained(data) {
-    feed("The agent", `${fault(data.check)}: no cause explains it.`);
-    $("findings").append(make("article", { className: "sheet finding open" }, make("p", { className: "tag off", textContent: "Cause still unknown" }), make("h2", { textContent: fault(data.check) }), make("p", { textContent: `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` })));
+    const often = data.everywhere && `It happens in about ${percent(data.everywhere)} of takes, whatever the setting${data.ears ? ". One misheard word is enough for this, so people should listen first" : ""}`;
+    feed("The agent", `${fault(data.check)}: ${often ? `${often[0].toLowerCase()}${often.slice(1)}` : "no cause explains it"}.`);
+    $("findings").append(make("article", { className: "sheet finding open" }, make("p", { className: "tag off", textContent: often ? "Happens everywhere" : "Cause still unknown" }), make("h2", { textContent: fault(data.check) }), make("p", { textContent: often ? `${often}.` : `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` })));
   },
   locked(data) { state.dig.predict = "Sealed"; say("Checking the prediction on new messages…"); feed("The agent", `Wrote down what will happen to ${data.rule.tests.length} new messages, and sealed it before recording.`); },
   forecast(data) { if (data.forecast) feed(data.forecast.by === "Prism" ? "Prism" : "Stand-in for Prism", "Made its own forecast for the same messages, sealed before recording. It saw our results, and not our rule."); },

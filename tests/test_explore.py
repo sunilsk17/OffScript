@@ -5,7 +5,7 @@ import pytest
 
 from offscript import cli, explore, messages, pack, rules
 from offscript.budget import Budget
-from offscript.explore import Explorer, Watched, again, beliefs, chance, fits, matches
+from offscript.explore import Explorer, Watched, again, beliefs, fits, matches
 from offscript.fake import FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.languages import LANGUAGES
@@ -105,8 +105,7 @@ def test_beliefs_follow_the_evidence():
     assert beliefs(ideas, []) == pytest.approx([1 / 3] * 3)
     worth = beliefs(ideas, [(ANGRY, 4, 4), (calm, 0, 4)])
     assert worth[0] > 0.95 and sum(worth) == pytest.approx(1)
-    assert fits(ideas[0], [(ANGRY, 4, 4), (calm, 0, 4)]) and not fits(ideas[1], [(calm, 0, 4)])
-    assert chance(ideas[2], ANGRY) == explore.LUCK
+    assert fits(ideas[0], [(ANGRY, 4, 4), (calm, 0, 4)]) and not fits(ideas[1], [(ANGRY, 4, 4), (calm, 0, 4)])
 
 
 GOOD = '[{"when": {"style": ["angry"], "number": ["exact"]}, "why": "It rounds."}]'
