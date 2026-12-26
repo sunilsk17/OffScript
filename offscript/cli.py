@@ -286,8 +286,11 @@ def cmd_explore(args):
         print(f"Focus, read by {wanted['by']}: {', '.join(wanted['kinds'] + wanted['styles']) or 'nothing we can aim at, so it looks everywhere'}")
     agent = Loop(lab, args.language, args.scene, args.seed, None if args.practice else lab.think, tell, args.takes, looks=args.tests, notes=notes, wanted=wanted)
     try:
+        if not args.practice and (found := lab.ready(args.language)):
+            print(f"The model does not know the speakers in voices.local.toml, so this run uses {' and '.join(found)}. Change the file to keep them.")
         why = agent.run()
-        agent.finish()
+        if why != "refused":
+            agent.finish()
     finally:
         if notes:
             kept_in.write_text(json.dumps(notes.dump(), ensure_ascii=False, indent=1), encoding="utf8")

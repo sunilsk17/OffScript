@@ -724,7 +724,7 @@ class Explorer:
         except OutOfBudget:
             return "spending limit"
         except Refused as stop:
-            self.refusal = {"status": stop.problem.status, "says": stop.problem.message.replace(self.lab.voices["new"].model, "this model")[:200], "service": getattr(stop.problem, "service", "speak")}
+            self.refusal = refusal(stop.problem, self.lab.voices["new"].model)
             return "refused"
         finally:
             if self.notes and self.clips:
@@ -776,6 +776,12 @@ class Explorer:
 
 class OutOfClips(Exception):
     pass
+
+
+def refusal(problem, model):
+    """Why a service said no, in one short line and without the name of a model we may not name."""
+    says = re.split(r"\s*available speakers", problem.message, flags=re.I)[0]
+    return {"status": problem.status, "says": re.sub(rf"(?:model )?{re.escape(model)}", "this model", says)[:200], "service": getattr(problem, "service", "speak")}
 
 
 class Refused(Exception):

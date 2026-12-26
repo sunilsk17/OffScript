@@ -231,7 +231,7 @@ const MODELS = [["write", "Sarvam 105B", "plans"], ["speak", "The voice", "speak
 function begin(run, replay) {
   state = { run, replay, going: !replay, calls: {}, cases: [], memory: [], cut: false, phase: "", dig: {}, meta: {}, group: "", causes: 0, asked: [], refused: 0 };
   for (const id of ["findings", "recalled", "feed", "map", "cover-list", "trace", "api-checks"]) $(id).replaceChildren();
-  $("api-panel").hidden = true;
+  $("api-panel").hidden = $("run-note").hidden = true;
   $("p-causes").replaceChildren(make("p", { className: "empty", textContent: "When a fault keeps coming back, the rival causes appear here." }));
   $("tests").querySelectorAll("tbody").forEach(body => body.remove());
   $("n-tests").textContent = $("n-causes").textContent = $("n-findings").textContent = "";
@@ -594,6 +594,16 @@ const replies = {
     goTo(step, false);
   },
   loop: handle,
+  // The model turned down the speakers in Settings and listed the ones it knows, so the run uses two of those.
+  speakers(data) {
+    const field = setup().voice, row = `"${data.language}" = [${data.speakers.map(name => `"${name}"`).join(", ")}]`, old = new RegExp(`^"${data.language}"\\s*=.*$`, "m");
+    const [before, ...after] = field.value.split(/^(?=\[voices\.new\.speakers\])/m), part = after.join("");
+    field.value = !part ? `${before.trimEnd()}\n\n[voices.new.speakers]\n${row}\n` : before + (old.test(part.split(/\n(?=\[)/)[0]) ? part.replace(old, row) : part.replace("[voices.new.speakers]", `[voices.new.speakers]\n${row}`));
+    Config.keep();
+    describeVoice();
+    $("run-note").hidden = false;
+    $("run-note").textContent = `The speakers in Settings do not belong to this model, so this run uses two that do: ${data.speakers.join(" and ")}. Settings are updated.`;
+  },
   focus(data) { planned(data.card); },
   focus_failed(data) { $("focus-go").disabled = false; problem("focus-problem", data.text); },
   notebook(data) { Learn.opened(data); },
@@ -621,7 +631,7 @@ const replies = {
     if (data.during !== "loop") { free(); return problem("run-problem", data.text); }
     state.going = false;
     setupReady();
-    if (!state.cases.length) { state = null; $("nav-run").hidden = true; location.hash = "new"; return problem("setup-problem", data.text); }
+    if (!state.cases.length) { state = null; $("nav-run").hidden = true; goTo(3, false); location.hash = "new"; return problem("setup-problem", data.text); }
     problem("run-problem", data.text);
     say("The run stopped early.");
     $("stop").hidden = true;

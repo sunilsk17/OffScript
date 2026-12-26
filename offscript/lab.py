@@ -2,10 +2,11 @@
 
 import hashlib
 import json
+import re
 import os
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from . import audio, checks, facts
@@ -16,6 +17,23 @@ from .variants import render
 RATE = 24000
 STT_LIMIT = 29.5
 TRIES = 3  # when no answer comes back
+
+
+def offered_speakers(message):
+    """The speakers the service lists when it refuses one, such as "Available speakers for this model are: a_hi_x, b_ta_y"."""
+    listed = re.search(r"available speakers[^:]*:\s*(.+)", message, re.I | re.S)
+    return re.findall(r"[a-z][a-z0-9_]+", listed[1].lower()) if listed else []
+
+
+def speakers_for(language, message):
+    """Two of the listed speakers that speak this language. Names carry a language code, such as _ta_, except on older models."""
+    names, code = offered_speakers(message), language.split("-")[0]
+    codes = {code, "or"} if code == "od" else {code}
+    own = [n for n in names if codes & set(n.split("_")[1:])]
+    if not own and names and not any("_" in n for n in names):
+        own = names         # these speakers are not tied to a language
+    order = ("customer", "conversation", "")
+    return sorted(own, key=lambda n: next(i for i, style in enumerate(order) if style in n))[:2]
 
 
 @dataclass
@@ -209,6 +227,27 @@ class Lab:
         """The line in English, so someone who cannot read it can still act on the report."""
         cost = len(line.text) * TRANSLATE_PER_1000 / 1000
         return self._buy("translation", cost, lambda: (self.api.translate(line.text, line.language), cost))
+
+    def ready(self, language):
+        """Says one word with each speaker before anything else, so a wrong setting is found for a few paise.
+
+        When the model does not know a speaker, the service lists the ones it does know, so we take two for this language.
+        Returns the new speakers, or None if nothing had to change. Raises ApiError if the voice cannot be used as it is set."""
+        voice, changed = self.voices["new"], None
+        for turn in range(2):
+            try:
+                for index in range(2 if voice.speaker(language, 1) else 1):
+                    body = {"model": voice.model, "text": "Hello.", "language_code": language, "speaker": voice.speaker(language, index),
+                            "speech_sample_rate": RATE, "output_audio_codec": "wav", "enable_cached_responses": False}
+                    cost = speech_cost(len(body["text"]), self.price(voice))
+                    self._buy("speech", cost, lambda: (self.api.speak(body, timeout=voice.timeout), cost))
+                return changed
+            except ApiError as problem:
+                offered = speakers_for(language, problem.message)
+                if turn or not offered:
+                    raise
+                changed = offered
+                voice = self.voices["new"] = replace(voice, speakers={**voice.speakers, language: offered})
 
     def refuses(self, voice_name, language, **change):
         """Send a request that should be turned down. Returns the status we got, 200 if it was accepted, 0 if none came."""
