@@ -777,7 +777,7 @@ def _note(clip, check=None):
     return {"clip": clip.path.name, "sent": clip.text, "text": clip.line.text, "english": getattr(clip, "english", ""), "heard": clip.transcript or "",
             "request_id": clip.request_id or "", "warnings": clip.warnings, "wait": clip.wait, "seconds": clip.sound.get("seconds"),
             "doubt": doubt(clip), "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
-            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None),
+            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None), "feeling": getattr(clip, "feeling", None),
             "steps": steps}
 
 

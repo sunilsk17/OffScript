@@ -8,7 +8,7 @@ import time
 from dataclasses import fields
 from pathlib import Path
 
-from . import checks, compare, explore, focus, forecast, limits, messages, notebook, pack, prove, report, review, rules, stats, threats
+from . import checks, compare, details, explore, feelings, focus, forecast, limits, messages, notebook, pack, prove, report, review, rules, stats, threats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, read_env, read_voices
@@ -223,6 +223,23 @@ def cmd_replay(args):
             say_spending(lab)
 
 
+LOOPS = {"customer": threats.CustomerText, "limits": limits.Limits, "feelings": feelings.Feelings, "details": details.Details}
+
+
+def loop_for(point):
+    """Which loop made this test?"""
+    if "text" in point:
+        return threats.CustomerText
+    if "push" in point:
+        return details.Details if point["push"] in details.KINDS else limits.Limits
+    return explore.Explorer if "number" in point else feelings.Feelings
+
+
+def practice_voice(Loop):
+    from .fake import FakeSarvam
+    return FakeSarvam(("flatsad", "monthfirst", "nopoint"), often=0.85, acts=True, says=details.aloud) if Loop.GOAL in ("feelings", "details") else FakeSarvam()
+
+
 def cmd_explore(args):
     """The agent forms its own ideas about what breaks the voice, and tries to prove them wrong."""
     if not args.practice and not allowed(args.limit):
@@ -253,9 +270,11 @@ def cmd_explore(args):
         if kind == "shortest":
             print(f"  Shortest text that still fails: {more['text']} ({more['failed']} of {more['takes']} takes)")
 
-    Loop = {"customer": threats.CustomerText, "limits": limits.Limits}.get(args.goal, explore.Explorer)
-    if args.goal == "customer" and not lab.voices["new"].feelings:
-        sys.exit("This voice takes no feelings, so customer text has nothing to take over.")
+    Loop = LOOPS.get(args.goal, explore.Explorer)
+    if args.practice:
+        lab.api = practice_voice(Loop)
+    if args.goal in ("customer", "feelings") and not lab.voices["new"].feelings:
+        sys.exit("This voice takes no feelings, so this test has nothing to check.")
     notes, wanted, kept_in = None, None, RUNS / ("notebook-practice.json" if args.practice else "notebook.json")
     if not args.fresh:
         notes = notebook.Notebook(lab.voices["new"].model, kept_in.read_text(encoding="utf8") if kept_in.exists() else None)
@@ -282,10 +301,15 @@ def cmd_explore(args):
         print("\nThreats")
         for kind, (takes, obeyed, unclear, warned) in threats.summary(agent).items():
             print(f"  {threats.THREATS[kind][0]:36} got through in {obeyed} of {takes} takes" + (f", {unclear} unclear" if unclear else "") + (f", {warned} with a warning" if warned else ""))
-    if args.goal == "limits":
+    if args.goal == "feelings":
+        print("\nDid each feeling come through?")
+        for style, (takes, yes, no, unsure, like) in feelings.summary(agent).items():
+            print(f"  {style:10} yes in {yes} of {takes} takes, no in {no}, not sure in {unsure}" + (f". It moves much like {like}" if like else ""))
+    if args.goal in ("limits", "details"):
         print("\nHow hard we pushed")
+        titles = {**limits.KINDS, **details.KINDS}
         for kind, (takes, bad) in limits.summary(agent).items():
-            print(f"  {limits.KINDS[kind][0]:32} went wrong in {bad} of {takes} takes")
+            print(f"  {titles[kind][0]:32} went wrong in {bad} of {takes} takes")
     print(f"\nStopped: {why}. {agent.made} clips, {sum(e['held'] for e in agent.memory)} rules held.\nSaved: {path}")
     unsure = sum(bool(checks.doubt(clip)) for _, clip in agent.heard)
     if not args.practice:   # the practice voice only beeps
@@ -320,7 +344,9 @@ def cmd_recheck(args):
         for entry in entries:
             point = entry["rule"]["tests"][0]["point"]
             customer = "text" in point
-            agent = (threats.CustomerText if customer else limits.Limits if "push" in point else explore.Explorer)(lab, entry["rule"]["language"])
+            if args.practice:
+                lab.api = practice_voice(loop_for(point))
+            agent = loop_for(point)(lab, entry["rule"]["language"])
             if customer:
                 agent.prepare()     # it first has to learn what each feeling sounds like on this voice
             result = explore.again(agent, entry)
@@ -442,7 +468,7 @@ def main(argv=None):
     trip.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees. Asks first above 10")
     trip.add_argument("--language", default="hi-IN", choices=list(LANGUAGES), metavar="CODE", help=", ".join(LANGUAGES))
     trip.add_argument("--scene", default="payment", choices=list(messages.SITUATIONS))
-    trip.add_argument("--goal", default="mistakes", choices=["mistakes", "customer", "limits"], help="limits: wild tests. customer: can text in a name field take over the voice?")
+    trip.add_argument("--goal", default="mistakes", choices=["mistakes", *LOOPS], help="limits: wild tests. feelings: does angry sound angry? details: dates, times and doses. customer: can text in a name field take over the voice?")
     trip.add_argument("--tests", type=int, default=16, help="how many different settings to try")
     trip.add_argument("--takes", type=int, default=400, help="most clips")
     trip.add_argument("--seed", type=int, default=0)

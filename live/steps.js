@@ -77,6 +77,7 @@ const Steps = (() => {
     const here = take;
     sounds = { clip: await Store.sound(state.run.id, take.clip).catch(() => null), plain: take.tone?.plain_clip ? await Store.sound(state.run.id, take.tone.plain_clip).catch(() => null) : null };
     if (here !== take) return;
+    $("evidence").replaceChildren(Evidence.slot(test, take));
     $("test-title").textContent = spokenAs(test.point);
     $("test-sub").textContent = `${cap(alsoAs(test.point))}. ${GOALS[state.meta.goal]}, ${state.meta.language}.`;
     $("takes").replaceChildren(...test.clips.map((clip, n) => { const node = button(`Take ${n + 1}: ${clip.bad ? "wrong" : clip.doubt ? "not sure" : "correct"}`, () => { location.hash = `test/${test.id}/${n}/${now}`; }); node.setAttribute("aria-pressed", clip === take); return node; }));
@@ -172,8 +173,9 @@ const Steps = (() => {
   return {
     open, picture,
     clip(bytes) { wanted?.replaceChildren(sound(bytes)); },
-    redone(data) { if (!redoing) return; redoing.start.disabled = false; redoing.out.replaceChildren(...[redoing.say(data)].flat(3).filter(Boolean)); },
-    failed(text) { if (redoing?.start.disabled) { redoing.start.disabled = false; redoing.out.replaceChildren(make("p", { className: "problem", textContent: text })); } else wanted?.replaceChildren(make("p", { className: "problem", textContent: text })); },
-    stop() { document.querySelectorAll("#step audio").forEach(node => node.pause()); },
+    redone(data) { if (!redoing) return; if (redoing.good) { redoing.good(data); return; } redoing.start.disabled = false; redoing.out.replaceChildren(...[redoing.say(data)].flat(3).filter(Boolean)); },
+    failed(text) { if (redoing?.bad) { redoing.bad(text); return; } if (redoing?.start.disabled) { redoing.start.disabled = false; redoing.out.replaceChildren(make("p", { className: "problem", textContent: text })); } else wanted?.replaceChildren(make("p", { className: "problem", textContent: text })); },
+    ask(what, good, bad) { redoing = { good, bad }; worker.postMessage({ type: "redo", step: what.step, given: JSON.stringify(what.given), sound: what.sound, live: live(), key: setup().key.value.trim(), settings: setup().voice.value }); },
+    stop() { document.querySelectorAll("#step audio, #evidence audio").forEach(node => node.pause()); },
   };
 })();

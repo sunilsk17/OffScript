@@ -48,10 +48,10 @@ const Learn = (() => {
       cell[1] += fresh;
     }
     if (!languages.size) return "";
-    const last = [...languages], total = kind => last.reduce((sum, language) => { const [takes, fresh] = cells[kind]?.[language] || [0, 0]; return [sum[0] + takes, sum[1] + fresh]; }, [0, 0]);
-    const next = Object.keys(about.kinds).sort((a, b) => { const [x, y] = [total(a), total(b)]; return y[1] / (y[0] || 1) - x[1] / (x[0] || 1) || x[0] - y[0]; }).slice(0, 3);
+    const wild = Object.entries(about.kinds).filter(([, row]) => row.goal === "limits"), last = [...languages], total = kind => last.reduce((sum, language) => { const [takes, fresh] = cells[kind]?.[language] || [0, 0]; return [sum[0] + takes, sum[1] + fresh]; }, [0, 0]);
+    const next = wild.map(([kind]) => kind).sort((a, b) => { const [x, y] = [total(a), total(b)]; return y[1] / (y[0] || 1) - x[1] / (x[0] || 1) || x[0] - y[0]; }).slice(0, 3);
     return panel("Where to look next", "Takes that went wrong for a reason the notebook cannot explain yet.", make("div", { className: "scroll" }, make("table", { className: "heat" }, make("thead", {}, make("tr", {}, make("th"), last.map(code => make("th", { textContent: about.languages[code] || code })))),
-      make("tbody", {}, Object.entries(about.kinds).map(([kind, row]) => make("tr", {}, make("th", { textContent: row.title }), last.map(code => { const [takes, fresh] = cells[kind]?.[code] || [0, 0]; return make("td", { className: !takes ? "" : fresh ? "bad" : "ok", textContent: takes ? `${fresh} of ${takes}` : "Not tried" }); })))))),
+      make("tbody", {}, wild.map(([kind, row]) => make("tr", {}, make("th", { textContent: row.title }), last.map(code => { const [takes, fresh] = cells[kind]?.[code] || [0, 0]; return make("td", { className: !takes ? "" : fresh ? "bad" : "ok", textContent: takes ? `${fresh} of ${takes}` : "Not tried" }); })))))),
       make("div", { className: "line" }, button("Test these next", () => { const own = id.match(/^pretend voice (\d+), (\d+)/); if (own) { setup().pretend.value = own[1]; setup().hidden.value = own[2]; } planned({ text: "", goal: "limits", languages: [], scene: "", kinds: next, styles: [], share: 80, by: "code" }); plan.note = "Picked from the notebook."; drawPlan(); goTo(1); location.hash = "new"; }, { className: "second" }), make("span", { className: "soft", textContent: next.map(kind => about.kinds[kind].title).join(", ") })));
   }
 

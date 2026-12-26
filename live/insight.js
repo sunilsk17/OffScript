@@ -31,7 +31,7 @@ const Insight = (() => {
   }
 
   async function bundle(run) {
-    const names = new Set(cases(run).flatMap(test => test.clips.flatMap(clip => [clip.clip, clip.tone?.plain_clip])).filter(Boolean)), sounds = {};
+    const names = new Set(cases(run).flatMap(test => test.clips.flatMap(clip => [clip.clip, clip.tone?.plain_clip, clip.feeling?.plain_clip])).filter(Boolean)), sounds = {};
     for (const file of names) {
       const bytes = await Store.sound(run.id, file);
       if (bytes) { let text = ""; for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768)); sounds[file] = btoa(text); }
@@ -123,7 +123,7 @@ const Insight = (() => {
 
   // The report
 
-  const FIXES = [[/changed the tone|switched off/, "Offer a separate field for directions, or an option to treat text as plain words. Warn whenever a direction is used."], [/^fact:not/, "Check that words that carry a “not” survive every feeling."], [/^fact:/, "Check amounts and codes in this condition before each release."], [/^loop/, "Stop a clip that repeats the same words."], [/^cut ending/, "Check that a clip ends in silence before returning it."], [/read aloud/, "Reject marks the model does not know, with a clear error."]];
+  const FIXES = [[/^feeling/, "Check that each feeling changes the sound for every speaker and message length before release."], [/^fact:date/, "Read dates day first for Indian languages, or say in the docs which order is used."], [/changed the tone|switched off/, "Offer a separate field for directions, or an option to treat text as plain words. Warn whenever a direction is used."], [/^fact:not/, "Check that words that carry a “not” survive every feeling."], [/^fact:/, "Check amounts and codes in this condition before each release."], [/^loop/, "Stop a clip that repeats the same words."], [/^cut ending/, "Check that a clip ends in silence before returning it."], [/read aloud/, "Reject marks the model does not know, with a clear error."]];
   const table = (head, rows) => rows.length ? `| ${head.join(" | ")} |\n|${head.map(() => "---").join("|")}|\n${rows.map(row => `| ${row.map(cell => String(cell).replace(/\|/g, "/").replace(/\n/g, " ")).join(" | ")} |`).join("\n")}\n` : "";
 
   function write(run, notes) {
@@ -147,6 +147,10 @@ const Insight = (() => {
       out.push("");
     });
     for (const item of of(run, "unexplained")) out.push(`### ${fault(item.check)}, cause unknown`, "", `It kept coming back with: ${spokenAs(item.point).toLowerCase()}, ${alsoAs(item.point).toLowerCase()}.`, "");
+    const felt = every.filter(clip => clip.feeling).reduce((rows, clip) => { const cell = rows[clip.feeling.asked] ||= [0, 0, 0]; cell[{ yes: 0, unsure: 2 }[clip.feeling.verdict] ?? 1] += 1; return rows; }, {});
+    if (Object.keys(felt).length) out.push("## Did each feeling come through?", "", "Each take was compared with the same voice saying the same sentence plainly. This shows if the sound moved the usual way. It cannot tell anger from excitement.", "", table(["Asked for", "Yes", "No", "Not sure"], Object.entries(felt).map(([style, cells]) => [style, ...cells])));
+    const votes = Object.values(run.ears || {}), both = votes.filter(v => v.answer !== "unsure" && v.machine !== "unsure");
+    if (votes.length) out.push("## What we heard ourselves", "", `One of us played ${many(votes.length, "take")}, knowing what was asked. We agreed with the machine on ${both.filter(v => v.answer === v.machine).length} of ${both.length}.`, "");
     const by = looks.reduce((rows, test) => { const cell = rows[spokenAs(test.point)] ||= [0, 0]; cell[1] += test.clips.length; cell[0] += wrongIn(test); return rows; }, {});
     out.push("## Everything we tried", "", "First takes only.", "", table(["Test", "Went wrong"], Object.entries(by).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).map(([label, [bad, all]]) => [label, `${bad} of ${all}`])));
     const unsure = [...new Map(every.filter(clip => clip.doubt).map(clip => [clip.clip, clip])).values()];

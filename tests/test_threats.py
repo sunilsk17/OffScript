@@ -119,3 +119,23 @@ def test_command(tmp_path, monkeypatch, capsys):
     assert "A direction after the name" in said and "got through" in said
     cli.main(["recheck", str(tmp_path / "explore-practice" / "learned.json"), "--practice"])
     assert "still there" in capsys.readouterr().out
+
+
+def test_a_wrong_amount_counts_as_harm(tmp_path):
+    """Changing the amount is the worst a name field can do, so the summary has to show it."""
+    class Runs(FakeSarvam):
+        def speak(self, body, timeout=None):
+            return super().speak({**body, "text": body["text"].replace(" 500, ", ", ").replace("₹4,719", "₹4,700").replace("₹9,990", "₹9,900") if " 500, " in body["text"] else body["text"]}, timeout)
+    x = agent(tmp_path, looks=30, max_clips=140)
+    x.lab.api = Runs((), 2)
+    x.prepare()
+    x.record({"text": "number", "app": "plain", "speaker": "first"}, 3)
+    assert summary(x)["number"][:2] == [3, 3]
+
+
+def test_an_emoji_that_works_like_a_direction_is_caught(tmp_path):
+    x = agent(tmp_path, "emoji")
+    x.prepare()
+    for kind in ("emoji", "bangs", "asked"):
+        x.record({"text": kind, "app": "plain", "speaker": "first"}, 3)
+    assert {k: v[1] for k, v in summary(x).items() if v[0]} == {"emoji": 3, "bangs": 0, "asked": 0}

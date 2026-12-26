@@ -5,7 +5,7 @@ async function start(base, pyodideBase) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
-  const files = ["__init__", "agent", "audio", "budget", "checks", "compare", "config", "explore", "facts", "fake", "focus", "forecast", "ideas", "lab", "languages", "limits", "lines",
+  const files = ["__init__", "agent", "audio", "budget", "checks", "compare", "config", "details", "explore", "facts", "fake", "feelings", "focus", "forecast", "ideas", "lab", "languages", "limits", "lines",
     "messages", "notebook", "pack", "prove", "report", "review", "rules", "sarvam", "selftest", "shield", "stats", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
   files.push("live/bridge.py", "lines/proof.json", "lines/messages.json", "lines/limits.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
@@ -55,6 +55,11 @@ onmessage = async ({ data }) => {
     if (data.type === "proof_clip" || data.type === "loop_clip") {
       const sound = agent[data.type](data.name);
       postMessage({ type: "proof_clip", bytes: sound.toJs() });
+      sound.destroy();
+    }
+    if (data.type === "keep_clip") {
+      const sound = agent.loop_clip(data.name);
+      postMessage({ type: "sound", name: data.name, bytes: sound.toJs() });
       sound.destroy();
     }
     if (data.type === "make_pack") tell(agent.make_pack(data.calm, data.upset));

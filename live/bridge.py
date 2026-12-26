@@ -8,12 +8,12 @@ import shutil
 import tomllib
 from pathlib import Path
 
-from offscript import compare, facts, focus, pack, prove, report, rules, tone
+from offscript import compare, details, facts, feelings, focus, pack, prove, report, rules, tone
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
 from offscript.explore import Explorer, Watched, again
-from offscript.fake import HARDER, PLANTED, FakeSarvam, voices
+from offscript.fake import FLAT, HARDER, PLANTED, FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.languages import LANGUAGES
 from offscript.limits import KINDS, Limits, summary as limit_summary
@@ -312,6 +312,9 @@ def proof_clip(name):
 
 LOOP = Path("/loop")
 HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
+WILD = ("zero", "tail", "code", "english", "echo", "filler")
+POOLS = {"feelings": tuple(FLAT), "details": tuple(details.FAULTS)}
+LOOP_HABITS = {**HABITS, "emoji": "obeys directions, and an angry emoji too"}
 trip = {}
 
 
@@ -319,7 +322,7 @@ def about():
     """What the setup screen offers."""
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
                   "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
-                  "kinds": {k: {"title": v[0], "asks": v[1]} for k, v in KINDS.items()}, "styles": list(focus.STYLES)})
+                  "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES)})
 
 
 def read_focus(text, live, key, settings):
@@ -352,7 +355,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         agent = trip.get("agent")
         for clip in more.get("clips", []):
             # The sound goes to the page as it is made, so it can be stored with the run.
-            for name in filter(None, (clip["clip"], (clip.get("tone") or {}).get("plain_clip"))):
+            for name in filter(None, (clip["clip"], (clip.get("tone") or {}).get("plain_clip"), (clip.get("feeling") or {}).get("plain_clip"))):
                 if name not in sent:
                     sent.add(name)
                     tell(dumps({"type": "sound", "name": name}))
@@ -361,7 +364,9 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             extra["map"] = agent.coverage()
             if goal == "customer":
                 extra["threats"] = threat_summary(agent)
-            if goal == "limits":
+            if goal == "feelings":
+                extra["feelings"] = feelings.summary(agent)
+            if goal in ("limits", "details"):
                 extra["kinds"] = limit_summary(agent)
         if kind == "done":
             extra["costs"] = {k: round(v, 4) for k, v in agent.lab.budget.by_kind.items()}
@@ -370,7 +375,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         tell(dumps({"type": "loop", "kind": kind, **extra, **more}))
 
     wanted = focus.check(json.loads(wanted)) if wanted else None
-    planted, habit, Loop = [], "", {"customer": CustomerText, "limits": Limits}.get(goal, Explorer)
+    planted, habit, Loop = [], "", {"customer": CustomerText, "limits": Limits, "feelings": feelings.Feelings, "details": details.Details}.get(goal, Explorer)
     def book(lab):
         """An empty text means no notebook, and {} means a new one."""
         name = lab.voices["new"].model if live else f"pretend voice {voice}, {hidden} hidden"
@@ -383,12 +388,12 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         agent = Loop(lab, language, scene, random.randrange(10**6), lab.think, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted)
     else:
         if goal == "customer":
-            habit = (random.Random(f"habit {voice}") if voice else random).choice(list(HABITS))
+            habit = (random.Random(f"habit {voice}") if voice else random).choice(list(LOOP_HABITS))
         else:
             # A numbered voice keeps its faults from run to run, so there is something to learn about it.
-            pool = HIDEABLE + tuple(HARDER) if voice and goal == "limits" else HIDEABLE
+            pool = POOLS.get(goal) or (HIDEABLE + WILD if voice and goal == "limits" else HIDEABLE)
             planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden))))
-        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact")
+        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", **({"acts": True, "says": details.aloud} if goal in POOLS else {}))
         lab = Lab(Watched(fake, say), voices(), Budget(1e9), LOOP)
         agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted)
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
@@ -397,7 +402,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
     why = agent.run()
     if why != "spending limit":
         agent.finish()
-    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER}[name] for name in planted] + ([f"This voice {HABITS[habit]}"] if habit else []))
+    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **FLAT, **details.FAULTS}[name] for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
 
 
 def _entry(index):
@@ -471,6 +476,15 @@ def redo(step, given, sound, live, key, settings):
     elif step == "facts":
         line = Line("again", given["language"], given["text"], tuple(Fact(f["key"], f["kind"], f["value"], (), f["written"]) for f in given["facts"]))
         out = {"facts": [{"key": r.key, "status": r.status, "heard": r.heard} for r in facts.check(line, given["heard"])]}
+    elif step == "plain":
+        # The same words by the same speaker, without the feeling, so there is something to compare with.
+        wav, meta = _hands(live, key, settings).speak({**given["request"], "text": given["text"]}, timeout=90)
+        name = f"plain-{random.randrange(10**9)}.wav"
+        LOOP.mkdir(exist_ok=True)
+        (LOOP / name).write_bytes(wav)
+        take, plain = feelings.measure(sound), feelings.measure(wav)
+        result = feelings.compare(given["asked"], take, plain) if take and plain and not plain["breath"] else None
+        out = {"clip": name, "request_id": meta.get("request_id"), "feeling": {**result, "plain_clip": name, "noticed": feelings.in_words(result)} if result else None}
     elif step == "tone":
         ruler = given["ruler"]
         verdict, share, likeness = tone.sounds_like(tone.Direction(ruler["name"], tuple(ruler["way"]), ruler["length"]), tone.measure(sound), ruler["plain"])
