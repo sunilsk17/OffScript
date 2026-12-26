@@ -352,14 +352,14 @@ python -m http.server 8000 --directory public
 Real runs can go to a **private dataset on Hugging Face**, with every clip, piece of evidence and log. No server is needed. Only do this if the voice's owner has agreed, because the logs name the model.
 
 1. Create a private dataset, and a fine-grained token that can write to that dataset only.
-2. In **Settings**, under **Store for real runs**, add both and press **Test the connection**.
+2. In **Settings**, under **Store for real runs**, add both and press **Test the connection**. It stores a made-up run, finds it, opens it, compares it and deletes it.
 3. Tick **Store real runs automatically**, or press **Store** beside a run in **Saved runs**.
 
 **What is never sent:** simulations, runs by visitors (they have no token), keys, and listeners' names. If a key turns up in a run, or the dataset is public, nothing is sent.
 
 **Who can see them:** people with a token, at `#shared`. Everyone else reads "These results are not open yet".
 
-**To show them to everyone:** put the dataset's name in `SHARED` in `live/vault.js`. From then on, making the dataset public on Hugging Face adds **Findings from real runs** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
+**To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Findings from real runs** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
 
 ## Text safety for apps
 

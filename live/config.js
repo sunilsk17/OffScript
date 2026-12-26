@@ -28,6 +28,7 @@ const Config = (() => {
       node.className = "keystate " + (has ? "yes" : "no");
     }
     const f = form(), live = f.mode.value === "live", o = Hypotheses.options();
+    $("vault-see").hidden = !Vault.canStore();
     $("cfg-testmode").value = f.mode.value;
     const keys = [["Sarvam", "key"], ["second", "key2"], [f.ideas.value.trim() || !f.key.value.trim() ? "DeepSeek" : "DeepSeek via Sarvam", "ideas"]].map(([label, name]) => `${label} ${f[name].value.trim() || (name === "ideas" && f.key.value.trim()) ? "✓" : "–"}`).join(", ");
     const id = f.voice.value.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1], model = id ? modelName(id) : "";

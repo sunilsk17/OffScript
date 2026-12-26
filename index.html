@@ -159,8 +159,8 @@
     </section>
     <section class="cfg-card" aria-labelledby="cfg-store">
       <h2 id="cfg-store">Store for real runs</h2>
-      <p class="soft">For the team. A private dataset on Hugging Face that holds real runs, with their clips and logs. Simulations are never sent. <a href="#shared">See what is stored</a></p>
-      <label>Dataset <input form="start" name="vault" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="my-team/voice-runs"></label>
+      <p class="soft">For the team. A private dataset on Hugging Face that holds real runs, with their clips and logs. Simulations are never sent. <a href="#shared" id="vault-see" hidden>See what is stored</a></p>
+      <label>Dataset <input form="start" name="vault" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Offscript-team/voice-runs"></label>
       <label>Hugging Face token <span class="keystate" data-key="vaultkey"></span><input form="start" name="vaultkey" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
       <p class="soft small">Use a fine-grained token that can write to this dataset only. It goes only to huggingface.co, and is kept in the same way as the keys above.</p>
       <label class="tick"><input form="start" type="checkbox" name="autostore"> Store real runs automatically. Only tick this if Sarvam has agreed. Clips and logs go to Hugging Face, and the logs name the model.</label>
