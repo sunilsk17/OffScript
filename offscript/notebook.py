@@ -96,16 +96,19 @@ class Notebook:
     def merge(self, others):
         """Takes over what other people's runs learned about the same voice. It has to pass a proof here before it counts.
 
+        An idea they ran out of clips for comes along too, or every short run would start the same search again.
         Their lessons come from a file, so they are checked like any notebook. Returns how many are new to us."""
         found = _checked(others)["voices"].get(self.voice, EMPTY)["lessons"]
         new = 0
-        for theirs in sorted((n for n in found if n["state"] == "active"), key=lambda n: (-n["right"], n["id"])):
+        for theirs in sorted((n for n in found if n["state"] == "active" or n["state"] == "guess" and n["why"] == "unfinished"), key=lambda n: (n["state"] != "active", -n["right"], n["id"])):
             mine = next((n for n in self.lessons if n["goal"] == theirs["goal"] and n["when"] == theirs["when"] and family(n["check"]) == family(theirs["check"])), None)
             if mine:
+                if mine["state"] == "guess" and theirs["state"] == "active" and theirs["right"]:
+                    mine.update(state="active", right=1, checked=self.run)      # one run found it and another proved it, so nobody has to do that again
                 if mine["state"] == "active":
                     mine["languages"] = sorted({*mine["languages"], *theirs["languages"]})
             elif new < TEAM:
-                self.suppose(theirs["goal"], theirs["languages"][0] if theirs["languages"] else "", theirs["check"], theirs["when"], theirs["says"], "team")
+                self.suppose(theirs["goal"], theirs["languages"][0] if theirs["languages"] else "", theirs["check"], theirs["when"], theirs["says"], "team" if theirs["state"] == "active" else "unfinished")
                 new += 1
         return new
 

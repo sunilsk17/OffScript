@@ -118,7 +118,7 @@ const Insight = (() => {
         open.textContent = "Open this run";
       }, { className: "second" });
       return make("article", { className: "sheet" }, make("div", { className: "head" }, make("div", {}, make("h2", { textContent: row.title }), make("p", { className: "soft", textContent: `${when(row.created)}. ${many(row.clips, "clip")}, about ${rupees(row.spent)}${row.ended ? "" : ". Stopped early"}` })), open),
-        row.findings.length ? make("ul", { className: "plain-list" }, row.findings.map(one => make("li", {}, make("span", { className: "tag" + (/confirmed|every time/i.test(one.status) && !/not/i.test(one.status) ? " bad" : " off"), textContent: one.status }), make("b", { textContent: one.title }), make("small", { textContent: `${one.failed} of ${one.of} ${one.unit}. ${one.cause}` })))) : make("p", { className: "soft", textContent: "Nothing kept going wrong in this run." }));
+        row.findings.length ? make("ul", { className: "plain-list" }, row.findings.map(one => make("li", {}, make("span", { className: "tag" + (/confirmed|every time/i.test(one.status) && !/not/i.test(one.status) ? " bad" : " off"), textContent: one.status }), make("b", { textContent: fault(one.title) }), make("small", { textContent: `${one.failed} of ${one.of} ${one.unit}. ${one.cause}${GRADE[one.grade] ? ` ${GRADE[one.grade][0]}.` : ""}` })))) : make("p", { className: "soft", textContent: "Nothing kept going wrong in this run." }));
     }));
   }
 

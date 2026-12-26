@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import time
@@ -389,6 +390,25 @@ def cmd_compare(args):
         Path(args.save).write_text(json.dumps(saved, indent=1) + "\n", encoding="utf8")
 
 
+def cmd_campaign(args):
+    """Many runs by themselves. Only starts with --rupees, so a limit is always a choice."""
+    from . import campaign
+    env = read_env()
+    goals = [g for g in args.goals.replace(",", " ").split()] or list(campaign.GOALS)
+    languages = [c for c in args.languages.replace(",", " ").split()] or list(LANGUAGES)
+    if unknown := [g for g in goals if g not in campaign.GOALS] + [c for c in languages if c not in LANGUAGES]:
+        sys.exit(f"Unknown: {', '.join(unknown)}. Tests: {', '.join(campaign.GOALS)}. Languages: {', '.join(LANGUAGES)}.")
+    if not 1 <= args.each <= 50 or args.rupees < args.each:
+        sys.exit("Each run may cost Rs 1 to 50, and all of them together at least as much as one.")
+    key, token = env.get("SARVAM_API_KEY", ""), env.get("HF_TOKEN") or os.environ.get("HF_TOKEN", "")
+    if missing := [name for name, value in (("SARVAM_API_KEY", key), ("HF_TOKEN", token)) if not value]:
+        sys.exit(f"Missing: {', '.join(missing)}.")
+    try:
+        campaign.run(key, campaign.Library(token), args.rupees, args.each, goals, languages, args.workers)
+    except campaign.Stopped as problem:
+        sys.exit(f"Stopped: {problem}")
+
+
 def cmd_recheck(args):
     """Repeat every rule that held, for example on a new version of the voice."""
     entries = [e for e in json.loads(Path(args.file).read_text(encoding="utf8")) if e["held"]]
@@ -535,6 +555,12 @@ def main(argv=None):
     trip.add_argument("--focus", help="what to look at, in plain words")
     trip.add_argument("--share", type=int, default=80, help="how many of 100 tests stay on the focus")
     trip.add_argument("--fresh", action="store_true", help="do not use or change the notebook")
+    night = add("campaign", cmd_campaign, "many real runs by themselves, stored in the Evidence Library")
+    night.add_argument("--rupees", type=float, required=True, help="the most that all runs together may cost")
+    night.add_argument("--each", type=float, default=25, help="the most one run may cost")
+    night.add_argument("--goals", default="", help="which tests, for example: mirror strain. Empty means all")
+    night.add_argument("--languages", default="", help="which languages, for example: hi-IN ta-IN. Empty means all")
+    night.add_argument("--workers", type=int, default=3, help="how many runs at the same time")
     recheck = add("recheck", cmd_recheck, "repeat every rule that held")
     recheck.add_argument("file", help="the learned.json file")
     versus = add("compare", cmd_compare, "does the notebook help? Free, on pretend voices")
