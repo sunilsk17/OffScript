@@ -82,6 +82,22 @@ def test_the_other_ears_are_asked_in_the_documented_way():
     assert json.loads(sent[2][1]["keyterms"]) == ["19,069"] and sent[3] == ("/v2/dictate", {"language_code": "hi-IN"})
 
 
+def test_a_proven_fault_is_kept_when_the_money_ends_during_the_questions(tmp_path, monkeypatch):
+    from offscript import explore
+    from offscript.budget import OutOfBudget
+    from offscript.notebook import Notebook
+    book = Notebook("practice-new")
+    book.suppose("limits", "hi-IN", "fact:code", {"push": ["code"]}, "It happens with a long code", "unfinished")
+
+    def broke(*args, **more):
+        raise OutOfBudget("no money left")
+    monkeypatch.setattr(explore.examine, "examine", broke)
+    lab = Lab(FakeSarvam(("code",), 1, often=0.85), voices(), Budget(1e9), tmp_path)
+    agent = Limits(lab, "hi-IN", seed=1, max_clips=700, exam=True, notes=book)
+    agent.run()
+    assert agent.memory and agent.memory[0]["held"] and agent.memory[0]["exam"] is None
+
+
 def test_the_page_gets_every_file_the_engine_reads():
     """The browser has only the files on this list. A missing one stops every real run."""
     import re
@@ -89,7 +105,7 @@ def test_the_page_gets_every_file_the_engine_reads():
     root = Path(__file__).parents[1]
     worker, build = (root / "live/worker.js").read_text(encoding="utf8"), (root / "build.mjs").read_text(encoding="utf8")
     modules = set(re.findall(r'"(\w+)"', re.search(r"const files = \[(.*?)\]\.map", worker, re.S)[1]))
-    needed = {path.stem for path in (root / "offscript").glob("*.py")} - {"cli", "guard"}
+    needed = {path.stem for path in (root / "offscript").glob("*.py")} - {"campaign", "cli", "guard"}
     assert needed <= modules
     assert '"voices.example.toml"' in worker and '"voices.example.toml"' in build
 

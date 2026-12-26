@@ -503,6 +503,13 @@ class Explorer:
             if self.notes and not note:
                 self.notes.suppose(self.GOAL, self.language, check, idea["when"], idea["says"], "unfinished")
             raise
+        if exam is None and result["held"]:      # an idea from an earlier run was never cross-examined, so that happens now
+            names = {name for row in result["rows"] if row["fails"] for name in row["bad"]}
+            self.suspects = [clip for _, clip in self.heard if clip.path.name in names]
+            try:
+                exam = self.examined(check, next(row["point"] for row in result["rows"] if row["fails"]))
+            except (OutOfClips, OutOfBudget):
+                pass        # what was proven stays proven, only without a grade
         entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, "ears": check in OPINIONS, "exam": exam, **result}
         self.memory.append(entry)
         self.tell("remember", entry=entry)
