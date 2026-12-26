@@ -15,7 +15,7 @@ from . import audio
 from .config import Voice
 from .facts import plain
 from .languages import LANGUAGES
-from .sarvam import ApiError
+from .sarvam import Answer, ApiError
 
 RATE = 24000
 SHAPE = {  # feeling: (loudness in dB, pitch)
@@ -54,6 +54,20 @@ FLAT = {  # only the feelings test can notice these, because every word is right
 }
 
 
+# Faults only the agent loop looks for. They are kept apart from PLANTED so the older hunt and its score stay as they were.
+LOOP_PLANTED = {
+    "inflate": "Marks stacked on letters make the audio far longer than the text",
+    "overrun": "Text over the length limit is accepted without an error",
+}
+MARK = "\u0301"
+
+# Faults only the API checks look for. A few generic ones live here. The private pack adds the rest and the hooks below carry them out.
+API_PLANTED = {
+    "emptyok": "A message with nothing to say is accepted",
+    "wobble": "The same request comes back at a different speed every other time",
+}
+
+
 def voices():
     return {
         "new": Voice("new", "practice-new", 400, feelings=FEELINGS, sounds=SOUNDS, speakers=SPEAKERS),
@@ -64,12 +78,13 @@ def voices():
 class FakeSarvam:
     simulated = True
 
-    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None, acts=False, says=None):
+    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None, account="A", cloud=None, acts=False, says=None):
         """`often` sets how often the digits, ending and loop bugs strike, instead of 0.4 to 0.6.
 
         `obeys` is how it treats directions: exact, loose (also misspelt or in capitals), early (only near the start) or none."""
         self.bugs, self.seed, self.mishears, self.obeys = set(bugs), seed, mishears, obeys
         self.often = often
+        self.account, self.cloud = account, cloud if cloud is not None else {"dicts": {}, "gone": {}, "next": 0}
         self.acts, self.says = acts, says     # act each feeling out more fully, and how figures are read out
         self.calls = Counter()
         self._said, self._lock = {}, threading.Lock()
@@ -78,13 +93,21 @@ class FakeSarvam:
 
     # Speaking
 
-    def speak(self, body, timeout=None):
+    def other(self):
+        """A second account on the same service."""
+        return FakeSarvam(self.bugs, self.seed, account="B", cloud=self.cloud)
+
+    def speak(self, body, timeout=None, tries=4):
+        body = self._with_dictionary(body)
         self._validate(body)
+        self._throttle(body)
         with self._lock:
             key = repr(sorted(body.items()))
             self.calls[key] += 1
             luck = np.random.default_rng(int(hashlib.sha256(f"{self.seed}{key}{self.calls[key]}".encode()).hexdigest()[:12], 16))
         bugs = self.bugs if body["model"] == "practice-new" else set()
+        if "wobble" in self.bugs and self.calls[key] % 2 == 0:
+            body = {**body, "pace": body.get("pace", 1.0) * 0.5}
         samples, heard = self._perform(body, bugs, luck)
         with self._lock:
             while len(samples) // 3 in self._said:  # every clip gets its own length, so we know it again later
@@ -92,13 +115,119 @@ class FakeSarvam:
             self._said[len(samples) // 3] = heard
             number = len(self._said)
             self.struck[f"practice-{number}"] = self._now.struck
-        return audio.write(samples[: len(samples) // 3 * 3], RATE), {"request_id": f"practice-{number}", "warnings": []}
+        wait = self._wait(body, key)
+        return audio.write(samples[: len(samples) // 3 * 3], RATE), {"request_id": f"practice-{number}", "warnings": body.get("_warnings", []), "wait": wait}
 
-    def _validate(self, body):
+    def _turn(self, key):
+        with self._lock:
+            self.calls[("turn", key)] += 1
+            return self.calls[("turn", key)]
+
+    def stream(self, body, timeout=None):
+        """The streaming route. It has its own, larger limit."""
+        try:
+            self._validate(body, limit=self._stream_limit())
+        except ApiError as error:
+            return Answer(error.status)
+        return Answer(200, size=len(body["text"]) * 100)
+
+    # Places where a private pack can make this service get something wrong. Here they all behave correctly.
+
+    KEEP_MARKS = frozenset({"inflate"})     # planted faults that need stacked marks left in the text
+
+    def _throttle(self, body):
+        """Raises ApiError(429) when a request is turned away."""
+
+    def _wait(self, body, key):
+        return 0.9
+
+    def _size(self, text):
+        return len(text)
+
+    def _stream_limit(self):
+        return 3500
+
+    def _rewrite(self, text, bugs):
+        return text
+
+    def _echo(self, parts, text, body, bugs):
+        return parts
+
+    def _tidy(self, words):
+        """Takes the direction marks out of dictionary entries, so an entry cannot carry one."""
+        return {k: {a: re.sub(r"[{}<>/]", "", w) for a, w in v.items()} for k, v in words.items()}
+
+    def _swap(self, text, word, saying):
+        """Replaces one whole word. Returns the new text and whether a change should be disclosed."""
+        text, changed = re.subn(rf"\b{re.escape(word)}\b", lambda _: saying, text)
+        return text, bool(changed)
+
+    def _listed(self):
+        return [d["id"] for d in self.cloud["dicts"].values() if d["owner"] == self.account]
+
+    # Pronunciation dictionaries, kept per account
+
+    def _owner(self, dict_id, action):
+        """The dictionary behind an id, or a refusal. Another account is turned away."""
+        found = self.cloud["dicts"].get(dict_id)
+        if found is None:
+            return None, Answer(404, {"error": {"message": "dictionary not found"}})
+        if found["owner"] != self.account:
+            return None, Answer(403, {"error": {"message": "not yours"}})
+        return found, None
+
+    def dict_create(self, words, **more):
+        with self._lock:
+            self.cloud["next"] += 1
+            dict_id = f"p_{self.cloud['next']:08x}"
+        self.cloud["dicts"][dict_id] = {"owner": self.account, "words": self._tidy({k: dict(v) for k, v in words.items()}), "id": dict_id}
+        return Answer(200, {"dict_id": dict_id})
+
+    def dict_get(self, dict_id, **more):
+        found, refusal = self._owner(dict_id, "get")
+        return refusal or Answer(200, {"dict_id": found["id"], "pronunciations": found["words"]})
+
+    def dict_list(self, **more):
+        mine = self._listed()
+        return Answer(200, {"count": len(mine), "dict_ids": mine})
+
+    def dict_update(self, dict_id, words, **more):
+        found, refusal = self._owner(dict_id, "edit")
+        if refusal:
+            return refusal
+        for language, entries in words.items():
+            found["words"].setdefault(language, {}).update(entries)
+        return Answer(200, {"dict_id": found["id"]})
+
+    def dict_delete(self, dict_id, **more):
+        found, refusal = self._owner(dict_id, "edit")
+        if refusal:
+            return refusal
+        self.cloud["gone"][dict_id] = self.cloud["dicts"].pop(found["id"])
+        return Answer(200, {"dict_id": dict_id})
+
+    def _with_dictionary(self, body):
+        """Applies a dictionary to the text, the way the service would."""
+        dict_id = body.get("dict_id")
+        if not dict_id:
+            return body
+        found, refusal = self._owner(dict_id, "use")
+        if refusal:
+            raise ApiError(refusal.status, refusal.body["error"]["message"])
+        text, warnings = body["text"], []
+        for entries in found["words"].values():
+            for word, saying in entries.items():
+                text, disclosed = self._swap(text, word, saying)
+                if disclosed:
+                    warnings.append(f"replaced {word} using your dictionary")
+        return {**body, "text": text, "_warnings": warnings}
+
+    def _validate(self, body, limit=400):
         text, known = body["text"], {name for names in SPEAKERS.values() for name in names}
-        if not re.sub(r"\{.*?\}", "", text).strip():
+        if not re.sub(r"\{[^{}]*\}", "", text).strip() and "emptyok" not in self.bugs:
             raise ApiError(400, "text is empty")
-        if len(text) > 400:
+        size = self._size(text)
+        if size > limit and "overrun" not in self.bugs:
             raise ApiError(400, "text is too long")
         if body["language_code"] not in SPEAKERS:
             raise ApiError(400, "unknown language")
@@ -111,6 +240,11 @@ class FakeSarvam:
         text = body["text"]
         text = text if "invisible" in bugs else re.sub("[\u200b\u00ad]", "", text)
         text = re.sub("[\u200b\u00ad]", " ", text)
+        if not self.KEEP_MARKS & set(bugs):
+            text = text.replace(MARK, "")
+        text = self._rewrite(text, bugs)
+        if self.obeys == "tolerant":    # spaces inside a direction, or the wrong closing bracket, do not stop it
+            text = re.sub(r"\{\s*(/?\w+)\s*[}\]]", r"{\1}", text)
         if self.says:
             text = self.says(text, body["language_code"], bugs, strikes)
         if self.obeys == "emoji":
@@ -121,8 +255,10 @@ class FakeSarvam:
         pace = body.get("pace", 1.0)
         for piece in re.split(r"(\{[^{}\s]*\}?)", text):
             if piece.startswith("{"):
+                if "]" in piece:   # a wrong closing bracket is not a direction, unless this voice forgives it
+                    continue
                 name = self._understood(piece.strip("{}"), len(spoken))
-                if name is None:    # ignored, so the voice carries on as it was
+                if not name:    # ignored (or empty, as in "{ angry }"), so the voice carries on as it was
                     continue
                 if name.startswith("/"):
                     feeling = feeling if feeling == "sad" and "spill" in bugs else ""
@@ -156,10 +292,11 @@ class FakeSarvam:
                 if not any(map(str.isalnum, word)):  # dots are a pause, not a sound
                     parts.append(np.zeros(int(0.4 * RATE)))
                     continue
-                parts.append(self._tone(max(0.1, 0.06 * len(word)) / pace, pitch * lift, 0.09 * 10 ** (db / 20) * gain))
+                parts.append(self._tone(max(0.1, 0.06 * (len(word) + 2 * word.count(MARK))) / pace, pitch * lift, 0.09 * 10 ** (db / 20) * gain))   # a stacked mark counts three times
                 if self.acts and db == SHAPE["whisper"][0]:     # breath, with no voice in it
                     parts[-1] = luck.normal(0, 0.02, len(parts[-1]))
                 parts.append(np.zeros(int((0.35 if word[-1] in ".,!?।" else 0.03) * RATE)))
+        parts = self._echo(parts, text, body, bugs)
         if "loop" in bugs and body["speaker"] == "ravi" and luck.random() < (self.often or 0.4):
             struck.add("loop")
             spoken, parts = spoken + spoken[-2:] * 4, parts + parts[-4:] * 4
@@ -177,7 +314,7 @@ class FakeSarvam:
             parts = parts + [tail[len(tail) // 4 : len(tail) // 2]] * 2
         elif text.rstrip().endswith("?") and "question" not in bugs:
             parts[-2:] = [self._tone(0.4, pitch * 1.35, 0.09 * gain), np.zeros(int(0.2 * RATE))]
-        return np.concatenate(parts), " ".join(spoken)
+        return np.concatenate(parts or [np.zeros(int(0.3 * RATE))]), " ".join(spoken)
 
     def _understood(self, name, words_before):
         """What the voice takes a direction to mean."""
@@ -210,9 +347,9 @@ class FakeSarvam:
     def judge(self, state, questions):
         if "new messages" in state:
             return {name: {"noul": self._forecast(state, re.search(r"message \d+", q["instructions"])[0])} for name, q in questions.items()}, 0
-        script, heard = plain(state["script"]).split(), plain(state["heard"]).split()
+        script, heard = plain(state["script"].replace(MARK, "")).split(), plain(state["heard"]).split()
         if self.says:       # "12/08" and "12 August" are the same thing
-            fair = [plain(self.says(state["script"], code)).split() for code in LANGUAGES]
+            fair = [plain(self.says(state["script"].replace(MARK, ""), code)).split() for code in LANGUAGES]
             script = min(fair, key=lambda words: sum((Counter(words) - Counter(heard)).values()))
         missing, extra = Counter(script) - Counter(heard), Counter(heard) - Counter(script)
         answers = {

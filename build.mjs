@@ -9,4 +9,6 @@ for (const item of ["index.html", "tools.html", "listen.html", "live", "lines", 
 // "node build.mjs --local" also adds your private voice settings. Never put that copy online.
 const own = process.argv.includes("--local") && existsSync("voices.local.toml");
 if (own) cpSync("voices.local.toml", "public/voices.local.toml");
+// The private checks go into the same local copy. They are never part of an online build.
+if (own && existsSync("private/pack.py")) { mkdirSync("public/private"); cpSync("private/pack.py", "public/private/pack.py"); }
 console.log(own ? "The site is in public/, with your private voice settings. For this computer only." : "The site is in public/");
