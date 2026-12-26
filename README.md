@@ -59,9 +59,11 @@ Say what you want to test in your own words, such as "our bank reads long accoun
 **Ideas to test** sit in one list, in the same step as your plan. An idea is something that should be true, and the agent tries to prove it wrong:
 
 - **About the voice:** "a long code is said in full". A fault has to come back in fresh takes, and its cause has to predict new messages.
-- **About the service:** "text over the limit is refused". A fixed rule decides. An idea that a model or code wrote has to break twice.
+- **About the service:** "text over the limit is refused". A fixed rule decides. It has to break twice, in fresh requests, because no two takes of a voice are alike.
 
-One run tests everything you tick, inside one spending limit. DeepSeek can write new ideas about the service if you add a key. It never sees what real runs found, unless you switch that on.
+One run tests everything you tick, inside one spending limit. DeepSeek can write new ideas about the service if you add a key. It never sees what real runs found, unless you switch that on. The one exception is **Fix with AI**: it sends that one test, its requests and Sarvam's answers.
+
+Sometimes a test fails because its own request was wrong, for example an audio format or speaker the model does not take. Such a test is marked "Test needs fixing" and never counted as a pass or a finding. Open its details to see what Sarvam answered, get a fix (from a rule or from DeepSeek), check it, and run the test again. A fix can only change how the request is built, and it stays visible in the evidence.
 
 Then one loop runs:
 
@@ -357,9 +359,9 @@ Real runs can go to a **private dataset on Hugging Face**, with every clip, piec
 
 **What is never sent:** simulations, runs by visitors (they have no token), keys, and listeners' names. If a key turns up in a run, or the dataset is public, nothing is sent.
 
-**Who can see them:** people with a token, at `#shared`. Everyone else reads "These results are not open yet".
+**Who can see them:** people with a token, in the **Evidence Library**, at `#shared`. Everyone else reads "These results are not open yet".
 
-**To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Findings from real runs** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
+**To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Evidence Library** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
 
 ## Let others test without a key
 

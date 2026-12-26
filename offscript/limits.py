@@ -117,13 +117,20 @@ class Limits(Explorer):
         return product(*self.space.values())
 
     def prepare(self):
-        super().prepare()       # everyday messages, used for the kinds that code builds
+        self.load()
+        self.tell("kinds", kinds=self.space["push"])
+        self._length()
+
+    def pages(self):
+        return {**super().pages(), "books": self.books}
+
+    def load(self):
+        super().load()          # everyday messages, used for the kinds that code builds
+        self.books = {}
         ready = json.loads(READY.read_text(encoding="utf8"))[self.language]
         for kind in WRITTEN:
             rows = [{**row, "by": "Sarvam 105B, earlier"} for row in ready[kind]]
             self.books[kind] = (rows[:3], rows[3:7])
-        self.tell("kinds", kinds=self.space["push"])
-        self._length()
 
     def _length(self):
         """Is the length limit enforced by the server? One request, one character over. A refusal costs nothing."""
@@ -283,6 +290,8 @@ class Limits(Explorer):
                 parts.append("any message with an amount" if set(values) in [set(g) for g in self.groups["push"]] else " or ".join(KINDS[v][0][0].lower() + KINDS[v][0][1:] for v in values))
             elif factor == "style":
                 parts.append("any style except plain" if set(values) == set(self.styles) else " or ".join(style_says(v) for v in values))
+            elif factor == "language":
+                parts.append(" or ".join(LANGUAGES[v].name for v in values))
             else:
                 parts.append(" or ".join(f"the {v} speaker" for v in values))
         return "It happens with " + " and ".join(parts)
