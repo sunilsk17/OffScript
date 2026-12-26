@@ -276,7 +276,7 @@ class Lab:
         try:
             wav, meta = self._buy("speech", cost, ask)
         except ApiError as error:
-            return Sent(error.status, None, {}, body)
+            return Sent(error.status, None, {"refused": error.message}, body)
         self.made += 1
         return Sent(200, wav, meta, body)
 

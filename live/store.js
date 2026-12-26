@@ -25,7 +25,10 @@ const Store = (() => {
     if (clip.tone?.verdict === "unsure") return "the tone is unclear";
     return clip.meaning != null && clip.meaning >= 0.2 && clip.meaning < 0.5 && clip.text.split(/\s+/).length >= 4 ? "the meaning is unclear" : "";
   };
-  const settle = run => { for (const event of run?.events || []) for (const clip of event.kind === "case" ? event.clips : []) clip.doubt ??= doubt(clip); return run; };
+  // Runs made with a speaker the model does not have. Every request was refused for that reason, so their verdicts mean nothing.
+  const misled = event => event.kind === "check" && event.status !== "skipped" && event.evidence?.some(step => /is not compatible with model/.test(step.response?.message || ""));
+  const settle = run => { for (const event of run?.events || []) if (misled(event)) { event.status = "skipped"; event.severity = ""; event.detail = "Not a valid test: the speaker in the settings does not exist on this model, so Sarvam refused the request before the check could mean anything."; if (event.judge) Object.assign(event.judge, { verdict: "not valid", reason: event.detail }); }
+    for (const event of run?.events || []) for (const clip of event.kind === "case" ? event.clips : []) clip.doubt ??= doubt(clip); return run; };
   const has = async () => Boolean(await opened);
   return {
     async putRun(run) { if (!await has()) return memory.runs.set(run.id, run); return act("runs", "readwrite", s => s.put(run)); },

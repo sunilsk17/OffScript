@@ -43,7 +43,7 @@ const modelName = id => RELEASED[id] || "Early access voice";
 
 // Pages
 
-const VIEWS = ["new", "run", "test", "settings", "findings", "runs", "learning", "analytics", "report"];
+const VIEWS = ["new", "run", "test", "hypotheses", "settings", "findings", "runs", "learning", "analytics", "report", "debug"];
 function show() {
   const [name, ...rest] = (location.hash.slice(1) || "new").split("/");
   const view = VIEWS.includes(name) && (state || !["run", "test"].includes(name)) ? name : "new";
@@ -52,11 +52,13 @@ function show() {
   if (view !== "test") Steps.stop();
   if (view === "test") Steps.open(...rest);
   if (view === "new") { Insight.home(); Hypotheses.refresh(); }
+  if (view === "hypotheses") Board.show();
   if (view === "settings") Config.show();
   if (view === "findings") Insight.findings();
   if (view === "runs") Insight.runs();
   if (view === "analytics") Insight.analytics();
   if (view === "report") Insight.report();
+  if (view === "debug") Debug.show();
   if (view === "learning") Learn.show();
   if (view !== "test") scrollTo(0, 0);
 }
@@ -88,7 +90,8 @@ async function ownVoice() {
 async function boot() {
   const code = await (await fetch("live/worker.js", { cache: "no-cache" })).blob();
   worker = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
-  worker.onmessage = ({ data }) => replies[data.type]?.(data);
+  Debug.tap(worker);
+  worker.onmessage = ({ data }) => { Debug.from(data); replies[data.type]?.(data); };
   worker.onerror = event => replies.failed({ text: event.message || "The page could not start." });
   worker.postMessage({ type: "load", base, pyodide: PYODIDE });
 }
@@ -265,9 +268,9 @@ let keeping;
 function keep(now) {   // stored often, but not on every event
   if (state.replay) return;
   clearTimeout(keeping);
-  const run = state.run, save = () => Store.putRun(run).catch(error => problem("run-problem", `This run could not be stored: ${error.message}`));
-  if (now) return save();
-  keeping = setTimeout(save, 1500);
+  const run = state.run, save = () => { run.debug = Debug.since(run.created); return Store.putRun(run); }, store = () => save().catch(error => problem("run-problem", `This run could not be stored: ${error.message}`));
+  if (now) return store();
+  keeping = setTimeout(store, 1500);
 }
 
 function draw() {
@@ -564,6 +567,12 @@ function drawCheck(check, result) {
       const bytes = await Store.sound(state.run.id, clip.clip);
       body.append(make("p", { className: "soft", textContent: clip.label }), bytes ? make("audio", { controls: true, src: URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })) }) : make("p", { className: "soft", textContent: "The sound is not stored." }));
     }
+    if (result.status !== "waiting") {
+      const item = { ...check, ...result }, box = make("div", { className: "trail" });
+      Trail.draw(box, item, state.run.id);
+      box.append(button("Download all evidence", () => Trail.save(item, state.run.id), { className: "plain" }));
+      body.append(box);
+    }
   };
   return { node, status: result.status };
 }
@@ -571,7 +580,7 @@ function drawCheck(check, result) {
 function handle(data) {
   if (!state) return;
   if (data.made != null) Object.assign(state, { made: data.made, spent: data.spent });
-  if (!state.replay && !["busy", "packed", "rechecked", "notes"].includes(data.kind)) { state.run.events.push(data); if (data.kind === "case") keep(); }
+  if (!state.replay && !["busy", "packed", "rechecked", "notes"].includes(data.kind)) { state.run.events.push(data); if (["case", "check"].includes(data.kind)) keep(); }
   if (data.map && Object.keys(data.map).length) drawMap(data.map);
   if (data.threats && !Array.isArray(data.threats)) drawThreats(data.threats);
   if (data.kinds && !Array.isArray(data.kinds)) drawKinds(data.kinds);
@@ -584,7 +593,7 @@ const replies = {
   ready(data) {
     ready = true;
     about = data.about;
-    Hypotheses.refresh();
+    Hypotheses.refresh().then(() => { if (location.hash === "#hypotheses") Board.show(); });
     if (!$("languages").children.length) {
       chips("languages", "language", about.languages, "ta-IN");
       chips("scenes", "scene", about.scenes, "payment");
@@ -631,13 +640,15 @@ const replies = {
     if (data.during !== "loop") { free(); return problem("run-problem", data.text); }
     state.going = false;
     setupReady();
-    if (!state.cases.length) { state = null; $("nav-run").hidden = true; goTo(3, false); location.hash = "new"; return problem("setup-problem", data.text); }
+    if (!state.cases.length && !state.run.events.some(event => event.kind === "check")) { state = null; $("nav-run").hidden = true; goTo(3, false); location.hash = "new"; return problem("setup-problem", data.text); }
     problem("run-problem", data.text);
     say("The run stopped early.");
     $("stop").hidden = true;
     keep(true);
     draw();
   },
+  calibrated(data) { Trail.calibrated(data); },
+  calibrate_failed(data) { Trail.calibrated(data); },
   checked(data) { Config.checked(data); },
   scouted(data) { Hypotheses.scouted(data); },
   scout_failed(data) { Hypotheses.scoutFailed(data.text); },

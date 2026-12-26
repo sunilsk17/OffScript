@@ -73,6 +73,7 @@ def test_the_page_uses_the_right_speakers_or_says_why_not(tmp_path, monkeypatch,
     import bridge
     api = Picky((), 1)
     monkeypatch.setattr(bridge, "LOOP", tmp_path / "loop")
+    monkeypatch.setattr(bridge, "VOICES", tmp_path / "voices.toml")
     monkeypatch.setattr(bridge, "Sarvam", lambda *a, **k: api)
     monkeypatch.setattr(bridge, "Browser", lambda *a, **k: None)
     monkeypatch.setattr(FakeSarvam, "think", lambda self, prompt, most=500: ("[]", {}))

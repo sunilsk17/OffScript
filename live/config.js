@@ -17,6 +17,8 @@ const Config = (() => {
     try { sessionStorage.removeItem(KEYS); localStorage.removeItem(KEYS); } catch { /* ignore */ }
     write(data.remember ? localStorage : sessionStorage, KEYS, secrets);
     status();
+    const note = $("cfg-saved");
+    if (note) note.textContent = `✓ Saved ${new Date().toLocaleTimeString()}. Keys ${data.remember ? "are remembered on this device" : "last until this tab closes"}.`;
   }
 
   function status() {
@@ -26,7 +28,8 @@ const Config = (() => {
       node.className = "keystate " + (has ? "yes" : "no");
     }
     const f = form(), live = f.mode.value === "live", o = Hypotheses.options();
-    const keys = [["Sarvam", "key"], ["second", "key2"], ["DeepSeek", "ideas"]].map(([label, name]) => `${label} ${f[name].value.trim() ? "✓" : "–"}`).join(", ");
+    $("cfg-testmode").value = f.mode.value;
+    const keys = [["Sarvam", "key"], ["second", "key2"], [f.ideas.value.trim() || !f.key.value.trim() ? "DeepSeek" : "DeepSeek via Sarvam", "ideas"]].map(([label, name]) => `${label} ${f[name].value.trim() || (name === "ideas" && f.key.value.trim()) ? "✓" : "–"}`).join(", ");
     const id = f.voice.value.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1], model = id ? modelName(id) : "";
     $("using").replaceChildren("Using: ", make("b", { textContent: live ? "Real Sarvam models" : "Simulation" }), `${model ? ", " + model : ""}, limit ₹${f.limit.value}, keys ${keys}, scout ${o.mode}. `, make("a", { href: "#settings", textContent: "Change in Settings" }));
   }
@@ -98,6 +101,11 @@ const Config = (() => {
     $("start").addEventListener("input", event => { if (event.target.closest("#view-settings")) keep(); });
     $("cfg-remember").onchange = keep;
     $("cfg-forget").onclick = forget;
+    $("cfg-testmode").onchange = event => {
+      const radio = [...document.querySelectorAll('#start [name="mode"]')].find(node => node.value === event.target.value);
+      radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    $("cfg-save").onclick = keep;
     $("cfg-export").onclick = () => {
       const link = make("a", { href: URL.createObjectURL(new Blob([JSON.stringify(backup(), null, 2)], { type: "application/json" })), download: "offscript-settings.json" });
       link.click(); URL.revokeObjectURL(link.href);

@@ -172,3 +172,110 @@ def test_a_check_that_needs_a_second_account_is_skipped_without_one(tmp_path, mo
     monkeypatch.setattr(engine.Surface, "t_x1", lambda self: engine.Result("held", "ran"), raising=False)
     results, _ = run(tmp_path, second=False)
     assert results["T-x1"]["status"] == "skipped" and "second account" in results["T-x1"]["detail"]
+
+
+def test_deepseek_can_run_on_the_sarvam_token_factory():
+    from offscript.deepseek import TOKEN_FACTORY, TOKEN_FACTORY_MODEL, DeepSeek
+    sent = {}
+
+    class Http:
+        def post(self, path, timeout, json):
+            sent.update(path=path, **json)
+            return type("R", (), {"status_code": 200, "json": lambda self: {"choices": [{"message": {"content": "hi"}}]}})()
+
+    assert TOKEN_FACTORY.endswith("/v2")
+    assert DeepSeek("abc123", Http(), model=TOKEN_FACTORY_MODEL).think("x")[0] == "hi"
+    assert sent["model"] == TOKEN_FACTORY_MODEL and sent["path"] == "/chat/completions"
+
+
+# Evidence: every request, the sound, what was heard, and the verdict
+
+def with_evidence(tmp_path, bugs=(), queue=None, listen=False):
+    from offscript.trail import Recorded
+    told, fake = [], FakeSarvam(bugs, 3, often=0.85)
+    api = Recorded(fake)
+    lab = Lab(api, voices(), Budget(1e9), tmp_path)
+    surface = Surface(lab, "hi-IN", "payment", 1, None, lambda kind, **more: told.append((kind, more)),
+                      other=Recorded(fake.other(), "second", api.trail), owner_ok=True, queue=queue)
+    surface.run()
+    return {more["id"]: more for kind, more in told if kind == "check"}
+
+
+def test_each_check_keeps_what_it_sent_what_came_back_and_how_it_was_judged(tmp_path):
+    results = with_evidence(tmp_path, ("wobble",))
+    broke = results["G3-x1"]
+    speaks = [step for step in broke["evidence"] if step["op"] == "speak"]
+    assert len(speaks) >= 2 and all(step["request"]["text"] and step["response"]["audio"] for step in speaks)
+    assert all((tmp_path / step["clip"]).exists() for step in speaks), "the sound of every request is saved"
+    assert broke["judge"]["verdict"] == "broke" and broke["judge"]["question"] and "rule" in broke["judge"]["judged_by"]
+    assert broke["judge"]["reason"] == broke["detail"]
+    refused = results["G1-x1"]["evidence"][0]
+    assert refused["response"]["error"] and refused["response"]["status"] == 422 or refused["response"]["status"] in (400, 422)
+
+
+def test_evidence_never_holds_a_key_and_each_check_gets_only_its_own_requests(tmp_path):
+    results = with_evidence(tmp_path)
+    assert "api-subscription-key" not in json.dumps([r["evidence"] for r in results.values()])
+    assert all(step["at"] for r in results.values() for step in r["evidence"])
+    assert len({id(step) for r in results.values() for step in r["evidence"]}) == sum(len(r["evidence"]) for r in results.values()), "no request is shown under two checks"
+
+
+def test_a_verdict_can_be_repeated_and_every_run_is_kept(tmp_path):
+    result = with_evidence(tmp_path, ("wobble",), queue={"ids": ["G3-x1"], "repeat": 3})["G3-x1"]
+    judge = result["judge"]
+    assert judge["runs"] == 3 and {step["run"] for step in result["evidence"]} == {1, 2, 3} and len(result["rows"]) == 3
+    assert result["status"] == ("broke" if judge["broke_in"] == 3 else "held" if judge["broke_in"] == 0 else "unclear")
+
+
+def test_runs_that_disagree_are_not_called_a_finding(tmp_path):
+    from offscript.surface import Result
+    fake = FakeSarvam((), 3)
+    surface = Surface(Lab(fake, voices(), Budget(1e9), tmp_path), "hi-IN", "payment", 1, None, lambda kind, **more: None, queue={"ids": ["G1-x1"], "repeat": 3})
+    answers = iter([Result("broke", "x"), Result("held", "y"), Result("broke", "x")])
+    result = surface.tried(CHECKS[0], lambda: next(answers))
+    assert result.status == "unclear" and "2 of 3" in result.detail
+
+
+@pytest.mark.parametrize("check", [c.id for c in CHECKS])
+def test_the_judge_can_be_tested_on_voices_whose_faults_are_known(monkeypatch, tmp_path, check):
+    import sys
+    from pathlib import Path
+    monkeypatch.syspath_prepend(str(Path(__file__).parent.parent / "live"))
+    import bridge
+    monkeypatch.setattr(bridge, "RUN", tmp_path)
+    out = json.loads(bridge.calibrate(check, "", "hi-IN"))
+    assert out["healthy"] == "held" and len(out["caught"]) >= 1
+    idea = json.loads(bridge.calibrate("N-1", json.dumps(spec.from_code()[0]), "hi-IN"))
+    assert idea["healthy"] == "held"
+
+
+def test_real_requests_are_logged_with_their_answer_and_never_with_the_key(monkeypatch):
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+    monkeypatch.syspath_prepend(str(Path(__file__).parent.parent / "live"))
+    import bridge
+
+    class Request:
+        status, responseText, headers = 429, '{"error": {"message": "slow down"}}', {}
+        def open(self, *_): pass
+        def setRequestHeader(self, *_): pass
+        def send(self, body):
+            if self.status == 0:
+                raise ConnectionError("blocked")
+
+    monkeypatch.setitem(sys.modules, "js", SimpleNamespace(Blob=SimpleNamespace(new=lambda *_: None), FormData=SimpleNamespace(new=lambda: SimpleNamespace(append=lambda *_: None)), XMLHttpRequest=SimpleNamespace(new=Request)))
+    monkeypatch.setitem(sys.modules, "pyodide", SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "pyodide.ffi", SimpleNamespace(JsException=ConnectionError, to_js=lambda value: value))
+    lines = []
+    monkeypatch.setattr(bridge, "_note", lines.append)
+    api = bridge.Browser("sk_secret_key")
+    assert api.post("/text-to-speech", json={"text": "hello"}).status_code == 429
+    api.post("/speech-to-text", files={"file": ("a.wav", b"123", "audio/wav")}, data={"model": "saaras:v4"})
+    Request.status = 0
+    with pytest.raises(OSError):
+        api.post("/text-to-speech", json={"text": "hello"})
+    told = [json.loads(line) for line in lines]
+    assert [t["level"] for t in told] == ["info", "warn", "info", "warn", "info", "error"]
+    assert told[0]["data"]["sent"]["text"] == "hello" and "slow down" in told[1]["data"]["answer"] and told[2]["data"]["sent"]["fields"]["model"] == "saaras:v4"
+    assert "sk_secret_key" not in "".join(lines)

@@ -31,7 +31,7 @@ const Insight = (() => {
   }
 
   async function bundle(run) {
-    const names = new Set(cases(run).flatMap(test => test.clips.flatMap(clip => [clip.clip, clip.tone?.plain_clip, clip.feeling?.plain_clip])).filter(Boolean)), sounds = {};
+    const names = new Set(cases(run).flatMap(test => test.clips.flatMap(clip => [clip.clip, clip.tone?.plain_clip, clip.feeling?.plain_clip])).concat(of(run, "check").flatMap(item => [...(item.clips || []).map(clip => clip.clip), ...(item.evidence || []).map(step => step.clip)])).filter(Boolean)), sounds = {};
     for (const file of names) {
       const bytes = await Store.sound(run.id, file);
       if (bytes) { let text = ""; for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768)); sounds[file] = btoa(text); }
@@ -115,8 +115,8 @@ const Insight = (() => {
     });
     const refused = of(run, "contract").filter(item => !item.good && !item.unclear).map(item => ({ run, check: item.check, takes: [], bad: [], failed: 1, of: 1, unit: "requests", confirmed: true, status: "Confirmed in one request",
       cause: `${item.name}: the voice answered ${item.status} instead of refusing.`, facts: [["What we sent", item.name], ["What should happen", item.detail]] }));
-    const broke = of(run, "check").filter(item => item.status === "broke").map(item => ({ run, check: `${item.id}: ${item.title}`, takes: [], bad: [], failed: 1, of: 1, unit: "check", confirmed: true, api: item,
-      status: `Broke, ${item.severity}`, cause: item.detail, fix: API_FIX(item.seed), facts: item.rows.map(([label, value]) => [label, value]) }));
+    const broke = of(run, "check").filter(item => item.status === "broke").map(item => ({ run, check: `${item.id}: ${item.title}`, takes: [], bad: [], failed: item.judge?.broke_in ?? 1, of: item.judge?.runs ?? 1, unit: "runs", confirmed: item.judge?.runs > 1, api: item,
+      status: item.judge?.runs > 1 ? `Broke every time, ${item.severity}` : `Broke once, not repeated, ${item.severity}`, cause: item.detail, fix: API_FIX(item.seed), facts: item.rows.map(([label, value]) => [label, value]) }));
     return [...explained, ...unexplained, ...refused, ...broke];
   }
 
@@ -155,6 +155,10 @@ const Insight = (() => {
       nodes.push(make("details", {}, make("summary", { textContent: "The exact request, to repeat it" }), make("pre", { textContent: JSON.stringify(clip.steps?.speak?.request || { text: clip.sent }, null, 2) })));
     } else if (finding.api) {
       for (const item of finding.api.clips || []) nodes.push(make("p", { className: "soft", textContent: item.label }), await player(run, item));
+      const box = make("div", { className: "trail" });
+      Trail.draw(box, finding.api, run.id);
+      box.append(button("Download all evidence", () => Trail.save(finding.api, run.id), { className: "plain" }));
+      nodes.push(box);
     } else nodes.push(make("p", { textContent: "No failing take is stored for this finding." }));
     if (finding.bad.length) nodes.push(make("h3", { textContent: "All takes that went wrong" }), make("ul", {}, finding.bad.map(other => make("li", {}, button(`Heard: ${other.clip.heard || "no words"}`, () => openTake(finding, other), { className: "plain" })))));
     where.replaceChildren(...nodes);
