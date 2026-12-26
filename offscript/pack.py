@@ -12,6 +12,7 @@ import base64
 import hashlib
 import json
 import random
+import re
 import secrets
 import unicodedata
 
@@ -120,7 +121,11 @@ def _known(explorer):
 def _to_write(explorer, entry):
     """Clips to type out: takes where our listener heard a wrong amount, hidden among takes where it heard the right one."""
     key = entry["check"].partition("fact:")[2]
-    value = lambda clip: next((f.value for f in clip.line.facts if f.key == key and f.kind == "number" and f.value.isdigit()), None)
+
+    def value(clip):
+        """The amount, if it is the only figure in the message. With two, nobody could know which one to type."""
+        fact, figures = next((f for f in clip.line.facts if f.key == key and f.kind == "number" and f.value.isdigit()), None), re.findall(r"\d[\d,.]*", clip.line.text)
+        return fact.value if fact and len(clip.line.facts) == 1 and [amount(f.rstrip(".,")) for f in figures] == [fact.value] else None
     bad = {name for row in entry["rows"] if row["fails"] for name in row["bad"]} if key else ()
     takes = [clip for _, clip in explorer.heard if key and value(clip)]
     luck = random.Random(entry["rule"]["fingerprint"])
@@ -144,8 +149,11 @@ def from_unsure(explorer, read):
 
 
 def amount(text):
-    """The figures somebody typed, in any script, or "" if there are none."""
-    return "".join(str(unicodedata.digit(c)) for c in str(text) if unicodedata.digit(c, None) is not None).lstrip("0")
+    """The amount somebody typed, in the digits of any script. "" when it is not one plain amount, such as "1.25 lakh"."""
+    plain = "".join(str(unicodedata.digit(c)) if unicodedata.digit(c, None) is not None else c for c in str(text)).lower()
+    plain = re.sub(r"[\s,₹]|rupees|rs\.?|inr|/-", "", plain)
+    found = re.fullmatch(r"0*([1-9]\d*)(\.0*)?", plain)
+    return found[1] if found else ""
 
 
 def _votes(key, sheet):

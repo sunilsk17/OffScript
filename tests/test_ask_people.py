@@ -64,7 +64,7 @@ def test_pairs_with_a_known_answer_really_have_one(found):
         assert clips[right].line.text == text and clips[right].line.facts[0].value != clips[other].line.facts[0].value
 
 
-@pytest.mark.parametrize("typed, figure", [("9,900", "9900"), ("₹ 9900/-", "9900"), ("௯௯௦௦", "9900"), ("९९००", "9900"), ("no idea", ""), ("unsure", ""), ("0047", "47")])
+@pytest.mark.parametrize("typed, figure", [("9,900", "9900"), ("₹ 9900/-", "9900"), ("௯௯௦௦", "9900"), ("९९००", "9900"), ("no idea", ""), ("unsure", ""), ("0047", "47"), ("9,990.00", "9990"), ("Rs. 9,990/-", "9990"), ("1.25 lakh", ""), ("9990.50", ""), ("9990 or 9900", "")])
 def test_amounts_can_be_typed_in_any_script(typed, figure):
     assert pack.amount(typed) == figure
 
@@ -113,3 +113,16 @@ def test_the_page_builds_and_reads_both_sorts(found, monkeypatch):
     assert got["verdict"] == "heard" and "agreed on a wrong amount in 5 of the 5" in got["written_says"]
     with pytest.raises(pack.BadPack):
         bridge.loop_pack(-1)
+
+
+def test_nobody_is_asked_to_type_an_amount_when_the_message_has_two(found):
+    """They would type the first one, and that would look like proof of a fault."""
+    from dataclasses import replace
+    from types import SimpleNamespace
+    x, _, _ = found
+    entry = x.memory[0]
+    assert pack._to_write(x, entry)
+    two = SimpleNamespace(heard=[(p, replace(c, line=replace(c.line, text=c.line.text + " 500"))) for p, c in x.heard])
+    assert pack._to_write(two, entry) == []
+    both = SimpleNamespace(heard=[(p, replace(c, line=replace(c.line, facts=[*c.line.facts, replace(c.line.facts[0], key="second amount")]))) for p, c in x.heard])
+    assert pack._to_write(both, entry) == []
