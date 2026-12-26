@@ -38,6 +38,8 @@ const Config = (() => {
   // Restore everything that does not need the language and scene chips.
   function init() {
     const data = saved(), f = form();
+    // We test v4 Pro now. A browser that still holds the old Flash settings starts from the new ones.
+    if (/^\s*model\s*=\s*"bulbul:v4-flash"/m.test(data.voice || "")) { delete data.voice; write(localStorage, CONFIG, data); f.voice.value = f.voice.defaultValue; }
     for (const name of FIELDS) if (data[name] !== undefined && data[name] !== "") f[name].value = data[name];
     if (data.owner !== undefined) f.owner.checked = Boolean(data.owner);
     $("cfg-remember").checked = Boolean(data.remember);

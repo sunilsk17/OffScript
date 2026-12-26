@@ -252,7 +252,7 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | **The meaning of the message** | A wrong amount, or a lost "not", can cost someone money or health |
 | **How the message sounds** | A reminder that sounds like a threat is a different message |
 | **Customer data** | Names and notes pass through the voice. We test with made-up ones only |
-| **Our key, and the early access details** | A leaked key costs money. The details are not ours to share |
+| **Our key, and unreported results** | A leaked key costs money. Results on an early access voice are not ours to share |
 
 ### Where trust changes
 
@@ -268,7 +268,7 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | Risk | Control |
 |---|---|
 | **The key leaks** | It stays in `.env`, which git ignores, or in GitHub's repository secrets. The check that uses the secret starts only by hand, so a pull request cannot reach it. `guard` searches files and history |
-| **The early access model's name leaks** | It stays in `.env` and `voices.local.toml`. `guard` looks for it, and for how it writes directions |
+| **The name of a model that is still private leaks** | It stays in `.env` and `voices.local.toml`. `guard` looks for it, and for how it writes directions |
 | **Unreported results leak** | `runs/`, `votes/` and `private/` are ignored by git |
 | **Customer text takes over the voice** | `clean` removes hidden characters and known directions, and keeps ordinary names |
 | **A model's answer misleads the agent** | New lines from Sarvam 105B must match a strict format. No model picks tests or gives verdicts |
@@ -353,4 +353,4 @@ These come after rule one, and are the first thing we cut if time runs short.
 
 There is no server to look after. The listening page runs on the computer that holds the clips, so listeners sit at that computer.
 
-**Listeners in other places** open one file on `listen.html` and send their answers back, so clips never touch a server. We do not play clips over a call, because that changes how they sound. Clips from the early access voice still need its owner's okay before they are shared.
+**Listeners in other places** open one file on `listen.html` and send their answers back, so clips never touch a server. We do not play clips over a call, because that changes how they sound. Clips from Bulbul v4 Pro still need its owner's okay before they are shared.

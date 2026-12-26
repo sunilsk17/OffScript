@@ -70,7 +70,7 @@ Object.assign(heard, {
     note.textContent = data.practice
       ? "This is a game with a made-up voice that speaks in tones. It has a hidden habit, picked at random each time you lock. It shows how the method works and says nothing about a real voice."
       : names.length ? "This uses the key, the spending limit and the voice settings from the Sarvam voice tab. A native speaker has to approve the lines first."
-      : "The voice settings list no feelings, so there is nothing to predict. Bulbul v4 Flash takes no stage directions. Open the Sarvam voice tab and add a voice that does.";
+      : "The voice settings list no feelings, so there is nothing to predict. Open the Sarvam voice tab and add a voice that does.";
     showKinds();
   },
   locked(data) {

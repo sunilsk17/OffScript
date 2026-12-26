@@ -15,7 +15,7 @@
     <a href="#new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New test</a>
     <a href="#run" id="nav-run" hidden><svg class="icon" aria-hidden="true"><use href="#i-run"/></svg><span id="nav-run-name">Current run</span></a>
     <a href="#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
-    <a href="#shared" id="nav-shared" hidden><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Findings from real runs</a>
+    <a href="#shared" id="nav-shared" hidden><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Evidence Library</a>
     <a href="#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
     <a href="#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
     <a href="#analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Analytics</a>
@@ -153,7 +153,7 @@
     </section>
     <section class="cfg-card" aria-labelledby="cfg-store">
       <h2 id="cfg-store">Store for real runs</h2>
-      <p class="soft">For the team. A private dataset on Hugging Face that holds real runs, with their clips and logs. Simulations are never sent. <a href="#shared" id="vault-see" hidden>See what is stored</a></p>
+      <p class="soft">For the team. A private dataset on Hugging Face that holds real runs, with their clips and logs. Simulations are never sent. <a href="#shared" id="vault-see" hidden>Open the Evidence Library</a></p>
       <label>Dataset <input form="start" name="vault" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Offscript-team/voice-runs"></label>
       <label>Hugging Face token <span class="keystate" data-key="vaultkey"></span><input form="start" name="vaultkey" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
       <p class="soft small">Use a fine-grained token that can write to this dataset only. It goes only to huggingface.co, and is kept in the same way as the keys above.</p>
@@ -176,9 +176,10 @@
     <section class="cfg-card wide" aria-labelledby="cfg-voice">
       <h2 id="cfg-voice">Voice under test</h2><p class="soft" id="voice-summary"></p>
       <label>Model, speakers, feelings and price <textarea form="start" name="voice" rows="20" spellcheck="false" class="code">[voices.new]
-model = "bulbul:v4-flash"
-max_chars = 2500
-price_per_1000 = 2.0
+model = "bulbul:v4-pro"
+max_chars = 500
+timeout = 90
+price_per_1000 = 2.0    # check this against Sarvam's price for v4 Pro: your spending limit depends on it
 
 [voices.new.speakers]
 "en-IN" = ["simran_en_customer", "ishita_en_customer"]
@@ -193,9 +194,18 @@ price_per_1000 = 2.0
 "pa-IN" = ["anand_pa_customer", "harpreet_pa_narration"]
 "od-IN" = ["ipsita_or_customer", "ashis_or_customer"]
 
-# If the model takes feelings, write them its way, without the # signs:
-# [voices.new.feelings]
-# angry = ["{angry}", "{/angry}"]</textarea></label>
+# The tags of v4 Pro stand alone, so there is no closing one.
+[voices.new.feelings]
+happy = ["<happy>", ""]
+sad = ["<sad>", ""]
+angry = ["<angry>", ""]
+fear = ["<fear>", ""]
+whisper = ["<whisper>", ""]
+shout = ["<shout>", ""]
+
+[voices.new.sounds]
+laugh = "[LAUGH]"
+sigh = "[SIGH]"</textarea></label>
       <div class="hyp-bar"><button type="button" id="cfg-check">Check these settings</button><span class="soft" id="voice-check" role="status"></span></div>
     </section>
     <section class="cfg-card wide" aria-labelledby="cfg-rules">
@@ -223,7 +233,7 @@ price_per_1000 = 2.0
 </section>
 
 <section id="view-shared" hidden>
-  <h1>Findings from real runs</h1><p id="shared-about" class="soft" role="status"></p>
+  <h1>Evidence Library</h1><p id="shared-about" class="soft" role="status"></p>
   <p id="shared-problem" class="problem" role="alert" hidden></p>
   <div id="shared-list"></div>
 </section>
@@ -244,7 +254,7 @@ price_per_1000 = 2.0
 
 <section id="view-report" hidden>
   <div class="head"><h1>Report for Sarvam</h1><div class="head-side"><button type="button" id="copy-report" class="second">Copy</button><button type="button" id="save-report" class="second">Save as a file</button></div></div>
-  <p class="note">Send this privately. It can include the early access model's name, how its directions are written, and results Sarvam has not seen.</p>
+  <p class="note">Send this privately. It can include results Sarvam has not seen.</p>
   <form id="report-pick" class="filters"></form>
   <label class="block">Your own comments. What was it like to use? What would you change? <textarea id="report-notes" rows="5"></textarea></label>
   <pre id="report-text" tabindex="0"></pre>

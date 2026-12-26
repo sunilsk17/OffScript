@@ -1,6 +1,6 @@
 """Stops private values from reaching the public repo.
 
-Looks for keys, the early access model ID, the way that model writes its directions, and anything listed in
+Looks for keys, the ID of a private model, the way that model writes its directions, and anything listed in
 private/words.txt. It reads every file git would publish, every version git has stored, and every name.
 It says where a private value is, never what it is.
 """
@@ -14,6 +14,7 @@ from .config import ROOT
 
 AUDIO = re.compile(rb"RIFF....WAVE|ID3|OggS|fLaC|\xff[\xf2\xf3\xfb]", re.S)
 REPORT = "# OffScript report".encode()
+PUBLIC_MODELS = {"bulbul:v4-pro", "bulbul:v4-flash", "bulbul:v3"}      # these may be named
 
 
 def _env_values(root):
@@ -29,8 +30,10 @@ def _env_values(root):
 
 
 def private_words(root=ROOT):
-    words = []
-    for name, value in _env_values(root):
+    words, values = [], _env_values(root)
+    for name, value in values:
+        if value in PUBLIC_MODELS:
+            continue
         if "MODEL" in name:
             short = value.split(":")[-1]
             words += [value, short, *(short.replace("-", other) for other in (" ", "_", ""))]
@@ -39,7 +42,8 @@ def private_words(root=ROOT):
     settings = root / "voices.local.toml"
     if settings.exists():
         for voice in tomllib.loads(settings.read_text(encoding="utf8")).get("voices", {}).values():
-            if "model_env" in voice:  # a model we may not name, so its way of writing directions is private too
+            named = {value for name, value in values if name == voice.get("model_env") and value}
+            if "model_env" in voice and not (named and named <= PUBLIC_MODELS):  # a model we may not name, so its way of writing directions is private too
                 words += [mark for pair in voice.get("feelings", {}).values() for mark in pair]
                 words += voice.get("sounds", {}).values()
     extra = root / "private" / "words.txt"
