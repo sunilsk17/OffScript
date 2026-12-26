@@ -451,7 +451,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         except ApiError as problem:
             raise ValueError(_why_not(problem, lab.voices["new"].model, language)) from None
         if found:
-            tell(dumps({"type": "speakers", "language": language, "speakers": found}))
+            tell(dumps({"type": "speakers", "language": language, "speakers": found, "all": lab.voices["new"].speakers}))
         think = lab.think
         if goal == "api":   # new check ideas are written by DeepSeek. Without its key, code writes them
             think, more = ideas, {"queue": json.loads(queue) if queue else None, "other": other, "owner_ok": bool(owner), "share": bool(share)}
