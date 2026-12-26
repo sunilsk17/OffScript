@@ -128,7 +128,7 @@ class FakeSarvam:
         try:
             self._validate(body, limit=self._stream_limit())
         except ApiError as error:
-            return Answer(error.status)
+            return Answer(error.status, {"error": {"message": error.message}})
         return Answer(200, size=len(body["text"]) * 100)
 
     # Places where a private pack can make this service get something wrong. Here they all behave correctly.
@@ -181,15 +181,15 @@ class FakeSarvam:
             self.cloud["next"] += 1
             dict_id = f"p_{self.cloud['next']:08x}"
         self.cloud["dicts"][dict_id] = {"owner": self.account, "words": self._tidy({k: dict(v) for k, v in words.items()}), "id": dict_id}
-        return Answer(200, {"dict_id": dict_id})
+        return Answer(200, {"dictionary_id": dict_id})      # the same reply shapes as the real service
 
     def dict_get(self, dict_id, **more):
         found, refusal = self._owner(dict_id, "get")
-        return refusal or Answer(200, {"dict_id": found["id"], "pronunciations": found["words"]})
+        return refusal or Answer(200, {"pronunciations": found["words"]})
 
     def dict_list(self, **more):
         mine = self._listed()
-        return Answer(200, {"count": len(mine), "dict_ids": mine})
+        return Answer(200, {"dictionary_count": len(mine), "dictionaries": mine})
 
     def dict_update(self, dict_id, words, **more):
         found, refusal = self._owner(dict_id, "edit")
@@ -197,14 +197,14 @@ class FakeSarvam:
             return refusal
         for language, entries in words.items():
             found["words"].setdefault(language, {}).update(entries)
-        return Answer(200, {"dict_id": found["id"]})
+        return Answer(200, {"dictionary_id": found["id"], "updated_pronunciations": words})
 
     def dict_delete(self, dict_id, **more):
         found, refusal = self._owner(dict_id, "edit")
         if refusal:
             return refusal
         self.cloud["gone"][dict_id] = self.cloud["dicts"].pop(found["id"])
-        return Answer(200, {"dict_id": dict_id})
+        return Answer(200, {"success": True, "message": f"Dictionary '{dict_id}' deleted successfully"})
 
     def _with_dictionary(self, body):
         """Applies a dictionary to the text, the way the service would."""
@@ -233,6 +233,9 @@ class FakeSarvam:
             raise ApiError(400, "unknown language")
         if body["speaker"] not in known and "contract" not in self.bugs:
             raise ApiError(400, "unknown speaker")
+        for name, (low, high) in {"pace": (0.5, 2.0), "pitch": (-0.5, 0.5), "loudness": (0.1, 2.5)}.items():     # as the real service documents them
+            if not low <= (body.get(name) if body.get(name) is not None else low) <= high:
+                raise ApiError(400, f"{name} must be between {low} and {high}")
 
     def _perform(self, body, bugs, luck):
         struck = self._now.struck = set()

@@ -9,7 +9,7 @@ import time
 import tomllib
 from pathlib import Path
 
-from offscript import compare, details, facts, feelings, focus, pack, prove, report, rules, tone
+from offscript import compare, details, facts, feelings, focus, pack, prove, repair, report, rules, tone
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
@@ -23,7 +23,7 @@ from offscript.limits import KINDS, Limits, summary as limit_summary
 from offscript.lines import NUMERAL, Fact, Line, load, parse
 from offscript.messages import SITUATIONS
 from offscript.notebook import Notebook
-from offscript.sarvam import BASE, ApiError, Sarvam
+from offscript.sarvam import BASE, ApiError, NoAccess, Sarvam
 from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
 from offscript.seeds import FIXES, SEEDS
@@ -57,7 +57,7 @@ class Reply:
         self.headers = {}  # browsers hide the retry-after header, so the client uses its own pauses
 
     def json(self):
-        return json.loads(self.text)
+        return json.loads(self.text or self.content)     # a refused stream explains itself in words
 
 
 class Browser:
@@ -99,7 +99,7 @@ class Browser:
         reply = Reply(request, binary)
         good = 200 <= reply.status_code < 300
         note(f"{method} {url}: {reply.status_code}", "info" if good else "warn", status=reply.status_code, took=round(time.time() - started, 2),
-             answer=f"<{len(reply.content)} bytes>" if binary else reply.text[:300 if good else 2000])
+             answer=f"<{len(reply.content)} bytes>" if binary and good else reply.text[:300 if good else 2000] or reply.content[:2000].decode("utf8", "replace"))
         return reply
 
 
@@ -393,7 +393,7 @@ def writer(ideas_key, sarvam_key):
     return None
 
 
-def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False):
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False, shuffle=False):
     trip.clear()
     random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
     shutil.rmtree(LOOP, ignore_errors=True)
@@ -423,6 +423,13 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             extra["calls"] = dict(agent.lab.api.calls)
         tell(dumps({"type": "loop", "kind": kind, **extra, **more}))
 
+    def sending(op, account, request):
+        """One request of a service check, as it goes out."""
+        say("sending", op=op, account=account, text=str((request or {}).get("text") or "")[:200])
+
+    # "random" gives every test a language of its own, out of all of them. A repeated run names the ones it had.
+    luck, asked = random.Random(f"cast {seed}"), list(LANGUAGES) if language == "random" else language.split(",")
+    language, languages = asked[0], asked
     wanted = focus.check(json.loads(wanted)) if wanted else None
     planted, habit, Loop = [], "", {"customer": CustomerText, "limits": Limits, "feelings": feelings.Feelings, "details": details.Details, "api": Surface}.get(goal, Explorer)
     def book(lab):
@@ -430,7 +437,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         name = lab.voices["new"].model if live else f"pretend voice {voice}, {hidden} hidden"
         return Notebook(name, json.loads(notes)) if notes and (live or voice) else None
     if live:
-        key, chosen = good_key(key), check_before(settings, "", language)
+        key, chosen = good_key(key), good_settings(settings) if len(asked) > 1 or shuffle else check_before(settings, "", language)
         if not 0 < limit <= 50:
             raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
         more = {}
@@ -443,10 +450,16 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             ideas = writer(ideas_key, key)     # only writes checks of the service
         api = Watched(Sarvam(key, per_minute=90, http=Browser(key)), say)
         if goal == "api" or queue:     # every request a check makes is kept as its evidence
-            api = Recorded(api)
-            other = Recorded(other, "second", api.trail) if other else None
+            api = Recorded(api, before=sending)
+            other = Recorded(other, "second", api.trail, sending) if other else None
         lab = Lab(api, chosen, Budget(limit), LOOP)
         try:
+            found = None
+            if len(asked) > 1 or shuffle:
+                languages = lab.cast(asked, luck if shuffle else None)
+                if not languages:
+                    raise ValueError("This model has no speaker for the chosen language, so nothing was tested. Choose another one, or Random.")
+                language = languages[0]
             found = lab.ready(language)
         except ApiError as problem:
             raise ValueError(_why_not(problem, lab.voices["new"].model, language)) from None
@@ -469,26 +482,49 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", **({"acts": True, "says": details.aloud} if goal in POOLS else {}))
         api, other, ideas = Watched(fake, say), fake.other(), None
         if goal == "api" or queue:
-            api = Recorded(api)
-            other = Recorded(other, "second", api.trail)
+            api = Recorded(api, before=sending)
+            other = Recorded(other, "second", api.trail, sending)
         lab = Lab(api, voices(), Budget(1e9), LOOP)
         more = {"other": other, "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {}
         agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
+    mixed = len(languages) > 1
+    if goal == "api":
+        agent.languages = languages
+    elif mixed and hasattr(agent, "voice") and goal == "customer":
+        language = luck.choice(languages)      # learning what this voice sounds like is paid for again in every language, so one has to do
+        agent.language = language
+    elif mixed:
+        agent.mix(languages)
+        agent.looks = min(max(4, min(120, int(tests))), len(agent.points))
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
-    say("start", live=live, goal=goal, language=LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
+    say("start", live=live, goal=goal, language="Mixed languages" if mixed and goal != "customer" else LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
         styles=agent.styles, feels=agent.feels, looks=agent.looks, focus=wanted, book=agent.notes and agent.notes.voice, lessons=len(agent.notes.trusted(agent.GOAL)) if agent.notes else 0)
+    if mixed or shuffle:
+        speakers = lab.voices["new"].speakers
+        say("cast", languages=languages, speakers={code: list(speakers.get(code, []))[:2] for code in languages} if live else {},
+            left_out=[LANGUAGES[code].name for code in asked if code not in languages])
+    works = True
+    if goal != "api" and queue and not live:      # a real voice was tried before the start. One that refuses everything would look as if it kept the rules
+        try:
+            lab.ready(language)
+        except ApiError:
+            works = False
+    if goal != "api" and queue and works:
+        # The ideas about the service that were ticked beside the voice test. They share its limit, and nothing new is written.
+        # They go first: a person chose each of them, and the voice test uses up whatever money there is.
+        if not live:
+            extra = random.Random(f"service {voice}").sample(tuple(API_PLANTED), 1) if int(hidden) else []
+            planted += extra
+            fake.bugs |= set(extra)
+        service = Surface(lab, language, scene, int(seed), ideas, say, other=other, owner_ok=bool(owner), share=bool(share), queue={**json.loads(queue), "rounds": 1, "auto": False})
+        say("stage", stage="service")
+        service.languages = languages
+        service.run()
+        if not live:
+            fake.bugs -= set(extra)      # what is wrong with the service must not colour the voice test
     why = agent.run()
     if why not in ("spending limit", "refused"):
         agent.finish()
-    if goal != "api" and queue and why not in ("spending limit", "refused"):
-        # The ideas about the service that were ticked beside the voice test. They share its limit, and nothing new is written.
-        if not live:
-            planted += random.Random(f"service {voice}").sample(tuple(API_PLANTED), 1) if int(hidden) else []
-            fake.bugs |= set(planted)
-        service = Surface(lab, language, scene, 0, ideas, say, other=other, owner_ok=bool(owner), share=bool(share), queue={**json.loads(queue), "rounds": 1, "auto": False})
-        say("stage", stage="service")
-        if service.run() == "spending limit":
-            why = "spending limit"
     say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **FLAT, **details.FAULTS}[name] for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
 
 
@@ -498,33 +534,66 @@ def _why_not(problem, model, language):
     if known:
         codes = {part for speaker in known for part in speaker.split("_")[1:]}
         others = [row.name for code, row in LANGUAGES.items() if {code[:2], "or" if code == "od-IN" else ""} & codes]
-        return f"This model has no {name} speaker, so nothing was tested. " + (f"It speaks {', '.join(others)}. Choose one of those in step 2." if others else "Check the speakers in Settings.")
+        return f"This model has no {name} speaker, so nothing was tested. " + (f"It speaks {', '.join(others)}. Choose one of those under Voice and language." if others else "Check the speakers in Settings.")
     no = refusal(problem, model)
     if not no["status"]:
         return "Sarvam did not answer, so nothing was tested. Check your connection and try again."
     return f"The voice refused a one-word test, so nothing was tested. It answered {no['status']}" + (f": {no['says']}" if no["says"] else ".") + " Check the model and the speakers in Settings."
 
 
-def scout(live, ideas_key, settings, count, second, past, sarvam_key="", share=False):
-    """Burst mode: write new checks and hand them back to be queued. Nothing is tested here, and no Sarvam request is made."""
+def scout(live, ideas_key, settings, count, second, past, sarvam_key="", share=False, have=""):
+    """Burst mode: write new checks and hand them back to be queued. Nothing is tested here. With a key DeepSeek writes them, also
+    for a simulation. `have` lists the titles already written."""
     from offscript import spec
     from offscript.surface import CHECKS
     cap = good_settings(settings)["new"].max_chars if live else voices()["new"].max_chars
-    if live and ideas_key.strip():
+    if ideas_key.strip():
         good_key(ideas_key.strip())
-    think = writer(ideas_key, good_key(sarvam_key.strip()) if sarvam_key.strip() else "") if live else None
+    think = writer(ideas_key, good_key(sarvam_key.strip()) if sarvam_key.strip() else "")
     history = [(item.get("spec"), item.get("status", ""), item["title"], str(item.get("detail", ""))) for item in json.loads(past or "[]") if item.get("title")]
     if think and not share:
         history = []        # what we found on a real voice does not go to another company's model
-    known = [c.title for c in CHECKS] + [h[2] for h in history]
+    known = [c.title for c in CHECKS] + [h[2] for h in history] + [str(title) for title in json.loads(have or "[]")]
     count = max(1, min(10, int(count)))
-    ideas = (spec.from_model(think, known, cap, n=count, history=history, checks=[f"{c.id}: {c.title}. {c.asks}" for c in CHECKS]) if think
-             else spec.from_code([h for h in history if h[0]] if history else ())[:count])
-    ready, dropped = [], []
+    try:
+        ideas = (spec.from_model(think, known, cap, n=count, history=history, checks=[f"{c.id}: {c.title}. {c.asks}" for c in CHECKS]) if think
+                 else spec.more_from_code(history, known, count))
+    except (ApiError, NoAccess, spec.NoIdeas, OSError) as problem:
+        raise ValueError(f"DeepSeek wrote no ideas. {problem}") from None
+    before = ideas
+    if think:
+        ideas = spec.rewrite(think, ideas, known, cap, second=bool(second))
+    ready, dropped, mended = [], [], sum(new is not old for new, old in zip(ideas, before))
     for idea in ideas:
         problems = spec.problems(idea, cap, second=bool(second))
+        idea["seed"] = spec.seed_of(idea)
         (dropped if problems else ready).append(idea if not problems else {"title": str(idea.get("title", "")), "why": problems[0]})
-    return dumps({"type": "scouted", "ideas": ready, "dropped": dropped, "by": "DeepSeek" if think else "code"})
+    return dumps({"type": "scouted", "ideas": ready, "dropped": dropped, "mended": mended, "by": "DeepSeek" if think else "code"})
+
+
+def fix_check(item, wish, ideas_key, sarvam_key, settings, live, second):
+    """Proposes a repair for a check whose request was wrong: by a model if there is a key, else by rule. Nothing is sent to the voice."""
+    item = json.loads(item)
+    voice = good_settings(settings)["new"] if live else voices()["new"]
+    think = writer(ideas_key, good_key(sarvam_key.strip()) if sarvam_key.strip() else "")
+    if think:
+        try:
+            fix = repair.ask(think, item, voice.model, wish, [name for names in voice.speakers.values() for name in names])
+        except (ApiError, NoAccess, OSError) as problem:
+            raise ValueError(f"DeepSeek could not be asked. {problem}") from None
+    else:
+        fix = (item.get("fault") or {}).get("fix")
+        if not fix:
+            raise ValueError("The built-in rules know no fix for this. Add a key in Settings so DeepSeek can look at it, or edit the request by hand.")
+    wrong = repair.problems(fix["patch"], fix["spec"], voice.max_chars, bool(second))
+    return dumps({"type": "fixed", "id": item["id"], "by": "DeepSeek" if think else "built-in rules", "problem": f"This fix cannot be used as it is: {wrong[0]}." if wrong else "", **fix})
+
+
+def vet_fix(check_id, patch, idea, settings, live, second):
+    """Every fix passes here before it is saved, also one written by hand."""
+    cap = (good_settings(settings) if live else voices())["new"].max_chars
+    wrong = repair.problems(json.loads(patch or "{}"), json.loads(idea) if idea else None, cap, bool(second))
+    return dumps({"type": "vetted", "id": check_id, "problem": f"Not saved: {wrong[0]}." if wrong else ""})
 
 
 def calibrate(check_id, idea, language):

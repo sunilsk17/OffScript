@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A test harness that pushes Indian-language AI voices to their limits, with evidence for every step.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai https://api.deepseek.com; base-uri 'none'; form-action 'none'">
 <title>OffScript: push an Indian-language voice to its limits</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="live/app.css">
@@ -15,7 +15,6 @@
     <a href="#new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New test</a>
     <a href="#run" id="nav-run" hidden><svg class="icon" aria-hidden="true"><use href="#i-run"/></svg><span id="nav-run-name">Current run</span></a>
     <a href="#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
-    <a href="#hypotheses"><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg>Hypotheses</a>
     <a href="#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
     <a href="#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
     <a href="#analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Analytics</a>
@@ -28,22 +27,19 @@
 </aside>
 
 <main>
-<section id="view-new" class="narrow">
+<section id="view-new">
   <h1>Test a voice</h1>
   <p class="lead">Find the times a voice says something wrong, before your customers hear it.</p>
   <section aria-labelledby="kpi-title"><h2 id="kpi-title">Results so far</h2><div id="kpis" class="stats"></div><p id="kpi-about" class="soft"></p></section>
-  <ol id="wizard" class="wizard" aria-label="Steps to set up a test">
-    <li><button type="button" data-step="1"><i>1</i>What to test</button></li><li><button type="button" data-step="2"><i>2</i>Voice and language</button></li><li><button type="button" data-step="3"><i>3</i>Review and start</button></li>
-  </ol>
   <form id="start">
-    <div class="sheet" data-panel="1">
+    <div class="sheet" id="set-test">
       <h2 tabindex="-1">What do you want to test?</h2>
       <label class="block" for="focus-text">Describe it in your own words <span class="soft">(optional)</span></label>
       <textarea id="focus-text" name="focus" rows="3" maxlength="500" placeholder="For example: our bank reads amounts in lakh and long account codes"></textarea>
       <div class="line"><button type="button" id="focus-go" class="second">Make a plan</button><span class="soft">or try</span><span id="focus-examples" class="chips small"></span></div>
       <p id="focus-problem" class="problem" role="alert" hidden></p>
       <div id="plan" class="plan" hidden aria-live="polite"></div>
-      <fieldset class="list"><legend>Kind of test</legend>
+      <fieldset class="list wide"><legend>Kind of test</legend>
         <label><input type="radio" name="goal" value="limits" checked><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg><span><b>Wild limits</b>Similar amounts, long codes, a “not” that matters, mixed languages and more</span></label>
         <label><input type="radio" name="goal" value="feelings"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span><b>Feelings</b>Ask for angry or sad. Does it sound angry or sad?</span></label>
         <label><input type="radio" name="goal" value="details"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span><b>Dates and details</b>Dates, times, doses, percentages, phone numbers and more</span></label>
@@ -51,17 +47,16 @@
         <label><input type="radio" name="goal" value="mistakes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span><b>Everyday messages</b>Does it say the right amount in every feeling?</span></label>
         <label><input type="radio" name="goal" value="api"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>The service only</b>Plain rules about Sarvam's service, such as length limits and timing. No voice test</span></label>
       </fieldset>
-      <section id="ideas" class="ideas" aria-labelledby="ideas-title"><h3 id="ideas-title">Ideas to test</h3><p id="ideas-about" class="soft"></p><div id="voice-ideas"></div><div id="service-ideas"></div><p id="hyp-problem" class="problem" role="alert" hidden></p></section>
-      <div class="foot"><span></span><button type="button" class="main" data-go="2">Next</button></div>
     </div>
-    <div class="sheet" data-panel="2" hidden>
-      <h2 tabindex="-1">Which voice and language?</h2>
-      <fieldset class="list"><legend>Voice</legend>
+    <div class="sheet" id="set-voice">
+      <h2 tabindex="-1">Voice and language</h2>
+      <fieldset class="list wide"><legend>Voice</legend>
         <label><input type="radio" name="mode" value="sim" checked><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg><span><b>Simulation</b>Free. You hear beeps, not speech: it shows how the agent works, with faults we hide</span></label>
         <label><input type="radio" name="mode" value="live"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real Sarvam models</b>You hear the real voice. Uses your own key, and stops at your limit</span></label>
       </fieldset>
       <p class="note" id="using"></p>
       <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
+      <fieldset><legend id="speaker-legend">Speaker</legend><div id="speakers" class="chips"></div><p class="soft" id="speaker-note"></p></fieldset>
       <fieldset><legend>Where the voice will be used</legend><div id="scenes" class="chips"></div></fieldset>
       <details class="more"><summary>More settings</summary><div class="fields">
         <label>How many different tests <input name="tests" type="number" min="4" max="120" value="30"></label>
@@ -69,16 +64,24 @@
         <label id="hidden-label">Faults to hide <select name="hidden"><option value="2">Two</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label>
         <label>Seed. The same seed repeats a simulation exactly <input name="seed" type="number" min="1" max="999999"></label>
       </div></details>
-      <div class="foot"><button type="button" class="second" data-go="1">Back</button><button type="button" class="main" data-go="3">Next</button></div>
     </div>
-    <div class="sheet" data-panel="3" hidden>
+    <section id="ideas" class="sheet ideas" aria-labelledby="ideas-title"><h2 id="ideas-title" tabindex="-1">Ideas to test</h2><p id="ideas-about" class="soft"></p><div id="voice-ideas"></div>
+      <div id="service-ideas" hidden><h4>About the service</h4><p id="svc-about" class="soft"></p>
+        <div class="hyp-scout" id="hyp-scout"></div>
+        <p id="hyp-problem" class="problem" role="alert" hidden></p>
+        <div id="svc-all" hidden><ol id="hyp-flow" class="hyp-flow" aria-label="Counts. Choose one to show only those ideas"></ol>
+          <div class="hyp-tools"><div id="hyp-filters" class="hyp-filters"></div><div id="hyp-bar" class="hyp-bar"></div></div></div>
+        <div class="hyp-tablewrap"><table class="hyp" id="hyp-table"><thead><tr><th class="q">Test it</th><th>Idea</th><th>Seed</th><th>Last result</th><th>Severity</th></tr></thead><tbody id="hyp-list"></tbody></table></div>
+        <p class="soft" id="hyp-empty" hidden>Nothing matches these filters.</p>
+        <div class="line" id="svc-more"></div></div>
+    </section>
+    <div class="sheet" id="set-review">
       <h2 tabindex="-1">Review and start</h2>
       <dl id="ticket" class="facts"></dl>
       <label class="switch"><input type="checkbox" name="learn" checked><span><b>Use the notebook</b><span id="learn-note"></span></span></label>
       <p class="soft" id="ticket-note"></p>
-      <p id="setup-problem" class="problem" role="alert" hidden></p>
-      <div class="foot"><button type="button" class="second" data-go="2">Back</button><button type="submit" id="go" class="main" disabled>Loading, this can take a moment…</button></div>
     </div>
+    <div class="startbar"><p id="setup-problem" class="problem" role="alert" hidden></p><div><span id="start-line" class="soft"></span><button type="submit" id="go" class="main" disabled>Loading, this can take a moment…</button></div></div>
   </form>
 </section>
 
@@ -97,6 +100,7 @@
   <div class="sheet progress">
     <ol id="loop" aria-label="Where the agent is"></ol>
     <p id="now" role="status"></p>
+    <div id="doing" class="doing" hidden></div>
   </div>
   <dl id="gauges" class="gauges"></dl>
   <p id="run-problem" class="problem" role="alert" hidden></p>
@@ -127,16 +131,6 @@
   <div class="stepper"><ol id="steps" aria-label="Steps"></ol><article id="step" class="sheet" tabindex="-1" aria-live="polite"></article></div>
 </section>
 
-<section id="view-hypotheses" hidden>
-  <header class="hyp-top"><div><h1>Hypotheses</h1><p class="soft" id="hyp-about"></p></div></header>
-  <ol id="hyp-flow" class="hyp-flow" aria-label="From idea to result"></ol>
-  <section class="hyp-scout" id="hyp-scout" aria-labelledby="scout-title"></section>
-  <p id="board-problem" class="problem" role="alert" hidden></p>
-  <div class="hyp-tools"><form id="hyp-filters" class="hyp-filters"></form><div id="hyp-bar" class="hyp-bar"></div></div>
-  <div class="hyp-tablewrap"><table class="hyp" id="hyp-table"><thead><tr><th class="q">Queue</th><th>Hypothesis</th><th>Seed</th><th>Result</th><th>Severity</th></tr></thead><tbody id="hyp-list"></tbody></table></div>
-  <p class="soft" id="hyp-empty" hidden>Nothing matches these filters.</p>
-</section>
-
 <section id="view-settings" hidden>
   <header class="hyp-top"><div><h1>Settings</h1><p class="soft">Everything you can configure, in one place. Saved in this browser only. Per-run choices (goal, language, scene, mode) are on New run and are remembered too.</p></div>
     <div class="hyp-bar"><span class="soft" id="cfg-saved" role="status"></span><button type="button" id="cfg-save" class="main">Save settings</button><button type="button" id="cfg-export">Export settings</button><label class="file">Import settings<input type="file" id="cfg-import" accept=".json,application/json"></label><button type="button" id="cfg-reset">Reset to defaults</button></div></header>
@@ -145,12 +139,12 @@
     <section class="cfg-card" aria-labelledby="cfg-conn">
       <h2 id="cfg-conn">Connections</h2>
       <label>Test on <select id="cfg-testmode"><option value="sim">Simulation: a pretend voice, free, no keys needed</option><option value="live">Real Sarvam models: uses your key and spends credits</option></select></label>
-      <p class="soft">Keys are used for real runs only. Each key goes only to its own service (api.sarvam.ai or api.deepseek.com).</p>
+      <p class="soft">Keys are used for real runs, and for DeepSeek when you ask it to write ideas or fix a test. Each key goes only to its own service (api.sarvam.ai or api.deepseek.com).</p>
       <label>Sarvam API key <span class="keystate" data-key="key"></span><input form="start" name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
       <label>Second Sarvam account's key, optional <span class="keystate" data-key="key2"></span><input form="start" name="key2" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
       <p class="soft small">With a key from a different account, we also check that it cannot list, read, use, change or delete the first account's dictionary. We only ever use ids the first account was given.</p>
       <label>DeepSeek API key, optional (only if you have a separate one) <span class="keystate" data-key="ideas"></span><input form="start" name="ideas" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
-      <p class="soft small">DeepSeek writes new ideas about the service. It gets a short generic prompt, never a Sarvam key or audio. Without a DeepSeek key, it runs on your Sarvam key through Sarvam Token Factory (deepseekv4.1-flash-1017, billed to your Sarvam credits). With no keys at all, built-in code writes simpler ones.</p>
+      <p class="soft small">DeepSeek writes new ideas about the service and, when you press “Fix with AI”, repairs one test. For ideas it gets a short generic prompt. For a fix it gets that test, its requests and Sarvam's answers. It never gets a key, an id or audio. Without a DeepSeek key, it runs on your Sarvam key through Sarvam Token Factory (deepseekv4.1-flash-1017, billed to your Sarvam credits). With no keys at all, built-in code writes simpler ones.</p>
       <label class="tick"><input form="start" type="checkbox" name="share"> Let DeepSeek see what real runs found, so it can follow up. Only tick this if Sarvam has agreed.</label>
       <label class="tick"><input type="checkbox" id="cfg-remember"> Remember these keys on this device. They are kept unencrypted in this browser. Off means they last only until this tab closes.</label>
       <div class="hyp-bar"><button type="button" id="cfg-forget">Forget keys now</button></div>
