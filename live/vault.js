@@ -4,7 +4,7 @@
 // While the dataset is private, only people with a token can read it. Once it is public, the page shows a link to it by itself.
 const Vault = (() => {
   const HUB = "https://huggingface.co", PART = 4e6;      // bytes in one file, about. Bigger files would need another way of sending
-  const SHARED = "";      // owner/name of the team's dataset, so that visitors can see it once it is public. The name gives no access
+  const SHARED = "Offscript-team/voice-runs";      // owner/name of the team's dataset, so that visitors can see it once it is public. The name gives no access
   const typed = () => $("start").elements.vault.value.trim().replace(/^https:\/\/huggingface\.co\/datasets\//, "").replace(/\/+$/, "");
   const where = () => typed() || SHARED;
   const token = () => $("start").elements.vaultkey.value.trim();
@@ -46,26 +46,36 @@ const Vault = (() => {
   }
   const read = async (path, version = "main") => (await ask(`/datasets/${where()}/resolve/${version}/${path}`)).text();
 
-  // Does everything a real run needs, once: see the dataset, write, read back, delete. `say` gets each step as it is done.
+  // A made-up run, for the test below. Nothing in it comes from a real voice.
+  function madeUp() {
+    const long = new Uint8Array(3.2e6), short = new Uint8Array(5000);       // the long clip does not fit in one file
+    for (let at = 0; at < long.length; at += 65536) crypto.getRandomValues(long.subarray(at, at + 65536));
+    crypto.getRandomValues(short);
+    const now = Date.now(), clips = ["long.wav", "short.wav"].map(clip => ({ clip, text: "வணக்கம் 😊 \"test\"", heard: "வணக்கம்", bad: false, flags: [], warnings: [] }));
+    return { sounds: { "long.wav": long, "short.wav": short }, run: { id: `test-${now}`, created: now, ended: now, debug: [{ at: now, level: "info", area: "store", text: "Made-up log line" }],
+      events: [{ kind: "start", goal: "mistakes", language: "Tamil", live: false }, { kind: "case", id: 1, stage: "look", clips }, { kind: "done", made: 2, spent: 0 }] } };
+  }
+  // Does everything a real run needs, once, with the same code: store, list, open, compare, delete. `say` gets each step as it is done.
   async function check(say) {
     if (!/^[\w.-]+\/[\w.-]+$/.test(where())) throw new Problem("Write the dataset as owner/name, for example my-team/voice-runs.");
     if (!token()) throw new Problem("Add your Hugging Face token first.");
     const about = await (await ask(`/api/datasets/${where()}`)).json();
     if (about.private !== true) throw new Problem("Stopped: this dataset is public, so anyone could see what is stored. Make it private on Hugging Face first.");
     say("Found the dataset, and it is private.");
-    const folder = `connection-test/${Date.now()}`, random = Array.from({ length: 4096 }, () => Math.random().toString(36).slice(2, 12).padEnd(10, "0")).join("");
-    const files = { [`${folder}/small.json`]: JSON.stringify({ hello: "வணக்கம்", at: Date.now() }), [`${folder}/part.json`]: JSON.stringify({ sound: random.repeat(Math.ceil(PART / random.length)).slice(0, PART) }) };
-    let written = [];
+    const { run, sounds } = madeUp(), { folder, files } = await pack(run, "connection-test", async name => sounds[name]), written = [], started = Date.now();
+    const at = async (step, work) => { try { return await work(); } catch (error) { if (error instanceof Problem) error.message = `${step}: ${error.message}`; throw error; } };
     try {
-      for (const [path, text] of Object.entries(files)) {
-        const big = path.endsWith("part.json"), started = Date.now(), version = await commit("Connection test", { [path]: text });
-        written.push(path);
-        say(big ? `Wrote a file as big as the sound of a run is split into, in ${((Date.now() - started) / 1000).toFixed(1)} seconds.` : "Wrote a small file.");
-        if (await read(path, version) !== text) throw new Problem("What came back is not what we sent.");
-        say(big ? "Read it back, and it is the same." : "Read it back, and it is the same.");
-      }
+      await at("Storing", () => put(files, {}, () => {}, path => { written.push(path); }));
+      say(`Stored a made-up run in ${files.length} files, in ${((Date.now() - started) / 1000).toFixed(1)} seconds.`);
+      const row = (await at("Listing", () => list("connection-test"))).find(one => one.id === run.id);
+      if (!row) throw new Problem("Listing: the run we just stored is not in the list.");
+      say("Found it in the list.");
+      const got = await at("Opening", () => fetchRun(row));
+      if (JSON.stringify(got.run) !== JSON.stringify({ ...unnamed(run).run, debug: run.debug })) throw new Problem("Opening: the run that came back is not what we sent.");
+      for (const [name, bytes] of Object.entries(sounds)) if (got.sounds[name]?.length !== bytes.length || got.sounds[name].some((byte, n) => byte !== bytes[n])) throw new Problem("Opening: the sound that came back is not what we sent.");
+      say("Opened it. The results, log and sound are the same.");
     } finally {
-      if (written.length) await commit("Remove the connection test", Object.fromEntries(written.map(path => [path, null]))).then(() => say("Deleted the test files.")).catch(() => say(`Could not delete the test files. Delete the folder ${folder} by hand.`));
+      if (written.length) await commit("Remove the connection test", Object.fromEntries(written.map(path => [path, null]))).then(() => say("Deleted the test run.")).catch(() => say(`Could not delete the test run. Delete the folder ${folder} on Hugging Face.`, "no"));
     }
   }
 
@@ -75,7 +85,7 @@ const Vault = (() => {
   const LETTERS = Math.floor(PART / 3);      // an Indian letter takes three bytes, so a piece of text has fewer characters than a piece of sound
   const pieces = text => Array.from({ length: Math.max(1, Math.ceil(text.length / LETTERS)) }, (_, n) => text.slice(n * LETTERS, (n + 1) * LETTERS));
   const number = n => String(n + 1).padStart(3, "0");
-  const folderOf = run => `runs/${new Date(run.created).toISOString().slice(0, 16).replace(/[:T]/g, "-")}-${String(run.id).replace(/[^\w-]+/g, "-").slice(-40)}`;
+  const folderOf = (run, root) => `${root}/${new Date(run.created).toISOString().slice(0, 16).replace(/[:T]/g, "-")}-${String(run.id).replace(/[^\w-]+/g, "-").slice(-40)}`;
 
   // Listeners are real people, so their names stay here. The log of a listening test holds their whole answer sheet, so that part goes too.
   function unnamed(run) {
@@ -108,14 +118,22 @@ const Vault = (() => {
     if (Store.isBorrowed(id)) throw new Problem("This run already comes from the team's store.");
     const about = await (await patient(() => ask(`/api/datasets/${where()}`))).json();
     if (about.private !== true) throw new Problem("Stopped: this dataset is public, so nothing was sent.");
-    const { run, debug, names } = unnamed(live), folder = folderOf(live), stamp = await mark(live), texts = { run: JSON.stringify(run), debug: JSON.stringify(debug) };
+    const { folder, files, stamp } = await pack(live, "runs", name => Store.sound(id, name));
+    const had = live.stored?.where === where() ? live.stored.files || {} : {}, now = {};
+    const note = async more => { const target = await current(id); if (target) { target.stored = { where: where(), folder, files: { ...had, ...now }, ...more }; await Store.putRun(target); } };
+    await put(files, had, n => tell(id, { done: n, of: files.length }), async (path, seal) => { now[path] = seal; await note({ stamp: live.stored?.stamp }); });
+    await note({ stamp, at: Date.now() });
+  }
+  // Turns a run into its files: [path, function that makes the text]. `sound` gives the bytes of one clip.
+  async function pack(live, root, sound) {
+    const { run, debug, names } = unnamed(live), folder = folderOf(live, root), stamp = await mark(live), texts = { run: JSON.stringify(run), debug: JSON.stringify(debug) };
     for (const text of Object.values(texts)) safe(text, names);
-    const files = [];       // [path, function that makes the text], so that only one part is in memory at a time
+    const files = [];       // functions, so that only one part is in memory at a time
     let part = [], size = 0;
-    const close = () => { if (part.length) { const rows = part; files.push([`${folder}/sounds-${number(files.length)}.json`, async () => JSON.stringify(await Promise.all(rows.map(async ([name, from, to, n, of]) => [name, n, of, base64((await Store.sound(id, name)).subarray(from, to))])))]); part = []; size = 0; } };
+    const close = () => { if (part.length) { const rows = part; files.push([`${folder}/sounds-${number(files.length)}.json`, async () => JSON.stringify(await Promise.all(rows.map(async ([name, from, to, n, of]) => [name, n, of, base64((await sound(name)).subarray(from, to))])))]); part = []; size = 0; } };
     const step = PART / 4 * 3;
     for (const name of [...Insight.soundsOf(live)].sort()) {
-      const length = (await Store.sound(id, name))?.length || 0, of = Math.ceil(length / step);
+      const length = (await sound(name))?.length || 0, of = Math.ceil(length / step);
       for (let n = 0; n < of; n++) {
         const from = n * step, to = Math.min(length, from + step), cost = Math.ceil((to - from) / 3) * 4 + 100;
         if (size + cost > PART * 1.01) close();
@@ -127,16 +145,16 @@ const Vault = (() => {
     const parts = { sounds: files.length };
     for (const [name, text] of Object.entries(texts)) { const all = pieces(text); parts[name] = all.length; all.forEach((piece, n) => files.push([`${folder}/${name}-${number(n)}.json`, async () => JSON.stringify(piece)])); }
     files.push([`${folder}/summary.json`, async () => JSON.stringify({ offscript: "stored run", version: 1, ...Insight.summary(live), parts, stamp })]);
-    const had = live.stored?.where === where() ? live.stored.files || {} : {}, now = {};
-    const note = async more => { const target = await current(id); if (target) { target.stored = { where: where(), folder, files: { ...had, ...now }, ...more }; await Store.putRun(target); } };
+    return { folder, files, stamp };
+  }
+  // Sends the files one by one, and skips those that are already there.
+  async function put(files, had, before, after) {
     for (const [n, [path, make]] of files.entries()) {
-      tell(id, { done: n, of: files.length });
+      before(n);
       const text = await make(), seal = await digest(text);
-      if (had[path] !== seal) { await patient(() => commit(`Store ${path.split("/").slice(1).join("/")}`, { [path]: text })); }
-      now[path] = seal;
-      await note({ stamp: live.stored?.stamp });
+      if (had[path] !== seal) await patient(() => commit(`Store ${path.split("/").slice(1).join("/")}`, { [path]: text }));
+      await after(path, seal);
     }
-    await note({ stamp, at: Date.now() });
   }
   // One run at a time. The copy in this browser is never changed, whatever happens here.
   function store(id) {
@@ -169,9 +187,9 @@ const Vault = (() => {
 
   // Reading
 
-  async function list() {
+  async function list(root = "runs") {
     let rows;
-    try { rows = await (await ask(`/api/datasets/${where()}/tree/main/runs?limit=1000`)).json(); }
+    try { rows = await (await ask(`/api/datasets/${where()}/tree/main/${root}?limit=1000`)).json(); }
     catch (error) { if (error.status === 404 && (await ask(`/api/datasets/${where()}`)).ok) return []; throw error; }     // nothing stored yet
     const found = await Promise.all(rows.filter(row => row.type === "directory").map(async row => { try { return { folder: row.path, ...JSON.parse(await read(`${row.path}/summary.json`)) }; } catch (error) { if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
     return found.filter(row => row?.offscript === "stored run" && row.version === 1).sort((a, b) => b.created - a.created);
