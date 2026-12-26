@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from offscript import odds
+from offscript import checks, odds
 from offscript.budget import Budget
 from offscript.explore import Explorer
 from offscript.fake import FakeSarvam, voices
@@ -119,3 +119,41 @@ def test_a_lesson_about_a_rare_fault_is_not_thrown_away(tmp_path):
         x.recall()
         kept += bool(x.known)
     assert kept >= 5
+
+
+class Clip:
+    def __init__(self, bad):
+        self.bad, self.flags = bad, []
+
+    def has(self, check):
+        return self.bad
+
+
+@pytest.mark.parametrize("known, fault", [({"style": ["angry"]}, {"style": ["whisper"]}), ({"number": ["round"]}, {"number": ["exact"]})])
+def test_a_known_fault_next_door_does_not_hide_a_new_one(tmp_path, known, fault):
+    """We never test places a lesson explains, so two causes that differ only there can never be told apart."""
+    right = 0
+    for seed in range(4):
+        x, luck = agent(tmp_path, seed=seed), random.Random(seed)
+        x.known = [{"when": known, "signs": ["loop"]}]
+
+        def record(point, takes, *rest):
+            out = [Clip(luck.random() < (0.9 if all(point[f] in v for f, v in fault.items()) else 0.0)) for _ in range(takes)]
+            x.clips += [(point, clip) for clip in out]
+            return out
+        x.record, x.case = record, lambda *a, **k: None
+        start = next(p for p in x.points if all(p[f] in v for f, v in fault.items()))
+        record(start, 4)
+        best = x.explain("loop", start)
+        right += bool(best) and best["when"] == fault
+    assert right >= 3
+
+
+def test_a_failed_request_does_not_dismiss_a_fault(tmp_path):
+    x = agent(tmp_path)
+    script = [[True, False, False, False], [], *[[True]] * 12]
+    x.record = lambda point, takes, *rest: [Clip(bad) for bad in script.pop(0)]
+    x.case = lambda *a, **k: None
+    first = Clip(True)
+    first.flags = [checks.Flag("loop", checks.S2, "")]
+    assert x._repeat(x.points[0], [first]) == ("loop", x.points[0]) and not x.dropped
