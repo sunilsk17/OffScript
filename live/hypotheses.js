@@ -42,7 +42,7 @@ const Hypotheses = (() => {
           row = add({ key, id: "New", seed: plan.seed || "new", title: event.title, asks: event.asks, axis: plan.axis, severity: event.severity || plan.severity || "low", needs: "", spec: plan.spec, origin: "Scout", by: plan.needs, tested: 0 });
         }
         if (event.status !== "skipped") row.tested += 1;
-        row.last ||= { status: event.status, detail: event.detail, severity: event.severity, rows: event.rows || [], at: run.created, sim, run: run.id };
+        row.last ||= { status: event.status, detail: event.detail, severity: event.severity, rows: event.rows || [], at: run.created, sim, run: run.id, evidence: event.evidence || [], judge: event.judge, clips: event.clips || [], id: event.id, review: run.reviews?.[event.id] };
       }
     }
     return list;
@@ -58,6 +58,7 @@ const Hypotheses = (() => {
   }
   const count = () => queue().keys.length;
   function queueText(rounds) {
+    if (again) return JSON.stringify(again);
     const o = options(), past = cache.past;
     return JSON.stringify({ ...chosen(), rounds: o.mode === "auto" ? 20 : Number.isFinite(rounds) ? rounds : 2, auto: o.mode === "auto", listen: o.listen, past });
   }
@@ -87,7 +88,7 @@ const Hypotheses = (() => {
     busy = true;
     note = "";
     serviceIdeas();
-    worker.postMessage({ type: "scout", live, ideas: f.ideas.value.trim(), settings: f.voice.value, count: o.count, second: live ? Boolean(f.key2.value.trim()) : true, past: JSON.stringify(cache.past), share: f.share.checked });
+    worker.postMessage({ type: "scout", live, ideas: f.ideas.value.trim(), settings: f.voice.value, count: o.count, second: live ? Boolean(f.key2.value.trim()) : true, past: JSON.stringify(cache.past), key: f.key.value.trim(), share: f.share.checked });
   }
   function scouted(data) {
     busy = false;
@@ -103,7 +104,7 @@ const Hypotheses = (() => {
     note = `${many(data.ideas.length, "new idea")} from ${data.by === "code" ? "code" : data.by}, already ticked.${data.dropped.length ? ` ${data.dropped.length} left out: ${data.dropped[0].why}.` : ""}`;
     refresh().then(setupReady);
   }
-  function scoutFailed(text) { busy = false; note = ""; problem("hyp-problem", text); serviceIdeas(); }
+  function scoutFailed(text) { busy = false; note = ""; problem("hyp-problem", text); problem("board-problem", text); draw(); }
   function setOption(change) { save(OPTIONS, { ...options(), ...change }); draw(); }
 
   // Import what `harness scout --out` wrote. Ideas no check covers go straight into the queue.
@@ -167,7 +168,7 @@ const Hypotheses = (() => {
     const goal = setup().goal.value, o = options(), f = setup(), live = f.mode.value === "live", queued = new Set(queue().keys), list = cache.rows.filter(queueable);
     const found = list.filter(row => !search || `${row.title} ${row.asks}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => queued.has(b.key) - queued.has(a.key));
     const shown = all || search ? found : found.slice(0, Math.max(FEW, [...queued].length));
-    const writer = live && f.ideas.value.trim() ? "DeepSeek" : "code";
+    const writer = live && f.ideas.value.trim() ? "DeepSeek" : live && f.key.value.trim() ? "DeepSeek via Sarvam" : "code";
     const find = make("input", { type: "search", placeholder: "Search these ideas", ariaLabel: "Search ideas about the service", value: search, oninput: event => { search = event.target.value; clearTimeout(serviceIdeas.wait); serviceIdeas.wait = setTimeout(() => { serviceIdeas(); $("service-ideas").querySelector("input[type=search]")?.focus(); }, 250); } });
     $("service-ideas").replaceChildren(make("h4", { textContent: "About the service" }),
       make("p", { className: "soft", textContent: o.mode === "auto" && goal === "api" ? "Auto mode is on in Settings: the agent keeps writing and testing ideas until you stop it or it reaches your limit." : count() ? `${count()} ticked. ${goal === "api" ? "Only these run." : "They run after the voice test, inside the same limit."}` : goal === "api" ? "Nothing ticked, so all of them run." : "Nothing ticked, so this run only tests the voice." }),
@@ -184,10 +185,28 @@ const Hypotheses = (() => {
     voiceIdeas();
     serviceIdeas();
     describe();
+    if (!$("view-hypotheses").hidden) Board.render();
   }
+  // Runs one check again from scratch, several times, with the setup of the run it came from. What is ticked is left alone.
+  let again = null;
+  function verify(id, spec, run) {
+    if (state?.going) return "A run is going on. Wait for it to finish, or stop it.";
+    if (!ready) return "The engine is still loading. Try again in a moment.";
+    const f = setup(), names = ["goal", "language", "scene", "mode", "hidden"], before = names.map(name => f[name].value), used = { ...run.settings, goal: "api", mode: run.settings?.live ? "live" : "sim" };
+    for (const name of [...names, "seed"]) if (used[name] != null) f[name].value = used[name];
+    again = { ids: spec ? [] : [id], specs: spec ? [spec] : [], seeds: [], rounds: 0, auto: false, listen: options().listen, past: [], repeat: 3 };
+    location.hash = "new";
+    goTo(3, false);
+    $("start").requestSubmit();
+    again = null;
+    names.forEach((name, index) => { f[name].value = before[index]; });
+    return "";
+  }
+  // For the Hypotheses page, which shows the same ideas and the same ticks.
+  const board = () => ({ rows: cache.rows, past: cache.past, queued: new Set(queue().keys), busy, note });
   // A request in plain words can point at checks of the service too.
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
   async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, setup().mode.value === "live"); draw(); }
-  return { show: refresh, refresh, draw, tick, clear, count, queueText, options, setOption, note: draw, scouted, scoutFailed };
+  return { show: refresh, refresh, draw, tick, clear, verify, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, queueText, options, setOption, note: draw, scouted, scoutFailed };
 })();

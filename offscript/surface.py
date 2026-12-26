@@ -66,11 +66,15 @@ class Surface:
         self.voice = lab.voices["new"]
         self.looks, self.memory, self.unexplained = len(CHECKS), [], []
         self.owned, self.clips, self.results, self.specs = [], 0, {}, {}
+        self.trail, self.mark, self.named, self.proof = getattr(lab.api, "trail", None), 0, {}, {}   # trail: every request made, kept as evidence
+        if self.trail is not None:
+            self.trail.clear()      # what a voice test or the speaker check sent is not this run's evidence
         # A queue picks what to run: some of the fixed checks and some saved ideas. Without one, everything runs and new ideas are asked for.
         queue = queue or {}
         self.auto, self.listen = bool(queue.get("auto")), bool(queue.get("listen"))
         self.rounds = max(0, min(20 if self.auto else 5, int(queue.get("rounds", 2))))
         self.past = [item for item in queue.get("past", []) if isinstance(item, dict) and item.get("title")][:30]
+        self.repeat, self.tally = max(1, min(5, int(queue.get("repeat", 1) or 1))), {}      # repeat: how many fresh runs a verdict must rest on
         self.queue = queue if queue.get("ids") or queue.get("specs") or queue.get("seeds") else None
         self.todo = [c for c in CHECKS if not self.queue or c.id in self.queue.get("ids", [])]
 
@@ -91,7 +95,37 @@ class Surface:
         self.clips += 1
         name = f"api-{self.clips}.wav"
         (self.lab.folder / name).write_bytes(sent.wav)
+        self.named[hash(sent.wav)] = name
         return {"clip": name, "label": label}
+
+    def file(self, wav):
+        """The stored name of a sound, saving it if no check kept it already."""
+        name = self.named.get(hash(wav))
+        if not name:
+            name = f"ev-{len(self.named) + 1}.wav"
+            (self.lab.folder / name).write_bytes(wav)
+            self.named[hash(wav)] = name
+        return name
+
+    def evidence(self, check, result):
+        """Everything this check sent and got back, in order, with the sounds, and how it was judged."""
+        steps = []
+        if self.trail is not None:
+            for entry in self.trail[self.mark:]:
+                wav = entry.pop("_wav", None)
+                steps.append({**entry, "clip": self.file(wav)} if wav else entry)
+            self.mark = len(self.trail)
+        key = self.work(check)
+        if steps:
+            self.proof[key] = steps
+        elif key in self.proof and result.status != "skipped":
+            steps = [{**step, "shared_with": key} for step in self.proof[key]]      # a check that reuses another's requests shows them
+        judge = {"verdict": result.status, "reason": result.detail, "question": check.asks, "judged_by": "a fixed rule in code, not a model", "severity_if_broken": check.severity}
+        if key in self.tally and result.status != "skipped":
+            judge["broke_in"], judge["runs"] = self.tally[key]
+        if check.id in self.specs:
+            judge["rules"] = self.specs[check.id].get("must")
+        return steps, judge
 
     def hear(self, label, text, **change):
         """One request, and what can be measured from its sound without listening to it."""
@@ -142,7 +176,7 @@ class Surface:
                 try:
                     key = self.work(check)
                     if key not in self.results:
-                        self.results[key] = self.attempt(check)
+                        self.results[key] = self.tried(check, lambda: self.attempt(check))
                     result = self.results[key]
                 except OutOfBudget:
                     result = Result("skipped", "It would cost more than your spending limit.")
@@ -184,7 +218,7 @@ class Surface:
                     ideas = (spec.from_model(self.think, known if self.share else public, self.cap(), history=history if self.share else (), checks=checks) if self.think
                              else spec.from_code([h for h in history if h[0]] if history else ()))
             except (ApiError, Lost, OutOfBudget, NoAccess, OSError) as error:
-                self.tell("log", who=by, text=f"Could not get new ideas ({type(error).__name__}). Stopping the loop.")
+                self.tell("log", who=by, text=f"Could not get new ideas ({type(error).__name__}: {error}). Stopping the loop.")
                 break
             ready = []
             forced = len(queued) if round_ == 1 and self.queue else 0   # what a person queued runs again even if it ran before
@@ -212,7 +246,8 @@ class Surface:
             self.tell("checks", checks=[{**c._asdict(), "spec": self.specs[c.id], "axis": self.specs[c.id].get("axis", "")} for c in ready], more=True, round=round_)
             for check in ready:
                 try:
-                    result = self.confirmed(self.specs[check.id])
+                    idea = self.specs[check.id]
+                    result = self.tried(check, lambda: spec.run(self, idea)) if self.repeat > 1 else self.confirmed(idea)
                 except OutOfBudget:
                     self.report(check, Result("skipped", "It would cost more than your spending limit."))
                     return "spending limit"
@@ -222,12 +257,54 @@ class Surface:
                 history.append((self.specs[check.id], result.status, check.title, result.detail))
         return why
 
+    def once(self, number, work):
+        """One run of a check. Its requests are marked with the number, so the evidence shows which run they belong to."""
+        start = len(self.trail or [])
+        try:
+            return work()
+        finally:
+            for entry in (self.trail or [])[start:]:
+                entry["run"] = number
+
+    def tried(self, check, work):
+        """Runs a check from scratch as often as asked. The verdict only stands if every run agrees."""
+        if self.repeat == 1:
+            result = self.once(1, work)
+            self.tally[self.work(check)] = (int(result.status == "broke"), 1)
+            return result
+        results = []
+        for number in range(1, self.repeat + 1):
+            try:
+                results.append(self.once(number, work))
+            except OutOfBudget:
+                if not results:
+                    raise
+                break
+            except (ApiError, Lost) as error:
+                results.append(Result("unclear", f"The service gave no clear answer ({error})."))
+            if results[-1].status == "skipped":
+                return results[-1]
+            self.clean_up()      # nothing one run made may help or hurt the next
+        broke, of = sum(r.status == "broke" for r in results), len(results)
+        self.tally[self.work(check)] = (broke, of)
+        rows = [[f"Run {number}", f"{r.status}: {r.detail}"] for number, r in enumerate(results, 1)]
+        clips = [{**clip, "label": f"Run {number}: {clip['label']}"} for number, r in enumerate(results, 1) for clip in r.clips]
+        if len({r.status for r in results}) == 1:
+            status, words = results[0].status, f"All {of} fresh runs agree. {results[0].detail}" if of > 1 else results[0].detail
+        else:
+            status, words = "unclear", f"It broke in {broke} of {of} fresh runs, so the result is not stable."
+        if of < self.repeat:
+            words += f" The spending limit stopped it after {of} of {self.repeat} runs."
+        return Result(status, words, rows, clips)
+
     def confirmed(self, idea):
         """Runs a check, and runs a broken one again from scratch. It only counts if it breaks both times."""
-        first = spec.run(self, idea)
+        first = self.once(1, lambda: spec.run(self, idea))
+        self.tally[idea["id"]] = (int(first.status == "broke"), 1)
         if first.status != "broke":
             return first
-        again = spec.run(self, idea)
+        again = self.once(2, lambda: spec.run(self, idea))
+        self.tally[idea["id"]] = (1 + int(again.status == "broke"), 2)
         if again.status != "broke":
             return Result("unclear", f"It broke once ({first.detail}) but not when repeated, so it was not counted.", first.rows, first.clips)
         return Result("broke", f"{first.detail} It broke again when repeated.", first.rows, first.clips)
@@ -243,14 +320,15 @@ class Surface:
         return not reason
 
     def attempt(self, check):
-        method = getattr(self, check.id.lower().replace("-", "_"))
+        method = getattr(self, self.work(check).lower().replace("-", "_"))      # one that shares requests has no method of its own
         try:
             return method()
         except Lost:
             return Result("unclear", "No answer came back, so this could not be judged.")
 
     def report(self, check, result):
-        self.tell("check", id=check.id, seed=check.seed, title=check.title, asks=check.asks, status=result.status,
+        steps, judge = self.evidence(check, result)
+        self.tell("check", evidence=steps, judge=judge, id=check.id, seed=check.seed, title=check.title, asks=check.asks, status=result.status,
                   severity=check.severity if result.status == "broke" else "", detail=result.detail,
                   rows=[list(r) for r in result.rows], clips=list(result.clips))
 

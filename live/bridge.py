@@ -5,6 +5,7 @@ import math
 import random
 import re
 import shutil
+import time
 import tomllib
 from pathlib import Path
 
@@ -12,10 +13,11 @@ from offscript import compare, details, facts, feelings, focus, pack, prove, rep
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import read_voices
-from offscript.deepseek import BASE as DEEPSEEK, DeepSeek
+from offscript.deepseek import BASE as DEEPSEEK, TOKEN_FACTORY, TOKEN_FACTORY_MODEL, DeepSeek
 from offscript.explore import Explorer, Watched, again, refusal
 from offscript.fake import API_PLANTED, FLAT, HARDER, LOOP_PLANTED, PLANTED, FakeSarvam, voices
 from offscript.lab import Lab, offered_speakers
+from offscript.trail import Recorded, plain
 from offscript.languages import LANGUAGES
 from offscript.limits import KINDS, Limits, summary as limit_summary
 from offscript.lines import NUMERAL, Fact, Line, load, parse
@@ -31,6 +33,20 @@ from offscript.variants import SETTINGS
 
 RUN = Path("/run")
 PRACTICE_LINES = ["/app/lines/english.jsonl", "/app/lines/short.jsonl"]
+
+
+_note = None
+
+
+def listen_in(note):
+    """Where the debug log goes. `note` takes one line of JSON per event."""
+    global _note
+    _note = note
+
+
+def note(text, level="info", **data):
+    if _note:
+        _note(dumps({"area": "http", "level": level, "text": text, "data": data}))
 
 
 class Reply:
@@ -63,7 +79,9 @@ class Browser:
         if binary:
             request.responseType = "arraybuffer"
         request.setRequestHeader(*(("Authorization", f"Bearer {self.key}") if self.bearer else ("api-subscription-key", self.key)))
-        body = None
+        body, url, started = None, self.base + path, time.time()
+        shown = plain(json) if json is not None else {"fields": plain(data or {}), "files": {name: plain(list(file)) for name, file in (files or {}).items()}} if files is not None else {}
+        note(f"{method} {url}: sent", sent=shown, params=plain(params or {}))      # headers hold the key, so they are never logged
         if json is not None:
             request.setRequestHeader("Content-Type", "application/json")
             body = dumps(json)
@@ -76,8 +94,13 @@ class Browser:
         try:
             request.send(body)
         except JsException as error:
+            note(f"{method} {url}: no answer", "error", took=round(time.time() - started, 2), why=f"{error}. The network failed, or the browser blocked the answer (CORS).")
             raise OSError("no connection") from error
-        return Reply(request, binary)
+        reply = Reply(request, binary)
+        good = 200 <= reply.status_code < 300
+        note(f"{method} {url}: {reply.status_code}", "info" if good else "warn", status=reply.status_code, took=round(time.time() - started, 2),
+             answer=f"<{len(reply.content)} bytes>" if binary else reply.text[:300 if good else 2000])
+        return reply
 
 
 def dumps(value):
@@ -186,7 +209,7 @@ def good_key(key):
 
 
 def good_settings(text):
-    path = Path("/voices.toml")
+    path = VOICES
     path.write_text(text, encoding="utf8")
     try:
         if "new" not in tomllib.loads(text).get("voices", {}):
@@ -324,6 +347,7 @@ def proof_clip(name):
 # The agent loop: write, speak, hear, judge, learn, and dig into what goes wrong.
 
 LOOP = Path("/loop")
+VOICES = Path("/voices.toml")     # where the settings from the page are written, to be read back
 HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
 WILD = ("zero", "tail", "code", "english", "echo", "filler")
 POOLS = {"feelings": tuple(FLAT), "details": tuple(details.FAULTS)}
@@ -359,6 +383,16 @@ def compare_once(seed, tell):
     tell(dumps({"type": "compared", "hidden": [HARDER[name] for name in job[0]]}))
 
 
+def writer(ideas_key, sarvam_key):
+    """Who writes new check ideas: DeepSeek with its own key, else DeepSeek on Sarvam's Token Factory with the Sarvam key, else nobody (code writes them)."""
+    ideas_key, sarvam_key = ideas_key.strip(), sarvam_key.strip()
+    if ideas_key:
+        return DeepSeek(ideas_key, Browser(ideas_key, DEEPSEEK, bearer=True)).think
+    if sarvam_key:
+        return DeepSeek(sarvam_key, Browser(sarvam_key, TOKEN_FACTORY), model=TOKEN_FACTORY_MODEL).think
+    return None
+
+
 def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False):
     trip.clear()
     random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
@@ -368,9 +402,9 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
 
     def say(kind, **more):
         agent = trip.get("agent")
-        for clip in more.get("clips", []):
+        for clip in more.get("clips", []) + more.get("evidence", []):
             # The sound goes to the page as it is made, so it can be stored with the run.
-            for name in filter(None, (clip["clip"], (clip.get("tone") or {}).get("plain_clip"), (clip.get("feeling") or {}).get("plain_clip"))):
+            for name in filter(None, (clip.get("clip"), (clip.get("tone") or {}).get("plain_clip"), (clip.get("feeling") or {}).get("plain_clip"))):
                 if name not in sent:
                     sent.add(name)
                     tell(dumps({"type": "sound", "name": name}))
@@ -406,8 +440,12 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             if second_key and good_key(second_key) == key:
                 raise ValueError("The second key is the same as the first. Use a key from a different account, or leave it empty.")
             other, ideas_key = Sarvam(second_key, per_minute=90, http=Browser(second_key)) if second_key else None, ideas_key.strip()
-            ideas = DeepSeek(ideas_key, Browser(ideas_key, DEEPSEEK, bearer=True)).think if ideas_key else None     # only writes checks of the service
-        lab = Lab(Watched(Sarvam(key, per_minute=90, http=Browser(key)), say), chosen, Budget(limit), LOOP)
+            ideas = writer(ideas_key, key)     # only writes checks of the service
+        api = Watched(Sarvam(key, per_minute=90, http=Browser(key)), say)
+        if goal == "api" or queue:     # every request a check makes is kept as its evidence
+            api = Recorded(api)
+            other = Recorded(other, "second", api.trail) if other else None
+        lab = Lab(api, chosen, Budget(limit), LOOP)
         try:
             found = lab.ready(language)
         except ApiError as problem:
@@ -429,8 +467,11 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             pool = pool + (tuple(LOOP_PLANTED) if goal == "limits" and not voice else ())
             planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden))))
         fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", **({"acts": True, "says": details.aloud} if goal in POOLS else {}))
-        lab = Lab(Watched(fake, say), voices(), Budget(1e9), LOOP)
-        other, ideas = fake.other(), None
+        api, other, ideas = Watched(fake, say), fake.other(), None
+        if goal == "api" or queue:
+            api = Recorded(api)
+            other = Recorded(other, "second", api.trail)
+        lab = Lab(api, voices(), Budget(1e9), LOOP)
         more = {"other": other, "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {}
         agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
@@ -464,15 +505,14 @@ def _why_not(problem, model, language):
     return f"The voice refused a one-word test, so nothing was tested. It answered {no['status']}" + (f": {no['says']}" if no["says"] else ".") + " Check the model and the speakers in Settings."
 
 
-def scout(live, ideas_key, settings, count, second, past, share=False):
+def scout(live, ideas_key, settings, count, second, past, sarvam_key="", share=False):
     """Burst mode: write new checks and hand them back to be queued. Nothing is tested here, and no Sarvam request is made."""
     from offscript import spec
     from offscript.surface import CHECKS
     cap = good_settings(settings)["new"].max_chars if live else voices()["new"].max_chars
-    ideas_key = ideas_key.strip()
-    if live and ideas_key:
-        good_key(ideas_key)
-    think = DeepSeek(ideas_key, Browser(ideas_key, DEEPSEEK, bearer=True)).think if live and ideas_key else None
+    if live and ideas_key.strip():
+        good_key(ideas_key.strip())
+    think = writer(ideas_key, good_key(sarvam_key.strip()) if sarvam_key.strip() else "") if live else None
     history = [(item.get("spec"), item.get("status", ""), item["title"], str(item.get("detail", ""))) for item in json.loads(past or "[]") if item.get("title")]
     if think and not share:
         history = []        # what we found on a real voice does not go to another company's model
@@ -485,6 +525,25 @@ def scout(live, ideas_key, settings, count, second, past, share=False):
         problems = spec.problems(idea, cap, second=bool(second))
         (dropped if problems else ready).append(idea if not problems else {"title": str(idea.get("title", "")), "why": problems[0]})
     return dumps({"type": "scouted", "ideas": ready, "dropped": dropped, "by": "DeepSeek" if think else "code"})
+
+
+def calibrate(check_id, idea, language):
+    """Is the judge itself right? Runs one check on a healthy pretend voice, where it must hold, and on a voice with each
+    planted fault, where the right one must make it break. Free: no Sarvam request is made."""
+    idea = json.loads(idea) if idea else None
+    if not idea and check_id not in {c.id for c in CHECKS}:
+        raise ValueError("This hypothesis has no runnable check, so there is nothing to test the judge on.")
+
+    def verdict(*bugs):
+        told, fake = [], FakeSarvam(bugs, 7, often=1.0)
+        lab = Lab(fake, voices(), Budget(1e9), RUN / "calibrate")
+        Surface(lab, language, "payment", 1, None, lambda kind, **more: told.append(more) if kind == "check" else None, other=fake.other(), owner_ok=True,
+                queue={"specs": [idea], "listen": True} if idea else {"ids": [check_id]}).run()
+        return told[-1] if told else {"status": "skipped", "detail": "The scope check dropped it."}
+
+    healthy, faults = verdict(), {**LOOP_PLANTED, **API_PLANTED}
+    return dumps({"type": "calibrated", "id": check_id, "healthy": healthy["status"], "detail": healthy["detail"], "tried": len(faults),
+                  "caught": [says for bug, says in faults.items() if verdict(bug)["status"] == "broke"]})
 
 
 def _entry(index):
