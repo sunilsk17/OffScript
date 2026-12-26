@@ -266,9 +266,8 @@ def clip_flags(line, clip, words):
         if enough and clip.meaning is not None and clip.meaning < 0.2 and not any(f.severity == S1 for f in flags):
             flags.append(Flag("different meaning", S2, f"{clip.meaning:.2f} sure the meaning is the same"))
         # Prism's answer, for plain takes only. Every other clip is compared with its plain take word by word.
-        extra = getattr(clip, "extra", None) if clip.variant.control() is None else None
-        if extra is not None and extra > 0.8 and not flags:
-            flags.append(Flag("extra words", S2, f"{extra:.2f} sure something was added"))
+        if clip.variant.control() is None and not flags:
+            flags += added(clip)
     if sound["end"] > -12:
         flags.append(Flag("cut ending", S2, f"still loud at the end ({sound['end']:.0f} dB)"))
     if sound["gap"] > 2.0:
@@ -278,6 +277,22 @@ def clip_flags(line, clip, words):
     if sound["clipped"] > 0.0005:
         flags.append(Flag("distortion", S3, f"{sound['clipped']:.2%} of the sound is clipped"))
     return flags
+
+
+OPINIONS = {"extra words", "different meaning"}   # one misheard word can cause these, so alone they prove little
+
+
+def added(clip):
+    """Prism's answer on whether something was added."""
+    extra = getattr(clip, "extra", None)
+    return [Flag("extra words", S2, f"{extra:.2f} sure something was added")] if extra is not None and extra > 0.8 else []
+
+
+def even(clip):
+    """Asks the same of every take. The agent loop compares settings, so a check that only looks at plain takes would
+    make plain takes look worse than the rest."""
+    if not clip.flags and clip.transcript and clip.variant.control() is not None and not nothing_to_say(clip.line.text):
+        clip.flags = added(clip)
 
 
 def doubt(clip):

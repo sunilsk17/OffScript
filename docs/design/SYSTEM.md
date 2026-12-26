@@ -64,6 +64,7 @@ flowchart TB
 | **Agent loop** | `explore.py` | Plans rounds, judges, finds the cause, predicts, and remembers. This is the front page of the app | Built. One short real run so far |
 | **Feelings** | `feelings.py` | Compares each take with a plain take of the same sentence, and says if it moved the way that feeling usually goes | Built. Simulation only so far. Cut-offs not yet tested on people's recordings |
 | **Dates and details** | `details.py` | Ten kinds of detail with one right answer each, in 11 languages. The sentences are our drafts | Built. Simulation only so far |
+| **Odds** | `odds.py` | The sums behind repeat, explain and predict. It never assumes how often a fault strikes: the takes decide | Built. Simulation only so far |
 | **Notebook** | `notebook.py` | Keeps causes that predicted new messages, tests them again in the next run, and retires the ones that stop coming true | Built. Simulation only so far |
 | **Focus** | `focus.py` | Turns a request in plain words into a plan. The request is data: it can only choose from our lists | Built. Sarvam 105B has not read a real request yet |
 | **Comparison** | `compare.py` | Runs the loop with and without the notebook on the same pretend voices | Built |
@@ -74,7 +75,7 @@ flowchart TB
 | **Proof** | `prove.py` | Records unseen lines and scores the rule | Built, not used on a real voice yet |
 | **Second forecaster** | `forecast.py` | Prism forecasts the same messages before recording, without seeing the rule, and is scored the same way | Built. Simulation only so far |
 | **Not sure** | `checks.py`, `review.py` | Clips the checks cannot settle go to people, mixed with clips the machine was sure of | Built. Nobody has listened yet |
-| **Listening file** | `pack.py`, `../listen.html` | One file per test, for listeners anywhere | Built |
+| **Listening file** | `pack.py`, `../listen.html` | One file per test, for listeners anywhere: type the amount, pick the wrong clip, or judge one clip. Some answers are known, to catch careless listeners | Built |
 | **Report** | `report.py` | Writes findings with counts and request IDs. Sarvam Translate adds the English meaning of a line | Change |
 | **Verify** | `verify.py` | Re-checks results from saved clips, offline | New |
 | **Replay** | `cli.py`, `replay.py` | Repeats one finding, or all of them | One is built. All is new |
@@ -82,7 +83,7 @@ flowchart TB
 | **Leak check** | `guard.py` | Finds private values before a push | Built |
 | **Practice voice** | `fake.py`, `selftest.py` | A free, offline voice with faults we planted | Change |
 | **Wild tests** | `limits.py`, `../lines/limits.json` | Nine kinds of hard message, with the right answer put in by code. The sentences are drafts by Sarvam 105B that no native speaker has approved | Built. Simulation only so far |
-| **Live page** | `../index.html`, `../live/` | The same Python, running in a browser. `store.js` keeps runs and clips, `steps.js` shows one step at a time and runs it again, `insight.js` has saved runs, analytics and the report, `learn.js` shows the notebook | Built |
+| **Live page** | `../index.html`, `../live/` | The same Python, running in a browser. `store.js` keeps runs and clips, `vault.js` sends real runs to the team's private store and reads them back, `steps.js` shows one step at a time and runs it again, `insight.js` has saved runs, analytics and the report, `learn.js` shows the notebook | Built |
 
 ---
 
@@ -192,6 +193,7 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | **Rule** (new) | Rule, cutoff, predictions, teammates' guesses, lock time, fingerprint | `private/rules/` | Only the fingerprint, until cleared |
 | **Proof** (new) | Every prediction beside its result | `runs/<name>/proof.json` | Once cleared |
 | **Test lines** | Text, facts, accepted readings, approved or not | `lines/` | Yes |
+| **Stored run** (app) | Every event, clip, vote and log of a real run. No keys, and no listeners' names | A private Hugging Face dataset, `runs/<date>-<id>/`. `summary.json` goes last, so a run without one is not finished | Once the dataset is made public |
 
 **Every number must lead back to its clips.** A finding names its clips, and each clip names its request.
 
@@ -259,12 +261,13 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | **Customer text joins the app's text** | Names, notes, addresses | Clean it first. Rule one studies what gets through |
 | **Text becomes sound** | The script and its directions | Compare the sound with the script, and let people listen |
 | **Results leave our computers** | Clips, findings, votes | Kept out of git. The model's owner sees them first |
+| **A real run goes to the team's store** | Clips, logs, the model's name | Off until someone turns it on. Needs a token, and stops if the dataset is public or a key is found |
 
 ### Risks and controls
 
 | Risk | Control |
 |---|---|
-| **The key leaks** | It stays in `.env`, which git ignores. `guard` searches files and history |
+| **The key leaks** | It stays in `.env`, which git ignores, or in GitHub's repository secrets. The check that uses the secret starts only by hand, so a pull request cannot reach it. `guard` searches files and history |
 | **The early access model's name leaks** | It stays in `.env` and `voices.local.toml`. `guard` looks for it, and for how it writes directions |
 | **Unreported results leak** | `runs/`, `votes/` and `private/` are ignored by git |
 | **Customer text takes over the voice** | `clean` removes hidden characters and known directions, and keeps ordinary names |

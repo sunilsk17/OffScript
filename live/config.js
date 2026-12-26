@@ -1,7 +1,7 @@
 // The Settings page. Choices are kept in this browser only. Keys last for this tab unless you tick "remember".
 const Config = (() => {
   const CONFIG = "offscript-config", KEYS = "offscript-keys";
-  const FIELDS = ["voice", "limit", "rounds"], CHOICES = ["goal", "language", "speaker", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas"];
+  const FIELDS = ["voice", "limit", "rounds", "vault"], CHOICES = ["goal", "language", "speaker", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas", "vaultkey"];
   const read = (box, name) => { try { return JSON.parse(box.getItem(name)); } catch { return null; } };
   const write = (box, name, value) => { try { box.setItem(name, JSON.stringify(value)); } catch { /* storage may be off */ } };
   const saved = () => read(localStorage, CONFIG) || {};
@@ -9,7 +9,7 @@ const Config = (() => {
   const remembered = () => Boolean(saved().remember);
 
   function keep() {
-    const f = form(), data = { ...saved(), remember: $("cfg-remember").checked, owner: f.owner.checked };
+    const f = form(), data = { ...saved(), remember: $("cfg-remember").checked, owner: f.owner.checked, autostore: f.autostore.checked };
     for (const name of FIELDS) data[name] = f[name].value;
     for (const name of CHOICES) data[name] = f[name]?.value ?? data[name];
     write(localStorage, CONFIG, data);
@@ -28,6 +28,7 @@ const Config = (() => {
       node.className = "keystate " + (has ? "yes" : "no");
     }
     const f = form(), live = f.mode.value === "live", o = Hypotheses.options();
+    $("vault-see").hidden = !Vault.canStore();
     $("cfg-testmode").value = f.mode.value;
     const keys = [["Sarvam", "key"], ["second", "key2"], [f.ideas.value.trim() || !f.key.value.trim() ? "DeepSeek" : "DeepSeek via Sarvam", "ideas"]].map(([label, name]) => `${label} ${f[name].value.trim() || (name === "ideas" && f.key.value.trim()) ? "✓" : "–"}`).join(", ");
     const id = f.voice.value.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1], model = id ? modelName(id) : "";
@@ -40,6 +41,7 @@ const Config = (() => {
     for (const name of FIELDS) if (data[name] !== undefined && data[name] !== "") f[name].value = data[name];
     if (data.owner !== undefined) f.owner.checked = Boolean(data.owner);
     $("cfg-remember").checked = Boolean(data.remember);
+    f.autostore.checked = Boolean(data.autostore);
     const secrets = read(data.remember ? localStorage : sessionStorage, KEYS) || {};
     for (const name of SECRETS) if (secrets[name]) f[name].value = secrets[name];
     const o = Hypotheses.options();
@@ -59,6 +61,7 @@ const Config = (() => {
   function backup() {
     const data = { ...saved() };
     delete data.remember;
+    delete data.autostore;      // agreed to once on each device
     return { app: "offscript-settings", version: 1, settings: data, scout: Hypotheses.options() };
   }
   function bring(event) {
@@ -98,7 +101,8 @@ const Config = (() => {
 
   function wire() {
     $("start").addEventListener("change", keep);
-    $("start").addEventListener("input", event => { if (event.target.closest("#view-settings")) keep(); });
+    // These fields belong to the form but sit outside it, so their events never pass through it.
+    for (const kind of ["input", "change"]) $("view-settings").addEventListener(kind, event => { if (event.target.form === $("start")) keep(); });
     $("cfg-remember").onchange = keep;
     $("cfg-forget").onclick = forget;
     $("cfg-testmode").onchange = event => {
@@ -113,6 +117,7 @@ const Config = (() => {
     $("cfg-import").onchange = bring;
     $("cfg-reset").onclick = reset;
     $("cfg-check").onclick = validate;
+    $("vault-test").onclick = Vault.test;
     $("cfg-mode").onchange = event => { Hypotheses.setOption({ mode: event.target.value }); status(); };
     $("cfg-count").onchange = event => Hypotheses.setOption({ count: Number(event.target.value) });
     $("cfg-listen").onchange = event => Hypotheses.setOption({ listen: event.target.checked });

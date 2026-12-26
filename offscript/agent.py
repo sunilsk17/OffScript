@@ -18,7 +18,7 @@ FRESH = 1000        # take numbers from here on are never used for screening
 SHRINK = 2000
 FINAL = 3000
 SERIOUS = (checks.S1, checks.S2)
-OPINIONS = {"extra words", "different meaning"}   # one misheard word can cause these, so alone they prove little
+OPINIONS = checks.OPINIONS
 MISHEARD = 0.03   # how often we allow the listener to get a word wrong
 NO_MOVE = ("setting ignored:", "question sounds")     # we asked for a change and heard none
 AGAINST_PLAIN = checks.NEEDS_PLAIN | {"customer text changed the voice", "feeling does not stop"}   # only exist next to a plain take
@@ -56,7 +56,7 @@ class Cell:
     def traits(self):
         v = self.variant
         return [("family", v.family), ("name", v.family, v.name), ("language", self.line.language), ("voice", v.voice),
-                *{("fact", f.kind) for f in self.line.facts}]
+                *dict.fromkeys(("fact", f.kind) for f in self.line.facts)]      # in order, so the same seed makes the same choices
 
 
 @dataclass
