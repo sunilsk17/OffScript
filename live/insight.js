@@ -266,7 +266,7 @@ const Insight = (() => {
       if (sample) out.push("", `Message: ${sample.text}`, "", `${meta.live ? "Saaras heard" : "Simulated hearing"}: ${sample.heard}`, "", "To repeat it, send this:", "", "```json", JSON.stringify(sample.steps?.speak?.request || { text: sample.sent }, null, 2), "```");
       out.push("");
     });
-    for (const item of of(run, "unexplained")) out.push(`### ${fault(item.check)}, cause unknown`, "", `It kept coming back with: ${spokenAs(item.point).toLowerCase()}, ${alsoAs(item.point).toLowerCase()}.`, "");
+    for (const item of of(run, "unexplained")) out.push(`### ${fault(item.check)}, ${item.everywhere ? "everywhere" : "cause unknown"}`, "", item.everywhere ? `It happened in about ${Math.round(item.everywhere * 100)}% of takes, whatever the setting.${item.ears ? " One misheard word is enough for this, so people should listen first." : ""}` : `It kept coming back with: ${spokenAs(item.point).toLowerCase()}, ${alsoAs(item.point).toLowerCase()}.`, "");
     const felt = every.filter(clip => clip.feeling).reduce((rows, clip) => { const cell = rows[clip.feeling.asked] ||= [0, 0, 0]; cell[{ yes: 0, unsure: 2 }[clip.feeling.verdict] ?? 1] += 1; return rows; }, {});
     if (Object.keys(felt).length) out.push("## Did each feeling come through?", "", "Each take was compared with the same voice saying the same sentence plainly. This shows if the sound moved the usual way. It cannot tell anger from excitement.", "", table(["Asked for", "Yes", "No", "Not sure"], Object.entries(felt).map(([style, cells]) => [style, ...cells])));
     const votes = Object.values(run.ears || {}), both = votes.filter(v => v.answer !== "unsure" && v.machine !== "unsure");

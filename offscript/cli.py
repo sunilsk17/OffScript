@@ -257,14 +257,14 @@ def cmd_explore(args):
             print(f"\nRound {more['round']}: " + "; ".join(f"{', '.join(t['point'].values())} ({t['by']})" for t in more["tests"]))
         if kind == "settled":
             for idea in more["ideas"]:
-                print(f"  {'survived ' if idea['state'] == 'survived' else 'ruled out'} {idea['says']} ({idea['by']})")
+                print(f"  { {'survived': 'survived ', 'open': 'still open'}.get(idea['state'], 'ruled out') } {idea['says']} ({idea['by']})")
         if kind == "remember":
             entry = more["entry"]
             print(f"  {'HOLDS' if entry['held'] else 'BREAKS'} on new messages: {entry['right']} of {entry['of']} predictions right")
             if entry["forecast"]:
                 print(f"  {forecast.in_words(entry['forecast'])}")
         if kind == "unexplained":
-            print("  No idea explained it.")
+            print(f"  It happens in about {more['everywhere']:.0%} of takes, whatever the setting." if more["everywhere"] else "  No idea explained it.")
         if kind == "recall":
             print(f"  From the notebook: {more['lesson']['says']}. {'Still true' if more['held'] else 'Not this time' if more['state'] == 'active' else 'Not true any more, so it is retired'}")
         if kind == "shortest":
