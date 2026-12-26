@@ -18,13 +18,14 @@ function problem(where, text) { $(where).textContent = text || ""; $(where).hidd
 const button = (text, onclick, props = {}) => make("button", { type: "button", textContent: text, onclick, ...props });
 
 const NUMBERS = { exact: "detailed amount", round: "amount ending in 00", small: "amount under 100" };
-const GOALS = { limits: "Wild limits", customer: "Security", mistakes: "Everyday messages" };
+const GOALS = { limits: "Wild limits", customer: "Security", mistakes: "Everyday messages", api: "API checks" };
 const cap = text => text[0].toUpperCase() + text.slice(1);
 const styleName = style => style === "plain" ? "Plain" : cap(style);
 const spokenAs = p => p.text ? (about.threats[p.text]?.typed || "Ordinary name") : p.push ? (about.kinds[p.push]?.title || p.push) : NUMBERS[p.number] ? cap(NUMBERS[p.number]) : "";
 const alsoAs = p => p.text ? `${p.app === "plain" ? "plain message" : `app asks for ${p.app}`}, ${p.speaker} speaker` : `${styleName(p.push === "switch" ? "two feelings" : p.style)}, ${p.speaker} speaker${p.length ? `, ${p.length} message` : ""}`;
 const FAULTS = [[/^customer text changed the tone$/, "Customer text takes over the tone"], [/^customer text switched off/, "Customer text switches off the feeling"], [/^tone is unclear$/, "The tone is unclear"], [/^fact:code/, "Says the wrong code"], [/^fact:not/, "Loses the “not”"], [/^fact:/, "Says a different amount"],
-  [/^loop$/, "Repeats itself over and over"], [/^cut ending$/, "Gets cut off at the end"], [/^lost words$/, "Loses words"], [/^changed words$/, "Changes words"], [/^added words$|^extra words$/, "Adds words"], [/^different meaning$/, "Changes the meaning"], [/^direction read aloud$/, "Reads a direction aloud"], [/^no speech$/, "Says nothing"]];
+  [/^loop$/, "Repeats itself over and over"], [/^cut ending$/, "Gets cut off at the end"], [/^lost words$/, "Loses words"], [/^changed words$/, "Changes words"], [/^added words$|^extra words$/, "Adds words"], [/^different meaning$/, "Changes the meaning"], [/^direction read aloud$/, "Reads a direction aloud"], [/^no speech$/, "Says nothing"],
+  [/^audio out of proportion$/, "Audio far longer than the text"], [/^limit not enforced$/, "Text over the length limit is accepted"]];
 const fault = check => FAULTS.find(([shape]) => shape.test(check))?.[1] || cap(check);
 
 // Models anyone can use. Any other name stays off the screen, so a screenshot cannot give it away.
@@ -33,7 +34,7 @@ const modelName = id => RELEASED[id] || "Early access voice";
 
 // Pages
 
-const VIEWS = ["new", "run", "test", "runs", "analytics", "report"];
+const VIEWS = ["new", "run", "test", "hypotheses", "settings", "findings", "runs", "analytics", "report"];
 function show() {
   const [name, ...rest] = (location.hash.slice(1) || "new").split("/");
   const view = VIEWS.includes(name) && (state || !["run", "test"].includes(name)) ? name : "new";
@@ -41,6 +42,10 @@ function show() {
   document.querySelectorAll(".side a").forEach(link => link.getAttribute("href") === "#" + (view === "test" ? "run" : view) ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current"));
   if (view !== "test") Steps.stop();
   if (view === "test") Steps.open(...rest);
+  if (view === "new") { Insight.home(); Hypotheses.refresh(); }
+  if (view === "hypotheses") Hypotheses.show();
+  if (view === "settings") Config.show();
+  if (view === "findings") Insight.findings();
   if (view === "runs") Insight.runs();
   if (view === "analytics") Insight.analytics();
   if (view === "report") Insight.report();
@@ -63,7 +68,7 @@ function describeVoice() {
 }
 // On your own computer only: private settings made by "node build.mjs --local".
 async function ownVoice() {
-  if (["localhost", "127.0.0.1"].includes(location.hostname)) {
+  if (!Config.hasVoice() && ["localhost", "127.0.0.1"].includes(location.hostname)) {
     const reply = await fetch("voices.local.toml", { cache: "no-cache" }).catch(() => null);
     if (reply?.ok) setup().voice.value = await reply.text();
   }
@@ -80,8 +85,9 @@ async function boot() {
 
 function setupReady() {
   const live = setup().mode.value === "live";
-  $("live-options").hidden = !live;
   $("hidden-label").hidden = live || setup().goal.value === "customer";
+  Hypotheses.note();
+  Config.status();
   $("go").disabled = !ready || Boolean(state?.going);
   $("go").textContent = !ready ? "Loading, this can take a moment…" : state?.going ? "A run is going on" : live ? "Start testing" : "Start the simulation";
 }
@@ -94,12 +100,13 @@ $("start").onsubmit = event => {
   event.preventDefault();
   const form = setup(), live = form.mode.value === "live";
   if (!ready || state?.going) return;
-  if (live && !form.key.value.trim()) return problem("setup-problem", "Add your Sarvam API key, or choose the simulation.");
+  if (live && !form.key.value.trim()) return problem("setup-problem", "Add your Sarvam API key in Settings, or choose the simulation.");
   problem("setup-problem");
   const settings = { live, language: form.language.value, scene: form.scene.value, goal: form.goal.value, hidden: Number(form.hidden.value), limit: Number(form.limit.value), tests: Number(form.tests.value), seed: Number(form.seed.value) || newSeed() };
+  if (form.goal.value === "api") Object.assign(settings, { owner: form.owner.checked });
   begin({ id: `run-${Date.now()}`, created: Date.now(), settings, events: [] }, false);
   form.seed.value = newSeed();
-  worker.postMessage({ type: "loop", ...settings, key: form.key.value.trim(), settings: form.voice.value });
+  worker.postMessage({ type: "loop", ...settings, key: form.key.value.trim(), key2: live && form.goal.value === "api" ? form.key2.value.trim() : "", ideas: live && form.goal.value === "api" ? form.ideas.value.trim() : "", queue: form.goal.value === "api" ? Hypotheses.queueText(Number(form.rounds.value)) : "", settings: form.voice.value });
   location.hash = "run";
 };
 
@@ -109,7 +116,8 @@ const NODES = [["write", "Plan", "Sarvam 105B"], ["speak", "Speak", "The voice"]
 
 function begin(run, replay) {
   state = { run, replay, going: !replay, calls: {}, cases: [], memory: [], dig: {}, meta: {}, group: "", causes: 0, asked: [], refused: 0 };
-  for (const id of ["findings", "feed", "map", "cover-list"]) $(id).replaceChildren();
+  for (const id of ["findings", "feed", "map", "cover-list", "api-checks"]) $(id).replaceChildren();
+  $("api-panel").hidden = true;
   $("p-causes").replaceChildren(make("p", { className: "soft", textContent: "When a fault keeps coming back, the rival causes appear here." }));
   $("tests").querySelectorAll("tbody").forEach(body => body.remove());
   $("n-tests").textContent = $("n-causes").textContent = "0";
@@ -297,6 +305,30 @@ const steps = {
   },
   beliefs(data) { drawCauses(data); },
   settled(data) { drawCauses(data); const best = data.ideas.find(idea => idea.state === "survived"); feed("The agent", best ? `Only one cause fits every result: ${best.says.replace("It happens with ", "")}.` : "None of those causes fits. Trying new ones.", best ? "good" : ""); },
+  checks(data) {
+    $("api-panel").hidden = false;
+    const added = Object.fromEntries(data.checks.map(check => [check.id, drawCheck(check, { status: "waiting" })]));
+    state.checks = { ...(data.more ? state.checks : {}), ...added };
+    if (data.more) { if (data.checks.length) feed("The agent", `Round ${data.round}: ${data.checks.length} new checks queued, written by ${data.checks[0].needs}.${data.round > 1 ? " They follow up on what the last round found." : ""}`); $("api-checks").append(...Object.values(added).map(row => row.node)); }
+    else $("api-checks").replaceChildren(...Object.values(state.checks).map(row => row.node));
+    say("Running the API checks…");
+  },
+  check(data) {
+    const old = state.checks?.[data.id];
+    if (!old) return;
+    const row = drawCheck(data, data);
+    old.node.replaceWith(row.node);
+    state.checks[data.id] = row;
+    if (data.status === "skipped") return;
+    feed("The agent", `${data.id}: ${data.status === "broke" ? "broke. " : data.status === "held" ? "held. " : data.status === "noted" ? "noted. " : "no clear answer. "}${data.detail}`, data.status === "broke" ? "hot" : data.status === "held" ? "good" : "");
+    if (data.status === "broke") $("findings").append(make("article", { className: "card" }, make("h3", { textContent: `${data.id}: ${data.title}` }), make("p", { textContent: data.detail })));
+  },
+  contract(data) {
+    if (data.good) return feed("The agent", `${data.name}: refused with ${data.status}, as it should be.`);
+    if (data.unclear) return feed("The agent", `${data.name}: no clear answer (${data.status}), so we cannot tell.`);
+    feed("The agent", `${data.name}: accepted. It should have been refused.`, "hot");
+    $("findings").append(make("article", { className: "card" }, make("h3", { textContent: fault(data.check) }), make("p", { textContent: `We sent ${data.name}. The voice answered ${data.status} instead of refusing. ${data.detail}` })));
+  },
   unexplained(data) {
     feed("The agent", `${fault(data.check)}: no cause explains it.`);
     $("findings").append(make("article", { className: "card" }, make("h3", { textContent: fault(data.check) }), make("p", { textContent: `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` })));
@@ -312,6 +344,17 @@ const steps = {
     state.going = false;
     state.digging = "";
     state.calls = data.calls || state.calls;
+    if (state.meta.goal === "api") {
+      const counts = {}, results = Object.values(state.checks || {}).map(row => row.status);
+      results.forEach(status => counts[status] = (counts[status] || 0) + 1);
+      if (!results.length) say("Finished, but nothing ran. Every new idea was a repeat of an earlier check or was dropped. The log has the reasons.");
+      else say(`Finished. ${counts.broke || 0} broke, ${counts.held || 0} held, ${(counts.noted || 0) + (counts.unclear || 0)} not clear-cut, ${counts.skipped || 0} not run.${data.why === "spending limit" ? " It reached your spending limit before trying everything." : ""}`);
+      if (!data.live) $("findings").prepend(make("article", { className: "card calm" }, make("p", { textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." })));
+      $("stop").hidden = true;
+      $("same-again").hidden = false;
+      if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; keep(true); setupReady(); Hypotheses.refresh(); }
+      return;
+    }
     const held = data.memory.filter(entry => entry.held).length, open = data.memory.length - held + data.unexplained.length;
     const early = { "clip limit": "It reached its clip limit before trying everything.", "spending limit": "It reached your spending limit before trying everything." }[data.why];
     say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : "Finished. No serious fault kept coming back.", early].filter(Boolean).join(" "));
@@ -334,11 +377,30 @@ const steps = {
   packed(data) { free(); askPeople(state.memory[data.index], data); },
 };
 
+const STATUS = { waiting: "Waiting", held: "Held", broke: "Broke", noted: "Noted", unclear: "No clear answer", skipped: "Not run" };
+function drawCheck(check, result) {
+  const body = make("div", { className: "body" }), opened = { done: false };
+  const node = make("details", { className: "bug" }, make("summary", {}, make("b", { textContent: `${check.id}: ${check.title}` }),
+    make("span", { className: `tag${result.status === "broke" ? " bad" : result.status === "held" ? " ok" : " off"}`, textContent: STATUS[result.status] + (result.severity ? `, ${result.severity}` : "") }),
+    make("small", { textContent: check.asks })), body);
+  node.ontoggle = async () => {
+    if (!node.open || opened.done) return;
+    opened.done = true;
+    body.append(make("p", { textContent: result.detail || "Not run yet." }));
+    if (result.rows?.length) body.append(make("dl", {}, result.rows.map(([label, value]) => [make("dt", { textContent: label }), make("dd", { textContent: value })])));
+    for (const clip of result.clips || []) {
+      const bytes = await Store.sound(state.run.id, clip.clip);
+      body.append(make("p", { className: "soft", textContent: clip.label }), bytes ? make("audio", { controls: true, src: URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })) }) : make("p", { className: "soft", textContent: "The sound is not stored." }));
+    }
+  };
+  return { node, status: result.status };
+}
+
 function handle(data) {
   if (!state) return;
   if (data.made != null) Object.assign(state, { made: data.made, spent: data.spent });
   if (!state.replay && !["busy", "packed", "rechecked"].includes(data.kind)) { state.run.events.push(data); if (data.kind === "case") keep(); }
-  if (data.map) drawMap(data.map);
+  if (data.map && Object.keys(data.map).length) drawMap(data.map);
   if (data.threats && !Array.isArray(data.threats)) drawThreats(data.threats);
   if (data.kinds && !Array.isArray(data.kinds)) drawKinds(data.kinds);
   steps[data.kind]?.(data);
@@ -349,9 +411,11 @@ const replies = {
   ready(data) {
     ready = true;
     about = data.about;
+    if (location.hash === "#hypotheses") Hypotheses.show();
     if (!$("languages").children.length) {
       chips("languages", "language", about.languages, "ta-IN");
       chips("scenes", "scene", about.scenes, "payment");
+      Config.restoreChips();
       show();
     }
     setupReady();
@@ -384,6 +448,9 @@ const replies = {
     keep(true);
     draw();
   },
+  checked(data) { Config.checked(data); },
+  scouted(data) { Hypotheses.scouted(data); },
+  scout_failed(data) { Hypotheses.scoutFailed(data.text); },
   failed(data) { problem("setup-problem", data.text); $("go").textContent = "The page could not load"; },
 };
 
@@ -424,4 +491,4 @@ tabs.forEach((node, index) => {
   node.onkeydown = event => { const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (step) { const next = tabs[(index + step + tabs.length) % tabs.length]; next.focus(); tab(next); } };
 });
 $("only-wrong").onchange = event => $("tests").classList.toggle("wrong-only", event.target.checked);
-addEventListener("DOMContentLoaded", () => { show(); ownVoice(); boot().catch(error => replies.failed({ text: String(error.message || error) })); });
+addEventListener("DOMContentLoaded", () => { Config.wire(); Config.init(); show(); ownVoice(); boot().catch(error => replies.failed({ text: String(error.message || error) })); });

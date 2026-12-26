@@ -1,0 +1,114 @@
+// The Settings page. Choices are kept in this browser only. Keys last for this tab unless you tick "remember".
+const Config = (() => {
+  const CONFIG = "offscript-config", KEYS = "offscript-keys";
+  const FIELDS = ["voice", "limit", "rounds"], CHOICES = ["goal", "language", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas"];
+  const read = (box, name) => { try { return JSON.parse(box.getItem(name)); } catch { return null; } };
+  const write = (box, name, value) => { try { box.setItem(name, JSON.stringify(value)); } catch { /* storage may be off */ } };
+  const saved = () => read(localStorage, CONFIG) || {};
+  const form = () => $("start").elements;
+  const remembered = () => Boolean(saved().remember);
+
+  function keep() {
+    const f = form(), data = { ...saved(), remember: $("cfg-remember").checked, owner: f.owner.checked };
+    for (const name of FIELDS) data[name] = f[name].value;
+    for (const name of CHOICES) data[name] = f[name]?.value ?? data[name];
+    write(localStorage, CONFIG, data);
+    const secrets = Object.fromEntries(SECRETS.map(name => [name, f[name].value.trim()]));
+    try { sessionStorage.removeItem(KEYS); localStorage.removeItem(KEYS); } catch { /* ignore */ }
+    write(data.remember ? localStorage : sessionStorage, KEYS, secrets);
+    status();
+  }
+
+  function status() {
+    for (const node of document.querySelectorAll(".keystate")) {
+      const has = Boolean(form()[node.dataset.key].value.trim());
+      node.textContent = has ? "✓ added" : "not added";
+      node.className = "keystate " + (has ? "yes" : "no");
+    }
+    const f = form(), live = f.mode.value === "live", o = Hypotheses.options();
+    const keys = [["Sarvam", "key"], ["second", "key2"], ["DeepSeek", "ideas"]].map(([label, name]) => `${label} ${f[name].value.trim() ? "✓" : "–"}`).join(", ");
+    const id = f.voice.value.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1], model = id ? modelName(id) : "";
+    $("using").replaceChildren("Using: ", make("b", { textContent: live ? "Real Sarvam models" : "Simulation" }), `${model ? ", " + model : ""}, limit ₹${f.limit.value}, keys ${keys}, scout ${o.mode}. `, make("a", { href: "#settings", textContent: "Change in Settings" }));
+  }
+
+  // Restore everything that does not need the language and scene chips.
+  function init() {
+    const data = saved(), f = form();
+    for (const name of FIELDS) if (data[name] !== undefined && data[name] !== "") f[name].value = data[name];
+    if (data.owner !== undefined) f.owner.checked = Boolean(data.owner);
+    $("cfg-remember").checked = Boolean(data.remember);
+    const secrets = read(data.remember ? localStorage : sessionStorage, KEYS) || {};
+    for (const name of SECRETS) if (secrets[name]) f[name].value = secrets[name];
+    const o = Hypotheses.options();
+    $("cfg-mode").value = o.mode; $("cfg-count").value = String(o.count); $("cfg-listen").checked = Boolean(o.listen);
+    if (data.mode) f.mode.value = data.mode;
+    for (const name of ["goal", "tests", "hidden"]) if (data[name] !== undefined) f[name].value = data[name];
+    status();
+  }
+  // Language and scene chips appear once the page is ready.
+  function restoreChips() {
+    const data = saved(), f = form();
+    for (const name of ["language", "scene"]) if (data[name] && [...document.querySelectorAll(`input[name=${name}]`)].some(node => node.value === data[name])) f[name].value = data[name];
+    status();
+  }
+
+  const hasVoice = () => Boolean(saved().voice);
+  function backup() {
+    const data = { ...saved() };
+    delete data.remember;
+    return { app: "offscript-settings", version: 1, settings: data, scout: Hypotheses.options() };
+  }
+  function bring(event) {
+    const [file] = event.target.files;
+    event.target.value = "";
+    if (!file) return;
+    file.text().then(text => {
+      let data;
+      try { data = JSON.parse(text); } catch { data = null; }
+      if (data?.app !== "offscript-settings" || typeof data.settings !== "object") return problem("cfg-problem", "That is not a settings file. Use one made with Export settings.");
+      problem("cfg-problem");
+      write(localStorage, CONFIG, { ...saved(), ...data.settings });
+      if (data.scout) Hypotheses.setOption(data.scout);
+      init(); restoreChips(); keep(); setupReady();
+    });
+  }
+  function reset() {
+    if (!confirm("Reset every setting? Your runs, queue and results are kept.")) return;
+    try { localStorage.removeItem(CONFIG); localStorage.removeItem(KEYS); sessionStorage.removeItem(KEYS); } catch { /* ignore */ }
+    location.hash = "new";
+    location.reload();
+  }
+  function forget() {
+    for (const name of SECRETS) form()[name].value = "";
+    $("cfg-remember").checked = false;
+    keep(); setupReady();
+  }
+  function validate() {
+    const out = $("voice-check");
+    if (!ready) { out.textContent = "The page is still loading."; return; }
+    out.textContent = "Checking…";
+    worker.postMessage({ type: "check", settings: form().voice.value, text: "Please pay five hundred rupees.", language: form().language.value || "ta-IN" });
+  }
+  function checked(data) {
+    $("voice-check").textContent = data.problem ? "Problem: " + data.problem : `These settings work. Model: ${modelName(data.model)}. ${data.feelings?.length ? "Feelings: " + data.feelings.join(", ") + "." : "It takes no feelings."}`;
+  }
+
+  function wire() {
+    $("start").addEventListener("change", keep);
+    $("start").addEventListener("input", event => { if (event.target.closest("#view-settings")) keep(); });
+    $("cfg-remember").onchange = keep;
+    $("cfg-forget").onclick = forget;
+    $("cfg-export").onclick = () => {
+      const link = make("a", { href: URL.createObjectURL(new Blob([JSON.stringify(backup(), null, 2)], { type: "application/json" })), download: "offscript-settings.json" });
+      link.click(); URL.revokeObjectURL(link.href);
+    };
+    $("cfg-import").onchange = bring;
+    $("cfg-reset").onclick = reset;
+    $("cfg-check").onclick = validate;
+    $("cfg-mode").onchange = event => { Hypotheses.setOption({ mode: event.target.value }); status(); };
+    $("cfg-count").onchange = event => Hypotheses.setOption({ count: Number(event.target.value) });
+    $("cfg-listen").onchange = event => Hypotheses.setOption({ listen: event.target.checked });
+  }
+  function show() { status(); describeVoice(); }
+  return { init, wire, restoreChips, hasVoice, keep, status, show, checked, remembered };
+})();

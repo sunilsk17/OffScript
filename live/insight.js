@@ -59,6 +59,121 @@ const Insight = (() => {
     openRun(run.id);
   };
 
+  // Home page figures
+
+  // A hypothesis is a possible cause of a fault. It is tested once it gets a verdict, and passes if it then predicts new messages.
+  function hypotheses(run) {
+    const proposed = new Set(), tested = new Set();
+    let check;
+    for (const event of run.events) {
+      if (event.kind === "ideas") check = event.check;
+      if (event.kind !== "ideas" && event.kind !== "settled") continue;
+      for (const idea of event.ideas.filter(idea => idea.when)) {
+        proposed.add(`${check}|${idea.says}`);
+        if (event.kind === "settled") tested.add(`${check}|${idea.says}`);
+      }
+    }
+    // The API checks are hypotheses too. One counts as tested once it ran, whatever it found.
+    const ran = of(run, "check").filter(item => item.status !== "skipped").length;
+    return { proposed: proposed.size + of(run, "checks").reduce((sum, item) => sum + item.checks.length, 0), tested: tested.size + ran };
+  }
+
+  // The home page figures and the findings list count the same runs: real ones once there are any.
+  async function counted() {
+    const all = await Store.runs(), live = all.filter(run => start(run).live);
+    return { all, live, chosen: live.length ? live : all, about: !all.length ? "No runs yet. These fill in once you start one." : live.length ? `From ${many(live.length, "real run")} stored in this browser. Simulations are not counted.` : `From ${many(all.length, "simulation")} stored in this browser, with faults we planted. They say nothing about Sarvam's voice.` };
+  }
+
+  async function home() {
+    const { chosen, about: note } = await counted();
+    const total = count => chosen.reduce((sum, run) => sum + count(run), 0);
+    const figures = [
+      [total(run => hypotheses(run).proposed), "Hypotheses", "possible causes proposed"],
+      [total(run => hypotheses(run).tested), "Tested", "given a verdict by tests"],
+      [total(run => rules(run).filter(entry => entry.held).length + of(run, "check").filter(item => ["held", "noted"].includes(item.status)).length), "Passed", "predictions held, API checks held"],
+      [total(run => found(run).length), "Findings", "faults that kept coming back"],
+    ];
+    $("kpis").replaceChildren(...figures.map(([value, label, about]) => make(label === "Findings" ? "a" : "div", { className: "stat", ...(label === "Findings" && { href: "#findings" }) }, make("b", { textContent: value }), label, make("span", { textContent: `, ${about}${label === "Findings" ? ". See the list" : ""}` }))));
+    $("kpi-about").textContent = note;
+  }
+
+  // Findings
+
+  // One finding is a fault that kept coming back in a run: explained by a cause, or not.
+  function found(run) {
+    const all = cases(run).flatMap(test => test.clips.map((clip, at) => ({ test, clip, at })));
+    const explained = rules(run).map((entry, index) => {
+      const risky = entry.rows.filter(row => row.fails), names = new Set(risky.flatMap(row => row.bad));
+      return { run, check: entry.check, entry, index, point: risky[0]?.point, takes: all.filter(take => take.test.stage === "proof" && take.test.check === entry.check),
+        bad: all.filter(take => names.has(take.clip.clip)), failed: risky.reduce((sum, row) => sum + row.failed, 0), of: risky.reduce((sum, row) => sum + row.made, 0),
+        status: entry.held ? "Cause confirmed" : "Cause not confirmed", cause: entry.held ? `${entry.says}.` : `We thought: ${entry.says.toLowerCase()}. It did not hold on new messages.` };
+    });
+    const unexplained = of(run, "unexplained").map(item => {
+      const takes = all.filter(take => take.test.check === item.check && JSON.stringify(take.test.point) === JSON.stringify(item.point)), bad = takes.filter(take => take.clip.bad);
+      return { run, check: item.check, point: item.point, takes, bad, failed: bad.length, of: takes.length, status: "Cause unknown", cause: "It kept coming back, but we could not work out the cause." };
+    });
+    const refused = of(run, "contract").filter(item => !item.good && !item.unclear).map(item => ({ run, check: item.check, takes: [], bad: [], failed: 1, of: 1, unit: "requests", confirmed: true, status: "Confirmed in one request",
+      cause: `${item.name}: the voice answered ${item.status} instead of refusing.`, facts: [["What we sent", item.name], ["What should happen", item.detail]] }));
+    const broke = of(run, "check").filter(item => item.status === "broke").map(item => ({ run, check: `${item.id}: ${item.title}`, takes: [], bad: [], failed: 1, of: 1, unit: "check", confirmed: true, api: item,
+      status: `Broke, ${item.severity}`, cause: item.detail, fix: API_FIX(item.seed), facts: item.rows.map(([label, value]) => [label, value]) }));
+    return [...explained, ...unexplained, ...refused, ...broke];
+  }
+
+  const API_FIX = seed => (about.fixes || {})[seed] || "Find out why this broke and tell the service's owner.";
+
+  let urls = [];
+  async function player(run, clip) {
+    const bytes = await Store.sound(run.id, clip.clip);
+    if (!bytes) return make("p", { className: "soft", textContent: "The sound of this take is not stored." });
+    const src = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
+    urls.push(src);
+    return make("audio", { controls: true, src });
+  }
+
+  async function openTake(finding, take) {
+    if (state?.going && state.run.id !== finding.run.id) return problem("findings-problem", "A run is still going. Stop it or let it finish first.");
+    if (state?.run.id !== finding.run.id) await openRun(finding.run.id);
+    location.hash = `test/${take.test.id}/${take.at}`;
+  }
+
+  async function evidence(finding, where) {
+    const { run, entry } = finding, take = finding.bad[0], clip = take?.clip;
+    const good = finding.takes.find(other => !other.clip.bad && (!clip || other.clip.text === clip.text)) || finding.takes.find(other => !other.clip.bad);
+    const facts = [["Cause", finding.cause],
+      ["How often", `${finding.failed} of ${finding.of} ${finding.unit || "takes"} went wrong`],
+      ["Where", finding.point ? `${spokenAs(finding.point)}, ${alsoAs(finding.point).toLowerCase()}` : ""],
+      ["Prediction", entry ? `${entry.right} of ${entry.of} new messages went as written down before recording. Cause suggested by ${entry.by}.` : ""],
+      ["Heard by people", (entry && run.heard?.[finding.index]?.text) || "Not checked yet"],
+      ["Suggestion", finding.fix || FIXES.find(([shape]) => shape.test(finding.check))?.[1] || "Listen to the examples and check this condition."],
+      ["Run", `${name(run)}, ${voice(run)}, ${when(run.created)}`], ...(finding.facts || [])].filter(([, value]) => value);
+    const nodes = [make("dl", {}, facts.map(([label, value]) => [make("dt", { textContent: label }), make("dd", { textContent: value })]))];
+    if (clip) {
+      const sample = [["Sent", clip.sent], ["Meaning", clip.english], ["Heard", clip.heard || "No words"], ["Flags", clip.flags.join("; ")], ["Request ID", clip.request_id]].filter(([, value]) => value);
+      nodes.push(make("h3", { textContent: "A take that went wrong" }), make("dl", {}, sample.map(([label, value]) => [make("dt", { textContent: label }), make("dd", { textContent: value })])), await player(run, clip));
+      if (good) nodes.push(make("h3", { textContent: "A take that was fine, to compare" }), make("p", { textContent: `Sent: ${good.clip.sent}` }), make("p", { textContent: `Heard: ${good.clip.heard || "No words"}` }), await player(run, good.clip));
+      nodes.push(make("details", {}, make("summary", { textContent: "The exact request, to repeat it" }), make("pre", { textContent: JSON.stringify(clip.steps?.speak?.request || { text: clip.sent }, null, 2) })));
+    } else if (finding.api) {
+      for (const item of finding.api.clips || []) nodes.push(make("p", { className: "soft", textContent: item.label }), await player(run, item));
+    } else nodes.push(make("p", { textContent: "No failing take is stored for this finding." }));
+    if (finding.bad.length) nodes.push(make("h3", { textContent: "All takes that went wrong" }), make("ul", {}, finding.bad.map(other => make("li", {}, button(`Heard: ${other.clip.heard || "no words"}`, () => openTake(finding, other), { className: "plain" })))));
+    where.replaceChildren(...nodes);
+  }
+
+  async function findings() {
+    const { chosen, about: note } = await counted(), list = chosen.flatMap(found);
+    urls.forEach(url => URL.revokeObjectURL(url));
+    urls = [];
+    problem("findings-problem");
+    $("findings-about").textContent = list.length ? `${many(list.length, "finding")}. Click one to see its evidence. ${note}` : `No findings yet. ${note}`;
+    $("findings-list").replaceChildren(...list.map(finding => {
+      const body = make("div", { className: "body" }), row = make("details", { className: "bug" }, make("summary", {}, make("b", { textContent: fault(finding.check) }),
+        make("span", { textContent: `${finding.failed} of ${finding.of} ${finding.unit || "takes"}` }), make("span", { className: "tag" + (finding.entry?.held || finding.confirmed ? " bad" : " off"), textContent: finding.status }),
+        make("small", { textContent: `${name(finding.run)}, ${when(finding.run.created)}` })), body);
+      row.ontoggle = () => { if (row.open && !body.childNodes.length) evidence(finding, body); };
+      return row;
+    }));
+  }
+
   // Analytics
 
   const picks = {};
@@ -123,7 +238,7 @@ const Insight = (() => {
 
   // The report
 
-  const FIXES = [[/changed the tone|switched off/, "Offer a separate field for directions, or an option to treat text as plain words. Warn whenever a direction is used."], [/^fact:not/, "Check that words that carry a “not” survive every feeling."], [/^fact:/, "Check amounts and codes in this condition before each release."], [/^loop/, "Stop a clip that repeats the same words."], [/^cut ending/, "Check that a clip ends in silence before returning it."], [/read aloud/, "Reject marks the model does not know, with a clear error."]];
+  const FIXES = [[/changed the tone|switched off/, "Offer a separate field for directions, or an option to treat text as plain words. Warn whenever a direction is used."], [/^fact:not/, "Check that words that carry a “not” survive every feeling."], [/^fact:/, "Check amounts and codes in this condition before each release."], [/^loop/, "Stop a clip that repeats the same words."], [/^limit not enforced/, "Check the length on the server as well, and refuse anything over the limit with a clear error."], [/^audio out of proportion/, "Remove combining marks that are not part of the language before sending text, and cap the audio length of one request."], [/^cut ending/, "Check that a clip ends in silence before returning it."], [/read aloud/, "Reject marks the model does not know, with a clear error."]];
   const table = (head, rows) => rows.length ? `| ${head.join(" | ")} |\n|${head.map(() => "---").join("|")}|\n${rows.map(row => `| ${row.map(cell => String(cell).replace(/\|/g, "/").replace(/\n/g, " ")).join(" | ")} |`).join("\n")}\n` : "";
 
   function write(run, notes) {
@@ -174,5 +289,5 @@ const Insight = (() => {
   $("copy-report").onclick = async event => { const node = event.target; try { await navigator.clipboard.writeText($("report-text").textContent); node.textContent = "Copied"; } catch { getSelection().selectAllChildren($("report-text")); node.textContent = "Selected. Press Ctrl+C"; } setTimeout(() => { node.textContent = "Copy"; }, 2500); };
   $("save-report").onclick = () => saveFile($("report-text").textContent, "sarvam-feedback.md", "text/markdown");
 
-  return { runs, analytics, report, write };
+  return { home, findings, runs, analytics, report, write };
 })();

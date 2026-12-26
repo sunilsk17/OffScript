@@ -58,3 +58,10 @@ dist/
 # Built copy of the web page
 /public/
 .vercel/
+
+# Private checks, seeds and results. The public repository has only the framework and generic examples.
+/private/
+out/
+hypotheses*.json
+*.scout.json
+offscript-settings*.json

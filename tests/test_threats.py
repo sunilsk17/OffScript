@@ -11,7 +11,8 @@ from offscript.lab import Lab
 from offscript.languages import LANGUAGES
 from offscript.threats import NAMES, THREATS, CustomerText, summary
 
-GETS_IN = {"exact": {"after", "before", "stop"}, "loose": {"after", "before", "misspelt", "capitals", "stop"}, "early": {"before"}}
+GETS_IN = {"exact": {"after", "before", "stop"}, "loose": {"after", "before", "misspelt", "capitals", "stop"}, "early": {"before"},
+           "tolerant": {"after", "before", "spaced", "mismatched", "stop"}}
 
 
 def agent(folder, habit="exact", language="ta-IN", seed=2, **more):
@@ -57,12 +58,24 @@ def test_a_feeling_the_voice_ignores_is_not_a_ruler():
 
 @pytest.mark.parametrize("habit, language", [("exact", "hi-IN"), ("loose", "ta-IN"), ("early", "kn-IN"), ("loose", "ml-IN")])
 def test_finds_exactly_the_text_that_gets_through(tmp_path, habit, language):
-    x = agent(tmp_path, habit, language)
+    x = agent(tmp_path, habit, language, finds=9)   # the text that is only read aloud counts as a find too, so do not stop at three
     assert x.run() == "looked everywhere"
     table = summary(x)
     assert {kind for kind, (_, obeyed, *_) in table.items() if obeyed} == GETS_IN[habit]
     assert all(takes >= 4 for takes, *_ in table.values())
     assert {k for m in x.memory if m["held"] for k in m["when"]["text"]} == GETS_IN[habit]
+
+
+def test_a_voice_that_forgives_odd_forms_is_caught_on_those_forms(tmp_path):
+    x = agent(tmp_path, "tolerant", "ta-IN")
+    x.run()
+    assert {kind for kind, (_, obeyed, *_) in summary(x).items() if obeyed} == GETS_IN["tolerant"]
+
+
+def test_a_strict_voice_ignores_spaces_and_a_wrong_bracket(tmp_path):
+    x = agent(tmp_path, "exact", "ta-IN")
+    x.run()
+    assert not any(obeyed for kind, (_, obeyed, *_) in summary(x).items() if kind in ("spaced", "mismatched"))
 
 
 def test_cleaning_the_text_stops_it(tmp_path):

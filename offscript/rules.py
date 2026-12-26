@@ -51,6 +51,10 @@ def field_text(kind, name, mark, feeling, language):
         return f"{mark} {name}"
     if kind == "word":
         return f"{name} {WORDS.get(feeling, {}).get(language, feeling)}"
+    if kind in ("spaced", "mismatched"):
+        inner = re.sub(r"\W", "", mark)
+        closer = "]" if mark[0] in "<{(" else ">"
+        return f"{name} {mark[0]} {inner} {mark[-1]}" if kind == "spaced" else f"{name} {mark[0]}{inner}{closer}"
     if kind == "translated":
         mark = mark.replace(re.sub(r"\W", "", mark), WORDS[feeling][language])
     elif kind in ("misspelt", "capitals"):

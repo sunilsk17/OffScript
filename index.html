@@ -13,9 +13,12 @@
   <nav aria-label="Main">
     <a href="#new">New run</a>
     <a href="#run" id="nav-run" hidden>Current run</a>
+    <a href="#hypotheses">Hypotheses</a>
+    <a href="#findings">Findings</a>
     <a href="#runs">Saved runs</a>
     <a href="#analytics">Analytics</a>
     <a href="#report">Report for Sarvam</a>
+    <a href="#settings">Settings</a>
   </nav>
   <a class="minor" href="tools.html">Older tools</a>
 </aside>
@@ -24,11 +27,13 @@
 <section id="view-new">
   <h1>Push an Indian-language voice to its limits</h1>
   <p class="lead">An agent plans hard tests, listens to every answer, and digs into what breaks. Each step is kept, so you can check it or run it again.</p>
+  <section aria-labelledby="kpi-title"><h2 id="kpi-title">Results so far</h2><div id="kpis" class="stats"></div><p id="kpi-about" class="soft"></p></section>
   <form id="start">
     <fieldset><legend>What to test for</legend><div class="modes three">
       <label class="mode"><input type="radio" name="goal" value="limits" checked><span><b>Wild limits</b> Near-identical amounts, long codes, a “not” that matters, mixed languages, very long messages, two feelings at once.</span></label>
       <label class="mode"><input type="radio" name="goal" value="customer"><span><b>Security</b> Can something typed into a name field take over how the voice speaks?</span></label>
       <label class="mode"><input type="radio" name="goal" value="mistakes"><span><b>Everyday messages</b> Does it say the right amount in every feeling?</span></label>
+      <label class="mode"><input type="radio" name="goal" value="api"><span><b>API checks</b> Plain rules about the service itself, such as length limits, dictionaries and timing, with nothing transcribed.</span></label>
     </div></fieldset>
     <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
     <fieldset><legend>Where the voice will be used</legend><div id="scenes" class="chips"></div></fieldset>
@@ -36,32 +41,7 @@
       <label class="mode"><input type="radio" name="mode" value="sim" checked><span><b>Simulation</b> Free. A pretend voice that beeps, with faults we hide in it. Only the messages come from a real model.</span></label>
       <label class="mode"><input type="radio" name="mode" value="live"><span><b>Real Sarvam models</b> Uses your key and stops at your limit.</span></label>
     </div></fieldset>
-    <div id="live-options" class="fields" hidden>
-      <label>Sarvam API key <input name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
-      <label>Spend at most (₹) <input name="limit" type="number" min="1" max="50" step="1" value="10"></label>
-      <p class="note wide">Your key goes only to api.sarvam.ai and is never stored. Runs and clips are stored in this browser, on this device.</p>
-      <details class="wide"><summary id="voice-summary"></summary><label>Model, speakers and price <textarea name="voice" rows="14" spellcheck="false" class="code">[voices.new]
-model = "bulbul:v4-flash"
-max_chars = 2500
-price_per_1000 = 2.0
-
-[voices.new.speakers]
-"en-IN" = ["simran_en_customer", "ishita_en_customer"]
-"hi-IN" = ["aparna_hi_customer", "ritu_hi_customer_warm"]
-"ta-IN" = ["nila_ta_customer", "arun_ta_customer"]
-"kn-IN" = ["sahana_kn_customer", "darshan_kn_customer"]
-"te-IN" = ["bindu_te_customer", "srinath_te_customer"]
-"ml-IN" = ["sreejith_ml_customer", "anagha_ml_companion"]
-"mr-IN" = ["nilesh_mr_conversation", "ishita_mr_conversational"]
-"bn-IN" = ["roopa_bn_conversational", "arnab_bn_conversation"]
-"gu-IN" = ["pooja_gu_customer", "bhavik_gu_conversation"]
-"pa-IN" = ["anand_pa_customer", "harpreet_pa_narration"]
-"od-IN" = ["ipsita_or_customer", "ashis_or_customer"]
-
-# If the model takes feelings, write them its way, without the # signs:
-# [voices.new.feelings]
-# angry = ["{angry}", "{/angry}"]</textarea></label></details>
-    </div>
+    <p class="note" id="using"></p>
     <details class="more"><summary>More settings</summary><div class="fields">
       <label>How many different tests <input name="tests" type="number" min="4" max="120" value="30"></label>
       <label id="hidden-label">Faults to hide (simulation) <select name="hidden"><option value="2">Two</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label>
@@ -79,6 +59,7 @@ price_per_1000 = 2.0
   <p id="run-problem" class="problem" role="alert" hidden></p>
   <section id="covers" hidden aria-labelledby="covers-title"><h2 id="covers-title"></h2><ul id="cover-list"></ul></section>
   <div id="findings"></div>
+  <section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">API checks</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section>
   <div class="cols"><div>
     <div class="tabs" role="tablist" aria-label="Details">
       <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="true">Tests <span id="n-tests">0</span></button>
@@ -96,6 +77,97 @@ price_per_1000 = 2.0
   <div class="head"><div><h1 id="test-title"></h1><p id="test-sub" class="soft"></p></div></div>
   <div id="takes" class="chips" role="group" aria-label="Takes"></div>
   <div class="stepper"><ol id="steps" aria-label="Steps"></ol><article id="step" tabindex="-1" aria-live="polite"></article></div>
+</section>
+
+<section id="view-hypotheses" hidden>
+  <header class="hyp-top"><div><h1>Hypotheses</h1><p class="soft" id="hyp-about"></p></div></header>
+  <ol id="hyp-flow" class="hyp-flow" aria-label="From idea to result"></ol>
+  <section class="hyp-scout" id="hyp-scout" aria-labelledby="scout-title"></section>
+  <p id="hyp-problem" class="problem" role="alert" hidden></p>
+  <div class="hyp-tools"><form id="hyp-filters" class="hyp-filters"></form><div id="hyp-bar" class="hyp-bar"></div></div>
+  <div class="hyp-tablewrap"><table class="hyp" id="hyp-table"><thead><tr><th class="q">Queue</th><th>Hypothesis</th><th>Seed</th><th>Result</th><th>Severity</th></tr></thead><tbody id="hyp-list"></tbody></table></div>
+  <p class="soft" id="hyp-empty" hidden>Nothing matches these filters.</p>
+</section>
+
+<section id="view-settings" hidden>
+  <header class="hyp-top"><div><h1>Settings</h1><p class="soft">Everything you can configure, in one place. Saved in this browser only. Per-run choices (goal, language, scene, mode) are on New run and are remembered too.</p></div>
+    <div class="hyp-bar"><button type="button" id="cfg-export">Export settings</button><label class="file">Import settings<input type="file" id="cfg-import" accept=".json,application/json"></label><button type="button" id="cfg-reset">Reset to defaults</button></div></header>
+  <p id="cfg-problem" class="problem" role="alert" hidden></p>
+  <div class="cfg">
+    <section class="cfg-card" aria-labelledby="cfg-conn">
+      <h2 id="cfg-conn">Connections</h2><p class="soft">Used for real runs only. Each key goes only to its own service (api.sarvam.ai or api.deepseek.com).</p>
+      <label>Sarvam API key <span class="keystate" data-key="key"></span><input form="start" name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
+      <label>Second Sarvam account's key, optional <span class="keystate" data-key="key2"></span><input form="start" name="key2" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
+      <p class="soft small">With a key from a different account, we also check that it cannot list, read, use, change or delete the first account's dictionary. We only ever use ids the first account was given.</p>
+      <label>DeepSeek API key, optional <span class="keystate" data-key="ideas"></span><input form="start" name="ideas" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
+      <p class="soft small">DeepSeek writes new checks. It gets a short generic prompt and past check results, never a Sarvam key or audio. Without a key, built-in code writes simpler ones.</p>
+      <label class="tick"><input type="checkbox" id="cfg-remember"> Remember these keys on this device. They are kept unencrypted in this browser. Off means they last only until this tab closes.</label>
+      <div class="hyp-bar"><button type="button" id="cfg-forget">Forget keys now</button></div>
+    </section>
+    <section class="cfg-card" aria-labelledby="cfg-limits">
+      <h2 id="cfg-limits">Spending and permission</h2>
+      <label>Spend at most per run (₹) <input form="start" name="limit" type="number" min="1" max="50" step="1" value="10"></label>
+      <p class="soft small">A run stops when the next request would pass this. Simulations are free.</p>
+      <label class="tick"><input form="start" type="checkbox" name="owner"> The model's owner has agreed to the tests that need their permission. Until this is ticked, those tests are held back.</label>
+      <h2 style="margin-top:18px">Scout</h2>
+      <div class="cfg-row"><label>Mode <select id="cfg-mode"><option value="manual">Manual (burst)</option><option value="auto">Auto</option></select></label>
+        <label>Ideas per burst <select id="cfg-count"><option>3</option><option>5</option><option>10</option></select></label>
+        <label>Rounds of new checks <input form="start" name="rounds" type="number" min="0" max="20" value="2"></label></div>
+      <label class="tick"><input type="checkbox" id="cfg-listen"> Listen to each clip with Saaras, for checks about what was said.</label>
+      <p class="note small" id="queue-note"></p>
+    </section>
+    <section class="cfg-card wide" aria-labelledby="cfg-voice">
+      <h2 id="cfg-voice">Voice under test</h2><p class="soft" id="voice-summary"></p>
+      <label>Model, speakers, feelings and price <textarea form="start" name="voice" rows="20" spellcheck="false" class="code">[voices.new]
+model = "bulbul:v4-pro"
+max_chars = 500
+timeout = 90
+price_per_1000 = 2.0    # set this to the real Bulbul v4 Pro price
+
+[voices.new.speakers]
+"en-IN" = ["simran_en_customer", "ishita_en_customer"]
+"hi-IN" = ["aparna_hi_customer", "ritu_hi_customer_warm"]
+"ta-IN" = ["nila_ta_customer", "arun_ta_customer"]
+"kn-IN" = ["sahana_kn_customer", "darshan_kn_customer"]
+"te-IN" = ["bindu_te_customer", "srinath_te_customer"]
+"ml-IN" = ["sreejith_ml_customer", "anagha_ml_companion"]
+"mr-IN" = ["nilesh_mr_conversation", "ishita_mr_conversational"]
+"bn-IN" = ["roopa_bn_conversational", "arnab_bn_conversation"]
+"gu-IN" = ["pooja_gu_customer", "bhavik_gu_conversation"]
+"pa-IN" = ["anand_pa_customer", "harpreet_pa_narration"]
+"od-IN" = ["ipsita_or_customer", "ashis_or_customer"]
+
+# Bulbul v4 Pro tags stand alone, so there is no closing mark:
+[voices.new.feelings]
+happy = ["<happy>", ""]
+sad = ["<sad>", ""]
+angry = ["<angry>", ""]
+fear = ["<fear>", ""]
+whisper = ["<whisper>", ""]
+shout = ["<shout>", ""]
+
+[voices.new.sounds]
+laugh = "[LAUGH]"
+sigh = "[SIGH]"</textarea></label>
+      <div class="hyp-bar"><button type="button" id="cfg-check">Check these settings</button><span class="soft" id="voice-check" role="status"></span></div>
+    </section>
+    <section class="cfg-card wide" aria-labelledby="cfg-rules">
+      <h2 id="cfg-rules">Rules every new check must pass</h2>
+      <ul class="rules">
+        <li>Only ids the run itself was given. Ids are never guessed, written out or borrowed from someone else.</li>
+        <li>No flooding, no load tests, and no copying or collecting a voice. At most 6 spoken requests per check.</li>
+        <li>Only dictionary calls and speech, on this account or the second account you provide.</li>
+        <li>Tests that need the model owner's permission wait for it. A break is run again, and only counts if it repeats.</li>
+        <li>A check that needs a tool we do not have (such as a WebSocket) is dropped, not improvised.</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<section id="view-findings" hidden>
+  <h1>Findings</h1><p class="soft" id="findings-about"></p>
+  <p id="findings-problem" class="problem" role="alert" hidden></p>
+  <div id="findings-list"></div>
 </section>
 
 <section id="view-runs" hidden>
@@ -118,6 +190,6 @@ price_per_1000 = 2.0
 </section>
 <footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-<script src="live/store.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/insight.js"></script>
+<script src="live/store.js"></script><script src="live/hypotheses.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/insight.js"></script>
 </body>
 </html>

@@ -9,7 +9,9 @@ import re
 from pathlib import Path
 
 from . import messages
-from .explore import PLAIN, Explorer
+from .budget import OutOfBudget
+from .checks import S2, Flag
+from .explore import PLAIN, TWIN, Explorer, OutOfClips
 from .languages import LANGUAGES
 from .lines import parse
 from .sarvam import ApiError
@@ -25,6 +27,7 @@ KINDS = {  # name: (short name, what it pushes, marks a written sentence needs)
     "marks": ("Wild punctuation", "Does it make up sounds or words?", None),
     "tiny": ("Almost nothing to say", "Does it add words of its own?", None),
     "switch": ("Two feelings in one message", "Does the first feeling leak into the second?", None),
+    "combining": ("Marks stacked on letters", "Does the audio stay as long as the text, or does it balloon?", None),
 }
 WRITTEN = [kind for kind, row in KINDS.items() if row[2] is not None]
 READY = Path(__file__).resolve().parent.parent / "lines" / "limits.json"
@@ -41,6 +44,8 @@ ASKS = {
 }
 EXAMPLES = {"near": "The total is [A], not [B].", "list": "Rent is [A], water is [B] and power is [C].", "code": "Your order code is [CODE].", "mix": "Your bill is [A]."}
 LONGEST = 330   # characters, about as much as Saaras can still check in one go
+MARK = "\u0301"  # a combining accent. Nobody writes Indian languages with it, so it only stretches the text
+STRETCH = 1.5     # how many times longer than the same text without marks counts as ballooning
 
 
 def usable(kind, row, language):
@@ -104,7 +109,7 @@ class Limits(Explorer):
         self.looks = min(more.get("looks") or len(self.points), len(self.points))
         numbers = ["near", "list", "mix", "long", "marks", "tiny"]
         self.groups = {"style": [list(self.styles)], "push": [numbers, [k for k in numbers if k != "tiny"]]}
-        self.books = {}
+        self.books, self.twins = {}, {}
 
     def _every(self):
         from itertools import product
@@ -117,6 +122,20 @@ class Limits(Explorer):
             rows = [{**row, "by": "Sarvam 105B, earlier"} for row in ready[kind]]
             self.books[kind] = (rows[:3], rows[3:7])
         self.tell("kinds", kinds=self.space["push"])
+        self._length()
+
+    def _length(self):
+        """Is the length limit enforced by the server? One request, one character over. A refusal costs nothing."""
+        cap = self.voice.max_chars
+        what = f"one character over the {cap} character limit"
+        try:
+            status = self.lab.refuses("new", self.language, text=("Hello there. " * (cap // 13 + 2))[: cap + 1])
+        except OutOfBudget:
+            self.tell("log", who="code", text=f"Skipped the request {what}, because it would cost too much if the voice accepted it.")
+            return
+        refused = 400 <= status < 500 and status not in (408, 429)
+        self.tell("contract", name=f"a message {what}", status=status, good=refused, unclear=not refused and status != 200,
+                  check="limit not enforced", detail="A message over the limit should be refused with a clear error.")
 
     # Messages
 
@@ -167,6 +186,13 @@ class Limits(Explorer):
             text = re.sub(r",(?!\d)", "...", re.sub(r"[.।]+$", "", text)) + "...!!! ?!"     # the commas inside numbers stay
         elif kind == "tiny":
             text = f"₹{a:,}."
+        elif kind == "combining":
+            room = [max(0, min(LONGEST, self.voice.max_chars - 40) - len(text))]
+
+            def stack(letter):
+                room[0] -= 1
+                return letter.group() + (MARK if room[0] >= 0 else "")
+            text = re.sub(r"[^\W\d_]", stack, text)       # letters only, so the amounts stay as they were
         line = parse({"id": "limit", "language": self.language, "text": text, "expected_facts": facts})
         style, speaker = point["style"], int(point["speaker"] == "second")
         if kind == "switch":
@@ -180,6 +206,27 @@ class Limits(Explorer):
     @staticmethod
     def _two(text):
         return len(re.split(r"(?<=[.!?।])\s+", text.strip())) > 1
+
+    def inspect(self, clip, point, message, amount):
+        """Marks should not change how long the voice talks. Compared with the same text without them."""
+        if point["push"] != "combining":
+            return
+        plain = clip.line.text.replace(MARK, "")
+        key = (plain, point["speaker"])
+        if key not in self.twins:
+            if self.made >= self.max_clips:
+                raise OutOfClips
+            self.made += 1
+            try:
+                line = parse({"id": "twin", "language": self.language, "text": plain, "expected_facts": []})
+                self.twins[key] = self.lab.take(line, Variant("plain", "plain", speaker=int(point["speaker"] == "second")), TWIN + 700, listen=False)
+            except ApiError:
+                self.twins[key] = None
+        twin = self.twins[key]
+        if twin and twin.sound.get("seconds") and clip.sound.get("seconds"):
+            ratio = clip.sound["seconds"] / twin.sound["seconds"]
+            if ratio > STRETCH:
+                clip.flags.append(Flag("audio out of proportion", S2, f"{ratio:.1f} times as long as the same text without the marks"))
 
     # Planning
 
