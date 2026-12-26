@@ -252,3 +252,5 @@ table.hyp td:last-child { white-space: nowrap; padding-right: 20px; }
 @media (max-width: 900px) { .hyp-flow { grid-template-columns: repeat(2, 1fr); } .hyp-scout { grid-template-columns: 1fr; } }
 #vault-steps { margin: 12px 0 0; padding-left: 20px; } #vault-steps:empty { display: none; } #vault-steps .yes { color: var(--good); font-weight: 600; } #vault-steps .no { color: var(--bad); font-weight: 600; }
 .hyp-bar button.main { border-color: transparent; background: var(--accent); color: var(--on); font-weight: 600; }
+.stored { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; } #runs-list .stored .tag.bad { background: var(--bad-wash); color: var(--bad); white-space: normal; } #runs-list .stored .tag:not(.bad, .off, .none) { background: var(--good-wash); color: var(--good); } #view-shared > .soft { margin-bottom: 20px; } #view-shared .head h2 { margin: 0; }
+#runs-list td:not(:first-child) { overflow-wrap: normal; }
