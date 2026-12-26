@@ -605,13 +605,18 @@ const replies = {
   loop: handle,
   // The model turned down the speakers in Settings and listed the ones it knows, so the run uses two of those.
   speakers(data) {
-    const field = setup().voice, row = `"${data.language}" = [${data.speakers.map(name => `"${name}"`).join(", ")}]`, old = new RegExp(`^"${data.language}"\\s*=.*$`, "m");
-    const [before, ...after] = field.value.split(/^(?=\[voices\.new\.speakers\])/m), part = after.join("");
-    field.value = !part ? `${before.trimEnd()}\n\n[voices.new.speakers]\n${row}\n` : before + (old.test(part.split(/\n(?=\[)/)[0]) ? part.replace(old, row) : part.replace("[voices.new.speakers]", `[voices.new.speakers]\n${row}`));
+    const field = setup().voice;
+    for (const [language, names] of Object.entries(data.all)) {
+      // A row may be indented, quoted either way or not at all, and spread over several lines.
+      const row = `"${language}" = [${names.map(name => `"${name}"`).join(", ")}]`, old = new RegExp(`^[ \\t]*(["']?)${language}\\1[ \\t]*=[ \\t]*\\[[^\\]]*\\]`, "m");
+      const [before, ...after] = field.value.split(/^(?=[ \t]*\[voices\.new\.speakers\])/m), part = after.join("");
+      const end = part.search(/\n[ \t]*\[(?!voices\.new\.speakers\])/), own = end < 0 ? part : part.slice(0, end), rest = end < 0 ? "" : part.slice(end);
+      field.value = !part ? `${before.trimEnd()}\n\n[voices.new.speakers]\n${row}\n` : before + (old.test(own) ? own.replace(old, () => row) : own.replace(/\[voices\.new\.speakers\]/, head => `${head}\n${row}`)) + rest;
+    }
     Config.keep();
     describeVoice();
     $("run-note").hidden = false;
-    $("run-note").textContent = `The speakers in Settings do not belong to this model, so this run uses two that do: ${data.speakers.join(" and ")}. Settings are updated.`;
+    $("run-note").textContent = `Fixed, and the test is running normally. The speakers in Settings belonged to another model, so we changed them to ones this model knows, in every language. This run uses ${data.speakers.join(" and ")}.`;
   },
   focus(data) { planned(data.card); },
   focus_failed(data) { $("focus-go").disabled = false; problem("focus-problem", data.text); },
