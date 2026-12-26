@@ -67,7 +67,7 @@ flowchart TB
 | **Notebook** | `notebook.py` | Keeps causes that predicted new messages, tests them again in the next run, and retires the ones that stop coming true | Built. Simulation only so far |
 | **Focus** | `focus.py` | Turns a request in plain words into a plan. The request is data: it can only choose from our lists | Built. Sarvam 105B has not read a real request yet |
 | **Comparison** | `compare.py` | Runs the loop with and without the notebook on the same pretend voices | Built |
-| **Customer text** | `threats.py` | Fifteen harmless tests of text typed into a name field | Built. Not run in full on a real voice yet |
+| **Customer text** | `threats.py` | Seventeen harmless tests of text typed into a name field | Built. Not run in full on a real voice yet |
 | **Tone check** | `tone.py` | Six measurements that say if a clip moved towards this voice's own angry | Built |
 | **Messages** | `messages.py`, `../lines/messages.json` | Sarvam 105B writes test messages in 11 languages, and code checks them | Built. Need native approval |
 | **Rules** | `rules.py` | Records and locks a rule | Built, not used on a real voice yet |

@@ -81,9 +81,9 @@ Code writes the notebook. No model can edit it or change how anything is scored.
 
 | 20 pretend voices, 4 planted faults each | Starts fresh | With the notebook |
 | --- | --- | --- |
-| Kinds of fault we did not use while building it | 30 of 80 found | **59 of 80** found, ahead on all 20 voices |
-| Kinds of fault we did use | 44 of 80 found | **56 of 80** found, ahead on 12, behind on 2 |
-| False alarms | 0 | 1 |
+| Kinds of fault we did not use while building it | 35 of 80 found | **54 of 80** found, ahead on 16, behind on none |
+| Kinds of fault we did use | 45 of 80 found | **54 of 80** found, ahead on 10, behind on 3 |
+| False alarms | 0 | 0 |
 
 This is a simulation with nine kinds of planted fault. It does not show that the notebook helps on a real voice. Run it yourself with `offscript compare`, or press **Try it here** on the Learning page.
 
@@ -129,9 +129,11 @@ Two or more changes the right way, and more right than wrong, is a yes. No chang
 
 **Everyday messages, on simulated voices** with faults we planted: it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
 
-**Security, on simulated voices.** It tries fifteen kinds of text a customer might type into a name field, such as an emoji, web page tags or a number. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. With the first eight kinds, it named exactly which text gets through in 9 of 9 runs.
+**Security, on simulated voices.** It tries seventeen kinds of text a customer might type into a name field, such as an emoji, web page tags or a number. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. With the first eight kinds, it named exactly which text gets through in 9 of 9 runs.
 
 **Feelings, and dates and details, on simulated voices.** Each planted fault was traced to its true cause, and healthy voices gave no false alarms: one language for feelings, all 11 for details. Neither has run on a real voice yet, and the sentences around the details are our own drafts.
+
+**API checks.** A fourth goal runs plain-rule checks on the service itself, with nothing transcribed. The public repository ships three generic examples (a length limit, empty text, a repeated request) and the engine around them: a list of checks, a judge that applies plain rules, a queue, a loop that writes follow-ups from the results, and a scope check every new idea must pass. The real checks, seeds and results are kept private in `private/` (gitignored). Put a `private/pack.py` there and it is loaded automatically; without it everything still runs on the examples. Run the public tests with `pytest` and the private ones with `pytest private/tests`.
 
 **Wild limits** run in the simulation. The sentences are drafts by Sarvam 105B.
 

@@ -70,7 +70,7 @@ const Evidence = (() => {
     const request = clip.steps?.speak?.request;
     if (!request) return "";
     const live = state.meta.live, node = button("Compare with a plain take", () => {
-      const problem = !ready || state.going ? "Wait until the run has finished." : !live && state.replay ? "The pretend voice only remembers its own run." : live && !setup().key.value.trim() ? "Add your Sarvam key on the New test page first." : "";
+      const problem = !ready || state.going ? "Wait until the run has finished." : !live && state.replay ? "The pretend voice only remembers its own run." : live && !setup().key.value.trim() ? "Add your Sarvam key on the Settings page first." : "";
       if (problem) { node.nextSibling.textContent = problem; return; }
       node.disabled = true;
       node.nextSibling.textContent = "Making a plain take…";

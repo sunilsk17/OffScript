@@ -104,7 +104,7 @@ const Steps = (() => {
       if (!ready || state.going) return out.replaceChildren(ready ? "Wait until the run has finished." : "The page is still loading.");
       if (!live() && state.replay && !again.free) return out.replaceChildren("The pretend voice only remembers its own run. Use “Run again with the same settings” on the run page: the same seed gives the same result.");
       const key = setup().key.value.trim();
-      if (live() && !again.free && !key) return out.replaceChildren("Add your Sarvam key on the New run page first. This step asks a real model.");
+      if (live() && !again.free && !key) return out.replaceChildren("Add your Sarvam key on the Settings page first. This step asks a real model.");
       start.disabled = true;
       out.replaceChildren("Running it again…");
       redoing = { out, start, say: again.say };

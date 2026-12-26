@@ -28,7 +28,7 @@ AMOUNT = r"(?:Rs\.?|INR|ரூ\.?|ರೂ\.?|रु\.?|रू\.?|[₹$€£])?\s*
 def clean(text, voice=None):
     marks, names = [], None
     if voice:
-        marks = [m for pair in voice.feelings.values() for m in pair] + list(voice.sounds.values())
+        marks = [m for pair in voice.feelings.values() for m in pair if m] + list(voice.sounds.values())
         words = {w for m in marks for w in re.findall(r"[^\W\d_]+", m)} | set(voice.direction_words())
         if words:
             names = re.compile(rf"(?<![^\W\d_])(?:{'|'.join(map(re.escape, words))})(?![^\W\d_])", re.I)

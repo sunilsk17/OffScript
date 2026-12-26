@@ -24,3 +24,4 @@ offscript = ["review.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
