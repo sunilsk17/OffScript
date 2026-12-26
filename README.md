@@ -45,12 +45,14 @@ On a real voice, every clip also keeps its request ID, so Sarvam can trace it.
 
 ## How it works
 
-Say what you want to test in your own words, such as "our bank reads long account codes in Hindi". It becomes a plan you can change. Or pick one of three kinds of test yourself:
+Say what you want to test in your own words, such as "our bank reads long account codes in Hindi". It becomes a plan you can change. Or pick one of five kinds of test yourself:
 
 | Test | What it asks |
 | --- | --- |
 | **Wild limits** | Nine kinds of hard message: ₹9,990 next to ₹9,909, long codes, a "not" that matters, mixed languages, very long messages, two feelings at once and more |
-| **Security** | Can something a customer types into a name field take over how the voice speaks? |
+| **Feelings** | Ask for angry, sad or a whisper. Does it sound that way? |
+| **Dates and details** | Is 12/08 read as 12 August? Times, doses, percentages, lakh amounts, phone numbers, ranges and minus signs too |
+| **Security** | Can something a customer types into a name field take over how the voice speaks, or change the amount? |
 | **Everyday messages** | Does it say the right amount in every feeling? |
 
 Then one loop runs:
@@ -94,6 +96,26 @@ The planner sees counts only, never what the voice said, and it never decides. M
 
 In the simulation, code does the planning, and the hearing and judging are simulated too. The steps are the same.
 
+### Asked for angry. Is it angry?
+
+Every take has a page that puts **what we asked for** next to **what came out**: the feeling and the words, the clip, the same voice saying the same sentence plainly, what was heard, and a verdict you can check.
+
+The feelings test compares each take with that plain one. It looks for changes a listener could notice, and asks if they go the way that feeling usually goes:
+
+| Feeling | What usually changes |
+| --- | --- |
+| Angry | Higher, louder, more pressed, sharper, livelier |
+| Shout | Louder, more pressed, higher, sharper |
+| Happy | Higher, livelier, louder, sharper, faster |
+| Sad | Lower, quieter, slower, flatter, duller |
+| Whisper | Breath instead of voice, quieter, flatter |
+
+Two or more changes the right way, and more right than wrong, is a yes. No change at all is a missing feeling. Anything between is "not sure".
+
+**This cannot tell anger from excitement,** because both are high, loud and tense. The cut-offs are our own, and we have not yet tested them on people's recordings. So each take also asks for **your ears**, and the app counts how often you and the machine agree.
+
+**In the simulation you hear beeps, not speech.** To hear a real voice, use your own key.
+
 ### What the app keeps
 
 - **A shortest failing text** for each explained fault, so an engineer can repeat it quickly.
@@ -107,7 +129,9 @@ In the simulation, code does the planning, and the hearing and judging are simul
 
 **Everyday messages, on simulated voices** with faults we planted: it explained all 33 of them across 11 languages, and found nothing on 11 healthy voices. Faults that strike less often are harder.
 
-**Security, on simulated voices.** It tries eight kinds of text a customer might type into a name field. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. It named exactly which text gets through in 9 of 9 runs.
+**Security, on simulated voices.** It tries fifteen kinds of text a customer might type into a name field, such as an emoji, web page tags or a number. A tone check compares each clip with the same voice's own angry and plain takes, because the words can all be right while the voice has been taken over. It also tries again with the text cleaned first. With the first eight kinds, it named exactly which text gets through in 9 of 9 runs.
+
+**Feelings, and dates and details, on simulated voices.** Each planted fault was traced to its true cause, and healthy voices gave no false alarms: one language for feelings, all 11 for details. Neither has run on a real voice yet, and the sentences around the details are our own drafts.
 
 **Wild limits** run in the simulation. The sentences are drafts by Sarvam 105B.
 
@@ -245,6 +269,8 @@ A run that stops can carry on later, and no clip is bought twice. Requests that 
 ```bash
 offscript explore --practice --goal limits --language ta-IN     # wild tests: near-identical amounts, long codes, mixed languages
 offscript explore --practice --goal customer --language ta-IN
+offscript explore --practice --goal feelings       # ask for angry: does it sound angry?
+offscript explore --practice --goal details        # dates, times, doses, phone numbers
 offscript explore --practice --language ta-IN     # free, simulated
 offscript explore --language ta-IN --scene clinic  # real models, stops at ₹10
 offscript explore --practice --goal limits --focus "whispered booking codes"   # aim it in plain words
@@ -300,11 +326,12 @@ Names like "Happy Singh" and text like "5 < 10" stay as they are. Pass your voic
 
 - [x] The full loop: look, prove, shorten, listen, report
 - [x] Live page, blind listening page and practice voice
-- [x] The app: three kinds of test, step-by-step evidence, saved runs, analytics and a report
+- [x] The app: five kinds of test, step-by-step evidence, saved runs, analytics and a report
 - [x] First short runs on the real model
 - [x] One plain take of every line in the seven newest languages on Bulbul v4 Flash
 - [x] Prism as a second forecaster, and a queue for clips the machine is not sure about. Simulation only so far
 - [x] A notebook that carries proven causes from run to run, and a plan made from plain words. Simulation only so far
+- [x] A feelings test, a dates and details test, and a page to hear each take next to what was asked. Simulation only so far
 - [ ] Full wild and security runs on the real model. Only short ones so far
 - [ ] Longer runs in all 11 languages
 - [ ] Bugs confirmed by native listeners and reported to Sarvam
@@ -317,6 +344,7 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 | Role | Files in `offscript/` |
 | --- | --- |
 | The agent loop | `explore.py` (plan, explain, predict), `limits.py` (wild tests), `threats.py` (security), `tone.py` (did the feeling change?), `messages.py` |
+| Feelings and details | `feelings.py` (did the feeling come through?), `details.py` (dates, times, doses) |
 | Learning | `notebook.py` (lessons), `focus.py` (plain words to a plan), `compare.py` (does the notebook help?) |
 | Predictions and listeners | `rules.py` and `prove.py` (lock a rule, then score it), `forecast.py` (Prism's own forecast), `pack.py` (listening files) |
 | Scout | `agent.py` (picking), `ideas.py` (new lines) |
@@ -327,7 +355,7 @@ The model is not public yet, so we do not name it. Its audio, its details and an
 | Safety | `shield.py` (cleans customer text), `guard.py` (looks for keys before a push) |
 | Practice voice | `fake.py`, `selftest.py` |
 
-`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the app, which runs the same Python code in your browser: `run.js` (the run), `steps.js` (one step at a time), `store.js` (saved runs), `insight.js` (analytics and the report) and `learn.js` (the notebook).
+`lines/` holds the test lines. [`docs/design/`](docs/design/README.md) holds the design, and marks what is built and what is still planned. `index.html` and `live/` are the app, which runs the same Python code in your browser: `run.js` (the run), `evidence.js` (hear a take next to what was asked), `steps.js` (one step at a time), `store.js` (saved runs), `insight.js` (analytics and the report) and `learn.js` (the notebook).
 
 Tests: `pip install -e '.[dev]' && pytest`
 

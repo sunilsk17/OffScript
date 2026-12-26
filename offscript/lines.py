@@ -23,6 +23,7 @@ class Fact:
     value: str
     readings: tuple = ()
     written: str = ""  # how it appears in the line
+    wrong: tuple = ()  # words that show it was read as something else, such as the other months
 
 
 @dataclass(frozen=True)

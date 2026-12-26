@@ -40,6 +40,8 @@
       <div id="plan" class="plan" hidden aria-live="polite"></div>
       <fieldset class="list"><legend>Kind of test</legend>
         <label><input type="radio" name="goal" value="limits" checked><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg><span><b>Wild limits</b>Similar amounts, long codes, a “not” that matters, mixed languages and more</span></label>
+        <label><input type="radio" name="goal" value="feelings"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span><b>Feelings</b>Ask for angry or sad. Does it sound angry or sad?</span></label>
+        <label><input type="radio" name="goal" value="details"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span><b>Dates and details</b>Dates, times, doses, percentages, phone numbers and more</span></label>
         <label><input type="radio" name="goal" value="customer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Security</b>Can something typed into a name field take over how the voice speaks?</span></label>
         <label><input type="radio" name="goal" value="mistakes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span><b>Everyday messages</b>Does it say the right amount in every feeling?</span></label>
       </fieldset>
@@ -48,8 +50,8 @@
     <div class="sheet" data-panel="2" hidden>
       <h2 tabindex="-1">Which voice and language?</h2>
       <fieldset class="list"><legend>Voice</legend>
-        <label><input type="radio" name="mode" value="sim" checked><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg><span><b>Simulation</b>Free. A pretend voice that beeps, with faults we hide in it</span></label>
-        <label><input type="radio" name="mode" value="live"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real Sarvam models</b>Uses your own key, and stops at your limit</span></label>
+        <label><input type="radio" name="mode" value="sim" checked><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg><span><b>Simulation</b>Free. You hear beeps, not speech: it shows how the agent works, with faults we hide</span></label>
+        <label><input type="radio" name="mode" value="live"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real Sarvam models</b>You hear the real voice. Uses your own key, and stops at your limit</span></label>
       </fieldset>
       <div id="live-options" class="fields" hidden>
         <label>Sarvam API key <input name="key" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
@@ -109,11 +111,13 @@ price_per_1000 = 2.0
   <p id="run-problem" class="problem" role="alert" hidden></p>
   <div class="tabs" role="tablist" aria-label="Results">
     <button role="tab" id="t-findings" aria-controls="p-findings" aria-selected="true">Findings <span id="n-findings"></span></button>
+    <button role="tab" id="t-listen" aria-controls="p-listen" aria-selected="false" tabindex="-1">Listen</button>
     <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="false" tabindex="-1">Tests <span id="n-tests"></span></button>
     <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes"></span></button>
     <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
     <button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Log</button></div>
   <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p></div>
+  <div id="p-listen" role="tabpanel" aria-labelledby="t-listen" hidden><p id="ears" class="soft" role="status"></p><p id="beeps" class="note" hidden></p><div id="listen-filter" class="chips small" role="group" aria-label="Which takes to show"></div><div id="listen-list"></div></div>
   <div id="p-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
     <div class="sheet"><div class="trace-head"><h2>Every take we judged, in order</h2><p class="key-marks"><span class="ok">Correct</span><span class="off">Not sure</span><span class="bad">Wrong</span></p></div><div id="trace" role="img" aria-label="No takes yet"></div></div>
     <label class="only"><input type="checkbox" id="only-wrong"> Only tests that went wrong</label>
@@ -127,6 +131,8 @@ price_per_1000 = 2.0
   <p class="crumb"><a id="test-back" href="#run">Back to the run</a></p>
   <div class="head"><div><h1 id="test-title"></h1><p id="test-sub" class="soft"></p></div></div>
   <div id="takes" class="chips" role="group" aria-label="Takes"></div>
+  <div id="evidence"></div>
+  <h2>How the agent got there, step by step</h2>
   <div class="stepper"><ol id="steps" aria-label="Steps"></ol><article id="step" class="sheet" tabindex="-1" aria-live="polite"></article></div>
 </section>
 
@@ -158,6 +164,6 @@ price_per_1000 = 2.0
 </section>
 <footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-<script src="live/store.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/insight.js"></script><script src="live/learn.js"></script>
+<script src="live/store.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/insight.js"></script><script src="live/learn.js"></script>
 </body>
 </html>

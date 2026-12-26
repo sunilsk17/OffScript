@@ -428,6 +428,35 @@ def _out_of_order(line, hay, hearings, results):
             if not _same(_value(facts[key]), _value(facts[other]))}
 
 
+def _part(fact, line, hay, hearings):
+    """One part of a date or a time. Says "changed" only when it hears another value, never when it hears nothing it knows."""
+    heard = [n for h in hearings for n in h if n.value is not None]
+    values = [n.value for n in heard]
+    has = lambda v: any(_same(v, x) for x in values)
+    said_so = any(_find(r, hay) >= 0 for r in fact.readings)
+    if fact.kind == "word":
+        return Result(fact.key, "kept" if said_so else "unclear", fact.value if said_so else "")
+    if fact.kind == "date":
+        day, year = int(fact.value.split()[0]), int(fact.value.split()[-1])
+        wrong = next((w for w in fact.wrong if _find(w, hay) >= 0), None)
+        if wrong and not said_so:
+            return Result(fact.key, "changed", wrong)
+        said = {ORDINALS.get(w) or int(m[1]) if (m := re.match(r"(\d+)(?:st|nd|rd|th)$", w)) else ORDINALS.get(w) for w in hay.split()}
+        right_year = has(year) or has(year // 100) and has(year % 100)
+        other = next((v for v in values if 1900 <= v <= 2199), None)
+        if other and not right_year:
+            return Result(fact.key, "changed", _show(other))
+        return Result(fact.key, "kept" if said_so and right_year and (has(day) or day in said) else "unclear", fact.value)
+    hour, minute, half = re.match(r"(\d+):(\d+)\s*(AM|PM)?", fact.value).groups()
+    hour, minute = int(hour), int(minute)
+    hours = {hour, (hour - 1) % 12 + 1}
+    whole = {h + minute / 60 for h in hours} if minute in (15, 30, 45) else set()      # half past eight can be one word
+    if any(map(has, whole)) or any(map(has, hours)) and has(minute):
+        return Result(fact.key, "kept", fact.value)
+    other = next((n for n in heard if n.sure and not any(_same(n.value, v) for v in (*hours, minute, *whole))), None)
+    return Result(fact.key, "changed", _show(other.value)) if other and len({n.value for n in heard}) >= 2 else Result(fact.key, "unclear")
+
+
 def check(line, transcript):
     hay, hearings, results = plain(transcript), _hears(line, transcript), []
     for fact in line.facts:
@@ -437,6 +466,8 @@ def check(line, transcript):
             results.append(_number(fact, line, hay, hearings))
         elif fact.kind == "digits" and re.search(r"\d", plain(fact.value)):
             results.append(_digits(fact, line, hay, hearings))
+        elif fact.kind in ("date", "word", "time"):
+            results.append(_part(fact, line, hay, hearings))
         else:
             read = any(_find(r, hay) >= 0 for r in (*fact.readings, fact.value))
             results.append(Result(fact.key, "kept" if read else "unclear"))

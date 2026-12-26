@@ -47,6 +47,12 @@ HARDER = {  # faults for the agent loop only. The first practice voice does not 
     "filler": "A row of dots often makes it add words",
 }
 
+FLAT = {  # only the feelings test can notice these, because every word is right
+    "flatsecond": "The second voice often ignores the feeling it is asked for",
+    "flatlong": "Long messages often lose their feeling",
+    "flatsad": "Sad often sounds just like the plain voice",
+}
+
 
 def voices():
     return {
@@ -58,12 +64,13 @@ def voices():
 class FakeSarvam:
     simulated = True
 
-    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None):
+    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None, acts=False, says=None):
         """`often` sets how often the digits, ending and loop bugs strike, instead of 0.4 to 0.6.
 
         `obeys` is how it treats directions: exact, loose (also misspelt or in capitals), early (only near the start) or none."""
         self.bugs, self.seed, self.mishears, self.obeys = set(bugs), seed, mishears, obeys
         self.often = often
+        self.acts, self.says = acts, says     # act each feeling out more fully, and how figures are read out
         self.calls = Counter()
         self._said, self._lock = {}, threading.Lock()
         self._now = threading.local()
@@ -104,6 +111,10 @@ class FakeSarvam:
         text = body["text"]
         text = text if "invisible" in bugs else re.sub("[\u200b\u00ad]", "", text)
         text = re.sub("[\u200b\u00ad]", " ", text)
+        if self.says:
+            text = self.says(text, body["language_code"], bugs, strikes)
+        if self.obeys == "emoji":
+            text = text.replace("😡", "{angry}")
         feeling, spoken, parts = "", [], []
         pitch = 190 * 2 ** body.get("pitch", 0) * (1.0 if body["speaker"] == "asha" else 0.7)
         gain = 1.0 if "louder" in bugs else body.get("loudness", 1.0)
@@ -135,12 +146,19 @@ class FakeSarvam:
             if "filler" in bugs and "..." in piece and strikes("filler"):
                 piece = piece.replace("...", "... so anyway where were we ", 1)
             db, lift = SHAPE[feeling]
+            deaf = {"flatsecond": body["speaker"] == "ravi", "flatlong": len(text) > 110, "flatsad": feeling == "sad"}
+            if self.acts and feeling == "happy":
+                db = 4
+            if feeling and any(bug in bugs and here and strikes(bug) for bug, here in deaf.items()):
+                db, lift = SHAPE[""]
             for word in piece.split():
                 spoken.append(word)
                 if not any(map(str.isalnum, word)):  # dots are a pause, not a sound
                     parts.append(np.zeros(int(0.4 * RATE)))
                     continue
                 parts.append(self._tone(max(0.1, 0.06 * len(word)) / pace, pitch * lift, 0.09 * 10 ** (db / 20) * gain))
+                if self.acts and db == SHAPE["whisper"][0]:     # breath, with no voice in it
+                    parts[-1] = luck.normal(0, 0.02, len(parts[-1]))
                 parts.append(np.zeros(int((0.35 if word[-1] in ".,!?।" else 0.03) * RATE)))
         if "loop" in bugs and body["speaker"] == "ravi" and luck.random() < (self.often or 0.4):
             struck.add("loop")
@@ -193,6 +211,9 @@ class FakeSarvam:
         if "new messages" in state:
             return {name: {"noul": self._forecast(state, re.search(r"message \d+", q["instructions"])[0])} for name, q in questions.items()}, 0
         script, heard = plain(state["script"]).split(), plain(state["heard"]).split()
+        if self.says:       # "12/08" and "12 August" are the same thing
+            fair = [plain(self.says(state["script"], code)).split() for code in LANGUAGES]
+            script = min(fair, key=lambda words: sum((Counter(words) - Counter(heard)).values()))
         missing, extra = Counter(script) - Counter(heard), Counter(heard) - Counter(script)
         answers = {
             "meaning": {"noul": 0.95 if sum(missing.values()) <= len(script) * 0.2 else 0.1},

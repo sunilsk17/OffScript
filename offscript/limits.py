@@ -243,7 +243,7 @@ class Limits(Explorer):
 
 def summary(explorer):
     """How each kind of push went: {kind: [takes, takes that went wrong]}."""
-    table = {kind: [0, 0] for kind in explorer.space.get("push", []) if kind in KINDS}
+    table = {kind: [0, 0] for kind in explorer.space.get("push", [])}
     for point, clip in explorer.clips:
         table[point["push"]][0] += 1
         table[point["push"]][1] += any(f.severity in ("S1", "S2") for f in clip.flags)

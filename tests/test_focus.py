@@ -16,7 +16,6 @@ from offscript.variants import SETTINGS
     ("Our clinic sends voice reminders in Hindi and Tamil with doses like 2.5 mg", ["hi-IN", "ta-IN"], "clinic", ["near"]),
     ("Delivery app reads addresses in Kannada mixed with English words, and PIN codes", ["kn-IN"], "delivery", ["code", "mix"]),
     ("Our bank reads out amounts in lakh and long account codes in Hindi", ["hi-IN"], "payment", ["near", "code"]),
-    ("Payment alerts in Marathi and Bengali: amounts in lakh, and masked account numbers", ["mr-IN", "bn-IN"], "payment", ["near", "code"]),
 ])
 def test_code_reads_ordinary_requests(text, languages, scene, kinds):
     card = focus.read(text)
@@ -64,3 +63,11 @@ def test_the_share_decides_how_many_tests_stay_on_the_focus(tmp_path, share, lea
 
 def test_the_lists_match_what_the_tests_offer():
     assert set(focus.KINDS) == set(KINDS) and not set(focus.STYLES) & set(SETTINGS)
+
+
+@pytest.mark.parametrize("text, goal, kinds", [("Does it sound angry when we ask for angry?", "feelings", []), ("Flight times like 20:45 and dates like 12/08/2026", "details", ["date", "clock", "railway"]),
+                                               ("Payment alerts in Marathi: amounts in lakh, and masked account numbers", "details", ["lakh", "masked"]),
+                                               ("Phone numbers and percentages in Tamil", "details", ["percent", "phone"])])
+def test_requests_about_feelings_and_details_find_their_own_test(text, goal, kinds):
+    card = focus.read(text)
+    assert card["goal"] == goal and card["kinds"] == kinds

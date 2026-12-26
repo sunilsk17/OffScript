@@ -84,6 +84,13 @@ textarea, select, input:not([type="radio"], [type="checkbox"], [type="range"], [
 .slider { display: block; margin: 18px 0 4px; font-size: 15px; } .slider output { font-weight: 600; } #share { width: 100%; accent-color: var(--accent); }
 .switch { display: flex; gap: 14px; margin-bottom: 14px; cursor: pointer; } .switch input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); } .switch b { display: block; } .switch span span { color: var(--soft); font-size: 15px; }
 
+/* Asked for, and what came out */
+.evidence { margin-bottom: 20px; } .evidence > .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } .evidence h3 { margin-bottom: 10px; color: var(--soft); font-size: 14px; }
+.evidence .big { margin: 10px 0 6px; } .ask-tag { background: var(--tint); color: var(--on-tint); } .tag.none { background: var(--track); color: var(--soft); }
+.play { margin-bottom: 12px; } .play b { display: block; margin-bottom: 5px; font-size: 15px; } .play audio { display: block; width: 100%; height: 42px; } .heard { margin: 14px 0 4px; font-size: 17px; } mark { padding: 0 3px; border-radius: 4px; background: var(--bad-wash); color: var(--bad); }
+.judge-row { display: grid; grid-template-columns: 110px max-content minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); } .evidence > .judge-row:first-of-type { margin-top: 4px; } .judge-row details, .judge-row div { grid-column: 2 / -1; margin-top: 4px; }
+.vote { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 16px; border-top: 1px solid var(--line); } .vote small { flex-basis: 100%; } #listen-filter { margin: 12px 0 18px; } .aloud .text { margin-left: -8px; } #evidence + h2 { margin: 28px 0 14px; }
+
 /* A run */
 #run-kind .tag { margin-right: 6px; }
 .progress { padding: 26px 24px 20px; }
@@ -134,6 +141,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 @media (max-width: 860px) {
   body { display: block; } .side { position: static; flex-direction: row; align-items: center; gap: 4px; height: auto; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--card); overflow-x: auto; } .brand { margin: 0 8px 0 4px; } .side nav { display: flex; } .side nav a, .minor { padding: 7px 12px; white-space: nowrap; } .side nav .icon, .minor .icon { display: none; } .engine-state { gap: 8px; margin: 0; padding: 0 8px; white-space: nowrap; order: 1; } .minor { order: 2; }
   main { padding: 24px 16px; } .sheet { padding: 18px 16px; } .sheet.flush > h2 { padding: 16px 16px 10px; } .flush th:first-child, .flush td:first-child, #cover-list li { padding-left: 16px; } .flush th:last-child, .flush td:last-child, #cover-list li { padding-right: 16px; }
+  .evidence > .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .judge-row { grid-template-columns: minmax(0, 1fr) max-content; } .judge-row > :nth-child(n+3) { grid-column: 1 / -1; }
   .head { flex-direction: column; gap: 14px; } .fields, .stepper { grid-template-columns: minmax(0, 1fr); } .panels { columns: 1; } .gauges { grid-template-columns: 1fr 1fr; }
   .wizard button { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 14px; line-height: 1.3; } .facts div { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
   #loop { display: grid; gap: 14px; } #loop li { display: grid; grid-template-columns: 32px 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 0; text-align: left; } #loop li + li::before { top: -14px; right: auto; left: 15px; width: 2px; height: 14px; } #loop i { width: 32px; height: 32px; margin: 0; } #loop i .icon { width: 17px; height: 17px; } #now { text-align: left; }
