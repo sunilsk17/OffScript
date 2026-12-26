@@ -22,9 +22,9 @@ from collections import Counter
 from itertools import combinations, product
 from math import exp, log
 
-from . import focus, forecast, messages, rules, stats
+from . import focus, forecast, messages, odds, rules, stats
 from .budget import OutOfBudget
-from .checks import S1, S2, doubt, even
+from .checks import OPINIONS, S1, S2, doubt, even
 from .languages import LANGUAGES
 from .lines import parse
 from .notebook import family
@@ -341,7 +341,7 @@ class Explorer:
             if not self.queue:
                 self.queue = self.plan()
                 if not self.queue:
-                    return self._look_back() if self.LOOK_FIRST else None
+                    return (self._look_back() if self.LOOK_FIRST else None) or self._look_back(vague=True)
             test = self.queue.pop(0)
             point = test["point"]
             clips = self.record(point, SCREEN, test["message"])
@@ -349,22 +349,27 @@ class Explorer:
             if not self.LOOK_FIRST and (found := self._repeat(point, clips)):
                 return found
 
-    def _look_back(self):
-        """Goes back to every place where something went wrong, once we have looked everywhere."""
+    def _look_back(self, vague=False):
+        """Goes back to every place where something went wrong, once we have looked everywhere.
+
+        Vague signs come last. One misheard word can cause them, and they must not use up the clips a real fault needs."""
         for point in [json.loads(p) for p in sorted(self.looked)]:
-            if found := self._repeat(point, [c for p, c in self.clips if p == point]):
+            if found := self._repeat(point, [c for p, c in self.clips if p == point], vague):
                 return found
         return None
 
-    def _repeat(self, point, clips):
+    def _repeat(self, point, clips, vague=False):
         """Does a fault seen here come back in fresh takes? Returns (check, point) if it does."""
         serious = Counter(f.check for c in clips for f in {f.check: f for f in c.flags}.values() if f.severity in (S1, S2))
         for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), -item[1])):
-            if self._known(point, check) or (json.dumps(point), check) in self.dropped:
+            if (check in OPINIONS) is not vague or self._known(point, check) or (json.dumps(point), check) in self.dropped:
                 continue
-            again = self.record(point, FRESH)
-            bad = sum(c.has(check) for c in again)
-            back = bad * 2 >= max(len(again), 1)
+            again, back = [], None
+            while back is None:      # a clear answer stops early, and a fault that strikes now and then gets more takes
+                more = self.record(point, 1 if len(again) >= FRESH else FRESH)
+                again += more
+                bad = sum(c.has(check) for c in again)
+                back = odds.settled(bad, len(again)) if more else False
             self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
             if back:
                 return check, point
@@ -418,7 +423,7 @@ class Explorer:
                 here = sum(any(c.has(sign) for sign in note["signs"]) for c in clips)
                 bad, takes = bad + here, takes + len(clips)
                 self.case("recall", point, clips, None, by="code", why="An earlier run learned this. Is it still true?", fails=True, right=here > 0)
-            held = bad * 2 >= max(takes, 1)
+            held = odds.real(bad, takes) > 1       # these takes look more like the fault than like a slip of our checks
             state = self.notes.score(note, held, self.language)
             if held:
                 self.known.append(note)
@@ -827,5 +832,5 @@ def again(explorer, entry, takes=4):
             bad = sum(c.has(entry["check"]) for c in clips)
             failed, total = failed + bad, total + len(clips)
             rows.append({"text": clips[0].line.text if clips else "", "failed": bad, "takes": len(clips)})
-    verdict = "cannot tell" if total < takes * 2 or 0 < failed < total / 4 else "still there" if failed else "looks fixed"
+    verdict = "cannot tell" if total < takes * 2 or (failed and odds.real(failed, total) < 3) else "still there" if failed else "looks fixed"
     return {"says": entry["says"], "verdict": verdict, "failed": failed, "takes": total, "could_be": stats.could_miss(total) if not failed else None, "rows": rows}
