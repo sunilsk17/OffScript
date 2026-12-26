@@ -1,7 +1,7 @@
 // The Settings page. Choices are kept in this browser only. Keys last for this tab unless you tick "remember".
 const Config = (() => {
   const CONFIG = "offscript-config", KEYS = "offscript-keys";
-  const FIELDS = ["voice", "limit", "rounds", "vault"], CHOICES = ["goal", "language", "speaker", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas", "vaultkey"];
+  const FIELDS = ["voice", "limit", "rounds", "vault"], CHOICES = ["goal", "language", "speaker", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas", "vaultkey", "teamcode"];
   const read = (box, name) => { try { return JSON.parse(box.getItem(name)); } catch { return null; } };
   const write = (box, name, value) => { try { box.setItem(name, JSON.stringify(value)); } catch { /* storage may be off */ } };
   const saved = () => read(localStorage, CONFIG) || {};
@@ -27,12 +27,12 @@ const Config = (() => {
       node.textContent = has ? "✓ added" : "not added";
       node.className = "keystate " + (has ? "yes" : "no");
     }
-    const f = form(), live = f.mode.value === "live", o = Hypotheses.options();
+    const f = form(), live = isReal(), o = Hypotheses.options();
     $("vault-see").hidden = !Vault.canStore();
     $("cfg-testmode").value = f.mode.value;
     const keys = [["Sarvam", "key"], ["second", "key2"], [f.ideas.value.trim() || !f.key.value.trim() ? "DeepSeek" : "DeepSeek via Sarvam", "ideas"]].map(([label, name]) => `${label} ${f[name].value.trim() || (name === "ideas" && f.key.value.trim()) ? "✓" : "–"}`).join(", ");
-    const id = f.voice.value.match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1], model = id ? modelName(id) : "";
-    $("using").replaceChildren("Using: ", make("b", { textContent: live ? "Real Sarvam models" : "Simulation" }), `${model ? ", " + model : ""}, limit ₹${f.limit.value}, keys ${keys}, scout ${o.mode}. `, make("a", { href: "#settings", textContent: "Change in Settings" }));
+    const id = voiceSettings().match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1], model = id ? modelName(id) : "";
+    $("using").replaceChildren("Using: ", make("b", { textContent: isHouse() ? "Real voice, on us" : live ? "Real Sarvam models" : "Simulation" }), `${model ? ", " + model : ""}, limit ₹${f.limit.value}, keys ${keys}, scout ${o.mode}. `, make("a", { href: "#settings", textContent: "Change in Settings" }));
   }
 
   // Restore everything that does not need the language and scene chips.
@@ -48,7 +48,7 @@ const Config = (() => {
     for (const name of SECRETS) if (secrets[name]) f[name].value = secrets[name];
     const o = Hypotheses.options();
     $("cfg-mode").value = o.mode; $("cfg-count").value = String(o.count); $("cfg-listen").checked = Boolean(o.listen);
-    if (data.mode) f.mode.value = data.mode;
+    if (data.mode) f.mode.value = data.mode === "house" ? "sim" : data.mode;      // our own voice is offered again once the server says so
     for (const name of ["goal", "tests", "hidden"]) if (data[name] !== undefined) f[name].value = data[name];
     status();
   }
@@ -64,6 +64,7 @@ const Config = (() => {
     } else {
       const secrets = read(localStorage, KEYS) || {};      // nothing there means another tab forgot them
       for (const name of SECRETS) set(name, secrets[name] || "");
+      Server.check();
     }
     describeVoice(); setupReady();
   }
@@ -104,6 +105,7 @@ const Config = (() => {
   function forget() {
     for (const name of SECRETS) form()[name].value = "";
     $("cfg-remember").checked = false;
+    Server.leave(); Server.check();
     keep(); setupReady();
   }
   function validate() {
@@ -136,10 +138,11 @@ const Config = (() => {
     $("cfg-reset").onclick = reset;
     $("cfg-check").onclick = validate;
     $("vault-test").onclick = Vault.test;
+    form().teamcode.addEventListener("change", () => Server.check());
     $("cfg-mode").onchange = event => { Hypotheses.setOption({ mode: event.target.value }); status(); };
     $("cfg-count").onchange = event => Hypotheses.setOption({ count: Number(event.target.value) });
     $("cfg-listen").onchange = event => Hypotheses.setOption({ listen: event.target.checked });
   }
   function show() { status(); describeVoice(); }
-  return { saved, init, wire, restoreChips, hasVoice, keep, status, show, checked, remembered };
+  return { wanted: () => saved().mode, saved, init, wire, restoreChips, hasVoice, keep, status, show, checked, remembered };
 })();

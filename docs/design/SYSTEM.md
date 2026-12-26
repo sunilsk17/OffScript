@@ -261,6 +261,7 @@ See [RULE_LAB_SPEC.md](RULE_LAB_SPEC.md). In short: write, predict, lock, publis
 | **Customer text joins the app's text** | Names, notes, addresses | Clean it first. Rule one studies what gets through |
 | **Text becomes sound** | The script and its directions | Compare the sound with the script, and let people listen |
 | **Results leave our computers** | Clips, findings, votes | Kept out of git. The model's owner sees them first |
+| **A visitor uses our keys** | Messages and clips | They go through `server/worker.js`, which holds the keys. It checks the code, allows only a short list of requests and voices, and stops at the limits |
 | **A real run goes to the team's store** | Clips, logs, the model's name | Off until someone turns it on. Needs a token, and stops if the dataset is public or a key is found |
 
 ### Risks and controls
@@ -350,7 +351,8 @@ These come after rule one, and are the first thing we cut if time runs short.
 |---|---|---|
 | **A teammate's computer** | Everything. Needs Python 3.11 or newer and two small libraries | Yes, for a real voice |
 | **The live page** | The agent on the practice voice, inside the visitor's browser | No |
+| **The small server** | Adds the keys to requests from the page, once it is set up. Runs on Cloudflare | Yes, from GitHub Secrets |
 
-There is no server to look after. The listening page runs on the computer that holds the clips, so listeners sit at that computer.
+The page works without the small server. The listening page runs on the computer that holds the clips, so listeners sit at that computer.
 
 **Listeners in other places** open one file on `listen.html` and send their answers back, so clips never touch a server. We do not play clips over a call, because that changes how they sound. Clips from Bulbul v4 Pro still need its owner's okay before they are shared.
