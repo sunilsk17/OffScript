@@ -24,7 +24,7 @@ from math import exp, log
 
 from . import focus, forecast, messages, rules, stats
 from .budget import OutOfBudget
-from .checks import S1, S2, doubt
+from .checks import S1, S2, doubt, even
 from .languages import LANGUAGES
 from .lines import parse
 from .notebook import family
@@ -300,6 +300,7 @@ class Explorer:
                 self.turned_down(problem)
                 continue
             self.went_through()
+            even(clip)
             clip.english, clip.saved = self.meaning(say, amount), self.lab.note(clip.path)
             self.inspect(clip, point, say, amount)
             out.append(clip)
