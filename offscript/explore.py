@@ -365,7 +365,7 @@ class Explorer:
                 more = self.record(point, 1 if len(again) >= FRESH else FRESH)
                 again += more
                 bad = sum(c.has(check) for c in again)
-                back = odds.settled(bad, len(again)) if more else False
+                back = odds.settled(bad, len(again))      # a failed request says nothing, so ask again. Too many in a row end the run
             self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
             if back:
                 return check, point
@@ -582,7 +582,7 @@ class Explorer:
         offers += [(when, "", "code") for when in self._own_ideas(evidence, point)]
         if best:
             offers.insert(0, (best["when"], best["why"], best["by"]))
-        reach = lambda when: [p for p in self.points if matches(when, p)]      # two ideas about the same places are one idea
+        reach = lambda when: self._reach(when, check)      # two ideas about the same places are one idea
         for when, why, by in offers:
             offered, when = when, self._allowed(when, point)
             if by == "Sarvam 105B" and not when:
@@ -609,11 +609,15 @@ class Explorer:
         best = max(worth, key=lambda row: row[0], default=None)
         return best[1] if best and best[0] > LITTLE else None
 
+    def _reach(self, when, check):
+        """The places an idea speaks about, without those a lesson already explains: we do not test there, so they cannot tell ideas apart."""
+        return [p for p in self.points if matches(when, p) and not self._learned(p, check)]
+
     def _challenger(self, best, check, point):
         """A cause nobody put forward that explains the results nearly as well. Then it is too early to choose."""
         evidence = self.evidence(check)
-        reach = lambda when: [p for p in self.points if matches(when, p)]
-        others = [when for when in (self._allowed(w, point) for w in self._own_ideas(evidence, point)) if when and reach(when) != reach(best["when"])]
+        others = [when for when in (self._allowed(w, point) for w in self._own_ideas(evidence, point))
+                  if when and self._reach(when, check) != self._reach(best["when"], check)]
         return next((when for when in others if beliefs([best, {"when": when}], evidence)[0] < SURE), None)
 
     def explain(self, check, point):
