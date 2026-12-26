@@ -27,7 +27,7 @@ function problem(where, text) { $(where).textContent = text || ""; $(where).hidd
 const button = (text, onclick, props = {}) => make("button", { type: "button", textContent: text, onclick, ...props });
 
 const NUMBERS = { exact: "detailed amount", round: "amount ending in 00", small: "amount under 100" };
-const GOALS = { limits: "Wild limits", feelings: "Feelings", details: "Dates and details", customer: "Security", mistakes: "Everyday messages", api: "API checks" };
+const GOALS = { limits: "Wild limits", feelings: "Feelings", details: "Dates and details", customer: "Security", mistakes: "Everyday messages", api: "The service only" };
 const cap = text => text[0].toUpperCase() + text.slice(1);
 const styleName = style => style === "plain" ? "Plain" : cap(style);
 const spokenAs = p => p.text ? (about.threats[p.text]?.typed || "Ordinary name") : p.push ? (about.kinds[p.push]?.title || p.push) : NUMBERS[p.number] ? cap(NUMBERS[p.number]) : p.style ? `Asked for ${p.style}` : "";
@@ -43,7 +43,7 @@ const modelName = id => RELEASED[id] || "Early access voice";
 
 // Pages
 
-const VIEWS = ["new", "run", "test", "hypotheses", "settings", "findings", "runs", "learning", "analytics", "report"];
+const VIEWS = ["new", "run", "test", "settings", "findings", "runs", "learning", "analytics", "report"];
 function show() {
   const [name, ...rest] = (location.hash.slice(1) || "new").split("/");
   const view = VIEWS.includes(name) && (state || !["run", "test"].includes(name)) ? name : "new";
@@ -52,7 +52,6 @@ function show() {
   if (view !== "test") Steps.stop();
   if (view === "test") Steps.open(...rest);
   if (view === "new") { Insight.home(); Hypotheses.refresh(); }
-  if (view === "hypotheses") Hypotheses.show();
   if (view === "settings") Config.show();
   if (view === "findings") Insight.findings();
   if (view === "runs") Insight.runs();
@@ -129,26 +128,37 @@ function planned(card) {
   form.goal.value = card.goal;
   if (card.languages.length) form.language.value = card.languages[0];
   if (card.scene) form.scene.value = card.scene;
+  Hypotheses.tick(card.checks || []);
   plan.note = [named.length && `${named.join(" and ")}.`, named.length > 1 && `One run tests one language, so this starts with ${named[0]}.`, card.scene && `${about.scenes[card.scene]}.`].filter(Boolean).join(" ");
   drawPlan();
   setupReady();
 }
 function drawPlan() {
-  const goal = setup().goal.value, wild = AIMED.includes(goal);
-  $("plan").hidden = !plan;
-  if (!plan) return;
-  const toggles = (name, options) => make("div", { className: "chips small" }, options.map(([value, text]) => {
-    const node = button(text, () => { plan[name] = plan[name].includes(value) ? plan[name].filter(v => v !== value) : [...plan[name], value]; drawPlan(); setupReady(); });
-    node.setAttribute("aria-pressed", plan[name].includes(value));
-    return node;
-  }));
+  const goal = setup().goal.value, aimed = AIMED.includes(goal) && plan && (plan.kinds.length || plan.styles.length);
+  $("plan").hidden = !plan || (!plan.text && !aimed);
+  Hypotheses.draw();
+  if ($("plan").hidden) return;
   const share = make("input", { type: "range", min: 0, max: 100, step: 10, value: plan.share, id: "share" }), says = make("output", { textContent: `${plan.share}%` });
   share.oninput = () => { plan.share = Number(share.value); says.textContent = `${plan.share}%`; };
-  const none = goal !== "feelings" && wild && !plan.kinds.length && !plan.styles.length;
-  $("plan").replaceChildren(make("h3", { textContent: "What we understood" }), make("p", { className: "soft", textContent: `${plan.note || (none ? "We could not match this to a kind of test. Pick what matters below." : "")} ${plan.by === "code" ? "" : `Read by ${plan.by}.`}`.trim() }),
-    ...(wild ? [...(goal === "feelings" ? [] : [make("b", { textContent: "Look at" }), toggles("kinds", Object.entries(about.kinds).filter(([, kind]) => kind.goal === goal).map(([id, kind]) => [id, kind.title]))]), make("b", { textContent: "Said in this style" }), toggles("styles", about.styles.filter(id => goal !== "feelings" || id !== "plain").map(id => [id, styleName(id)])),
-      make("label", { className: "slider", htmlFor: "share" }, make("span", {}, "Tests that stay on this ", says), share, make("small", { textContent: "The rest look elsewhere, for faults you did not think of." }))] : [make("p", { textContent: setup().goal.value === "customer" ? "This is the security test, which has its own list of customer texts." : "Everyday messages use their own list of tests." })]),
-    button("Clear the plan", () => { plan = null; $("focus-text").value = ""; drawPlan(); setupReady(); }, { className: "text" }));
+  share.onchange = () => { Hypotheses.draw(); setupReady(); };
+  const said = make("div", { className: "chips small" }, about.styles.map(id => {
+    const node = button(styleName(id), () => pickIdea("styles", id, !plan.styles.includes(id)));
+    node.setAttribute("aria-pressed", plan.styles.includes(id));
+    return node;
+  }));
+  const none = AIMED.includes(goal) && !aimed;
+  $("plan").replaceChildren(make("h3", { textContent: "Your plan" }), make("p", { className: "soft", textContent: `${GOALS[goal]}. ${plan.note || ""} ${none ? "We could not match this to an idea, so tick what matters below." : "The matching ideas are ticked below."} ${plan.by === "code" ? "" : `Read by ${plan.by}.`}`.replace(/\s+/g, " ").trim() }),
+    ...(["limits", "details"].includes(goal) ? [make("b", { textContent: "Said in this style" }), said] : []),
+    ...(aimed ? [make("label", { className: "slider", htmlFor: "share" }, make("span", {}, "Voice tests that stay on the ticked ideas ", says), share, make("small", { textContent: "The rest look elsewhere, for faults you did not think of." }))] : []),
+    button("Clear the plan", () => { plan = null; $("focus-text").value = ""; Hypotheses.clear(); drawPlan(); setupReady(); }, { className: "text" }));
+}
+// Ticking an idea makes a plan, even when nobody wrote one.
+function pickIdea(name, id, on) {
+  plan ||= { text: "", goal: setup().goal.value, languages: [], scene: "", kinds: [], styles: [], share: 80, by: "code" };
+  plan[name] = on ? [...plan[name].filter(value => value !== id), id] : plan[name].filter(value => value !== id);
+  repeat = null;
+  drawPlan();
+  setupReady();
 }
 const AIMED = ["limits", "feelings", "details"];
 const aim = () => repeat ? repeat.wanted || "" : plan && AIMED.includes(setup().goal.value) && (plan.kinds.length || plan.styles.length) ? JSON.stringify(plan) : "";
@@ -157,8 +167,10 @@ const aim = () => repeat ? repeat.wanted || "" : plan && AIMED.includes(setup().
 function drawTicket() {
   const form = setup(), live = form.mode.value === "live", chosen = name => $("start").querySelector(`[name=${name}]:checked`)?.parentElement.textContent.trim();
   const wanted = aim() && JSON.parse(aim()), change = to => button("Change", () => goTo(to), { className: "text" });
+  const services = repeat ? 0 : Hypotheses.count();
   const lessons = Learn.count(form.goal.value, live ? modelId() : pretendName(form));
-  $("ticket").replaceChildren(...facts([["Test", [GOALS[form.goal.value], change(1)]], wanted && ["Focus", [`${cap([...wanted.kinds.map(id => about.kinds[id]?.title || id), ...wanted.styles.map(styleName)].map(text => text[0].toLowerCase() + text.slice(1)).join(", "))}. ${wanted.share}% of tests stay on it`, change(1)]],
+  $("ticket").replaceChildren(...facts([["Test", [GOALS[form.goal.value], change(1)]], wanted && ["Voice ideas", [`${cap([...wanted.kinds.map(id => about.kinds[id]?.title || id), ...wanted.styles.map(styleName)].map(text => text[0].toLowerCase() + text.slice(1)).join(", "))}. ${wanted.share}% of tests stay on it`, change(1)]],
+    services && ["Service ideas", [form.goal.value === "api" ? `Only the ${many(services, "ticked idea")}` : `${many(services, "idea")}, after the voice test`, change(1)]],
     ["Voice", [live ? modelName(modelId()) : `Pretend voice ${form.pretend.value}`, change(2)]], ["Language", [chosen("language") || "Loading", change(2)]], ["Used for", [chosen("scene") || "Loading", change(2)]],
     ["Size", [`Up to ${many(Number(form.tests.value) || 0, "different test")}, then repeats of what looks wrong`, change(2)]], ["Cost", live ? `Stops at ${rupees(form.limit.value)}` : "Free"]]));
   $("learn-note").textContent = repeat ? "Repeats an old run, with the notebook as it was then. Today's notebook is not changed." : lessons ? `Starts by testing ${many(lessons, "lesson")} from earlier runs, then looks for something new.` : "Nothing learned about this voice yet. This run will start the notebook.";
@@ -179,13 +191,13 @@ function setupReady() {
   engineState();
   $("voice-label").hidden = live;
   $("hidden-label").hidden = live || setup().goal.value === "customer";
-  Hypotheses.note();
   Config.status();
   $("go").disabled = !ready || Boolean(state?.going);
   $("compare-go").disabled = !ready || Boolean(state?.going) || comparing;
   $("go").textContent = !ready ? "Loading, this can take a moment…" : state?.going ? "A run is going on" : live ? "Start testing" : "Start the simulation";
 }
-$("start").onchange = $("start").oninput = event => { if (event.target.id === "focus-text" || event.target.id === "share") return; repeat = null; if (event.target.name === "goal") { if (plan) { plan.kinds = []; plan.goal = event.target.value; } drawPlan(); } setupReady(); };
+$("start").onchange = $("start").oninput = event => { if (event.target.id === "focus-text" || event.target.id === "share") return; repeat = null; if (event.target.name === "mode") Hypotheses.refresh();
+  if (event.target.name === "goal") { if (plan) { plan.kinds = []; plan.goal = event.target.value; } drawPlan(); } setupReady(); };
 setup().voice.addEventListener("input", describeVoice);
 setup().seed.value = newSeed();
 if (!CSS.supports("-webkit-text-security", "disc")) setup().key.type = "password";
@@ -199,22 +211,25 @@ $("start").onsubmit = event => {
   problem("setup-problem");
   const settings = { live, language: form.language.value, scene: form.scene.value, goal: form.goal.value, hidden: Number(form.hidden.value), limit: Number(form.limit.value), tests: Number(form.tests.value), seed: Number(form.seed.value) || newSeed(),
     voice: live ? 0 : repeat ? repeat.voice || 0 : Number(form.pretend.value) || 1, wanted: aim(), notes: repeat ? repeat.notes || "" : form.learn.checked ? Learn.text() : "", repeated: Boolean(repeat) };
-  if (form.goal.value === "api") Object.assign(settings, { owner: form.owner.checked });
+  // Ideas about the service run on their own, or after the voice test.
+  const service = form.goal.value === "api" || (repeat ? repeat.queue : Hypotheses.count());
+  Object.assign(settings, { owner: form.owner.checked, share: form.share.checked, queue: repeat?.queue || (service ? Hypotheses.queueText(Number(form.rounds.value)) : "") });
   repeat = null;
   begin({ id: `run-${Date.now()}`, created: Date.now(), settings, events: [] }, false);
   form.seed.value = newSeed();
-  worker.postMessage({ type: "loop", ...settings, key: form.key.value.trim(), key2: live && form.goal.value === "api" ? form.key2.value.trim() : "", ideas: live && form.goal.value === "api" ? form.ideas.value.trim() : "", queue: form.goal.value === "api" ? Hypotheses.queueText(Number(form.rounds.value)) : "", settings: form.voice.value });
+  worker.postMessage({ type: "loop", ...settings, key: form.key.value.trim(), key2: live && service ? form.key2.value.trim() : "", ideas: live && service ? form.ideas.value.trim() : "", settings: form.voice.value });
   goTo(1, false);
   location.hash = "run";
 };
 
 // The run
 
-const PHASES = [["recall", "Recall", "Test old lessons"], ["search", "Search", "Look for faults"], ["repeat", "Repeat", "Is it real?"], ["explain", "Explain", "Find the cause"], ["predict", "Predict", "Test the cause"], ["people", "Ask people", "Do they hear it?"]];
+const PHASES = [["recall", "Recall", "Test old lessons"], ["search", "Search", "Look for faults"], ["repeat", "Repeat", "Is it real?"], ["explain", "Explain", "Find the cause"], ["predict", "Predict", "Test the cause"], ["service", "Service", "Test the rules"], ["people", "Ask people", "Do they hear it?"]];
+const SERVICES = { speak: "The voice", hear: "Saaras", judge: "Prism", write: "Sarvam 105B" };
 const MODELS = [["write", "Sarvam 105B", "plans"], ["speak", "The voice", "speaks"], ["hear", "Saaras v4", "listens"], ["judge", "Prism", "judges"]];
 
 function begin(run, replay) {
-  state = { run, replay, going: !replay, calls: {}, cases: [], memory: [], phase: "", dig: {}, meta: {}, group: "", causes: 0, asked: [], refused: 0 };
+  state = { run, replay, going: !replay, calls: {}, cases: [], memory: [], cut: false, phase: "", dig: {}, meta: {}, group: "", causes: 0, asked: [], refused: 0 };
   for (const id of ["findings", "recalled", "feed", "map", "cover-list", "trace", "api-checks"]) $(id).replaceChildren();
   $("api-panel").hidden = true;
   $("p-causes").replaceChildren(make("p", { className: "empty", textContent: "When a fault keeps coming back, the rival causes appear here." }));
@@ -258,9 +273,12 @@ function keep(now) {   // stored often, but not on every event
 function draw() {
   const first = state.cases.filter(test => test.stage === "look").flatMap(test => test.clips), wrong = first.filter(clip => clip.bad).length, held = state.memory.filter(box => box?.entry.held).length, limit = state.run.settings?.limit;
   const at = PHASES.findIndex(([id]) => id === state.phase), learns = state.meta.book != null || state.dig.recall;
-  $("loop").replaceChildren(...PHASES.filter(([id]) => id !== "recall" || learns).map(([id, name, what]) => {
+  const only = state.meta.goal === "api", rules = Object.values(state.checks || {}), judged = rules.filter(row => row.status !== "waiting").length;
+  if (rules.length) state.dig.service = `${judged} of ${rules.length} done`;
+  const over = state.going ? "" : state.meta.goal && state.cut ? "Not reached" : state.meta.goal ? "Not needed" : "";
+  $("loop").replaceChildren(...PHASES.filter(([id]) => only ? id === "service" : id === "recall" ? learns : id !== "service" || rules.length || state.run.settings?.queue).map(([id, name, what]) => {
     const on = state.going && id === state.phase, done = state.dig[id] || (id === "search" && state.round && `${many(state.round, "round")}`);
-    const node = make("li", { className: on ? "on" : done ? "past" : "" }, make("i", {}, icon({ search: "limits", recall: "learn" }[id] || id)), make("b", { textContent: name }), make("span", { textContent: done || (id === "recall" && state.round ? "No lessons yet" : what) }));
+    const node = make("li", { className: on ? "on" : done ? "past" : "" }, make("i", {}, icon({ search: "limits", recall: "learn", service: "chart" }[id] || id)), make("b", { textContent: name }), make("span", { textContent: done || (id === "recall" && state.round ? "No lessons yet" : over || what) }));
     if (on) node.setAttribute("aria-current", "step");
     return node;
   }));
@@ -406,7 +424,7 @@ const steps = {
   kinds(data) { drawKinds(Object.fromEntries(data.kinds.map(kind => [kind, [0, 0]]))); },
   written(data) { feed(data.messages[0]?.by || "Code", `${data.messages.length} messages to test with. ${data.held} more are kept back, so a prediction can be tested on something new.`); },
   stage(data) {
-    state.phase = { recall: "recall", learn: "search", notice: "search", guess: "explain", lock: "predict", prove: "predict" }[data.stage] || state.phase;
+    state.phase = { recall: "recall", learn: "search", notice: "search", guess: "explain", lock: "predict", prove: "predict", service: "service" }[data.stage] || state.phase;
     if (data.stage === "recall") say("Checking what earlier runs learned…");
     if (data.stage === "learn") say("Learning what each feeling sounds like on this voice…");
     if (data.stage === "notice") say("Trying to make it fail…");
@@ -441,7 +459,8 @@ const steps = {
     state.checks = { ...(data.more ? state.checks : {}), ...added };
     if (data.more) { if (data.checks.length) feed("The agent", `Round ${data.round}: ${data.checks.length} new checks queued, written by ${data.checks[0].needs}.${data.round > 1 ? " They follow up on what the last round found." : ""}`); $("api-checks").append(...Object.values(added).map(row => row.node)); }
     else $("api-checks").replaceChildren(...Object.values(state.checks).map(row => row.node));
-    say("Running the API checks…");
+    state.phase = "service";
+    say("Testing the ideas about the service…");
   },
   check(data) {
     const old = state.checks?.[data.id];
@@ -486,6 +505,7 @@ const steps = {
     state.going = false;
     state.phase = "";
     state.calls = data.calls || state.calls;
+    state.cut = ["refused", "clip limit", "spending limit", "key refused"].includes(data.why);
     if (state.meta.goal === "api") {
       const counts = {}, results = Object.values(state.checks || {}).map(row => row.status);
       results.forEach(status => counts[status] = (counts[status] || 0) + 1);
@@ -497,13 +517,21 @@ const steps = {
       if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; keep(true); setupReady(); Hypotheses.refresh(); }
       return;
     }
+    if (data.why === "refused") {
+      const no = data.refusal || {}, who = SERVICES[no.service] || "Sarvam";
+      const some = state.cases.some(test => test.clips.length);
+      say(`Stopped. ${who} ${no.status ? "refused" : "did not answer"} ${some ? "request after request, so the test could not go on" : "any request, so nothing was tested"}.`);
+      problem("run-problem", `${no.status ? `It answered ${no.status}${no.says ? `: ${no.says}` : ""}.` : "No answer came back. Check your connection."} ${no.status && no.service === "speak" ? "Check the model and the speakers in Settings. " : ""}This is not a result about the voice.`);
+      feed("The agent", "Stopped, because request after request was refused.", "hot");
+    }
     const held = data.memory.filter(entry => entry.held).length, open = data.memory.length - held + data.unexplained.length;
     const early = { "clip limit": "It reached its clip limit before trying everything.", "spending limit": "It reached your spending limit before trying everything." }[data.why];
     const unsure = new Set(state.cases.flatMap(test => test.clips).filter(clip => clip.doubt).map(clip => clip.clip)).size;
-    say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : "Finished. No serious fault kept coming back.", unsure && `The machine could not decide about ${many(unsure, "clip")}, so a person has to listen.`, early].filter(Boolean).join(" "));
+    const clips = state.cases.reduce((sum, test) => sum + test.clips.length, 0), rulesBroke = Object.values(state.checks || {}).filter(row => row.status === "broke").length, rulesRan = Object.values(state.checks || {}).filter(row => row.status !== "skipped" && row.status !== "waiting").length;
+    if (data.why !== "refused") say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : clips ? "Finished. Nothing kept going wrong, so there was nothing to repeat or explain." : "Finished, but no clip could be judged. The log has the reasons.", rulesRan && `Service: ${rulesBroke} of ${many(rulesRan, "idea")} broke.`, unsure && `The machine could not decide about ${many(unsure, "clip")}, so a person has to listen.`, early].filter(Boolean).join(" "));
     if (held) state.dig.people = "Your turn";
     if (!$("p-listen").hidden) Evidence.list();
-    if (!held && !open) $("findings").prepend(make("article", { className: "sheet" }, make("h2", { textContent: "Nothing new kept coming back" }), make("p", { textContent: `${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")}. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
+    if (!held && !open && clips && data.why !== "refused") $("findings").prepend(make("article", { className: "sheet" }, make("h2", { textContent: "Nothing new kept coming back" }), make("p", { textContent: `${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")}. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
     if (!data.live) $("findings").append(make("p", { className: "note", textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." }));
     $("stop").hidden = true;
     $("same-again").hidden = false;
@@ -556,7 +584,7 @@ const replies = {
   ready(data) {
     ready = true;
     about = data.about;
-    if (location.hash === "#hypotheses") Hypotheses.show();
+    Hypotheses.refresh();
     if (!$("languages").children.length) {
       chips("languages", "language", about.languages, "ta-IN");
       chips("scenes", "scene", about.scenes, "payment");
@@ -608,6 +636,7 @@ const replies = {
 
 $("stop").onclick = () => {
   state.going = false;
+  state.cut = true;
   $("stop").hidden = true;
   $("same-again").hidden = false;
   say("You stopped this run. What it did so far is kept.");
@@ -628,7 +657,7 @@ $("same-again").onclick = () => {
   if (old.voice) form.pretend.value = old.voice;
   plan = null;
   drawPlan();
-  repeat = { notes: old.notes, wanted: old.wanted, voice: old.voice };
+  repeat = { notes: old.notes, wanted: old.wanted, voice: old.voice, queue: old.queue };
   goTo(3);
   location.hash = "new";
 };

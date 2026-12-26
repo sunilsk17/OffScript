@@ -43,6 +43,7 @@ SAYS = {
     "length": {"short": "a short message", "long": "a long message"},
 }
 PLANNED, SCREEN, FRESH, TAKES, PROOF_TAKES = 4, 2, 4, 4, 6
+GIVE_UP, GIVE_UP_LATER = 4, 8     # refusals in a row before we stop: from the start, and after something has worked
 RIVALS, MOST_TESTS, ROUNDS, SURE = 3, 6, 3, 0.95
 INSIDE, OUTSIDE, LUCK = 0.75, 0.04, 0.25     # how often a take fails where an idea says so, where it does not, and by luck
 PROOF_SIDE, PROOF_NEED = 4, 7                # tests on each side, and how many of all eight must be right
@@ -112,7 +113,11 @@ class Watched:
             self.calls[role] += 1
             self._tell("busy", role=role, calls=dict(self.calls))
             started = time.time()
-            answer = found(*args, **more)
+            try:
+                answer = found(*args, **more)
+            except ApiError as problem:
+                problem.service = role      # so a person can be told which model said no
+                raise
             took = round(time.time() - started, 2)
             self.took[role].append(took)
             if name == "think":
@@ -136,6 +141,7 @@ class Explorer:
         self.lab, self.language, self.situation = lab, language, situation
         self.random, self.think, self.tell = random.Random(seed), think, tell
         self.max_clips, self.finds = max_clips, finds
+        self.refusals, self.answered, self.refusal = 0, False, None     # requests turned down in a row, and why we gave up
         self.notes, self.focus, self.known = notes, wanted, []     # known: what earlier runs, or this one, can already explain
         voice = lab.voices["new"]
         self.styles = list(voice.feelings)[:5] or ["faster", "slower", "higher", "lower"]
@@ -254,6 +260,16 @@ class Explorer:
 
     # Recording
 
+    def turned_down(self, problem):
+        """One bad request can be skipped. When every one is refused there is nothing to test, and saying "no fault" would be wrong."""
+        self.tell("log", who="code", text=f"A request failed and was skipped ({problem.status}).")
+        self.refusals += 1
+        if self.refusals >= (GIVE_UP_LATER if self.answered else GIVE_UP):
+            raise Refused(problem)
+
+    def went_through(self):
+        self.refusals, self.answered = 0, True
+
     def _say(self, point, message, number):
         text = message["text"].replace("{n}", f"₹{number:,}")
         if point["length"] == "long" and self.endings:
@@ -281,8 +297,9 @@ class Explorer:
             try:
                 clip = self.lab.take(line, variant, first + self.used[key])
             except ApiError as problem:
-                self.tell("log", who="code", text=f"A request failed and was skipped ({problem.status}).")
+                self.turned_down(problem)
                 continue
+            self.went_through()
             clip.english, clip.saved = self.meaning(say, amount), self.lab.note(clip.path)
             self.inspect(clip, point, say, amount)
             out.append(clip)
@@ -706,6 +723,9 @@ class Explorer:
             return "clip limit"
         except OutOfBudget:
             return "spending limit"
+        except Refused as stop:
+            self.refusal = {"status": stop.problem.status, "says": stop.problem.message.replace(self.lab.voices["new"].model, "this model")[:200], "service": getattr(stop.problem, "service", "speak")}
+            return "refused"
         finally:
             if self.notes and self.clips:
                 self._close()
@@ -756,6 +776,14 @@ class Explorer:
 
 class OutOfClips(Exception):
     pass
+
+
+class Refused(Exception):
+    """The service turns down request after request, so going on would only waste time and money."""
+
+    def __init__(self, problem):
+        super().__init__(str(problem))
+        self.problem = problem
 
 
 def _serious(clip):

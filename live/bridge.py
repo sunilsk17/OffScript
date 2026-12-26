@@ -342,7 +342,8 @@ def about():
 def read_focus(text, live, key, settings):
     """A request in plain words becomes a plan the visitor can change. Only Sarvam 105B costs anything here, and only with a key."""
     think = Sarvam(good_key(key), per_minute=90, http=Browser(key)).think if live and key else None
-    return dumps({"type": "focus", "card": focus.read(text, think and (lambda *asked: think(*asked)[0]))})
+    card = focus.read(text, think and (lambda *asked: think(*asked)[0]))
+    return dumps({"type": "focus", "card": {**card, "checks": focus.matching(text, [(c.id, f"{c.title}. {c.asks}") for c in CHECKS])}})
 
 
 def read_notebook(text):
@@ -358,7 +359,7 @@ def compare_once(seed, tell):
     tell(dumps({"type": "compared", "hidden": [HARDER[name] for name in job[0]]}))
 
 
-def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue=""):
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False):
     trip.clear()
     random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
     shutil.rmtree(LOOP, ignore_errors=True)
@@ -399,16 +400,17 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         if not 0 < limit <= 50:
             raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
         more = {}
-        if goal == "api":
+        other, ideas = None, None
+        if goal == "api" or queue:
             second_key = second_key.strip()
             if second_key and good_key(second_key) == key:
                 raise ValueError("The second key is the same as the first. Use a key from a different account, or leave it empty.")
-            more = {"queue": json.loads(queue) if queue else None, "other": Sarvam(second_key, per_minute=90, http=Browser(second_key)) if second_key else None, "owner_ok": bool(owner)}
+            other, ideas_key = Sarvam(second_key, per_minute=90, http=Browser(second_key)) if second_key else None, ideas_key.strip()
+            ideas = DeepSeek(ideas_key, Browser(ideas_key, DEEPSEEK, bearer=True)).think if ideas_key else None     # only writes checks of the service
         lab = Lab(Watched(Sarvam(key, per_minute=90, http=Browser(key)), say), chosen, Budget(limit), LOOP)
         think = lab.think
         if goal == "api":   # new check ideas are written by DeepSeek. Without its key, code writes them
-            ideas_key = ideas_key.strip()
-            think = DeepSeek(ideas_key, Browser(ideas_key, DEEPSEEK, bearer=True)).think if ideas_key else None
+            think, more = ideas, {"queue": json.loads(queue) if queue else None, "other": other, "owner_ok": bool(owner), "share": bool(share)}
         agent = Loop(lab, language, scene, random.randrange(10**6), think, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
     else:
         if goal == "customer":
@@ -422,18 +424,28 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden))))
         fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", **({"acts": True, "says": details.aloud} if goal in POOLS else {}))
         lab = Lab(Watched(fake, say), voices(), Budget(1e9), LOOP)
-        more = {"other": fake.other(), "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {}
+        other, ideas = fake.other(), None
+        more = {"other": other, "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {}
         agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
     say("start", live=live, goal=goal, language=LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
         styles=agent.styles, feels=agent.feels, looks=agent.looks, focus=wanted, book=agent.notes and agent.notes.voice, lessons=len(agent.notes.trusted(agent.GOAL)) if agent.notes else 0)
     why = agent.run()
-    if why != "spending limit":
+    if why not in ("spending limit", "refused"):
         agent.finish()
-    say("done", why=why, live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **FLAT, **details.FAULTS}[name] for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
+    if goal != "api" and queue and why not in ("spending limit", "refused"):
+        # The ideas about the service that were ticked beside the voice test. They share its limit, and nothing new is written.
+        if not live:
+            planted += random.Random(f"service {voice}").sample(tuple(API_PLANTED), 1) if int(hidden) else []
+            fake.bugs |= set(planted)
+        service = Surface(lab, language, scene, 0, ideas, say, other=other, owner_ok=bool(owner), share=bool(share), queue={**json.loads(queue), "rounds": 1, "auto": False})
+        say("stage", stage="service")
+        if service.run() == "spending limit":
+            why = "spending limit"
+    say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **FLAT, **details.FAULTS}[name] for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
 
 
-def scout(live, ideas_key, settings, count, second, past):
+def scout(live, ideas_key, settings, count, second, past, share=False):
     """Burst mode: write new checks and hand them back to be queued. Nothing is tested here, and no Sarvam request is made."""
     from offscript import spec
     from offscript.surface import CHECKS
@@ -443,6 +455,8 @@ def scout(live, ideas_key, settings, count, second, past):
         good_key(ideas_key)
     think = DeepSeek(ideas_key, Browser(ideas_key, DEEPSEEK, bearer=True)).think if live and ideas_key else None
     history = [(item.get("spec"), item.get("status", ""), item["title"], str(item.get("detail", ""))) for item in json.loads(past or "[]") if item.get("title")]
+    if think and not share:
+        history = []        # what we found on a real voice does not go to another company's model
     known = [c.title for c in CHECKS] + [h[2] for h in history]
     count = max(1, min(10, int(count)))
     ideas = (spec.from_model(think, known, cap, n=count, history=history, checks=[f"{c.id}: {c.title}. {c.asks}" for c in CHECKS]) if think

@@ -95,6 +95,7 @@ const Insight = (() => {
     ];
     $("kpis").replaceChildren(...figures.map(([value, label, about]) => make(label === "Findings" ? "a" : "div", { className: "stat", ...(label === "Findings" && { href: "#findings" }) }, make("b", { textContent: value }), label, make("span", { textContent: `, ${about}${label === "Findings" ? ". See the list" : ""}` }))));
     $("kpi-about").textContent = note;
+    $("kpis").parentElement.hidden = !chosen.length;      // four zeros tell a new visitor nothing
   }
 
   // Findings

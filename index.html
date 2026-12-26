@@ -15,7 +15,6 @@
     <a href="#new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New test</a>
     <a href="#run" id="nav-run" hidden><svg class="icon" aria-hidden="true"><use href="#i-run"/></svg><span id="nav-run-name">Current run</span></a>
     <a href="#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
-    <a href="#hypotheses"><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg>Hypotheses</a>
     <a href="#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
     <a href="#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
     <a href="#analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Analytics</a>
@@ -48,8 +47,9 @@
         <label><input type="radio" name="goal" value="details"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span><b>Dates and details</b>Dates, times, doses, percentages, phone numbers and more</span></label>
         <label><input type="radio" name="goal" value="customer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Security</b>Can something typed into a name field take over how the voice speaks?</span></label>
         <label><input type="radio" name="goal" value="mistakes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span><b>Everyday messages</b>Does it say the right amount in every feeling?</span></label>
-        <label><input type="radio" name="goal" value="api"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>API checks</b>Plain rules about the service itself, such as length limits, dictionaries and timing. Nothing is transcribed</span></label>
+        <label><input type="radio" name="goal" value="api"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>The service only</b>Plain rules about Sarvam's service, such as length limits and timing. No voice test</span></label>
       </fieldset>
+      <section id="ideas" class="ideas" aria-labelledby="ideas-title"><h3 id="ideas-title">Ideas to test</h3><p id="ideas-about" class="soft"></p><div id="voice-ideas"></div><div id="service-ideas"></div><p id="hyp-problem" class="problem" role="alert" hidden></p></section>
       <div class="foot"><span></span><button type="button" class="main" data-go="2">Next</button></div>
     </div>
     <div class="sheet" data-panel="2" hidden>
@@ -89,7 +89,6 @@
   </div>
   <dl id="gauges" class="gauges"></dl>
   <p id="run-problem" class="problem" role="alert" hidden></p>
-  <section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">API checks</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section>
   <div class="tabs" role="tablist" aria-label="Results">
     <button role="tab" id="t-findings" aria-controls="p-findings" aria-selected="true">Findings <span id="n-findings"></span></button>
     <button role="tab" id="t-listen" aria-controls="p-listen" aria-selected="false" tabindex="-1">Listen</button>
@@ -97,7 +96,7 @@
     <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes"></span></button>
     <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
     <button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Log</button></div>
-  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p></div>
+  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Ideas about the service</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
   <div id="p-listen" role="tabpanel" aria-labelledby="t-listen" hidden><p id="ears" class="soft" role="status"></p><p id="beeps" class="note" hidden></p><div id="listen-filter" class="chips small" role="group" aria-label="Which takes to show"></div><div id="listen-list"></div></div>
   <div id="p-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
     <div class="sheet"><div class="trace-head"><h2>Every take we judged, in order</h2><p class="key-marks"><span class="ok">Correct</span><span class="off">Not sure</span><span class="bad">Wrong</span></p></div><div id="trace" role="img" aria-label="No takes yet"></div></div>
@@ -117,16 +116,6 @@
   <div class="stepper"><ol id="steps" aria-label="Steps"></ol><article id="step" class="sheet" tabindex="-1" aria-live="polite"></article></div>
 </section>
 
-<section id="view-hypotheses" hidden>
-  <header class="hyp-top"><div><h1>Hypotheses</h1><p class="soft" id="hyp-about"></p></div></header>
-  <ol id="hyp-flow" class="hyp-flow" aria-label="From idea to result"></ol>
-  <section class="hyp-scout" id="hyp-scout" aria-labelledby="scout-title"></section>
-  <p id="hyp-problem" class="problem" role="alert" hidden></p>
-  <div class="hyp-tools"><form id="hyp-filters" class="hyp-filters"></form><div id="hyp-bar" class="hyp-bar"></div></div>
-  <div class="hyp-tablewrap"><table class="hyp" id="hyp-table"><thead><tr><th class="q">Queue</th><th>Hypothesis</th><th>Seed</th><th>Result</th><th>Severity</th></tr></thead><tbody id="hyp-list"></tbody></table></div>
-  <p class="soft" id="hyp-empty" hidden>Nothing matches these filters.</p>
-</section>
-
 <section id="view-settings" hidden>
   <header class="hyp-top"><div><h1>Settings</h1><p class="soft">Everything you can configure, in one place. Saved in this browser only. Per-run choices (goal, language, scene, mode) are on New run and are remembered too.</p></div>
     <div class="hyp-bar"><button type="button" id="cfg-export">Export settings</button><label class="file">Import settings<input type="file" id="cfg-import" accept=".json,application/json"></label><button type="button" id="cfg-reset">Reset to defaults</button></div></header>
@@ -138,7 +127,8 @@
       <label>Second Sarvam account's key, optional <span class="keystate" data-key="key2"></span><input form="start" name="key2" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
       <p class="soft small">With a key from a different account, we also check that it cannot list, read, use, change or delete the first account's dictionary. We only ever use ids the first account was given.</p>
       <label>DeepSeek API key, optional <span class="keystate" data-key="ideas"></span><input form="start" name="ideas" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore></label>
-      <p class="soft small">DeepSeek writes new checks. It gets a short generic prompt and past check results, never a Sarvam key or audio. Without a key, built-in code writes simpler ones.</p>
+      <p class="soft small">DeepSeek writes new ideas about the service. It gets a short generic prompt, never a Sarvam key or audio. Without a key, built-in code writes simpler ones.</p>
+      <label class="tick"><input form="start" type="checkbox" name="share"> Let DeepSeek see what real runs found, so it can follow up. Only tick this if Sarvam has agreed.</label>
       <label class="tick"><input type="checkbox" id="cfg-remember"> Remember these keys on this device. They are kept unencrypted in this browser. Off means they last only until this tab closes.</label>
       <div class="hyp-bar"><button type="button" id="cfg-forget">Forget keys now</button></div>
     </section>

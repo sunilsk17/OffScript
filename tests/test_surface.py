@@ -100,7 +100,7 @@ def test_the_loop_writes_follow_ups_from_what_it_found(tmp_path):
     def think(prompt, most=500):
         prompts.append(prompt)
         return slow("A slow pace is not longer", 0.5) if len(prompts) == 1 else slow("A slower pace is not longer", 0.4), {}
-    Surface(lab, "hi-IN", "payment", 1, think, lambda kind, **more: told.append((kind, more)), other=None, queue={"rounds": 2}).run()
+    Surface(lab, "hi-IN", "payment", 1, think, lambda kind, **more: told.append((kind, more)), other=None, queue={"rounds": 2}, share=True).run()
     assert len(prompts) == 2 and "What the checks so far found" in prompts[1] and "A slow pace is not longer: broke" in prompts[1]
     done = {more["id"]: more["status"] for kind, more in told if kind == "check" and more["id"].startswith("N-")}
     assert done == {"N-1": "broke", "N-2": "broke"}
