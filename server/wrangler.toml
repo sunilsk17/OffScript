@@ -1,0 +1,22 @@
+# The small server that holds the keys. The keys themselves come from GitHub Secrets: see .github/workflows/server.yml
+name = "offscript"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+DATASET = "Offscript-team/voice-runs"
+SHOW_RESULTS = "off"
+OPEN_TESTS = "off"
+
+[[durable_objects.bindings]]
+name = "BOOK"
+class_name = "Book"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Book"]

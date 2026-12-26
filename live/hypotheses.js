@@ -82,7 +82,7 @@ const Hypotheses = (() => {
 
   // Scout
   function scoutNow() {
-    const f = setup(), o = options(), live = f.mode.value === "live";
+    const f = setup(), o = options(), live = isReal();
     if (!ready) return problem("hyp-problem", "The page is still loading.");
     problem("hyp-problem");
     busy = true;
@@ -147,7 +147,7 @@ const Hypotheses = (() => {
     if (goal === "api") return where.replaceChildren();
     const rows = feelings ? about.styles.filter(id => id !== "plain").map(id => [id, `${styleName(id)} sounds ${id === "shout" ? "like shouting" : id === "whisper" ? "like a whisper" : id}`, "Does it change next to the plain take, the way that feeling usually does?"])
       : Object.entries(about.kinds).filter(([, kind]) => kind.goal === goal).map(([id, kind]) => [id, kind.title, kind.asks]);
-    const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = setup().mode.value === "live" ? modelId() : pretendName(setup());
+    const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = isReal() ? modelId() : pretendName(setup());
     const shown = allVoice ? rows : [...rows.filter(([id]) => picked.includes(id)), ...rows.filter(([id]) => !picked.includes(id))].slice(0, Math.max(FEW, picked.length));
     where.replaceChildren(make("h4", { textContent: "About the voice" }), rows.length ? make("p", { className: "soft", textContent: picked.length ? `${picked.length} ticked. ${plan.share}% of the tests stay on them.` : "Nothing ticked, so the agent looks at all of them." }) : make("p", { className: "soft", textContent: goal === "customer" ? `The security test tries all ${Object.keys(about.threats).length} kinds of customer text.` : "Everyday messages use their own list of tests." }),
       rows.length ? make("ul", {}, shown.map(([id, title, asks]) => {
@@ -165,7 +165,7 @@ const Hypotheses = (() => {
 
   // The service: plain rules that hold or break.
   function serviceIdeas() {
-    const goal = setup().goal.value, o = options(), f = setup(), live = f.mode.value === "live", queued = new Set(queue().keys), list = cache.rows.filter(queueable);
+    const goal = setup().goal.value, o = options(), f = setup(), live = isReal(), queued = new Set(queue().keys), list = cache.rows.filter(queueable);
     const found = list.filter(row => !search || `${row.title} ${row.asks}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => queued.has(b.key) - queued.has(a.key));
     const shown = all || search ? found : found.slice(0, Math.max(FEW, [...queued].length));
     const writer = live && f.ideas.value.trim() ? "DeepSeek" : live && f.key.value.trim() ? "DeepSeek via Sarvam" : "code";
@@ -207,6 +207,6 @@ const Hypotheses = (() => {
   // A request in plain words can point at checks of the service too.
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
-  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, setup().mode.value === "live"); draw(); }
+  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); draw(); }
   return { show: refresh, refresh, draw, tick, clear, verify, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, queueText, options, setOption, note: draw, scouted, scoutFailed };
 })();
