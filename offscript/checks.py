@@ -280,6 +280,20 @@ def clip_flags(line, clip, words):
     return flags
 
 
+def doubt(clip):
+    """Why the machine cannot decide about this clip, or "". Such a clip goes to a person. It is not a fault, and not a pass."""
+    if any(f.severity in (S1, S2) for f in clip.flags):
+        return ""       # it did decide
+    unclear = next((result.key for result in clip.facts if result.status == "unclear"), None)
+    if unclear:
+        return f"the {unclear} is unclear"
+    if any(f.check == "tone is unclear" for f in clip.flags):
+        return "the tone is unclear"
+    if clip.meaning is not None and 0.2 <= clip.meaning < 0.5 and len(spoken_text(clip.line).split()) >= 4:
+        return "the meaning is unclear"
+    return ""
+
+
 def sounds_asked(clip):
     """Does a line that ends in a full stop go up at the end, as a question does? None if this clip cannot tell us.
 

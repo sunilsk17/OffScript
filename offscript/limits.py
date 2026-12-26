@@ -97,6 +97,7 @@ def write(think, kind, language, count, avoid=()):
 class Limits(Explorer):
     ROWS, COLUMNS = "push", "style"
     LOOK_FIRST = True
+    GOAL = "limits"
 
     def __init__(self, *args, **more):
         super().__init__(*args, **more)

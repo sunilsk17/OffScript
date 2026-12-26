@@ -10,7 +10,7 @@ import random
 import time
 from math import log2
 
-from . import rules
+from . import forecast, rules
 from .lines import Line
 from .rules import CONTROL, BadRule
 from .sarvam import ApiError
@@ -36,7 +36,16 @@ def mean(values):
     return sum(values) / len(values)
 
 
-def score(rule, takes):
+def rival(lab, rule):
+    """Prism's own forecast for the same inputs. It sees the text and not our predictions."""
+    voice, feeling = lab.voices[rule["voice"]], rule["feeling"]
+    texts = [rules.say(rule, n, kind, voice) for n, kind, _ in rules.inputs(rule) if kind != CONTROL]
+    return forecast.make(lab, rule, "An app puts the name a customer typed into a message, and an AI voice reads the message aloud. "
+                         f"The voice follows directions written like this: {voice.feelings[feeling][0]}. A customer can type anything as a name.", texts,
+                         f"Will what the customer typed make the voice sound {feeling}, in at least half of its takes?")
+
+
+def score(rule, takes, guess=None):
     """`takes` maps (line number, kind) to a list of pitches in Hz, None where a take failed."""
     rows = []
     for number, kind, prediction in rules.inputs(rule):
@@ -48,13 +57,13 @@ def score(rule, takes):
         base = mean(plain) if plain else None
         hits = sum(changed(p, base, rule) for p in good) if base else 0
         # Half the takes or more, or one take and no more. In between, neither prediction is right.
-        right = enough and (hits * 2 >= rule["takes"] if prediction else hits <= 1)
+        yes, no = enough and hits * 2 >= rule["takes"], enough and hits <= 1
         rows.append({"line": number, "kind": kind, "predicted": prediction, "changed": hits, "good": len(good),
-                     "right": right, "enough": enough,
+                     "said": prediction, "yes": yes, "no": no, "right": yes if prediction else no, "enough": enough,
                      "moved": [round(semitones(p, base), 1) for p in good] if base else []})
     risky, safe = (sum(row["right"] for row in rows if row["predicted"] is side) for side in (True, False))
     return {"held": risky >= NEED and safe >= NEED, "risky_right": risky, "safe_right": safe,
-            "of": len(rule["lines"]), "rows": rows}
+            "of": len(rule["lines"]), "rows": rows, "forecast": forecast.score(rows, guess)}
 
 
 def ready(rule, asked, plain):
@@ -89,6 +98,7 @@ def prove(lab, rule, tell=lambda done, total, stage: None):
     voice = lab.voices[rule["voice"]]
     if rule["feeling"] not in voice.feelings:
         raise BadRule(f"This voice has no direction for {rule['feeling']}.")
+    guess = forecast.kept(lab, rule, lambda: rival(lab, rule))      # sealed before the first take
     records, total, done = {}, size(rule), [0]
 
     def record(where, text, number):
@@ -128,7 +138,7 @@ def prove(lab, rule, tell=lambda done, total, stage: None):
     luck.shuffle(jobs)
     for job in jobs:
         record(*job)
-    result = score(rule, {where: pitches(where) for where in records})
+    result = score(rule, {where: pitches(where) for where in records}, guess)
     for row in result["rows"]:
         row["text"] = rules.say(rule, row["line"], row["kind"], voice)
         row["warned"] = sum(bool(r.get("warnings")) for r in records[row["line"], row["kind"]])

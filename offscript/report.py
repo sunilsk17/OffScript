@@ -7,7 +7,7 @@ from statistics import median
 from . import stats
 from .budget import OutOfBudget
 from .checks import S1, S2, sounds_asked
-from .review import HINT, queue, read_votes, tally, verdict
+from .review import HINT, agreement, agreement_says, queue, read_votes, tally, verdict
 from .sarvam import ApiError, NoAccess
 from .variants import FAMILIES, NO_WORDS
 
@@ -95,13 +95,14 @@ def save(agent, folder, run):
 
 def write(folder, run):
     data = json.loads((folder / "findings.json").read_text(encoding="utf8"))
-    counts, passed = tally(json.loads((folder / "review.json").read_text(encoding="utf8")), read_votes(run))
+    items, votes = json.loads((folder / "review.json").read_text(encoding="utf8")), read_votes(run)
+    counts, passed = tally(items, votes)
     path = folder / "report.md"
-    path.write_text(_page(data, counts, passed), encoding="utf8")
+    path.write_text(_page(data, counts, passed, agreement_says(agreement(items, votes))), encoding="utf8")
     return path
 
 
-def _page(data, counts, passed):
+def _page(data, counts, passed, people=()):
     findings = data["findings"]
     solid = [f for f in findings if f["holds"] is not False and not f["known"] and not f["about_apps"]]
     groups = [
@@ -118,7 +119,7 @@ def _page(data, counts, passed):
             out += [f"## {title}", "", note, ""]
             for f in group:
                 out += _finding(f, counts.get(f["number"]))
-    out += _hint(data, counts.get(HINT)) + _undecided(data) + _quiet(data) + _rest(data, passed)
+    out += _hint(data, counts.get(HINT)) + _undecided(data) + _quiet(data) + _rest(data, passed, people)
     return "\n".join(out) + "\n"
 
 
@@ -194,7 +195,7 @@ def _quiet(data):
     return out + rows + [""] if rows else []
 
 
-def _rest(data, passed):
+def _rest(data, passed, people=()):
     out = []
     if data["contract"]:
         out += ["## Requests that should be refused", "", "| Request | Reply | As expected |", "| --- | --- | --- |"]
@@ -204,6 +205,7 @@ def _rest(data, passed):
         out.append(f"- Listeners heard a problem in {passed[0]} of {passed[1]} clips the machine had passed.")
     else:
         out.append("- Nobody has listened to the passing clips yet, so we do not know what the machine missed.")
+    out += [f"- {text}" for text in people]
     if data["unchecked_lines"]:
         out.append(f"- {len(data['unchecked_lines'])} lines still need a native speaker's approval.")
     if data["errors"]:

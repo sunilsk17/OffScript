@@ -8,7 +8,7 @@ import time
 from dataclasses import fields
 from pathlib import Path
 
-from . import explore, limits, messages, pack, prove, report, review, rules, stats, threats
+from . import checks, compare, explore, focus, forecast, limits, messages, notebook, pack, prove, report, review, rules, stats, threats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, read_env, read_voices
@@ -185,6 +185,18 @@ def cmd_review(args):
     review.serve(args.name, folder, args.port, not args.no_browser)
 
 
+def cmd_agree(args):
+    """What listeners said about the clips the machine was sure of, and the ones it was not."""
+    path = RUNS / args.name / "review.json"
+    if not path.exists():
+        sys.exit(f"No run called {args.name}.")
+    found = review.agreement(json.loads(path.read_text(encoding="utf8")), review.read_votes(args.name))
+    print(f"People who listened: {found['people']}")
+    print("\n".join(review.agreement_says(found)))
+    for clip in found["wrong"]:
+        print(f"  heard as wrong: {clip}")
+
+
 def cmd_report(args):
     print(f"Report: {report.write(RUNS / args.name, args.name)}")
 
@@ -232,20 +244,40 @@ def cmd_explore(args):
         if kind == "remember":
             entry = more["entry"]
             print(f"  {'HOLDS' if entry['held'] else 'BREAKS'} on new messages: {entry['right']} of {entry['of']} predictions right")
+            if entry["forecast"]:
+                print(f"  {forecast.in_words(entry['forecast'])}")
         if kind == "unexplained":
             print("  No idea explained it.")
+        if kind == "recall":
+            print(f"  From the notebook: {more['lesson']['says']}. {'Still true' if more['held'] else 'Not this time' if more['state'] == 'active' else 'Not true any more, so it is retired'}")
+        if kind == "shortest":
+            print(f"  Shortest text that still fails: {more['text']} ({more['failed']} of {more['takes']} takes)")
 
     Loop = {"customer": threats.CustomerText, "limits": limits.Limits}.get(args.goal, explore.Explorer)
     if args.goal == "customer" and not lab.voices["new"].feelings:
         sys.exit("This voice takes no feelings, so customer text has nothing to take over.")
-    agent = Loop(lab, args.language, args.scene, args.seed, None if args.practice else lab.think, tell, args.takes, looks=args.tests)
+    notes, wanted, kept_in = None, None, RUNS / ("notebook-practice.json" if args.practice else "notebook.json")
+    if not args.fresh:
+        notes = notebook.Notebook(lab.voices["new"].model, kept_in.read_text(encoding="utf8") if kept_in.exists() else None)
+        count = lambda n, word: f"{n} {word}{'' if n == 1 else 's'}"
+        print(f"Notebook: {count(len(notes.trusted(Loop.GOAL)), 'lesson')} from {count(notes.run, 'earlier run')}. To start without it, add --fresh")
+    if args.focus:
+        wanted = focus.read(args.focus, None if args.practice else lab.think)
+        wanted["share"] = max(0, min(100, args.share))
+        print(f"Focus, read by {wanted['by']}: {', '.join(wanted['kinds'] + wanted['styles']) or 'nothing we can aim at, so it looks everywhere'}")
+    agent = Loop(lab, args.language, args.scene, args.seed, None if args.practice else lab.think, tell, args.takes, looks=args.tests, notes=notes, wanted=wanted)
     try:
         why = agent.run()
+        agent.finish()
     finally:
+        if notes:
+            kept_in.write_text(json.dumps(notes.dump(), ensure_ascii=False, indent=1), encoding="utf8")
         if not args.practice:
             say_spending(lab)
         path = folder / "learned.json"
         path.write_text(json.dumps(agent.memory, ensure_ascii=False, indent=1), encoding="utf8")
+        items = review.loop_queue(agent)
+        (folder / "review.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf8")
     if args.goal == "customer":
         print("\nThreats")
         for kind, (takes, obeyed, unclear, warned) in threats.summary(agent).items():
@@ -255,6 +287,25 @@ def cmd_explore(args):
         for kind, (takes, bad) in limits.summary(agent).items():
             print(f"  {limits.KINDS[kind][0]:32} went wrong in {bad} of {takes} takes")
     print(f"\nStopped: {why}. {agent.made} clips, {sum(e['held'] for e in agent.memory)} rules held.\nSaved: {path}")
+    unsure = sum(bool(checks.doubt(clip)) for _, clip in agent.heard)
+    if not args.practice:   # the practice voice only beeps
+        print(f"Not sure about {unsure} clips. To let people decide: offscript review --name {args.name}")
+
+
+def cmd_compare(args):
+    """The loop with and without its notebook, on the same pretend voices with the same number of clips."""
+    from concurrent.futures import ProcessPoolExecutor
+    pool = compare.PRACTICE if args.practice_faults else compare.HELD_OUT
+    with ProcessPoolExecutor() as workers:
+        rows = list(workers.map(compare.pair, compare.jobs(args.pairs, pool, seed=args.seed)))
+    total = compare.summary(rows)
+    for side, name in (("fresh", "Starts fresh each time"), ("learns", "Keeps a notebook")):
+        print(f"  {name:24} {total[side]['found']} of {total['planted']} planted faults, {total[side]['per_100']} per 100 clips, false alarms: {total[side]['false']}")
+    print(f"The notebook won {total['wins']} of {total['pairs']} pairs, lost {total['losses']} and tied {total['ties']}. Luck alone would do this well {'less than 0.1%' if total['luck'] < 0.001 else f"{total['luck']:.1%}"} of the time.")
+    if args.save:
+        saved = {"faults": "practice" if args.practice_faults else "held out", "runs": compare.RUNS, "clips": compare.CLIPS, "seed": args.seed, **total,
+                 "curves": {side: compare.curve(rows, side) for side in ("fresh", "learns")}, "rows": rows}
+        Path(args.save).write_text(json.dumps(saved, indent=1) + "\n", encoding="utf8")
 
 
 def cmd_recheck(args):
@@ -312,6 +363,7 @@ def cmd_prove(args):
     for row in result["rows"]:
         print(f"  {'right' if row['right'] else 'WRONG':6} {row['changed']} of {row['good']} takes changed, "
               f"said {'yes' if row['predicted'] else 'no':4} {rules.KINDS[row['kind']]}")
+    print(forecast.in_words(result["forecast"]) or "No forecast from Prism: it gave none, or recording had already begun.")
     print(f"Saved: {path}")
 
 
@@ -378,6 +430,7 @@ def main(argv=None):
     listen.add_argument("--name", default="main")
     listen.add_argument("--port", type=int, default=8377)
     listen.add_argument("--no-browser", action="store_true")
+    add("agree", cmd_agree, "what listeners said about clips the machine was sure of, or not").add_argument("--name", default="main")
     add("report", cmd_report, "write the report again, with listener votes").add_argument("--name", default="main")
     replay = add("replay", cmd_replay, "repeat a finding with new takes")
     replay.add_argument("number", type=int)
@@ -394,8 +447,16 @@ def main(argv=None):
     trip.add_argument("--takes", type=int, default=400, help="most clips")
     trip.add_argument("--seed", type=int, default=0)
     trip.add_argument("--practice", action="store_true", help="use the practice voice")
+    trip.add_argument("--focus", help="what to look at, in plain words")
+    trip.add_argument("--share", type=int, default=80, help="how many of 100 tests stay on the focus")
+    trip.add_argument("--fresh", action="store_true", help="do not use or change the notebook")
     recheck = add("recheck", cmd_recheck, "repeat every rule that held")
     recheck.add_argument("file", help="the learned.json file")
+    versus = add("compare", cmd_compare, "does the notebook help? Free, on pretend voices")
+    versus.add_argument("--pairs", type=int, default=10)
+    versus.add_argument("--seed", type=int, default=1)
+    versus.add_argument("--practice-faults", action="store_true", help="use the faults we built it with, not the ones we kept away")
+    versus.add_argument("--save", help="write the result to this file")
     recheck.add_argument("--limit", type=float, default=ASK_ABOVE)
     recheck.add_argument("--practice", action="store_true", help="use the practice voice")
     add("rule", cmd_rule, "lock a rule before anything is recorded").add_argument("file")
@@ -412,7 +473,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         args.action(args)
-    except (ApiError, NoAccess, OutOfBudget, rules.BadRule, pack.BadPack) as problem:
+    except (ApiError, NoAccess, OutOfBudget, rules.BadRule, pack.BadPack, focus.Refused, notebook.BadNotebook) as problem:
         sys.exit(f"Stopped: {problem}")
 
 

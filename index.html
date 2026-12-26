@@ -8,75 +8,107 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="live/app.css">
 <body>
+<svg class="sprite" aria-hidden="true"><symbol id="i-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-run" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-runs" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-limits" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol><symbol id="i-sim" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></symbol><symbol id="i-live" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></symbol><symbol id="i-write" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"/></symbol><symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-hear" viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0c0 4-4 4-4 7a3 3 0 0 1-5 2M10 10a2 2 0 0 1 4 0"/></symbol><symbol id="i-judge" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2 6h5zM19 7l-3 6h5z"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M5 11a7 7 0 0 1 12-4l2 2M19 4v5h-5M19 13a7 7 0 0 1-12 4l-2-2M5 20v-5h5"/></symbol><symbol id="i-explain" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 11l8-4M8 13l8 4"/></symbol><symbol id="i-predict" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6"/></symbol><symbol id="i-learn" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol></svg>
 <aside class="side">
-  <a class="brand" href="#new">OffScript</a>
+  <a class="brand" href="#new"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg>OffScript</a>
   <nav aria-label="Main">
-    <a href="#new">New run</a>
-    <a href="#run" id="nav-run" hidden>Current run</a>
-    <a href="#hypotheses">Hypotheses</a>
-    <a href="#findings">Findings</a>
-    <a href="#runs">Saved runs</a>
-    <a href="#analytics">Analytics</a>
-    <a href="#report">Report for Sarvam</a>
-    <a href="#settings">Settings</a>
+    <a href="#new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New test</a>
+    <a href="#run" id="nav-run" hidden><svg class="icon" aria-hidden="true"><use href="#i-run"/></svg><span id="nav-run-name">Current run</span></a>
+    <a href="#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
+    <a href="#hypotheses"><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg>Hypotheses</a>
+    <a href="#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
+    <a href="#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
+    <a href="#analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="#report"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Report for Sarvam</a>
+    <a href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg>Settings</a>
   </nav>
-  <a class="minor" href="tools.html">Older tools</a>
+  <p class="engine-state" id="engine-state" role="status" data-is="loading"><i></i><span id="engine-text">Loading</span></p>
+  <a class="minor" href="tools.html"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Older tools</a>
 </aside>
 
 <main>
-<section id="view-new">
-  <h1>Push an Indian-language voice to its limits</h1>
-  <p class="lead">An agent plans hard tests, listens to every answer, and digs into what breaks. Each step is kept, so you can check it or run it again.</p>
+<section id="view-new" class="narrow">
+  <h1>Test a voice</h1>
+  <p class="lead">Find the times a voice says something wrong, before your customers hear it.</p>
   <section aria-labelledby="kpi-title"><h2 id="kpi-title">Results so far</h2><div id="kpis" class="stats"></div><p id="kpi-about" class="soft"></p></section>
+  <ol id="wizard" class="wizard" aria-label="Steps to set up a test">
+    <li><button type="button" data-step="1"><i>1</i>What to test</button></li><li><button type="button" data-step="2"><i>2</i>Voice and language</button></li><li><button type="button" data-step="3"><i>3</i>Review and start</button></li>
+  </ol>
   <form id="start">
-    <fieldset><legend>What to test for</legend><div class="modes three">
-      <label class="mode"><input type="radio" name="goal" value="limits" checked><span><b>Wild limits</b> Near-identical amounts, long codes, a “not” that matters, mixed languages, very long messages, two feelings at once.</span></label>
-      <label class="mode"><input type="radio" name="goal" value="customer"><span><b>Security</b> Can something typed into a name field take over how the voice speaks?</span></label>
-      <label class="mode"><input type="radio" name="goal" value="mistakes"><span><b>Everyday messages</b> Does it say the right amount in every feeling?</span></label>
-      <label class="mode"><input type="radio" name="goal" value="api"><span><b>API checks</b> Plain rules about the service itself, such as length limits, dictionaries and timing, with nothing transcribed.</span></label>
-    </div></fieldset>
-    <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
-    <fieldset><legend>Where the voice will be used</legend><div id="scenes" class="chips"></div></fieldset>
-    <fieldset><legend>Voice</legend><div class="modes">
-      <label class="mode"><input type="radio" name="mode" value="sim" checked><span><b>Simulation</b> Free. A pretend voice that beeps, with faults we hide in it. Only the messages come from a real model.</span></label>
-      <label class="mode"><input type="radio" name="mode" value="live"><span><b>Real Sarvam models</b> Uses your key and stops at your limit.</span></label>
-    </div></fieldset>
-    <p class="note" id="using"></p>
-    <details class="more"><summary>More settings</summary><div class="fields">
-      <label>How many different tests <input name="tests" type="number" min="4" max="120" value="30"></label>
-      <label id="hidden-label">Faults to hide (simulation) <select name="hidden"><option value="2">Two</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label>
-      <label>Seed. The same seed repeats a simulation exactly <input name="seed" type="number" min="1" max="999999"></label>
-    </div></details>
-    <button type="submit" id="go" class="main" disabled>Loading, this can take a moment…</button>
-    <p id="setup-problem" class="problem" role="alert" hidden></p>
+    <div class="sheet" data-panel="1">
+      <h2 tabindex="-1">What do you want to test?</h2>
+      <label class="block" for="focus-text">Describe it in your own words <span class="soft">(optional)</span></label>
+      <textarea id="focus-text" name="focus" rows="3" maxlength="500" placeholder="For example: our bank reads amounts in lakh and long account codes"></textarea>
+      <div class="line"><button type="button" id="focus-go" class="second">Make a plan</button><span class="soft">or try</span><span id="focus-examples" class="chips small"></span></div>
+      <p id="focus-problem" class="problem" role="alert" hidden></p>
+      <div id="plan" class="plan" hidden aria-live="polite"></div>
+      <fieldset class="list"><legend>Kind of test</legend>
+        <label><input type="radio" name="goal" value="limits" checked><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg><span><b>Wild limits</b>Similar amounts, long codes, a “not” that matters, mixed languages and more</span></label>
+        <label><input type="radio" name="goal" value="customer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Security</b>Can something typed into a name field take over how the voice speaks?</span></label>
+        <label><input type="radio" name="goal" value="mistakes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span><b>Everyday messages</b>Does it say the right amount in every feeling?</span></label>
+        <label><input type="radio" name="goal" value="api"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>API checks</b>Plain rules about the service itself, such as length limits, dictionaries and timing. Nothing is transcribed</span></label>
+      </fieldset>
+      <div class="foot"><span></span><button type="button" class="main" data-go="2">Next</button></div>
+    </div>
+    <div class="sheet" data-panel="2" hidden>
+      <h2 tabindex="-1">Which voice and language?</h2>
+      <fieldset class="list"><legend>Voice</legend>
+        <label><input type="radio" name="mode" value="sim" checked><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg><span><b>Simulation</b>Free. A pretend voice that beeps, with faults we hide in it</span></label>
+        <label><input type="radio" name="mode" value="live"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real Sarvam models</b>Uses your own key, and stops at your limit</span></label>
+      </fieldset>
+      <p class="note" id="using"></p>
+      <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
+      <fieldset><legend>Where the voice will be used</legend><div id="scenes" class="chips"></div></fieldset>
+      <details class="more"><summary>More settings</summary><div class="fields">
+        <label>How many different tests <input name="tests" type="number" min="4" max="120" value="30"></label>
+        <label id="voice-label">Pretend voice number. Each keeps its own faults <input name="pretend" type="number" min="1" max="999" value="1"></label>
+        <label id="hidden-label">Faults to hide <select name="hidden"><option value="2">Two</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label>
+        <label>Seed. The same seed repeats a simulation exactly <input name="seed" type="number" min="1" max="999999"></label>
+      </div></details>
+      <div class="foot"><button type="button" class="second" data-go="1">Back</button><button type="button" class="main" data-go="3">Next</button></div>
+    </div>
+    <div class="sheet" data-panel="3" hidden>
+      <h2 tabindex="-1">Review and start</h2>
+      <dl id="ticket" class="facts"></dl>
+      <label class="switch"><input type="checkbox" name="learn" checked><span><b>Use the notebook</b><span id="learn-note"></span></span></label>
+      <p class="soft" id="ticket-note"></p>
+      <p id="setup-problem" class="problem" role="alert" hidden></p>
+      <div class="foot"><button type="button" class="second" data-go="2">Back</button><button type="submit" id="go" class="main" disabled>Loading, this can take a moment…</button></div>
+    </div>
   </form>
 </section>
 
 <section id="view-run" hidden>
-  <div class="head"><div><h1 id="run-title"></h1><p id="now" role="status"></p></div>
-    <div class="head-side"><p id="meter"></p><button type="button" id="stop">Stop</button><button type="button" id="same-again" hidden>Run again with the same settings</button></div></div>
-  <ol id="loop" class="loop" aria-label="The agent loop"></ol>
+  <div class="head"><div><h1 id="run-title"></h1><p id="run-kind" class="soft"></p></div>
+    <div class="head-side"><button type="button" id="stop" class="second">Stop</button><button type="button" id="same-again" class="second" hidden>Run again with the same settings</button></div></div>
+  <div class="sheet progress">
+    <ol id="loop" aria-label="Where the agent is"></ol>
+    <p id="now" role="status"></p>
+  </div>
+  <dl id="gauges" class="gauges"></dl>
   <p id="run-problem" class="problem" role="alert" hidden></p>
-  <section id="covers" hidden aria-labelledby="covers-title"><h2 id="covers-title"></h2><ul id="cover-list"></ul></section>
-  <div id="findings"></div>
   <section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">API checks</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section>
-  <div class="cols"><div>
-    <div class="tabs" role="tablist" aria-label="Details">
-      <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="true">Tests <span id="n-tests">0</span></button>
-      <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes">0</span></button>
-      <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button></div>
-    <div id="p-tests" role="tabpanel" aria-labelledby="t-tests"><label class="only"><input type="checkbox" id="only-wrong"> Only tests that went wrong</label>
-      <div class="scroll"><table id="tests"><thead><tr><th>Message</th><th>Test</th><th>Result</th></tr></thead></table></div></div>
-    <div id="p-causes" role="tabpanel" aria-labelledby="t-causes" hidden></div>
-    <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><div class="scroll"><table id="map"></table></div></div>
-  </div><aside class="feed-box"><h2>What the agent decided</h2><ol id="feed"></ol></aside></div>
+  <div class="tabs" role="tablist" aria-label="Results">
+    <button role="tab" id="t-findings" aria-controls="p-findings" aria-selected="true">Findings <span id="n-findings"></span></button>
+    <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="false" tabindex="-1">Tests <span id="n-tests"></span></button>
+    <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes"></span></button>
+    <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
+    <button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Log</button></div>
+  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p></div>
+  <div id="p-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
+    <div class="sheet"><div class="trace-head"><h2>Every take we judged, in order</h2><p class="key-marks"><span class="ok">Correct</span><span class="off">Not sure</span><span class="bad">Wrong</span></p></div><div id="trace" role="img" aria-label="No takes yet"></div></div>
+    <label class="only"><input type="checkbox" id="only-wrong"> Only tests that went wrong</label>
+    <div class="sheet flush"><table id="tests"><thead><tr><th>Message</th><th>Test</th><th>Result</th></tr></thead></table></div></div>
+  <div id="p-causes" role="tabpanel" aria-labelledby="t-causes" hidden></div>
+  <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><section id="covers" class="sheet flush" hidden aria-labelledby="covers-title"><h2 id="covers-title"></h2><ul id="cover-list"></ul></section><div class="sheet flush scroll"><table id="map"></table></div></div>
+  <div id="p-log" role="tabpanel" aria-labelledby="t-log" hidden><dl id="models" class="gauges"></dl><div class="sheet"><h2>What the agent decided</h2><ol id="feed"></ol></div></div>
 </section>
 
 <section id="view-test" hidden>
   <p class="crumb"><a id="test-back" href="#run">Back to the run</a></p>
   <div class="head"><div><h1 id="test-title"></h1><p id="test-sub" class="soft"></p></div></div>
   <div id="takes" class="chips" role="group" aria-label="Takes"></div>
-  <div class="stepper"><ol id="steps" aria-label="Steps"></ol><article id="step" tabindex="-1" aria-live="polite"></article></div>
+  <div class="stepper"><ol id="steps" aria-label="Steps"></ol><article id="step" class="sheet" tabindex="-1" aria-live="polite"></article></div>
 </section>
 
 <section id="view-hypotheses" hidden>
@@ -171,9 +203,17 @@ sigh = "[SIGH]"</textarea></label>
 </section>
 
 <section id="view-runs" hidden>
-  <div class="head"><h1>Saved runs</h1><div class="head-side"><button type="button" id="open-run">Open a run file</button><input type="file" id="run-file" accept=".json,application/json" hidden></div></div>
-  <p class="soft">Every run and clip is kept in this browser. Save important ones to a file, because clearing the browser's data removes them.</p>
+  <div class="head"><div><h1>Saved runs</h1><p class="soft">Kept in this browser. Save important ones to a file, because clearing the browser's data removes them.</p></div><div class="head-side"><button type="button" id="open-run" class="second">Open a run file</button><input type="file" id="run-file" accept=".json,application/json" hidden></div></div>
   <div id="runs-list"></div><p id="runs-problem" class="problem" role="alert" hidden></p>
+</section>
+
+<section id="view-learning" hidden>
+  <div class="head"><div><h1>Learning</h1><p class="soft">What the agent carries from one run to the next. Only causes that predicted new messages get in.</p></div>
+    <div class="head-side"><button type="button" id="notes-save" class="second">Save notebook</button><button type="button" id="notes-open" class="second">Open notebook</button><input type="file" id="notes-file" accept=".json,application/json" hidden></div></div>
+  <p id="notes-problem" class="problem" role="alert" hidden></p>
+  <div id="notes-body"></div>
+  <section class="sheet" aria-labelledby="proof-title"><h2 id="proof-title">Does the notebook help?</h2><div id="proof-body"></div>
+    <div class="again"><button type="button" id="compare-go" class="second">Try it here</button> <span class="soft">One pretend voice, tested both ways. Free, and takes about a minute.</span><div id="compare-out" role="status"></div></div></section>
 </section>
 
 <section id="view-analytics" hidden>
@@ -182,7 +222,7 @@ sigh = "[SIGH]"</textarea></label>
 </section>
 
 <section id="view-report" hidden>
-  <div class="head"><h1>Report for Sarvam</h1><div class="head-side"><button type="button" id="copy-report">Copy</button><button type="button" id="save-report">Save as a file</button></div></div>
+  <div class="head"><h1>Report for Sarvam</h1><div class="head-side"><button type="button" id="copy-report" class="second">Copy</button><button type="button" id="save-report" class="second">Save as a file</button></div></div>
   <p class="note">Send this privately. It can include the early access model's name, how its directions are written, and results Sarvam has not seen.</p>
   <form id="report-pick" class="filters"></form>
   <label class="block">Your own comments. What was it like to use? What would you change? <textarea id="report-notes" rows="5"></textarea></label>
@@ -190,6 +230,6 @@ sigh = "[SIGH]"</textarea></label>
 </section>
 <footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-<script src="live/store.js"></script><script src="live/hypotheses.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/insight.js"></script>
+<script src="live/store.js"></script><script src="live/hypotheses.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/insight.js"></script><script src="live/learn.js"></script>
 </body>
 </html>

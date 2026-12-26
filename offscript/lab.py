@@ -189,6 +189,15 @@ class Lab:
             return saved[key]
         return ask
 
+    def judge(self, state, questions):
+        """Ask Prism about something that is not a clip."""
+        most = len(json.dumps([state, questions], ensure_ascii=False)) * PRISM_PER_MILLION / 1e6    # never more tokens than letters
+
+        def ask():
+            answers, tokens = self.api.judge(state, questions)
+            return answers, tokens * PRISM_PER_MILLION / 1e6
+        return self._buy("judging", most, ask)
+
     def think(self, prompt, most=500):
         def ask():
             reply, usage = self.api.think(prompt, most) if most != 500 else self.api.think(prompt)

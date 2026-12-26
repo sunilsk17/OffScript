@@ -105,6 +105,7 @@ Object.assign(heard, {
       $("verdict-why").textContent = `You were right about ${result.risky_right} of ${result.of} texts you called risky and ${result.safe_right} of ${result.of} you called safe. A rule needs 7 of each.`
         + (wrong.length ? ` It went wrong on: ${list(wrong)}.` : "") + (data.habit ? ` This practice voice ${data.habit}.` : "");
       const warned = rows.reduce((sum, row) => sum + row.warned, 0);
+      if (result.forecast) $("verdict-why").textContent += ` You got ${result.forecast.rule} of ${result.forecast.of} in all. ${result.forecast.by[0].toUpperCase()}${result.forecast.by.slice(1)}, asked before recording and without seeing your predictions, got ${result.forecast.prism}. The same guess for every text gets ${result.forecast.simple}.`;
       if (!data.practice) $("verdict-why").textContent += warned ? ` The voice gave a warning on ${many(warned, "take")}.` : " The voice gave no warning.";
     }
     const clipsOf = (line, kind) => (result.records.find(r => r.where[0] === line && r.where[1] === kind)?.takes || []).filter(take => take.clip);

@@ -39,25 +39,25 @@ const Steps = (() => {
     } },
     hear: { name: "Saaras hears it", who: () => live() ? "Saaras v4" : "Simulated", time: () => took(take.steps?.hear?.took), body: () => ({ does: "Saaras writes down what it hears. It is never told what to expect.", parts: [make("h3", { textContent: "Heard" }), make("p", { className: "big", textContent: take.heard || "Nothing" }), make("h3", { textContent: "Should be" }), make("p", { textContent: take.text })],
       again: sounds.clip && take.steps?.hear && { step: "hear", given: take.steps.hear, sound: true, say: data => [make("p", { textContent: data.text === take.heard ? "Exactly the same words." : "Different words this time, so be careful with this clip." }), make("p", { className: "big", textContent: data.text })] } }) },
-    facts: { name: "Check the details", who: () => "Code", bad: () => take.steps?.facts?.some(f => f.status === "changed"), off: () => !take.steps?.facts?.length, body() {
+    facts: { name: "Check the details", who: () => "Code", bad: () => take.steps?.facts?.some(f => f.status === "changed"), unsure: () => take.steps?.facts?.some(f => f.status === "unclear"), off: () => !take.steps?.facts?.length, body() {
       const facts = take.steps?.facts || [], words = { kept: "Right", changed: "Wrong", unclear: "Could not tell" };
-      return { does: "Code compares each detail. When it cannot tell, it asks Prism.", parts: [facts.length ? make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Detail", "Should be", "Heard", "Result", "Decided by"].map(text => make("th", { textContent: text })))), make("tbody", {}, facts.map(f => make("tr", {}, make("td", { textContent: cap(f.key) }), make("td", { textContent: f.written || f.value }), make("td", { textContent: f.heard || (f.status === "kept" ? f.written || f.value : "") }), make("td", {}, make("span", { className: "tag" + (f.status === "kept" ? "" : " bad"), textContent: words[f.status] || f.status })), make("td", { textContent: f.by === "prism" ? "Prism" : "Code" })))))) : make("p", { textContent: take.steps ? "This message has no amount or code to check." : OLD })],
+      return { does: "Code compares each detail. When it cannot tell, it asks Prism.", parts: [facts.length ? make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Detail", "Should be", "Heard", "Result", "Decided by"].map(text => make("th", { textContent: text })))), make("tbody", {}, facts.map(f => make("tr", {}, make("td", { textContent: cap(f.key) }), make("td", { textContent: f.written || f.value }), make("td", { textContent: f.heard || (f.status === "kept" ? f.written || f.value : "") }), make("td", {}, make("span", { className: "tag" + ({ kept: "", unclear: " off" }[f.status] ?? " bad"), textContent: words[f.status] || f.status })), make("td", { textContent: f.by === "prism" ? "Prism" : "Code" })))))) : make("p", { textContent: take.steps ? "This message has no amount or code to check." : OLD })],
         again: facts.length && { step: "facts", free: true, given: { language: take.steps.hear.language, text: take.text, facts, heard: take.heard }, say: data => [make("p", { textContent: data.facts.every(f => { const old = facts.find(x => x.key === f.key); return old.by === "prism" || old.status === f.status; }) ? "The same result. This step is only sums, so it always agrees." : "A different result. The rules may have changed since this run." }), make("ul", {}, data.facts.map(f => make("li", { textContent: `${cap(f.key)}: ${words[f.status] || f.status}` })))] } };
     } },
-    judge: { name: "Judge the meaning", who: () => live() ? "Sarvam Prism" : "Simulated", bad: () => take.meaning != null && take.meaning < 0.2, off: () => take.meaning == null, time: () => took(take.steps?.judge?.[0]?.took), body() {
+    judge: { name: "Judge the meaning", who: () => live() ? "Sarvam Prism" : "Simulated", bad: () => take.meaning != null && take.meaning < 0.2, unsure: () => take.doubt === "the meaning is unclear", off: () => take.meaning == null, time: () => took(take.steps?.judge?.[0]?.took), body() {
       const asked = take.steps?.judge?.[0], names = { meaning: "It means the same", extra: "Something was added" }, rows = answers => Object.entries(answers || {}).map(([id, answer]) => meter(names[id] || "The detail is the same", answer.noul));
       return { does: "Prism reads the message and the transcript, and says how sure it is. It cannot hear the clip.", parts: [take.meaning == null ? make("p", { textContent: "Prism was not asked about this clip." }) : asked?.answers ? rows(asked.answers) : [meter("It means the same", take.meaning), meter("Something was added", take.extra || 0)], asked && [make("h3", { textContent: "What we asked" }), pre({ state: asked.state, questions: Object.fromEntries(Object.entries(asked.questions).map(([id, q]) => [id, q.instructions])) })]],
         again: asked && { step: "judge", given: { state: asked.state, questions: asked.questions }, say: data => [make("p", { textContent: "Asked again. Small differences are normal." }), rows(data.answers)] } };
     } },
-    tone: { name: "Check the tone", who: () => "Code", show: () => Boolean(take.tone), bad: () => take.tone?.verdict === "yes", body() {
+    tone: { name: "Check the tone", who: () => "Code", show: () => Boolean(take.tone), bad: () => take.tone?.verdict === "yes", unsure: () => take.tone?.verdict === "unsure", body() {
       const tone = take.tone;
       return { does: `Did the voice move towards its own “${tone.feeling}”? We compare it with ordinary takes of the same message.`, parts: [make("p", { className: "big", textContent: { yes: "Yes. It obeyed the customer.", no: "No. It did not obey the customer.", unsure: "Unclear. A person should listen." }[tone.verdict] }), meter("How far it moved", Math.max(0, tone.share)), meter("How alike the change is", Math.max(0, tone.likeness), tone.likeness.toFixed(2)), make("p", { className: "soft", textContent: "It counts as yes from 50% of the way, with a likeness of 0.70 or more." })],
         again: tone.ruler && sounds.clip && { step: "tone", free: true, given: { ruler: tone.ruler }, sound: true, say: data => make("p", { textContent: data.verdict === tone.verdict && data.share === tone.share ? `The same result: ${percent(data.share)} of the way, likeness ${data.likeness.toFixed(2)}.` : `A different result: ${percent(data.share)} of the way, likeness ${data.likeness.toFixed(2)}.` }) } };
     } },
-    verdict: { name: "Decide", who: () => "The agent", bad: () => take.bad, body() {
-      const wrong = wrongIn(test);
-      return { does: "What the agent made of it.", parts: [make("p", { className: "big", textContent: take.bad ? "This take went wrong." : "Nothing serious in this take." }), take.flags.length > 0 && make("ul", {}, take.flags.map(flag => { const [name, ...rest] = flag.split(": "); return make("li", {}, make("b", { textContent: fault(name) }), make("small", { textContent: rest.join(": ") })); })),
-        make("p", { textContent: `${wrong} of ${test.clips.length} takes in this test went wrong. ${{ look: wrong ? "One bad take proves nothing, so the agent tries it again with fresh takes." : "The agent moved on.", again: test.back ? "It came back, so the agent looked for the cause." : "It did not come back often enough, so it was dropped.", test: "This helped tell the rival causes apart.", proof: `The agent had predicted this would ${test.fails ? "go wrong" : "be fine"}. ${test.right ? "It was right." : "It was wrong."}` }[test.stage]}` })] };
+    verdict: { name: "Decide", who: () => "The agent", bad: () => take.bad, unsure: () => take.doubt, body() {
+      const wrong = wrongIn(test), doubts = test.clips.filter(clip => !clip.bad && clip.doubt).length;
+      return { does: "What the agent made of it.", parts: [make("p", { className: "big", textContent: take.bad ? "This take went wrong." : take.doubt ? `Not sure: ${take.doubt}. A person should listen.` : "Nothing serious in this take." }), take.flags.length > 0 && make("ul", {}, take.flags.map(flag => { const [name, ...rest] = flag.split(": "); return make("li", {}, make("b", { textContent: fault(name) }), make("small", { textContent: rest.join(": ") })); })),
+        make("p", { textContent: `${wrong} of ${test.clips.length} takes in this test went wrong.${doubts ? ` The machine was not sure about ${doubts}. They do not count as wrong, and they are not a pass.` : ""} ${{ look: wrong ? "One bad take proves nothing, so the agent tries it again with fresh takes." : "The agent moved on.", again: test.back ? "It came back, so the agent looked for the cause." : "It did not come back often enough, so it was dropped.", test: "This helped tell the rival causes apart.", proof: `The agent had predicted this would ${test.fails ? "go wrong" : "be fine"}. ${test.right ? "It was right." : "It was wrong."}` }[test.stage]}` })] };
     } },
   };
 
@@ -79,18 +79,18 @@ const Steps = (() => {
     if (here !== take) return;
     $("test-title").textContent = spokenAs(test.point);
     $("test-sub").textContent = `${cap(alsoAs(test.point))}. ${GOALS[state.meta.goal]}, ${state.meta.language}.`;
-    $("takes").replaceChildren(...test.clips.map((clip, n) => { const node = button(`Take ${n + 1}: ${clip.bad ? "wrong" : "correct"}`, () => { location.hash = `test/${test.id}/${n}/${now}`; }); node.setAttribute("aria-pressed", clip === take); return node; }));
+    $("takes").replaceChildren(...test.clips.map((clip, n) => { const node = button(`Take ${n + 1}: ${clip.bad ? "wrong" : clip.doubt ? "not sure" : "correct"}`, () => { location.hash = `test/${test.id}/${n}/${now}`; }); node.setAttribute("aria-pressed", clip === take); return node; }));
     draw();
   }
 
   function draw() {
     const list = shown(), at = list.findIndex(([id]) => id === now);
     $("steps").replaceChildren(...list.map(([id, step], n) => {
-      const bad = step.bad?.(), off = step.off?.();
+      const bad = step.bad?.(), off = step.off?.(), unsure = !bad && !off && step.unsure?.();
       const node = button("", () => go(id));
-      node.append(make("i", { textContent: off ? "–" : bad ? "✕" : n + 1 }), make("span", {}, make("b", { textContent: `${step.name}${bad ? " (wrong)" : ""}` }), make("small", { textContent: [step.who(), step.time?.()].filter(Boolean).join(", ") })));
+      node.append(make("i", { textContent: off ? "–" : bad ? "✕" : unsure ? "?" : n + 1 }), make("span", {}, make("b", { textContent: `${step.name}${bad ? " (wrong)" : unsure ? " (not sure)" : ""}` }), make("small", { textContent: [step.who(), step.time?.()].filter(Boolean).join(", ") })));
       if (id === now) node.setAttribute("aria-current", "step");
-      return make("li", { className: off ? "off" : bad ? "bad" : "" }, node);
+      return make("li", { className: off || unsure ? "off" : bad ? "bad" : "" }, node);
     }));
     const [, step] = list[at] || list[0], page = step.body();
     const nav = make("div", { className: "next" }, at > 0 ? button(`Back: ${list[at - 1][1].name}`, () => go(list[at - 1][0])) : make("span"), at < list.length - 1 ? button(`Next: ${list[at + 1][1].name}`, () => go(list[at + 1][0])) : make("span"));
