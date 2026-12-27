@@ -21,6 +21,7 @@ from .sarvam import ApiError, NoAccess
 from .variants import Variant
 
 PLANTED = {"amount": "Another amount", "code": "A code without its last digit", "not": "A \"not\" left out", "word": "A word left out"}
+COST = 2.0      # rupees, about. The same for every run, so a small run cannot afford it
 EACH = 2        # messages for each kind of mistake. Every one is said with it and without it
 
 
