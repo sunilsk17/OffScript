@@ -135,7 +135,7 @@ class Explorer:
     GOAL, SHORTENS = "mistakes", True
 
     def __init__(self, lab, language="hi-IN", situation="payment", seed=0, think=None, tell=lambda kind, **more: None,
-                 max_clips=400, finds=3, looks=None, notes=None, wanted=None, exam=False):
+                 max_clips=400, finds=3, looks=None, notes=None, wanted=None, exam=False, ears=False):
         self.lab, self.language, self.situation = lab, language, situation
         self.random, self.think, self.tell = random.Random(seed), think, tell
         self.max_clips, self.finds = max_clips, finds
@@ -155,6 +155,7 @@ class Explorer:
         self.bank, self.held, self.endings, self.dropped = [], [], [], set()
         self.groups = {"style": [list(self.styles)]} if len(self.styles) > 1 else {}     # values that belong together in one cause
         self.tongues, self.mixed = {}, False
+        self.ears = ears      # test our own listeners first, once for each language
         self.exam, self.suspects, self.blamed = exam, [], []     # blamed: what turned out to be the listener's mistake
 
     # Several languages in one run
@@ -337,7 +338,7 @@ class Explorer:
                 self.turned_down(problem)
                 continue
             self.went_through()
-            even(clip)
+            examine.fair(self.lab, clip) if self.exam else even(clip)
             clip.english, clip.saved = self.meaning(say, amount), self.lab.note(clip.path)
             self.inspect(clip, point, say, amount)
             out.append(clip)
@@ -459,6 +460,21 @@ class Explorer:
         return out
 
     # Learning between runs
+
+    def test_ears(self):
+        """Once for each language: do our listeners catch mistakes we planted? See hearing.py."""
+        from . import hearing      # it needs the messages in limits.py, which is built on this file
+        language = next((code for code in (self.tongues if self.mixed else [self.language]) if not self.notes.heard(code)), None)
+        if not self.ears or not language or "control" not in self.lab.voices:
+            return
+        found = hearing.test(self.lab, language, self.random.random())
+        if not found:
+            return
+        for kind, row in found["rows"].items():
+            self.notes.count("ears", language, kind, "caught", row["of"], row["of"] - row["caught"])
+        self.notes.count("ears", language, "clean", "accused", found["right"], found["accused"])
+        self.made += found["right"] + sum(row["of"] for row in found["rows"].values())
+        self.tell("hearing", says=hearing.in_words(found), name=LANGUAGES[language].name, **found)
 
     def recall(self):
         """Tests what earlier runs learned. Each lesson is a prediction, and it can be wrong."""
@@ -798,6 +814,7 @@ class Explorer:
             if self.notes:
                 self.notes.open_run()
                 self.tell("stage", stage="recall")
+                self.test_ears()
                 self.recall()
                 self.try_guesses()
             # A sign that one misheard word can cause does not use up a place that a clear fault may need.
@@ -916,7 +933,7 @@ def _note(clip, check=None):
     }
     return {"clip": clip.path.name, "sent": clip.text, "text": clip.line.text, "english": getattr(clip, "english", ""), "heard": clip.transcript or "",
             "request_id": clip.request_id or "", "warnings": clip.warnings, "wait": clip.wait, "seconds": clip.sound.get("seconds"),
-            "doubt": doubt(clip), "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
+            "doubt": doubt(clip), "overruled": [f"{f.check}: {f.detail}" for f in getattr(clip, "overruled", None) or []], "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
             "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None), "feeling": getattr(clip, "feeling", None), "mirror": getattr(clip, "mirror", None), "strain": getattr(clip, "strain", None),
             "steps": steps}
 

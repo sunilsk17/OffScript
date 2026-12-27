@@ -505,7 +505,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             tell(dumps({"type": "speakers", "language": language, "speakers": found, "all": lab.voices["new"].speakers}))
         think = lab.think
         if goal in EXAMINED:
-            more["exam"] = True
+            more.update(exam=True, ears=True)
             with contextlib.suppress(OSError, KeyError):      # an older voice, to tell a fault of this one from a mistake of the listener. Without it, no fault gets the best grade
                 chosen.setdefault("control", replace(public_voice(), name="control"))
         if goal == "api":   # new check ideas are written by DeepSeek. Without its key, code writes them
@@ -527,7 +527,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             api = Recorded(api, before=sending)
             other = Recorded(other, "second", api.trail, sending)
         lab = Lab(api, voices(), Budget(1e9), LOOP)
-        more = {"other": other, "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {"exam": True} if goal in EXAMINED else {}
+        more = {"other": other, "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {"exam": True, "ears": True} if goal in EXAMINED else {}
         agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
     mixed = len(languages) > 1
     if goal == "api":

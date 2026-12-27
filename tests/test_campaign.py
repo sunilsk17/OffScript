@@ -64,10 +64,10 @@ def pretend(bugs=()):
     return work
 
 
-def campaign_on(hub, monkeypatch, bugs=("splitletter",), rupees=60, **more):
+def campaign_on(hub, monkeypatch, bugs=("splitletter",), rupees=75, **more):
     monkeypatch.setattr(campaign, "page_settings", lambda: SETTINGS)
     said = []
-    run("made-up-key", Library("made-up-token", http=hub), rupees, 20, ("mirror",), ("kn-IN",), workers=1, seed=3, say=said.append, work=more.pop("work", pretend(bugs)), pool=Now, **more)
+    run("made-up-key", Library("made-up-token", http=hub), rupees, 25, ("mirror",), ("kn-IN",), workers=1, seed=3, say=said.append, work=more.pop("work", pretend(bugs)), pool=Now, **more)
     return said
 
 
@@ -93,7 +93,7 @@ def test_runs_are_stored_and_the_next_one_starts_from_what_was_learned(monkeypat
     assert second["state"] == "active" and second["when"] == {"push": ["letters"]} and [summaries[1]["findings"][0][name] for name in ("status", "grade")] == ["Cause confirmed", "C"]      # this pretend service has no older voice to ask
     assert third["state"] == "active" and third["right"] >= 1 and not summaries[2]["findings"]
     # And somebody else's campaign tomorrow starts from there.
-    assert "Lessons from earlier runs: 1" in campaign_on(hub, monkeypatch, rupees=20)[0]
+    assert "Lessons from earlier runs: 1" in campaign_on(hub, monkeypatch, rupees=25)[0]
     assert "Lessons from earlier runs: 0" in said[0]
 
 
@@ -109,8 +109,8 @@ def test_the_total_is_never_passed(monkeypatch):
     def work(job, *rest):
         spent.append(job[2])
         return ({"id": f"r{len(spent)}", "created": 1, "ended": 2, "debug": [], "settings": {"goal": "mirror"}, "events": [{"kind": "start", "spent": job[2], "made": 5}]}, {}, {}), None
-    campaign_on(Hub(), monkeypatch, rupees=65, work=work)
-    assert sum(spent) == 60
+    campaign_on(Hub(), monkeypatch, rupees=80, work=work)
+    assert sum(spent) == 75
 
 
 def test_a_public_dataset_or_a_bad_token_stops_it_before_it_spends(monkeypatch):

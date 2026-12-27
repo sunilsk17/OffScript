@@ -5,12 +5,14 @@ import json
 import pytest
 
 from offscript.budget import Budget
-from offscript.examine import GRADES, examine, grade, hints
+from offscript.checks import doubt
+from offscript.examine import GRADES, control_takes, controls, examine, fair, grade, hints
 from offscript.fake import FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.limits import Limits
 from offscript.lines import parse
 from offscript.sarvam import NoAccess, Sarvam
+from offscript.variants import Variant
 
 
 def loop(tmp_path, bugs, api=None, known=None, seed=1):
@@ -29,8 +31,64 @@ def test_a_fault_of_the_voice_gets_the_best_grade(tmp_path):
 
 def test_a_mistake_of_the_listener_is_not_blamed_on_the_voice(tmp_path):
     agent, found = loop(tmp_path, ["deaf"])
-    assert {row["grade"] for row in found} == {"listener"} and not agent.memory and not agent.unexplained
-    assert len(found) == 2 and agent.blamed[-1]["when"] == {"push": ["code"]}      # after two places it is a blind spot
+    assert not found and not agent.memory and not agent.unexplained      # two others heard it right, so nobody is even suspected
+    cleared = [clip for point, clip in agent.heard if point["push"] == "code"]
+    assert cleared and all(clip.overruled[0].check == "fact:code" and doubt(clip) for clip in cleared)      # but a person is still asked
+
+
+def test_a_fault_of_the_voice_is_found_where_the_listener_is_weak(tmp_path):
+    """Skipping the places where a listener does badly would hide the voice's worst faults (arXiv 2610.31470)."""
+    agent, _ = loop(tmp_path, ["code", "deaf"])
+    assert agent.memory[0]["held"] and agent.memory[0]["when"] == {"push": ["code"]} and agent.memory[0]["exam"]["grade"] == "A"
+
+
+def heard_as(tmp_path, first, second, third, text="कृपया याद रखें कि इस महीने का बकाया जल्द से जल्द चुकाना है।"):
+    """One clip, and what each of the three listeners wrote down."""
+    class Three(FakeSarvam):
+        def listen(self, wav, language, **how):
+            super().listen(wav, language)
+            return {"text": first if not how else second if "mode" in how else third}
+    lab = Lab(Three(()), voices(), Budget(1e9), tmp_path)
+    clip = lab.take(parse({"id": "x", "language": "hi-IN", "text": text, "expected_facts": []}), Variant("plain", "plain"), 1)
+    fair(lab, clip)
+    return [flag.check for flag in clip.flags], [flag.check for flag in clip.overruled]
+
+
+SAID = "कृपया याद रखें कि इस महीने का बकाया जल्द से जल्द चुकाना है।"
+
+
+def test_two_of_three_listeners_decide(tmp_path):
+    short = SAID.replace("महीने ", "")
+    assert heard_as(tmp_path / "a", short, short, SAID) == (["lost words"], [])
+    assert heard_as(tmp_path / "b", short, SAID, short) == (["lost words"], [])
+    assert heard_as(tmp_path / "c", short, SAID, SAID) == ([], ["lost words"])
+    assert heard_as(tmp_path / "d", SAID, short, short) == ([], [])
+
+
+def test_two_slips_in_different_places_are_no_agreement(tmp_path):
+    assert heard_as(tmp_path, SAID.replace("महीने ", ""), SAID.replace("चुकाना ", ""), SAID.replace("कृपया ", "")) == ([], ["lost words"])
+
+
+def test_another_spelling_is_not_a_lost_word(tmp_path):
+    assert heard_as(tmp_path / "a", SAID.replace("बकाया", "बक़ाया"), SAID, SAID)[0] == []
+    assert heard_as(tmp_path / "b", SAID.replace("याद रखें", "यादरखें"), SAID, SAID)[0] == []
+
+
+def test_the_older_voice_faces_the_same_checks(tmp_path):
+    """It used to skip one of them, so it always looked better than the voice under test."""
+    class Adds(FakeSarvam):
+        def _perform(self, body, bugs, luck):
+            sound, words = super()._perform(body, bugs, luck)
+            return sound, words + " so anyway where were we"
+    lab = Lab(Adds(()), voices(), Budget(1e9), tmp_path)
+    line = parse({"id": "x", "language": "hi-IN", "text": SAID, "expected_facts": []})
+    assert control_takes(lab, line, 0, 1).has("extra words")
+
+
+def test_a_rare_fault_needs_more_takes_by_the_older_voice():
+    assert [controls(rate) for rate in (1, 0.85, 0.5, 0.4, 0.3, 0.1, 0)] == [4, 4, 4, 5, 7, 8, 8]
+    assert grade({"rate": 0.4, "control": {"failed": 1, "takes": 5}, "ears": ears(1, 1), "hinted": None}) == "older"
+    assert grade({"rate": 0.9, "control": {"failed": 1, "takes": 4}, "ears": ears(1, 1), "hinted": None}) == "B"
 
 
 def test_an_ear_that_is_not_there_does_not_stop_the_run(tmp_path):
@@ -105,7 +163,7 @@ def test_the_page_gets_every_file_the_engine_reads():
     root = Path(__file__).parents[1]
     worker, build = (root / "live/worker.js").read_text(encoding="utf8"), (root / "build.mjs").read_text(encoding="utf8")
     modules = set(re.findall(r'"(\w+)"', re.search(r"const files = \[(.*?)\]\.map", worker, re.S)[1]))
-    needed = {path.stem for path in (root / "offscript").glob("*.py")} - {"campaign", "cli", "guard"}
+    needed = {path.stem for path in (root / "offscript").glob("*.py")} - {"campaign", "cli", "evals", "guard"}
     assert needed <= modules
     assert '"voices.example.toml"' in worker and '"voices.example.toml"' in build
 
