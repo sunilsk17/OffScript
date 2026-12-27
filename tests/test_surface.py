@@ -129,14 +129,14 @@ def test_scout_ideas_without_a_check_wait_for_deepseek_and_become_checks(tmp_pat
     assert "Z9-x1: a made-up idea" in seen[0] and [m["status"] for k, m in told if k == "check"][0] == "held"
 
 
-def test_a_check_can_listen_to_what_was_said_and_is_skipped_when_listening_is_off(tmp_path):
+def test_a_check_listens_to_what_was_said_even_when_an_old_setting_says_not_to(tmp_path):
     check = {"title": "A direction is not read aloud", "asks": "?", "severity": "medium", "seed": "G3",
              "steps": [{"op": "speak", "as": "s", "text": "Hello there {whisper} friend"}], "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "s", "heard_not_contains": "whisper"}]}
     assert spec.problems(check, 400) == []
-    for listen, expected in ((True, "held"), (False, "skipped")):
+    for listen in (True, False):
         fake = FakeSarvam(("capitals",), 3)
         surface = Surface(Lab(fake, voices(), Budget(1e9), tmp_path / str(listen)), "hi-IN", "payment", 1, None, lambda kind, **more: None, queue={"listen": listen})
-        assert spec.run(surface, check).status == expected
+        assert surface.listen and spec.run(surface, check).status == "held"
 
 
 def test_scout_ideas_carry_a_seed_and_the_axis_they_changed(tmp_path):
