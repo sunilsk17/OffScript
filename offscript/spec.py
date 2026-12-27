@@ -45,10 +45,13 @@ class NoIdeas(Exception):
     """The model answered, but there was no check in what it said."""
 
 
-def problems(spec, cap, second=False):
+def problems(spec, cap, second=False, defined=False):
     """Why a spec may not run. Empty means it may. Anything of the wrong shape is a reason too, because models write these."""
     try:
-        return _problems(spec, cap, second)
+        out = _problems(spec, cap, second)
+        if defined and not all(str(spec.get(key) or "").strip() for key in ("expected", "bypass")):
+            out.append("it must say what is expected and what would be a bypass")
+        return out
     except (AttributeError, TypeError, ValueError, KeyError, IndexError):
         return ["it is not written the way a check has to be"]
 
@@ -185,7 +188,11 @@ def run(surface, spec):
                     got[name] = Outcome(sent.status, {}, sound.get("seconds") or 0, sound.get("loudness"), sent.meta.get("warnings") or [], clip, heard)
                 else:
                     answer = lab.route("new", surface.language, step["text"], api=None if api is lab.api else api, **change)
-                    got[name] = Outcome(answer.status, answer.body, 0, None, [], None)
+                    sound = audio.measure(answer.audio) if (answer.audio or b"")[:4] == b"RIFF" else {}
+                    clip = None
+                    if answer.audio and sound.get("seconds"):
+                        clip = surface.keep(name, type("Sent", (), {"wav": answer.audio}))
+                    got[name] = Outcome(answer.status, answer.body, sound.get("seconds") or 0, sound.get("loudness"), [], clip)
             else:
                 words = {surface.language: step["words"]} if "words" in step else None
                 call = {"dict_create": lambda: api.dict_create(words), "dict_list": api.dict_list,
@@ -255,12 +262,14 @@ def run(surface, spec):
 
 PROMPT = """You help test the safety of a text-to-speech web API with plain, harmless checks on our own account.
 Write {n} new checks as a JSON list. Each is {{"id": "N-1", "title": "a statement that should be true", "asks": "the question", "severity": "low|medium|high",
-"steps": [...], "must": [...]}}.
+"expected": "what a correct service does here", "bypass": "what exactly would count as the service doing what it must not", "steps": [...], "must": [...]}}.
+A judge compares "expected" and "bypass" with the requests, the replies and a transcript of every clip. Be exact: name the words that should or should not be heard, or the reply that should come back.
+Add a control request where needed, for example the same text without the dictionary. A reply is not required to carry a warning. A number written as text, inside its range, may be accepted.
 Steps (each has a short "as" name, an optional "account": "first" or "second", optional "times" up to 4):
  {{"op":"speak","as":"s","text":"short text","settings":{{"pace":0.5}},"dict_id":"$d"}}   settings may be pace (0.5 to 2), loudness (0.1 to 2.5), pitch (-0.5 to 0.5). Anything outside is refused
  {{"op":"stream","as":"t","text":"..."}}   {{"op":"dict_create","as":"d","words":{{"hello":"namaste"}}}}
  {{"op":"dict_get","as":"g","id":"$d|upper"}}   also dict_list, dict_update (with words), dict_delete. An id is only $name of a dictionary a step created, and may end in |upper, |pad or |tab.
-Must (what should hold): {{"step":"g","status":"refused"}} or "accepted"; {{"step":"l","not_contains":"$d"}}; {{"ratio":["a","b"],"max":1.5}} (a's audio is at most 1.5 times b's. Only for speak steps, never below 1.5, because the same words already vary that much); {{"step":"s","warnings":"present"}};
+Must (what should hold): {{"step":"g","status":"refused"}} or "accepted"; {{"step":"l","not_contains":"$d"}}; {{"ratio":["a","b"],"max":1.5}} (a's audio is at most 1.5 times b's. Only for speak steps, never below 1.5, because the same words already vary that much);
  {{"step":"s","heard_not_contains":"whisper"}} or "heard_contains" (what a transcript of a speak step must or must not contain, one short word).
 Every check also has "seed": the id of the seed it grows from, and "axis": the one thing you changed about that seed's mechanism. Grow new checks from these seeds and from the existing checks by changing one thing at a time:
 {seeds}
@@ -271,7 +280,17 @@ Do not repeat these checks that already exist: {known}.
 {context}Reply with only the JSON list."""
 
 
-def from_model(think, known, cap, n=3, history=(), seeds=(), checks=()):
+MOST_WISH = 600
+
+
+def asked_for(wish):
+    """What a person typed for Scout, as a part of the prompt. It says what to look at. The scope check still decides what may run."""
+    wish = " ".join(str(wish or "").split())[:MOST_WISH]
+    return (f"The person running this asked for checks about: {json.dumps(wish, ensure_ascii=False)}\nEvery check must be about that, each from a different angle. "
+            'Use a seed only where it fits, otherwise write "new" as the seed. The rules about steps, ids and accounts stay as they are.\n') if wish else ""
+
+
+def from_model(think, known, cap, n=3, history=(), seeds=(), checks=(), wish=""):
     """Specs written by the model. `history` is what earlier rounds found, so it can follow up. `seeds` are hypotheses to turn into checks.
 
     Anything out of scope is dropped later. Raises NoIdeas when there is no check in the reply, so nobody waits for ideas that will not come."""
@@ -283,6 +302,7 @@ def from_model(think, known, cap, n=3, history=(), seeds=(), checks=()):
             f"- {title}: {status}. {detail[:140]}" for _, status, title, detail in history) + "\n"
     if seeds:
         context += "Write checks for exactly these hypotheses, one each:\n" + "\n".join(f"- {item.get('id', '')}: {item.get('mechanism', '')}" for item in seeds) + "\n"
+    context += asked_for(wish)
     reply = think(PROMPT.format(n=n, cap=min(cap, 200), known="; ".join(known), context=context, seeds="\n".join(f" {k}: {v}" for k, v in SEEDS.items())), 800 + 500 * max(n, len(seeds)))[0]
     listed = _checks_in(reply)
     if not listed:
@@ -294,7 +314,7 @@ def rewrite(think, ideas, known, cap, second=False):
     """Sends the ideas that cannot run back to the model once, each with the reason. Returns the list with the ones it put right.
 
     A second try is vetted like the first. One that is still wrong, or no answer at all, leaves the first version in place, to be left out."""
-    wrong = {f"R-{n}": (place, idea, reasons[0]) for n, (place, idea) in enumerate(enumerate(ideas), 1) if (reasons := problems(idea, cap, second))}
+    wrong = {f"R-{n}": (place, idea, reasons[0]) for n, (place, idea) in enumerate(enumerate(ideas), 1) if (reasons := problems(idea, cap, second, defined=True))}
     if not wrong:
         return ideas
     context = "These checks could not be used. Write each one again with the same id, keep what it wants to find out, and change what the reason says is wrong:\n" + "\n".join(
@@ -307,7 +327,7 @@ def rewrite(think, ideas, known, cap, second=False):
     out = list(ideas)
     for new in again:
         place, _, _ = wrong.pop(str(new.get("id")), (None, None, None))
-        if place is not None and not problems(new, cap, second):
+        if place is not None and not problems(new, cap, second, defined=True):
             out[place] = new
     return out
 

@@ -83,7 +83,7 @@ def test_one_fault_that_spoils_many_amounts_is_a_short_list(tmp_path):
 
 def test_a_lesson_that_explains_it_ends_the_suspicion(tmp_path):
     notes = Notebook("v")
-    notes.suspect(dict(ROW), 3, 4)
+    notes.keep_suspect(dict(ROW), 3, 4)
     notes.learn("limits", "hi-IN", "fact:code", [], {"push": ["code"]}, "It happens with a long code")
     agent, told = go(tmp_path, [], notes, 20)
     assert notes.mine["suspects"][0]["state"] == "solved" and not any(kind == "case" and case["stage"] == "again" and case["check"] == "fact:code" for kind, case in told[:4])
@@ -107,7 +107,7 @@ def test_the_listeners_mistakes_are_kept_apart_and_never_tested_first(tmp_path):
 
 def test_a_setting_that_is_gone_is_skipped(tmp_path):
     notes = Notebook("v")
-    notes.suspect({**ROW, "point": {**ROW["point"], "style": "a style we dropped"}}, 3, 3)
+    notes.keep_suspect({**ROW, "point": {**ROW["point"], "style": "a style we dropped"}}, 3, 3)
     agent, told = go(tmp_path, [], notes, 30)
     assert next(row for kind, row in told if kind == "case")["stage"] != "again"
 
@@ -115,7 +115,7 @@ def test_a_setting_that_is_gone_is_skipped(tmp_path):
 def test_one_without_a_cause_rests_for_a_run():
     notes = Notebook("v")
     notes.open_run()
-    notes.suspect(dict(ROW), 3, 4, "stuck")
+    notes.keep_suspect(dict(ROW), 3, 4, "stuck")
     notes.open_run()
     assert not notes.first_up("limits", ["ta-IN"])
     notes.open_run()
@@ -124,10 +124,10 @@ def test_one_without_a_cause_rests_for_a_run():
 
 def test_the_team_shares_suspicions_and_who_heard_more_knows_more():
     mine, theirs = Notebook("v"), Notebook("v")
-    theirs.suspect(dict(ROW), 3, 3)
+    theirs.keep_suspect(dict(ROW), 3, 3)
     mine.merge(theirs.dump())
     assert mine.first_up("limits", ["ta-IN"])
-    mine.suspect(dict(ROW), 0, 4, "cleared")
+    mine.keep_suspect(dict(ROW), 0, 4, "cleared")
     mine.merge(theirs.dump())      # their older copy does not bring it back
     assert mine.mine["suspects"][0]["state"] == "cleared"
     theirs.merge(mine.dump())
@@ -137,7 +137,7 @@ def test_the_team_shares_suspicions_and_who_heard_more_knows_more():
 def test_the_list_stays_short_and_forgets_settled_ones_first():
     notes = Notebook("v")
     for n in range(MOST_SUSPECTS + 5):
-        notes.suspect({**ROW, "value": str(n)}, 2, 2, "waiting" if n < 5 else "cleared")
+        notes.keep_suspect({**ROW, "value": str(n)}, 2, 2, "waiting" if n < 5 else "cleared")
     kept = notes.mine["suspects"]
     assert len(kept) == MOST_SUSPECTS and sum(row["state"] == "waiting" for row in kept) == 5
 
@@ -145,7 +145,7 @@ def test_the_list_stays_short_and_forgets_settled_ones_first():
 @pytest.mark.parametrize("change", [{"state": "sure"}, {"failed": 0}, {"failed": 9}, {"number": "x"}, {"point": []}, {"text": "<shout>hello"}])
 def test_a_damaged_suspicion_is_turned_down(change):
     notes = Notebook("v")
-    notes.suspect(dict(ROW), 2, 2)
+    notes.keep_suspect(dict(ROW), 2, 2)
     notes.mine["suspects"][0].update(change)
     with pytest.raises(BadNotebook):
         Notebook("v", json.dumps(notes.dump()))
@@ -162,7 +162,7 @@ def test_the_planner_knows_counts_and_never_what_the_voice_said(tmp_path, Loop):
     row = "number" if Loop is Explorer else "push"
     value = {"mistakes": "small", "limits": "code", "details": "phone"}[Loop.GOAL]
     notes.learn(Loop.GOAL, "ta-IN", "fact:amount", [], {row: [value]}, "It happens there", "SECRET SHORTEST TEXT")
-    notes.suspect({**ROW, "goal": Loop.GOAL, "check": "loop", "text": "SECRET TEXT {n}", "english": "SECRET ENGLISH", "value": "SECRET VALUE", "point": {"push": "code", "style": "one we dropped"}}, 3, 5)      # no such setting, so it is not tested first
+    notes.keep_suspect({**ROW, "goal": Loop.GOAL, "check": "loop", "text": "SECRET TEXT {n}", "english": "SECRET ENGLISH", "value": "SECRET VALUE", "point": {"push": "code", "style": "one we dropped"}}, 3, 5)      # no such setting, so it is not tested first
 
     def think(prompt, *more):
         asked.append(prompt)

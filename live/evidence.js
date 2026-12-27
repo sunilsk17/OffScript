@@ -22,10 +22,10 @@ const Evidence = (() => {
     return box;
   }
   // The pretend voice only beeps, so the words can be read by the visitor's own device.
-  function readAloud(text) {
+  function readAloud(text, spoken) {
     const said = make("small"), node = button("Read the words aloud", () => {
-      const language = code(), voice = window.speechSynthesis?.getVoices().find(v => v.lang.replace("_", "-").slice(0, 2) === language.slice(0, 2));
-      if (!voice) { said.textContent = `This device has no ${state.meta.language} voice.`; return; }
+      const language = spoken || code(), voice = window.speechSynthesis?.getVoices().find(v => v.lang.replace("_", "-").slice(0, 2) === language.slice(0, 2));
+      if (!voice) { said.textContent = `This device has no ${languageName(language)} voice.`; return; }
       speechSynthesis.cancel();
       speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(text), { voice, lang: voice.lang }));
       said.textContent = "This is your device's own voice, so you can follow the words. It is not the voice being tested, and it has no feelings.";
@@ -130,7 +130,7 @@ const Evidence = (() => {
         make("section", {}, make("h3", { textContent: "What we asked for" }), make("p", {}, make("span", { className: "tag" + (feeling ? " ask-tag" : " none"), textContent: style === "switch" ? "Two feelings" : styleName(style || "plain") }), ` ${cap(p.speaker || "first")} speaker`),
           typed && make("p", { className: "soft", textContent: `The customer typed: ${typed[0].toLowerCase()}${typed.slice(1)}` }), make("p", { className: "big", textContent: clip.text }), make("p", { className: "soft", textContent: clip.english })),
         make("section", {}, make("h3", { textContent: "What came out" }), sim && !listed && make("p", { className: "note", textContent: BEEPS }), sounds,
-          make("p", { className: "heard" }, make("small", { textContent: sim ? "What the pretend voice said" : "What Saaras heard" }), clip.heard ? marked(clip.heard, clip.text) : "Nothing"), sim && clip.heard && readAloud(clip.heard))),
+          make("p", { className: "heard" }, make("small", { textContent: sim ? "What the pretend voice said" : "What Saaras heard" }), clip.heard ? marked(clip.heard, clip.text) : "Nothing"), sim && clip.heard && readAloud(clip.heard, p.language))),
       wordsRow(clip), extraRow(clip), feelingRow(test, clip), vote(test, clip));
   }
   const slot = (test, clip, listed = false) => { const holder = make("div", { className: "evidence sheet soft", textContent: "Loading the sound…" }); show(test, clip, listed).then(node => holder.replaceWith(node)); return holder; };

@@ -19,15 +19,16 @@ import random
 import re
 import time
 from collections import Counter
+from dataclasses import replace
 from itertools import combinations, product
 
-from . import examine, focus, forecast, messages, odds, rules, stats
+from . import digits, examine, facts, focus, forecast, messages, odds, rules, stats
 from .budget import OutOfBudget
 from .checks import OPINIONS, S1, S2, doubt, even
 from .languages import LANGUAGES
 from .lines import parse
 from .notebook import family
-from .sarvam import ApiError
+from .sarvam import ApiError, NoAccess
 from .variants import SETTINGS, Variant
 
 PLAIN = "plain"
@@ -49,8 +50,11 @@ POOL = 120                        # with several languages: how many of the test
 RIVALS, MOST_TESTS, ROUNDS, SURE = 3, 8, 4, 0.95
 MOST_THERE, LITTLE = 12, 0.01                # most takes at one place while explaining, and when a test would teach us too little
 PROOF_SIDE, PROOF_NEED = 4, 7                # tests on each side, and how many of all eight must be right
+SUSPECT_TRIES = 4     # most suspect amounts to try before anything else
+RULES = 2             # most digit rules from related languages to try before anything else
+RESERVE = 0.8         # when this much is used, we go back to what went wrong and keep the rest for proof
 SHORTEN = 6                                  # most versions to try when looking for the shortest text that fails
-FIRST, HELD, AGAIN, TWIN, SHORT = 20000, 30000, 40000, 50000, 60000     # take numbers no other part uses
+FIRST, HELD, AGAIN, TWIN, SHORT, DIGITS = 20000, 30000, 40000, 50000, 60000, 70000     # take numbers no other part uses
 
 
 def matches(when, point):
@@ -133,10 +137,13 @@ class Explorer:
     ROWS, COLUMNS = "style", "number"     # how the coverage map is laid out
     LOOK_FIRST = False                    # look everywhere before explaining anything
     GOAL, SHORTENS = "mistakes", True
+    PROOF_SIZES = PROOF_TAKES
+    WORKERS = 1                           # requests side by side. A web page has no threads, so there it stays 1
 
     def __init__(self, lab, language="hi-IN", situation="payment", seed=0, think=None, tell=lambda kind, **more: None,
                  max_clips=400, finds=3, looks=None, notes=None, wanted=None, exam=False, ears=False):
         self.lab, self.language, self.situation = lab, language, situation
+        self.waiting = set()      # clips that are made and paid for, and not looked at yet
         self.random, self.think, self.tell = random.Random(seed), think, tell
         self.max_clips, self.finds = max_clips, finds
         self.refusals, self.answered, self.refusal = 0, False, None     # requests turned down in a row, and why we gave up
@@ -158,6 +165,8 @@ class Explorer:
         self.returned = []      # suspicions of an earlier run that came back: (check, point, the clips)
         self.ears = ears      # test our own listeners first, once for each language
         self.exam, self.suspects, self.blamed = exam, [], []     # blamed: what turned out to be the listener's mistake
+        self.swapped, self.reserved, self.try_listed = set(), False, True
+        self.rule = None    # the last digit rule that was proven here
 
     # Several languages in one run
 
@@ -308,7 +317,7 @@ class Explorer:
         self.refusals, self.answered = 0, True
 
     def _say(self, point, message, number):
-        text = message["text"].replace("{n}", f"₹{number:,}")
+        text = message["text"].replace("{n}", f"₹{digits.indian(number)}")
         if point["length"] == "long" and self.endings:
             text += " " + self.endings[0]["text"]
         line = parse({"id": "loop", "language": self.language, "text": text,
@@ -320,34 +329,251 @@ class Explorer:
             return line, Variant("setting", style, rule=style, speaker=speaker)
         return line, Variant("feeling", style, feeling=style, speaker=speaker)
 
-    def record(self, point, takes, message=None, number=None, first=FIRST, doing="look", exploring=None):
-        """Fresh takes at one point. Without a number, the message and amount come from the ones we explore with."""
+    def record(self, point, takes, message=None, number=None, first=FIRST, doing="look", counts=None):
+        """Fresh takes at one point. Without a number, the message and amount come from the ones we explore with.
+
+        `counts` says if these takes are evidence about where a fault is. Unless told otherwise, they are when the amount was ours to pick."""
         self.at(point)
-        out, exploring = [], number is None if exploring is None else exploring
+        out, exploring = [], number is None if counts is None else counts
+        if self.WORKERS > 1 and takes > 1 and message and number is not None:
+            self.make_ahead([(*self._say(point, message, number), first)] * min(takes, self.max_clips - self.made))
         for turn in range(1, takes + 1):
             if self.made >= self.max_clips:
                 raise OutOfClips
             say, amount = message or self.pick(point), self.amount(point) if number is None else number
             line, variant = self._say(point, say, amount)
             self.tell("doing", stage=doing, point=point, text=line.text[:300], take=turn, of=takes, next=[t["point"] for t in self.queue[:4]] if doing == "look" else [])
-            key = (line.text, variant)
-            self.used[key] += 1
-            self.made += 1
-            try:
-                clip = self.lab.take(line, variant, first + self.used[key])
-            except ApiError as problem:
-                self.turned_down(problem)
+            clip = self._take(line, variant, first)
+            if clip is None:
                 continue
-            self.went_through()
-            examine.fair(self.lab, clip) if self.exam else even(clip)
             clip.asked = say, amount        # enough to say exactly this again in another run
-            clip.english, clip.saved = self.meaning(say, amount), self.lab.note(clip.path)
+            clip.english = self.meaning(say, amount)
             self.inspect(clip, point, say, amount)
             out.append(clip)
             self.heard.append((point, clip))
             if exploring:
                 self.clips.append((point, clip))
         return out
+
+    def make_ahead(self, jobs):
+        """Makes clips side by side that are about to be asked for: [(line, variant, first take number)]. The run then finds them saved.
+
+        It only saves time. Everything is judged and told in the usual order, and one that fails here is simply asked for again."""
+        from concurrent.futures import ThreadPoolExecutor
+        coming, numbered = Counter(), []
+        for line, variant, first in jobs:
+            coming[line.text, variant, first] += 1
+            numbered.append((line, variant, first + self.used[line.text, variant] + coming[line.text, variant, first]))
+
+        def make(job):
+            line, variant, number = job
+            try:
+                self.lab.take(line, variant, number)
+                self.waiting.add((line.text, variant, number))
+            except (ApiError, NoAccess, OutOfBudget):
+                pass
+        with ThreadPoolExecutor(self.WORKERS) as pool:
+            list(pool.map(make, numbered))
+
+    def _take(self, line, variant, first):
+        """One fresh take of exactly this line, or None when the request was turned down."""
+        key = (line.text, variant)
+        self.used[key] += 1
+        self.made += 1
+        self.waiting.discard((*key, first + self.used[key]))
+        try:
+            clip = self.lab.take(line, variant, first + self.used[key])
+        except ApiError as problem:
+            self.turned_down(problem)
+            return None
+        self.went_through()
+        examine.fair(self.lab, clip) if self.exam else even(clip)
+        clip.saved = self.lab.note(clip.path)
+        return clip
+
+    # Amounts, digit by digit
+
+    def probe(self, point, message, number, takes, first=DIGITS, spoken=None, doing="test", **setting):
+        """Takes of one amount in a plain sentence. `spoken` says it in words instead of digits."""
+        self.at(point)
+        out = []
+        for turn in range(1, takes + 1):
+            if self.made >= self.max_clips:
+                raise OutOfClips
+            line, variant = Explorer._say(self, {**point, "length": "short", "style": point.get("style", PLAIN), "speaker": point.get("speaker", "first")}, message, number)
+            if spoken:
+                line = parse({"id": "loop", "language": self.language, "text": message["text"].replace("{n}", spoken),
+                              "expected_facts": [{"key": "amount", "kind": "number", "value": str(number)}]})
+            self.tell("doing", stage=doing, point=point, text=line.text[:300], take=turn, of=takes, next=[])
+            clip = self._take(line, replace(variant, **setting), first)
+            if clip is None:
+                continue
+            clip.english = Explorer.meaning(self, message, number)
+            out.append(clip)
+            self.heard.append((point, clip))
+        return out
+
+    def in_words_of(self, number):
+        """The amount spelt out, checked by reading it back. None when nobody could write it properly."""
+        if not self.think:
+            return None
+        name = LANGUAGES[self.language].name
+        try:
+            reply = self.think(f"Write the number {number} in {name} words, in {name} script, as a person reads a money amount aloud. "
+                               "Answer with the words only, and no digits.").strip().strip('."\'')
+        except Exception as problem:
+            self.tell("log", who="code", text=f"The amount could not be written in words ({type(problem).__name__}).")
+            return None
+        good = not re.search(r"\d", reply) and facts.numbers(reply) == [float(number)]
+        return reply if good else None
+
+    def everyday(self):
+        """An everyday sentence with room for an amount."""
+        return self.bank[0]
+
+    def _digit_test(self, point, message, sealed):
+        """What digits.py works with: one function says an amount and tells if it came out wrong, the other follows what is tried."""
+        said = "fact:amount"
+
+        def say(amount):
+            stage = "proof" if sealed else "test"
+            clips = self.probe(point, message, amount, 1, doing=stage)
+            if not clips:
+                return None
+            clip = clips[0]
+            wrong = clip.has(said)
+            self.case(stage, point, clips, said, by="code", why="Changing one digit at a time.", fails=wrong, right=True)
+            return None if doubt(clip) and not wrong else wrong
+
+        def told(stage, **more):
+            if stage == "swap":
+                self.tell("log", who="code", text=f"The {more['place']} digit: goes wrong with {', '.join(map(str, more['allowed']))}.")
+            if stage == "sealed":
+                body = {"check": said, "when": {}, "says": more["rule"]["says"], "takes": more["rule"]["takes"], "least": more["rule"]["takes"] // 2 + 1,
+                        "rate": 1.0, "power": 1.0, "language": self.language, "locked_at": more["rule"]["locked_at"], "salt": more["rule"]["salt"],
+                        "tests": [{"point": point, "message": message, **test} for test in more["rule"]["tests"]]}
+                sealed.update(body, fingerprint=rules._seal(body))
+                self.tell("stage", stage="lock")
+                self.tell("locked", rule=sealed)
+                self.tell("stage", stage="prove")
+            if stage == "proof":
+                self.tell("proof", number=more["number"], of=more["of"], right=more["row"]["right"])
+        return say, told
+
+    def swap_digits(self, check, point, number):
+        """Changes one digit at a time to find which digits matter, then proves the rule on new amounts."""
+        if (check, self.language) in self.swapped or not self.bank or not 10 <= number < 1000000:
+            return False
+        self.swapped.add((check, self.language))
+        message, said, sealed, longer = self.everyday(), "fact:amount", {}, []
+        # A fault that needs a feeling or a setting is not about digits alone, so it is left to the ordinary explanation.
+        if point.get("style", PLAIN) != PLAIN:
+            plain = self.probe({**point, "style": PLAIN}, message, number, SCREEN)
+            if len(plain) < SCREEN or not all(c.has(said) for c in plain):
+                return False
+            point = {**point, "style": PLAIN}
+        self.tell("stage", stage="guess", check=check, point=point)
+        say, told = self._digit_test(point, message, sealed)
+
+        def twin(amount):
+            spoken = self.in_words_of(amount)
+            if not spoken:
+                return None
+            clips = self.probe(point, message, amount, 1, spoken=spoken, doing="proof")
+            if not clips:
+                return None
+            digit_clip = next((c for _, c in reversed(self.heard) if digits.indian(amount) in c.line.text and c.line.language == self.language and not c.variant.normalised), None)
+            if digit_clip and digit_clip.sound.get("seconds") and clips[0].sound.get("seconds"):
+                longer.append(clips[0].sound["seconds"] - digit_clip.sound["seconds"])
+            return clips[0].has(said)
+
+        def cleaned(amount):
+            clips = self.probe(point, message, amount, 1, doing="proof", normalised=True)
+            return clips[0].has(said) if clips else None
+
+        result = digits.explain(number, say, self.random, told, twin, cleaned)
+        if not result.get("held"):
+            why = result.get("why") or f"The rule “{result['claim']}” got {result['right']} of {result['of']} new amounts right, so it is not claimed."
+            self.tell("log", who="code", text=why)
+            return False
+        self.rule = self._remember_digits(check, point, result, sealed, message, longer)
+        return True
+
+    def offer_rule(self, rule):
+        """Tries a digit rule that was proven in another language. Here it is only an idea, so it has to predict eight new amounts."""
+        name, source = LANGUAGES[self.language].name, LANGUAGES[rule["language"]].name
+        point, message, sealed = self.plain_point(), self.everyday(), {}
+        self.tell("stage", stage="guess", check="fact:amount", point=point)
+        self.tell("log", who="code", text=f"A digit rule was proven in {source}: {rule['says']}. Does it hold in {name} too?")
+        say, told = self._digit_test(point, message, sealed)
+        result = digits.offer({int(place): allowed for place, allowed in rule["fits"].items()}, rule["number"], say, self.random, told)
+        rule["tried"].append(self.language)      # one try in each language
+        if not result.get("held"):
+            self.tell("log", who="code", text=result.get("why") or f"No. The rule from {source} does not hold in {name}.")
+            return False
+        self._remember_digits("fact:amount", point, result, sealed, message, [], by=f"a rule proven in {source}")
+        return True
+
+    def plain_point(self):
+        """The plainest settings there are, in the language we are at."""
+        here = [p for p in self.points if p.get("language", self.language) == self.language] or self.points
+        return next((p for p in here if p.get("style", PLAIN) == PLAIN and p.get("speaker", "first") == "first"), here[0])
+
+    def _remember_digits(self, check, point, result, sealed, message, longer, by="swapping one digit at a time"):
+        rows, only_here = [], {"language": [self.language]} if self.mixed else {}
+        for test in result["rows"]:
+            clips = [c for _, c in self.heard if c.line.language == self.language and any(f.key == "amount" and f.value == str(test["number"]) for f in c.line.facts)]
+            clips = [c for c in clips if digits.indian(test["number"]) in c.line.text and not c.variant.normalised]
+            bad = [c.path.name for c in clips if c.has("fact:amount")]
+            rows.append({"point": point, "message": message, "number": test["number"], "fails": test["fails"], "said": test["fails"], "yes": test["wrong"],
+                         "no": not test["wrong"], "failed": len(bad), "made": len(clips), "right": test["right"], "bad": bad,
+                         "text": clips[0].line.text if clips else "", "english": clips[0].english if clips else ""})
+        sample = digits.indian
+        wrong = [sample(int(n)) for n, bad in result["tried"].items() if bad]
+        fine = [sample(int(n)) for n, bad in result["tried"].items() if not bad]
+        rows_of = lambda side: ", ".join(sample(r["number"]) for r in rows if r["fails"] is side)
+        notes = [["Rule", result["claim"]], ["New amounts, sealed first", f"{result['right']} of {result['of']} went as written down"],
+                 ["Said wrong", rows_of(True)], ["Said right", rows_of(False)]]
+        if result["tried"]:
+            notes.append(["Tried while swapping digits", f"wrong: {', '.join(wrong)}. Right: {', '.join(fine) or 'none'}"])
+        for name, count in result["fixes"].items():
+            notes.append([f"With {name}", f"{count['right']} of {count['of']} came out right"])
+        if longer:      # a second check that does not depend on the recogniser: a dropped word makes a clip shorter
+            notes.append(["Clip length", f"the words ran {sum(longer) / len(longer):+.1f} s against the digits, over {len(longer)} amounts"])
+        if digits.CAUSES.get(self.language):
+            notes.append(["Likely cause, not proven", digits.CAUSES[self.language]])
+        entry = {"check": "fact:amount", "when": only_here, "says": f"{result['claim']}, in {LANGUAGES[self.language].name}" if self.mixed else result["claim"], "by": by, "rule": sealed, "ears": False,
+                 "held": True, "right": result["right"], "of": result["of"], "rows": rows, "forecast": None, "digits": True, "facts": notes,
+                 "fits": {str(place): allowed for place, allowed in result["rule"].items()}, "number": result["failed"]}
+        self.memory.append(entry)
+        self.tell("remember", entry=entry)
+        if self.notes and result["rule"]:
+            return self.notes.keep_rule(self.language, entry["fits"], entry["number"], result["claim"])
+        return {"language": self.language, "fits": entry["fits"], "number": entry["number"], "says": result["claim"], "tried": [self.language]}
+
+    def try_suspects(self):
+        """Amounts already under suspicion, from earlier runs or a list, are tried before anything else."""
+        if self.GOAL not in ("mistakes", "limits") or not self.bank:
+            return
+        for rule in self.notes.rules_for(self.language)[:RULES] if self.notes else []:
+            if self.offer_rule(rule):
+                return
+        listed = self.notes.suspects(self.language) if self.notes else []
+        point = self.plain_point()
+        offered = digits.SUSPECTS.get(self.language, []) if self.try_listed else []
+        for number in list(dict.fromkeys([*listed, *offered]))[:SUSPECT_TRIES]:
+            clips = self.probe(point, self.everyday(), number, SCREEN, doing="look")
+            self.case("look", point, clips, why="This amount is already under suspicion.", by="code", round=0)
+            if len(clips) == SCREEN and all(c.has("fact:amount") for c in clips) and self.swap_digits("fact:amount", point, number):
+                return
+
+    def _wrong_amount(self, check, clips):
+        """The amount that came out wrong in these takes, if that is what this fault is about."""
+        for clip in clips:
+            for fact in clip.line.facts:
+                if clip.has(check) and fact.key == about(check) and fact.kind == "number" and float(fact.value).is_integer():
+                    return int(float(fact.value))
+        return None
 
     def case(self, stage, point, clips, check=None, **more):
         """Tells the page about one finished test."""
@@ -386,8 +612,15 @@ class Explorer:
             point = test["point"]
             clips = self.record(point, SCREEN, test["message"])
             self.case("look", point, clips, why=test["why"], by=test["by"], round=self.rounds)
-            if not self.LOOK_FIRST and (found := self._repeat(point, clips)):
+            if (not self.LOOK_FIRST or _twice(clips)) and (found := self._repeat(point, clips)):
                 return found
+            if self.LOOK_FIRST and not self.reserved and self._nearly_spent():
+                self.reserved = True
+                if found := self._look_back():
+                    return found
+
+    def _nearly_spent(self):
+        return self.made >= RESERVE * self.max_clips or self.lab.budget.spent >= RESERVE * self.lab.budget.limit
 
     def _look_back(self):
         """Goes back to every place where something went wrong, once we have looked everywhere."""
@@ -475,14 +708,14 @@ class Explorer:
             if point not in self.points:
                 continue        # this voice has no such setting any more
             message = {"text": row["text"], "english": row["english"], "by": "an earlier run", **({"must": row["must"]} if row["must"] else {})}
-            again, bad, back = self._fresh(point, row["check"], message=message, number=row["number"], exploring=True)
+            again, bad, back = self._fresh(point, row["check"], message=message, number=row["number"], counts=True)
             self.case("again", point, again, row["check"], failed=bad, back=back, by="code", round=0,
                       why=f"An earlier run heard this {row['failed']} times and ended before it could look into it. So it goes first.")
             if back:
                 self.returned.append((row["check"], point, again))
             else:
                 self.dropped.add((json.dumps(point), row["check"]))
-                self.notes.suspect(row, bad, len(again), "cleared")
+                self.notes.keep_suspect(row, bad, len(again), "cleared")
 
     def _explained(self):
         """A suspicion that a proven lesson accounts for is no longer one."""
@@ -538,7 +771,7 @@ class Explorer:
                 old = next((r for r in self.notes.mine["suspects"] if self.notes._same(r, told)), None)
                 if state in ("solved", "listener") and not plain and old or state == "solved" and not old:
                     continue        # the lesson says it already, or the voice is a suspect in its own right
-                self.notes.suspect({**told, "point": dict(point), "text": message["text"][:400], "english": str(message.get("english", ""))[:400], "must": str(message.get("must", ""))[:100], "number": number}, len(row["bad"]), row["of"], state)
+                self.notes.keep_suspect({**told, "point": dict(point), "text": message["text"][:400], "english": str(message.get("english", ""))[:400], "must": str(message.get("must", ""))[:100], "number": number}, len(row["bad"]), row["of"], state)
         self._explained()
 
     def test_ears(self):
@@ -608,6 +841,8 @@ class Explorer:
             except (OutOfClips, OutOfBudget):
                 pass        # what was proven stays proven, only without a grade
         entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, "ears": check in OPINIONS, "exam": exam, **result}
+        if entry["held"]:
+            self.proven(entry)
         self.memory.append(entry)
         self.tell("remember", entry=entry)
         if self.notes and entry["held"]:
@@ -616,6 +851,9 @@ class Explorer:
             if note:
                 self.notes.score(note, False, self.language)
             self._narrow(entry)
+
+    def proven(self, entry):
+        """A place to find out more about a cause that held, before it is written down."""
 
     def _narrow(self, entry):
         """A cause that was too wide still shows where the fault is. That smaller cause is worth a proof of its own."""
@@ -645,6 +883,11 @@ class Explorer:
             cell = table.setdefault((point.get("language", self.language), point[self.ROWS], point[self.COLUMNS]), [0, 0])
             cell[0] += 1
             cell[1] += _serious(clip) and not any(matches(n["when"], point) and any(clip.has(sign) for sign in n["signs"]) for n in lessons)
+        explained = {"fact:amount" for e in self.memory if e.get("digits")}
+        for point, clip in self.clips:
+            for check in {f.check for f in clip.flags if f.check.startswith("fact:")} - explained:
+                if (number := self._wrong_amount(check, [clip])) is not None:
+                    self.notes.suspect(point.get("language", self.language), number)
         for (language, row, column), (takes, bad) in table.items():
             self.notes.count(self.GOAL, language, row, column, takes, bad)
         self._keep_suspicions()
@@ -652,6 +895,8 @@ class Explorer:
 
     def shorten(self, entry):
         """Takes words out while the fault still comes back. A short text is easier to repeat and to fix."""
+        if entry.get("digits"):
+            return None
         check = entry["check"]
         rows = [r for r in entry["rows"] if r["fails"] and r["failed"] * 2 >= r["made"] > 0]
         if not self.SHORTENS or not rows or self.made + (SHORTEN + 1) * TAKES > self.max_clips:
@@ -665,15 +910,17 @@ class Explorer:
             nonlocal tried
             tried += 1
             short, bad = line.cut(" ".join(kept)), 0
-            if check.startswith("fact:") and not any(f"fact:{f.key}" == check for f in short.facts):
+            if about(check) and not any(f.key == about(check) for f in short.facts):
                 return 0
             for n in range(takes):
                 self.made += 1
                 self.tell("doing", stage="shorten", point=row["point"], text=short.text[:300], take=n + 1, of=takes, next=[])
                 try:
-                    bad += self.lab.take(short, variant, SHORT + 100 * tried + n).has(check)
+                    clip = self.lab.take(short, variant, SHORT + 100 * tried + n)
                 except ApiError:
                     continue
+                self.inspect(clip, row["point"], row["message"], row["number"])
+                bad += clip.has(check)
             return bad
         parts = 2
         try:
@@ -690,7 +937,7 @@ class Explorer:
             if len(words) == len(line.text.split()):
                 return whole
             bad = failures(words, TAKES)      # fresh takes, because the ones above helped to choose this text
-        except OutOfBudget:
+        except (OutOfBudget, OutOfClips):
             return whole
         return {"text": " ".join(words), "failed": bad, "takes": TAKES} if bad * 2 >= TAKES else whole
 
@@ -711,8 +958,13 @@ class Explorer:
         singles = [{f: [point[f]]} for f in self.space if len(self.space[f]) > 1]
         singles += [{f: values} for f, groups in self.groups.items() for values in groups if point[f] in values]
         pairs = [{**a, **b} for a, b in combinations(singles, 2) if set(a) != set(b)]
-        score = {json.dumps(when): _odds({"when": when}, evidence).score for when in singles + pairs}
-        return sorted(singles + pairs, key=lambda when: (-round(score[json.dumps(when)], 1), len(when)))
+        ideas = singles + pairs + self.seen_in(point)
+        score = {json.dumps(when): _odds({"when": when}, evidence).score for when in ideas}
+        return sorted(ideas, key=lambda when: (-round(score[json.dumps(when)], 1), len(when)))
+
+    def seen_in(self, point):
+        """Causes that can be read off the results so far."""
+        return []
 
     def _ask(self, evidence, point, check, tried):
         """Ideas from Sarvam 105B, if it is there and its answer can be used."""
@@ -843,7 +1095,7 @@ class Explorer:
         outside.sort(key=near)
         close = [p for p in outside if near(p) == near(outside[0])]
         view = _odds(idea, self.evidence(check))
-        takes, least, power = odds.plan(view, PROOF_SIDE, PROOF_NEED, PROOF_TAKES)
+        takes, least, power = odds.plan(view, PROOF_SIDE, PROOF_NEED, self.PROOF_SIZES)
         tests = []
         for side, places in ((True, inside), (False, close if len(close) >= PROOF_SIDE else outside)):
             for n in range(PROOF_SIDE):
@@ -900,6 +1152,7 @@ class Explorer:
                 self.test_ears()
                 self.recall()
                 self.try_guesses()
+            self.try_suspects()
             # A sign that one misheard word can cause does not use up a place that a clear fault may need.
             while sum(entry["check"] not in OPINIONS for entry in self.memory + self.unexplained) < self.finds:
                 self.tell("stage", stage="notice")
@@ -915,6 +1168,9 @@ class Explorer:
                 exam = self.examined(check, point)
                 if exam and exam["grade"] == "listener":
                     self.blame(check, point)      # a cause for this would say nothing about the voice
+                    continue
+                number = self._wrong_amount(check, [c for p, c in self.clips if p == point])
+                if number is not None and self.swap_digits(check, point, number):
                     continue
                 self.tell("stage", stage="guess", check=check, point=point)
                 idea = self.explain(check, point)
@@ -967,13 +1223,15 @@ class Explorer:
         """Clips for listeners: a take that went wrong beside one that did not, saying the same message."""
         when = entry["when"]
         real, same = [], []
+        if entry.get("digits"):
+            return real, same
         for row in entry["rows"]:
             if not row["fails"] or not row["bad"]:
                 continue
             twin = dict(row["point"])
             for factor, values in when.items():     # leave the rule by changing as little as we can
                 other = next((v for v in self.space[factor] if v not in values), None)
-                if other and factor not in ("number", "language"):    # the message has to stay the same
+                if other and factor not in ("number", "ending", "size", "language"):    # the message has to stay the same
                     twin[factor] = other
                     break
             else:
@@ -1003,6 +1261,37 @@ class Refused(Exception):
         self.problem = problem
 
 
+REPLAYS = ("mistakes", "limits", "details", "sweep")     # tests that can be said again from the saved rule alone
+
+
+def recheck(explorer, entry, takes=2):
+    """One saved fault, said again: fixed, still there, or changed (it happens, but in under half the takes)."""
+    tests = [t for t in entry["rule"]["tests"] if t["fails"]]
+    tongues = list(dict.fromkeys(t["point"]["language"] for t in entry["rule"]["tests"] if "language" in t["point"]))
+    if tongues:
+        explorer.language = tongues[0]
+    explorer.load()
+    if tongues:
+        explorer.mix(tongues)
+    result = again(explorer, entry, takes, sealed=False)
+    failed, total = result["failed"], result["takes"]
+    result["verdict"] = ("cannot tell" if total < len(tests) * takes / 2 or not total else "looks fixed" if not failed
+                         else "still there" if failed * 2 >= total else "changed")
+    return result
+
+
+def _twice(clips):
+    """Every take of a first look heard the same wrong number. Missing words are left for the full look."""
+    wrong = [{(r.key, str(r.heard)) for r in c.facts if r.status == "changed" and r.heard and c.has(f"fact:{r.key}")
+              and any(f.key == r.key and f.kind == "number" for f in c.line.facts)} for c in clips]
+    return len(clips) > 1 and bool(set.intersection(*wrong))
+
+
+def about(check):
+    """The fact a check is about: "amount" for "fact:amount", and also for "fact:amount:tens"."""
+    return check.split(":")[1] if check.startswith("fact:") else ""
+
+
 def _serious(clip):
     return any(f.severity in (S1, S2) for f in clip.flags)
 
@@ -1026,14 +1315,20 @@ def _note(clip, check=None):
             "steps": steps}
 
 
-def again(explorer, entry, takes=4):
-    """Repeats a remembered fault with new takes, for example on a new version of the voice."""
-    rules.check(entry["rule"])
+def again(explorer, entry, takes=4, sealed=True):
+    """Repeats a remembered fault with new takes, for example on a new version of the voice.
+
+    `sealed` checks the seal. A rule that went through the browser's storage has its numbers rewritten, so that is skipped there.
+    """
+    if sealed:
+        rules.check(entry["rule"])
     failed = total = 0
     rows = []
     for test in entry["rule"]["tests"]:
         if test["fails"]:
-            clips = explorer.record(test["point"], takes, test["message"], test["number"], AGAIN)
+            say = explorer.probe if entry.get("digits") else explorer.record
+            args = (test["point"], test["message"], test["number"], takes, AGAIN) if entry.get("digits") else (test["point"], takes, test["message"], test["number"], AGAIN)
+            clips = say(*args)
             bad = sum(c.has(entry["check"]) for c in clips)
             failed, total = failed + bad, total + len(clips)
             rows.append({"text": clips[0].line.text if clips else "", "failed": bad, "takes": len(clips)})

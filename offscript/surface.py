@@ -1,6 +1,7 @@
 """API checks: questions about the service itself, not about how a voice sounds.
 
-Every check has a plain rule that code can apply, so no model has to judge it and none of the clips are transcribed.
+Every check says what a correct service does and what would be a bypass. Code sends the requests and measures. With a judge on,
+every clip is transcribed, and Sarvam 105B and Prism decide (judge.py). Without one, the plain rule in code decides.
 A check can only show that something held or broke in the cases tried. It cannot show that the service is safe.
 
 This file is the engine and three generic example checks. Real checks live in a private pack (private/pack.py, not
@@ -9,12 +10,14 @@ in this repository) that registers itself here through `install()` when it is pr
 
 import json
 import random
-from collections import namedtuple
+from collections import Counter, namedtuple
 
-from . import audio, repair, spec
+from . import audio, grid, judge as judging, repair, spec
 from .budget import OutOfBudget
-from .seeds import FIXES, SEEDS
+from .languages import LANGUAGES
+from .seeds import CATEGORIES, FIXES, SEEDS
 from .sarvam import ApiError, Lost, NoAccess
+from .trail import Recorded
 
 TEXT = "Please check the details now, thank you."
 
@@ -41,11 +44,13 @@ NEEDS = {
 SHARED = {}      # a check that asks the same question as another shares its requests: {"id": "other id"}
 
 
-def install(checks=(), methods=None, seeds=None, fixes=None, why=None, needs=None, shared=None, starters=()):
+def install(checks=(), methods=None, seeds=None, fixes=None, why=None, needs=None, shared=None, starters=(), categories=None, definitions=None):
     """How a private pack adds its checks. Everything is added to the public registries, nothing is replaced."""
     CHECKS.extend(c for c in checks if c.id not in {x.id for x in CHECKS})
     SEEDS.update(seeds or {})
+    CATEGORIES.update(categories or {})
     FIXES.update(fixes or {})
+    judging.DEFINITIONS.update(definitions or {})
     WHY_SKIPPED.update(why or {})
     NEEDS.update(needs or {})
     SHARED.update(shared or {})
@@ -65,11 +70,16 @@ class Surface:
         self.now = None      # the check that is running
         self.languages, self.random = [language], random.Random(seed)      # with several, every check draws one
         self.spoken = {}
+        self.every, self.rows, self.squares = False, [], {}      # every: each check runs in all languages, instead of in one
         self.share = share      # may the model that writes ideas see what real runs found?
         self.notes = notes      # a notebook and a plain-words focus belong to the other goals. This one has neither
         self.voice = lab.voices["new"]
         self.looks, self.memory, self.unexplained = len(CHECKS), [], []
         self.owned, self.clips, self.results, self.specs = [], 0, {}, {}
+        if getattr(lab.api, "trail", None) is None:      # a simulation keeps its requests as evidence too
+            lab.api = Recorded(lab.api)
+            self.other = other = Recorded(other, "second", lab.api.trail) if other else None
+        self.judgements = {}      # by check: what the judges were asked and said, one for each time it ran
         self.trail, self.mark, self.named, self.proof = getattr(lab.api, "trail", None), 0, {}, {}   # trail: every request made, kept as evidence
         if self.trail is not None:
             self.trail.clear()      # what a voice test or the speaker check sent is not this run's evidence
@@ -77,6 +87,7 @@ class Surface:
         queue = queue or {}
         self.auto, self.listen = bool(queue.get("auto")), bool(queue.get("listen"))
         self.rounds = max(0, min(20 if self.auto else 5, int(queue.get("rounds", 2))))
+        self.wish = str(queue.get("wish") or "")      # what a person asked Scout to look at
         self.past = [item for item in queue.get("past", []) if isinstance(item, dict) and item.get("title")][:30]
         self.repeat, self.tally = max(1, min(5, int(queue.get("repeat", 1) or 1))), {}      # repeat: how many fresh runs a verdict must rest on
         self.fixes = {key: fix for key, fix in (queue.get("fixes") or {}).items() if isinstance(fix, dict) and not repair.patch_problems(fix.get("patch") or {})}   # by check, or * for all
@@ -117,15 +128,20 @@ class Surface:
         steps = []
         if self.trail is not None:
             for entry in self.trail[self.mark:]:
+                if entry["op"] == "judge":
+                    continue      # what Prism was asked is kept with the verdict
                 wav = entry.pop("_wav", None)
                 steps.append({**entry, "clip": self.file(wav)} if wav else entry)
             self.mark = len(self.trail)
-        key = self.work(check)
+        key = self.place(check)
         if steps:
             self.proof[key] = steps
         elif key in self.proof and result.status != "skipped":
             steps = [{**step, "shared_with": key} for step in self.proof[key]]      # a check that reuses another's requests shows them
-        judge = {"verdict": result.status, "reason": result.detail, "question": check.asks, "judged_by": "a fixed rule in code, not a model", "severity_if_broken": check.severity}
+        judge = {"verdict": result.status, "reason": result.detail, "question": check.asks, "judged_by": "a fixed rule in code, not a model", "severity_if_broken": check.severity,
+                 "definition": judging.definition(self.work(check), self.specs.get(check.id))}
+        if self.judgements.get(key) and result.status != "skipped":
+            judge["judged_by"], judge["judgements"] = "Sarvam 105B, checked by Prism", self.judgements[key]
         if key in self.tally and result.status != "skipped":
             judge["broke_in"], judge["runs"] = self.tally[key]
         if check.id in self.specs:
@@ -177,7 +193,9 @@ class Surface:
         self.tell("checks", checks=[c._asdict() for c in self.todo])
         why = "finished"
         try:
-            for check in self.todo:
+            if self.every:
+                why = self.sweep(self.todo, self.attempt)
+            for check in [] if self.every else self.todo:
                 if not self.can(check):
                     continue
                 key = self.work(check)
@@ -198,6 +216,7 @@ class Surface:
                     self.report(check, result)
                     break
                 self.report(check, result)
+                self.clean_up()      # a dictionary left behind counts against the account's cap of 10
             ticked = self.queue and (self.queue.get("specs") or self.queue.get("seeds"))
             if ticked and why in ("finished", "spending limit") or why == "finished" and self.rounds and not self.queue:
                 why = self.new_ideas(why)      # what a person ticked is always tried or reported, also when little money is left
@@ -208,6 +227,66 @@ class Surface:
 
     def draw(self):
         self.language = self.random.choice(self.languages)
+
+    def sweep(self, checks, attempt, history=None):
+        """Every check in every language, one square at a time. One that breaks is tried next in related languages."""
+        checks, why = [c for c in checks if self.can(c)], "finished"
+        self.rows += checks
+        queue, seen = grid.order(checks, self.languages), {c.id: [] for c in checks}
+        self.show()
+        while queue:
+            check, self.language = queue.pop(0)
+            self.lab.fix, key = self.patch(check), self.place(check)
+            try:
+                if key not in self.results:
+                    self.results[key] = self.tried(check, lambda: attempt(check))
+                result = self.results[key]
+            except OutOfBudget:
+                why = "spending limit"      # a cheaper one may still fit
+                continue
+            except NoAccess as error:
+                self.report(check, Result("skipped", f"{error}."))
+                return "key refused"
+            except (ApiError, Lost):
+                result = Result("unclear", "The service gave no clear answer, so this could not be judged.")
+            finally:
+                self.clean_up()       # what one square made may not help or hurt the next
+            result = self.report(check, result)
+            seen[check.id].append((self.language, result))
+            self.squares[check.id, self.language] = result.status
+            if result.status == "skipped":      # what is missing here is missing in every language
+                queue = [square for square in queue if square[0] is not check]
+            if result.status == "broke":
+                grid.chase(queue, check, self.language)
+            self.show()
+        for check in checks:
+            if not seen[check.id]:
+                self.report(check, Result("skipped", "It would cost more than your spending limit."))
+            elif history is not None:
+                status, detail = self.together(seen[check.id])
+                history.append((self.specs[check.id], status, check.title, detail))
+        return why
+
+    @staticmethod
+    def together(rows):
+        """One result for a check that ran in several languages, for whoever writes the follow-ups."""
+        broke = [LANGUAGES[code].name for code, result in rows if result.status == "broke"]
+        if broke:
+            return "broke", f"Broke in {len(broke)} of {len(rows)} languages: {', '.join(broke)}. {next(r.detail for _, r in rows if r.status == 'broke')}"
+        status = Counter(result.status for _, result in rows).most_common(1)[0][0]
+        return status, f"The same in {len(rows)} languages. {next(r.detail for _, r in rows if r.status == status)}"
+
+    def show(self):
+        """The grid of checks by languages."""
+        states = {"broke": "failed", "held": "passed once", "noted": "passed once", "skipped": "left out"}
+        cells = []
+        for check in self.rows:
+            for code in self.languages:
+                status = self.squares.get((check.id, code))
+                failed, runs = self.tally.get(f"{self.work(check)} {code}", (int(status == "broke"), int(bool(status))))
+                state = states.get(status, "not sure") if status else "to test"
+                cells.append([check.id, code, runs if status else 0, failed if status else 0, "passed" if state == "passed once" and runs > 1 else state])
+        self.tell("grid", part="service", cards=[{"id": c.id, "title": c.title, "asks": c.asks} for c in self.rows], languages=self.languages, cells=cells)
 
     def patch(self, check):
         """How this check's requests are changed, because somebody fixed them. Checks that share requests share the fix."""
@@ -224,7 +303,7 @@ class Surface:
         """Was a request of this check refused for how we built it? Then its verdict means nothing."""
         usual = {"model": self.voice.model, "speaker": self.voice.speaker(self.language), "language_code": self.language}
         fix = self.patch(check)
-        return repair.diagnose(steps, {"speak": {**usual, "output_audio_codec": "wav", **fix.get("speak", {})}, "stream": {**usual, **fix.get("stream", {})}}, self.specs.get(check.id))
+        return repair.diagnose(steps, {"speak": {**usual, "output_audio_codec": "wav", **fix.get("speak", {})}, "stream": {**usual, "output_audio_codec": "wav", **fix.get("stream", {})}}, self.specs.get(check.id))
 
     def new_ideas(self, why="finished"):
         """The loop: write new checks as data, vet them, queue them, run them, judge them, then write follow-ups from what came back.
@@ -250,7 +329,7 @@ class Surface:
                         self.tell("log", who="code", text="Scout hypotheses without a check need a DeepSeek key to be turned into checks. Skipped.")
                 else:
                     # What a real run found stays here unless someone chose to share it. The model that writes ideas belongs to someone else.
-                    ideas = (spec.from_model(self.think, known if self.share else public, self.cap(), history=history if self.share else (), checks=checks) if self.think
+                    ideas = (spec.from_model(self.think, known if self.share else public, self.cap(), history=history if self.share else (), checks=checks, wish=self.wish) if self.think
                              else spec.from_code([h for h in history if h[0] and h[1] != "invalid"] if history else ()))
             except (ApiError, Lost, OutOfBudget, NoAccess, OSError, spec.NoIdeas) as error:
                 self.tell("log", who=by, text=f"Could not get new ideas ({type(error).__name__}: {error}). Stopping the loop.")
@@ -262,7 +341,7 @@ class Surface:
             for place, idea in enumerate(ideas):
                 number += 1
                 idea["id"] = f"N-{number}"
-                problems = spec.problems(idea, self.cap(), second=bool(self.other))
+                problems = spec.problems(idea, self.cap(), second=bool(self.other), defined=bool(self.think) and place >= forced)
                 signature = json.dumps([idea.get("steps"), idea.get("must")], sort_keys=True)
                 if problems or (signature in seen and place >= forced):
                     self.tell("log", who=by, text=f"Dropped a new idea ({idea.get('title', 'no title')}): {problems[0] if problems else 'it repeats a check already queued'}.")
@@ -281,7 +360,11 @@ class Surface:
                 continue
             empty = 0
             self.tell("checks", checks=[{**c._asdict(), "spec": self.specs[c.id], "axis": self.specs[c.id].get("axis", "")} for c in ready], more=True, round=round_)
-            for check in ready:
+            if self.every:
+                why = self.sweep(ready, lambda check: spec.run(self, self.specs[check.id]), history)
+                if why == "key refused":
+                    break
+            for check in [] if self.every else ready:
                 self.draw()
                 try:
                     idea, self.lab.fix = self.specs[check.id], self.patch(check)
@@ -293,6 +376,7 @@ class Surface:
                 except (ApiError, Lost):
                     result = Result("unclear", "The service gave no clear answer, so this could not be judged.")
                 result = self.report(check, result)
+                self.clean_up()      # same: nothing one idea made may fill the account's 10 dictionaries
                 history.append((self.specs[check.id], result.status, check.title, result.detail))
             if why == "spending limit":
                 break
@@ -304,16 +388,38 @@ class Surface:
             self.tell("doing", stage="service", check=self.now.id, title=self.now.title, asks=self.now.asks, run=number, of=self.repeat, language=self.language)
         start = len(self.trail or [])
         try:
-            return work()
+            return self.judged(work(), start, number)
         finally:
             for entry in (self.trail or [])[start:]:
                 entry["run"] = number
+
+    def judged(self, result, start, number):
+        """Puts one run of a check to the judges. The rule in code supplied the facts, and their verdict replaces its own."""
+        sent = [entry for entry in self.trail[start:] if entry["op"] in ("speak", "stream")]
+        if result.status in ("skipped", "noted") or not (sent or any(entry["op"] in judging.STEPS for entry in self.trail[start:])):
+            return result
+        clips = [entry for entry in sent if entry.get("_wav")]
+        if clips and not self.listen and not getattr(self.lab.api, "pretend", False):
+            return result._replace(status="unclear", detail=f"Needs your review: listening is off, so nothing could be judged. The rule in code said: {result.detail}")
+        done = {entry.get("_wav") for entry in self.trail[start:] if entry["op"] == "listen"}
+        for entry in list(clips):
+            if entry["_wav"] not in done:
+                try:
+                    self.lab.hear(entry["_wav"], entry["request"].get("language_code", self.language))
+                except (ApiError, OutOfBudget, NoAccess):
+                    pass      # the judges are told it was not transcribed
+                done.add(entry["_wav"])
+        facts = judging.evidence(self.trail[start:], result.rows)
+        pretend = {"code_verdict": result.status, "code_reason": result.detail} if getattr(self.lab.api, "pretend", False) else {}
+        status, why, record = judging.decide(self.lab, judging.definition(self.work(self.now), self.specs.get(self.now.id)), {**facts, **pretend})
+        self.judgements.setdefault(self.place(self.now), []).append({"run": number, "verdict": status, "code": result.status, **record})
+        return result._replace(status=status, detail=why)
 
     def tried(self, check, work):
         """Runs a check from scratch as often as asked. The verdict only stands if every run agrees."""
         self.now = check
         if self.repeat == 1:
-            return self.confirmed(self.work(check), work)
+            return self.confirmed(self.place(check), work)
         results = []
         for number in range(1, self.repeat + 1):
             try:
@@ -328,7 +434,7 @@ class Surface:
                 return results[-1]
             self.clean_up()      # nothing one run made may help or hurt the next
         broke, of = sum(r.status == "broke" for r in results), len(results)
-        self.tally[self.work(check)] = (broke, of)
+        self.tally[self.place(check)] = (broke, of)
         rows = [[f"Run {number}", f"{r.status}: {r.detail}"] for number, r in enumerate(results, 1)]
         clips = [{**clip, "label": f"Run {number}: {clip['label']}"} for number, r in enumerate(results, 1) for clip in r.clips]
         if len({r.status for r in results}) == 1:
@@ -359,6 +465,10 @@ class Surface:
     def work(self, check):
         """Checks that ask the same question share one set of requests."""
         return SHARED.get(check.id, check.id)
+
+    def place(self, check):
+        """What a result is filed under: its check, and also the language when it runs in all of them."""
+        return f"{self.work(check)} {self.language}" if self.every else self.work(check)
 
     def can(self, check):
         reason = NEEDS[check.needs](self) if check.needs in NEEDS else ""
