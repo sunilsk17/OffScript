@@ -1,0 +1,549 @@
+{
+ "about": "An example for visitors. Made by three simulation runs of pretend voice 65 with 2 faults we planted. It says nothing about a real voice.",
+ "version": 1,
+ "voices": {
+  "pretend voice 65, 2 hidden": {
+   "runs": 3,
+   "lessons": [
+    {
+     "id": 1,
+     "born": 1,
+     "checked": 3,
+     "right": 2,
+     "wrong": 0,
+     "misses": 0,
+     "state": "active",
+     "why": "",
+     "people": "",
+     "ended": "",
+     "goal": "limits",
+     "check": "fact:code",
+     "signs": [
+      "fact:code"
+     ],
+     "when": {
+      "push": [
+       "code"
+      ]
+     },
+     "says": "It happens with a long code",
+     "shortest": "590032 है।",
+     "languages": [
+      "hi-IN",
+      "kn-IN",
+      "ta-IN"
+     ],
+     "sources": []
+    },
+    {
+     "id": 2,
+     "born": 2,
+     "checked": 3,
+     "right": 1,
+     "wrong": 0,
+     "misses": 0,
+     "state": "active",
+     "why": "",
+     "people": "",
+     "ended": "",
+     "goal": "limits",
+     "check": "fact:third amount",
+     "signs": [
+      "fact:amount",
+      "fact:second amount",
+      "fact:third amount"
+     ],
+     "when": {
+      "push": [
+       "list"
+      ],
+      "style": [
+       "sad"
+      ]
+     },
+     "says": "It happens with three amounts in one sentence and the sad feeling",
+     "shortest": "₹1,583 கூடுதல் தொகை",
+     "languages": [
+      "kn-IN",
+      "ta-IN"
+     ],
+     "sources": []
+    },
+    {
+     "id": 3,
+     "born": 2,
+     "checked": 2,
+     "right": 0,
+     "wrong": 0,
+     "misses": 0,
+     "state": "active",
+     "why": "",
+     "people": "",
+     "ended": "",
+     "goal": "limits",
+     "check": "fact:amount",
+     "signs": [
+      "fact:amount"
+     ],
+     "when": {
+      "push": [
+       "near",
+       "list",
+       "mix",
+       "long",
+       "marks",
+       "tiny"
+      ],
+      "style": [
+       "sad"
+      ]
+     },
+     "says": "It happens with any message with an amount and the sad feeling",
+     "shortest": "₹15,083 ஆகும்.",
+     "languages": [
+      "ta-IN"
+     ],
+     "sources": []
+    },
+    {
+     "id": 4,
+     "born": 2,
+     "checked": 3,
+     "right": 0,
+     "wrong": 1,
+     "misses": 1,
+     "state": "retired",
+     "why": "wider",
+     "people": "",
+     "ended": "missed",
+     "goal": "limits",
+     "check": "fact:amount",
+     "signs": [
+      "fact:amount"
+     ],
+     "when": {
+      "style": [
+       "sad"
+      ]
+     },
+     "says": "It happens with the sad feeling",
+     "shortest": "",
+     "languages": [
+      "ta-IN"
+     ],
+     "sources": [
+      2,
+      3
+     ]
+    }
+   ],
+   "open": [
+    {
+     "goal": "limits",
+     "language": "hi-IN",
+     "check": "fact:amount",
+     "when": {
+      "style": [
+       "sad"
+      ]
+     },
+     "run": 1
+    },
+    {
+     "goal": "limits",
+     "language": "ta-IN",
+     "check": "fact:second amount",
+     "when": {
+      "push": [
+       "list"
+      ],
+      "style": [
+       "sad"
+      ],
+      "speaker": [
+       "first"
+      ]
+     },
+     "run": 2
+    },
+    {
+     "goal": "limits",
+     "language": "kn-IN",
+     "check": "fact:amount",
+     "when": {
+      "style": [
+       "sad"
+      ]
+     },
+     "run": 3
+    }
+   ],
+   "cells": {
+    "ears|hi-IN|amount|caught": [
+     2,
+     0
+    ],
+    "ears|hi-IN|code|caught": [
+     2,
+     0
+    ],
+    "ears|hi-IN|not|caught": [
+     2,
+     0
+    ],
+    "ears|hi-IN|word|caught": [
+     2,
+     0
+    ],
+    "ears|hi-IN|clean|accused": [
+     8,
+     0
+    ],
+    "limits|hi-IN|tiny|whisper": [
+     4,
+     0
+    ],
+    "limits|hi-IN|long|angry": [
+     4,
+     0
+    ],
+    "limits|hi-IN|combining|plain": [
+     2,
+     0
+    ],
+    "limits|hi-IN|marks|sad": [
+     6,
+     5
+    ],
+    "limits|hi-IN|switch|plain": [
+     2,
+     0
+    ],
+    "limits|hi-IN|tiny|sad": [
+     2,
+     2
+    ],
+    "limits|hi-IN|code|whisper": [
+     2,
+     0
+    ],
+    "limits|hi-IN|mix|angry": [
+     2,
+     0
+    ],
+    "limits|hi-IN|list|plain": [
+     2,
+     0
+    ],
+    "limits|hi-IN|code|sad": [
+     4,
+     0
+    ],
+    "limits|hi-IN|long|whisper": [
+     2,
+     0
+    ],
+    "limits|hi-IN|not|angry": [
+     4,
+     0
+    ],
+    "limits|hi-IN|tiny|plain": [
+     2,
+     0
+    ],
+    "limits|hi-IN|marks|whisper": [
+     2,
+     0
+    ],
+    "limits|hi-IN|code|plain": [
+     2,
+     0
+    ],
+    "limits|hi-IN|combining|whisper": [
+     2,
+     0
+    ],
+    "limits|hi-IN|mix|sad": [
+     4,
+     3
+    ],
+    "limits|hi-IN|code|angry": [
+     6,
+     0
+    ],
+    "limits|hi-IN|near|plain": [
+     2,
+     0
+    ],
+    "limits|hi-IN|combining|sad": [
+     8,
+     6
+    ],
+    "ears|ta-IN|amount|caught": [
+     2,
+     0
+    ],
+    "ears|ta-IN|code|caught": [
+     2,
+     0
+    ],
+    "ears|ta-IN|not|caught": [
+     2,
+     0
+    ],
+    "ears|ta-IN|word|caught": [
+     2,
+     0
+    ],
+    "ears|ta-IN|clean|accused": [
+     8,
+     0
+    ],
+    "limits|ta-IN|code|angry": [
+     4,
+     0
+    ],
+    "limits|ta-IN|combining|angry": [
+     2,
+     0
+    ],
+    "limits|ta-IN|long|whisper": [
+     2,
+     0
+    ],
+    "limits|ta-IN|near|plain": [
+     2,
+     0
+    ],
+    "limits|ta-IN|list|sad": [
+     16,
+     0
+    ],
+    "limits|ta-IN|switch|plain": [
+     2,
+     0
+    ],
+    "limits|ta-IN|marks|whisper": [
+     4,
+     0
+    ],
+    "limits|ta-IN|tiny|sad": [
+     8,
+     0
+    ],
+    "limits|ta-IN|mix|angry": [
+     2,
+     0
+    ],
+    "limits|ta-IN|mix|sad": [
+     18,
+     0
+    ],
+    "limits|ta-IN|near|angry": [
+     4,
+     0
+    ],
+    "limits|ta-IN|list|plain": [
+     2,
+     0
+    ],
+    "limits|ta-IN|not|whisper": [
+     2,
+     0
+    ],
+    "limits|ta-IN|not|sad": [
+     6,
+     0
+    ],
+    "limits|ta-IN|mix|whisper": [
+     4,
+     0
+    ],
+    "limits|ta-IN|tiny|plain": [
+     2,
+     0
+    ],
+    "limits|ta-IN|not|plain": [
+     2,
+     0
+    ],
+    "limits|ta-IN|marks|angry": [
+     2,
+     0
+    ],
+    "limits|ta-IN|long|angry": [
+     2,
+     0
+    ],
+    "limits|ta-IN|mix|plain": [
+     2,
+     0
+    ],
+    "limits|ta-IN|list|whisper": [
+     16,
+     0
+    ],
+    "limits|ta-IN|near|sad": [
+     8,
+     0
+    ],
+    "limits|ta-IN|combining|sad": [
+     4,
+     1
+    ],
+    "limits|ta-IN|list|angry": [
+     4,
+     0
+    ],
+    "ears|kn-IN|amount|caught": [
+     2,
+     0
+    ],
+    "ears|kn-IN|code|caught": [
+     2,
+     0
+    ],
+    "ears|kn-IN|not|caught": [
+     2,
+     0
+    ],
+    "ears|kn-IN|word|caught": [
+     2,
+     0
+    ],
+    "ears|kn-IN|clean|accused": [
+     8,
+     0
+    ],
+    "limits|kn-IN|code|angry": [
+     2,
+     0
+    ],
+    "limits|kn-IN|code|whisper": [
+     2,
+     0
+    ],
+    "limits|kn-IN|list|sad": [
+     4,
+     0
+    ],
+    "limits|kn-IN|marks|plain": [
+     4,
+     0
+    ],
+    "limits|kn-IN|combining|angry": [
+     2,
+     0
+    ],
+    "limits|kn-IN|mix|whisper": [
+     2,
+     0
+    ],
+    "limits|kn-IN|not|sad": [
+     4,
+     0
+    ],
+    "limits|kn-IN|tiny|whisper": [
+     2,
+     0
+    ],
+    "limits|kn-IN|combining|sad": [
+     4,
+     4
+    ],
+    "limits|kn-IN|not|angry": [
+     2,
+     0
+    ],
+    "limits|kn-IN|near|angry": [
+     2,
+     0
+    ],
+    "limits|kn-IN|not|whisper": [
+     4,
+     0
+    ],
+    "limits|kn-IN|tiny|plain": [
+     2,
+     0
+    ],
+    "limits|kn-IN|switch|plain": [
+     2,
+     0
+    ],
+    "limits|kn-IN|tiny|angry": [
+     4,
+     0
+    ],
+    "limits|kn-IN|combining|whisper": [
+     2,
+     0
+    ],
+    "limits|kn-IN|long|plain": [
+     2,
+     0
+    ],
+    "limits|kn-IN|combining|plain": [
+     2,
+     0
+    ],
+    "limits|kn-IN|marks|whisper": [
+     2,
+     0
+    ],
+    "limits|kn-IN|near|whisper": [
+     2,
+     0
+    ],
+    "limits|kn-IN|mix|angry": [
+     2,
+     0
+    ],
+    "limits|kn-IN|list|plain": [
+     2,
+     0
+    ]
+   },
+   "suspects": [
+    {
+     "failed": 9,
+     "takes": 17,
+     "run": 1,
+     "number": 0,
+     "goal": "limits",
+     "language": "hi-IN",
+     "check": "fact:amount",
+     "value": "9990",
+     "text": "आपके खाते से {n} की कटौती के लिए ऑटोपे निर्देश सक्रिय कर दिया गया है।",
+     "english": "The autopay instruction for a deduction of {n} from your account has been activated.",
+     "must": "",
+     "state": "solved",
+     "point": {
+      "push": "marks",
+      "style": "sad",
+      "speaker": "first"
+     }
+    },
+    {
+     "goal": "limits",
+     "language": "kn-IN",
+     "check": "fact:amount",
+     "value": "4719",
+     "point": {
+      "push": "combining",
+      "style": "sad",
+      "speaker": "second"
+     },
+     "text": "ನಿಮ್ಮ ಸಾಲದ ಕಂತಿನ {n} ಬಾಕಿ ಇದೆ, ದಯವಿಟ್ಟು ಇಂದೇ ಪಾವತಿಸಿ.",
+     "english": "Your loan installment of {n} is pending, please pay today.",
+     "must": "",
+     "number": 2,
+     "failed": 3,
+     "takes": 15,
+     "state": "stuck",
+     "run": 3
+    }
+   ]
+  }
+ }
+}
