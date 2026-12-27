@@ -780,6 +780,9 @@ class Explorer:
         language = next((code for code in (self.tongues if self.mixed else [self.language]) if not self.notes.heard(code)), None)
         if not self.ears or not language or "control" not in self.lab.voices:
             return
+        if self.lab.budget.limit - self.lab.budget.spent < 10 * hearing.COST:
+            self.tell("log", who="code", text="Skipped the hearing test of our own listeners, because it would take more than a tenth of what this run may spend. A run with a higher limit does it.")
+            return
         found = hearing.test(self.lab, language, self.random.random())
         if not found:
             return

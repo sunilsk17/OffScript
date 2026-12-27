@@ -57,6 +57,17 @@ def test_it_runs_once_for_each_language_and_the_team_shares_it(tmp_path):
     assert theirs.heard("hi-IN") and theirs.heard("ta-IN") and not go(theirs, "ta-IN", "d")
 
 
+@pytest.mark.parametrize("limit, tested", [(2, False), (10, False), (25, True)])
+def test_a_small_run_spends_its_money_on_the_voice(tmp_path, limit, tested):
+    """It took all of a Rs 2 run and a fifth of a Rs 10 run before the voice under test had said a word."""
+    told, book = [], Notebook("practice-new")
+    small = Lab(FakeSarvam((), 1), voices(), Budget(limit), tmp_path)
+    Limits(small, "hi-IN", seed=1, max_clips=30, looks=4, exam=True, ears=True, notes=book, tell=lambda kind, **row: told.append((kind, row))).run()
+    assert any(kind == "hearing" for kind, _ in told) is tested and book.heard("hi-IN") is tested
+    assert any("Skipped the hearing test" in row.get("text", "") for kind, row in told if kind == "log") is not tested
+    assert any(kind == "case" for kind, _ in told)
+
+
 def test_without_an_older_voice_it_is_skipped(tmp_path):
     alone = Lab(FakeSarvam((), 1), {"new": voices()["new"]}, Budget(1e9), tmp_path)
     book = Notebook("practice-new")
