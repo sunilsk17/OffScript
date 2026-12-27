@@ -41,10 +41,59 @@ const Insight = (() => {
       gridTable({ cards: [...cards.values()], languages: [...languages], cells: [...cells.values()] }), make("p", { className: "soft", textContent: GRID_KEY }));
   }
 
+  // Runs made on this computer by the offscript skill. They are picked up once, so one that you delete stays deleted.
+  const SEEN = "offscript-skill-runs", local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  let looking = null;
+  const pickUp = () => looking ||= (async () => {
+    if (!local) return;
+    const get = path => fetch(path, { cache: "no-store" }).then(reply => reply.ok ? reply.json() : null).catch(() => null);
+    let seen;
+    try { seen = JSON.parse(localStorage.getItem(SEEN)) || []; } catch { seen = []; }
+    for (const row of await get("out/skill-runs/index.json") || []) {
+      if (seen.includes(row.id)) continue;
+      const data = await get(`out/skill-runs/${row.path}`);
+      if (data?.offscript !== "run" || !Array.isArray(data.events)) continue;
+      await keepRun(data);
+      seen.push(row.id);
+    }
+    try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* storage may be off */ }
+  })().finally(() => { looking = null; });
+
+  // The team's stored runs that are not in this browser.
+  async function team(mine) {
+    await Server.ready();
+    let rows = [];
+    try { if (Vault.where()) rows = await Vault.list(); } catch (error) { Debug.add("error", "store", `Could not list the team's runs: ${error.message}`); }
+    const others = rows.filter(row => !mine.has(row.id));
+    $("runs-team").hidden = !others.length;
+    $("runs-team").replaceChildren(...(others.length ? [make("h2", { textContent: "From the team" }), make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Run", "Faults", "Clips and cost", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, others.map(row => {
+      const open = button("Open", () => openShared(row, open, "runs-problem"));
+      return make("tr", {}, make("td", {}, make("b", { textContent: row.title }), make("small", { textContent: when(row.created) })),
+        make("td", { textContent: row.findings.length ? row.findings.map(one => fault(one.title)).join(", ") : row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet` : "No mistake heard" }),
+        make("td", { className: "num", textContent: `${row.clips}, ${rupees(row.spent)}` }), make("td", {}, open));
+    }))))] : []));
+  }
+  async function openShared(row, open, where) {
+    if (state?.going) return problem(where, "A run is still going. Stop it or let it finish first.");
+    problem(where);
+    const label = open.textContent;
+    open.disabled = true;
+    try {
+      const { run, sounds } = await Vault.fetchRun(row, (done, all) => { open.textContent = `Loading ${done} of ${all}`; });
+      tidy(run).id = `shared:${row.id}`;
+      Store.borrow(run, sounds);
+      await openRun(run.id);
+    } catch (error) { Debug.add("error", "store", `Could not open ${row.folder}: ${error.message}`, { trace: error.stack }); problem(where, `This run could not be opened. ${error.message}`); }
+    open.disabled = false;
+    open.textContent = label;
+  }
+
   async function runs() {
+    await pickUp();
     const all = await Store.runs(), stored = await Promise.all(all.map(Vault.status));
     $("store-all").hidden = !Vault.canStore() || !stored.some(one => one?.[2]);
     savedGrid(all);
+    team(new Set(all.map(run => run.id)));
     if (!all.length) return $("runs-list").replaceChildren(make("p", { textContent: "No runs yet. Start one and it will be kept here." }), make("a", { href: "#new", textContent: "Start a run" }));
     $("runs-list").replaceChildren(make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Run", "Voice", "First tries wrong", "Faults", "Clips and cost", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, all.map((run, at) => {
       const looks = firstLooks(run).flatMap(test => test.clips), wrong = looks.filter(clip => clip.bad).length, held = rules(run).filter(entry => entry.held).length;
@@ -82,12 +131,15 @@ const Insight = (() => {
     let data;
     try { data = JSON.parse(await file.text()); } catch { data = null; }
     if (data?.offscript !== "run" || !Array.isArray(data.events)) return problem("runs-problem", "That file is not a saved run.");
+    openRun(await keepRun(data, file.lastModified));
+  };
+  async function keepRun(data, changed) {
     const { sounds = {}, offscript, version, stored, ...run } = data;
-    tidy(run, file.lastModified, data.saved);
+    tidy(run, changed, data.saved);
     for (const [file, text] of Object.entries(sounds)) await Store.putSound(run.id, file, Uint8Array.from(atob(text), c => c.charCodeAt(0)));
     await Store.putRun(run);
-    openRun(run.id);
-  };
+    return run.id;
+  }
   // Runs from older versions and from other places can lack a few things.
   function tidy(run, changed, saved) {
     run.id ||= `file-${Date.now()}`;
@@ -133,19 +185,7 @@ const Insight = (() => {
     $("shared-write").onclick = () => combined(rows);
     Learn.team(rows);
     list.replaceChildren(...rows.map(row => {
-      const open = button("Open this run", async () => {
-        if (state?.going) return problem("shared-problem", "A run is still going. Stop it or let it finish first.");
-        problem("shared-problem");
-        open.disabled = true;
-        try {
-          const { run, sounds } = await Vault.fetchRun(row, (done, all) => { open.textContent = `Loading ${done} of ${all}`; });
-          tidy(run).id = `shared:${row.id}`;
-          Store.borrow(run, sounds);
-          await openRun(run.id);
-        } catch (error) { Debug.add("error", "store", `Could not open ${row.folder}: ${error.message}`, { trace: error.stack }); problem("shared-problem", `This run could not be opened. ${error.message}`); }
-        open.disabled = false;
-        open.textContent = "Open this run";
-      }, { className: "second" });
+      const open = button("Open this run", () => openShared(row, open, "shared-problem"), { className: "second" });
       return make("article", { className: "sheet" }, make("div", { className: "head" }, make("div", {}, make("h2", { textContent: row.title }), make("p", { className: "soft", textContent: `${when(row.created)}. ${many(row.clips, "clip")}, about ${rupees(row.spent)}${row.ended ? "" : ". Stopped early"}` })), open),
         row.findings.length ? make("ul", { className: "plain-list" }, row.findings.map(one => make("li", {}, make("span", { className: "tag" + (/confirmed|every time/i.test(one.status) && !/not/i.test(one.status) ? " bad" : " off"), textContent: one.status }), make("b", { textContent: fault(one.title) }), make("small", { textContent: `${one.failed} of ${one.of} ${one.unit}. ${one.cause}${GRADE[one.grade] ? ` ${GRADE[one.grade][0]}.` : ""}` })))) : make("p", { className: "soft", textContent: row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet.` : "No mistake was heard in this run." }));
     }));

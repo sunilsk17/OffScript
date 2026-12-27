@@ -212,6 +212,20 @@ const Vault = (() => {
     try { const reply = await fetch(`${HUB}/api/datasets/${SHARED}`, { credentials: "omit" }); return reply.ok && (await reply.json()).private === false; } catch { return false; }
   }
 
+  // The private/ pack from the dataset, for the local agent to run (the same files the CLI syncs). {subpath: text}.
+  // Best-effort: {} when there is no access or nothing stored, so the app falls back to whatever this host ships.
+  async function privatePack() {
+    if (!token() && !helped()) return {};      // no way in, so do not even ask
+    let rows;
+    try { rows = await (await ask(`/api/datasets/${where()}/tree/main/private?recursive=true&limit=1000`)).json(); }
+    catch { return {}; }
+    const out = {};
+    await Promise.all(rows.filter(row => row.type === "file").map(async row => {
+      try { out[row.path.replace(/^private\//, "")] = await read(row.path); } catch { /* skip a file we cannot read */ }
+    }));
+    return out;
+  }
+
   // The button in Settings
   async function test() {
     const list = $("vault-steps"), go = $("vault-test"), say = (text, mood = "") => list.append(make("li", { className: mood, textContent: text }));
@@ -223,5 +237,5 @@ const Vault = (() => {
     go.disabled = false;
     go.textContent = "Test the connection";
   }
-  return { check, test, store, auto, status, show, list, fetchRun, isOpen, canStore, isLive, where, hurry() { pause = 1; } };
+  return { check, test, store, auto, status, show, list, fetchRun, isOpen, privatePack, canStore, isLive, where, hurry() { pause = 1; } };
 })();

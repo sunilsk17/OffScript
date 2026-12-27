@@ -100,7 +100,8 @@ async function boot() {
   Debug.tap(worker);
   worker.onmessage = ({ data }) => { Debug.from(data); replies[data.type]?.(data); };
   worker.onerror = event => replies.failed({ text: event.message || "The page could not start." });
-  worker.postMessage({ type: "load", base, pyodide: PYODIDE });
+  const privateFiles = await Vault.privatePack().catch(() => ({}));
+  worker.postMessage({ type: "load", base, pyodide: PYODIDE, private: privateFiles });
 }
 
 // Setting up. Everything is on one page.

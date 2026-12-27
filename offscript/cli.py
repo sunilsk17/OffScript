@@ -630,6 +630,8 @@ def main(argv=None):
     add("guard", cmd_guard, "check that nothing private would be published")
 
     args = parser.parse_args(argv)
+    from . import teamsync
+    teamsync.auto_sync(args.command)
     try:
         args.action(args)
     except (ApiError, NoAccess, OutOfBudget, rules.BadRule, pack.BadPack, focus.Refused, notebook.BadNotebook) as problem:
