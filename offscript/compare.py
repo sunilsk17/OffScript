@@ -14,7 +14,7 @@ from .budget import Budget
 from .fake import FakeSarvam, voices
 from .lab import Lab
 from .limits import Limits
-from .notebook import Notebook
+from .notebook import Notebook, family
 
 PRACTICE = ("digits", "ending", "loop", "zero", "tail")     # the faults we built the notebook with
 HELD_OUT = ("code", "english", "echo", "filler")            # faults we kept away until the notebook was finished
@@ -53,6 +53,42 @@ def arm(faults, seed, learns, runs=RUNS, clips=CLIPS, looks=LOOKS, step=lambda *
             notes = book.dump() if book else None
             step(learns=learns, run=number + 1, of=runs, clips=spent, found=[row for row in found if row["fault"]])
     return {"found": found, "clips": spent, "notes": notes}
+
+
+TRIALS = 6     # voices' worth of luck for each lesson: the same six seeds with it and without it
+
+
+def _worth(faults, data, voice, goal, seed, clips):
+    """One run that starts from this notebook. Every fault it can explain counts, and more so when it could explain it early.
+
+    A lesson from the notebook only counts when this run saw it come true. So nothing here needs to know which faults we planted.
+    """
+    explained = {}
+
+    def tell(kind, **more):
+        if kind == "recall" and more["held"]:
+            explained.setdefault((family(more["lesson"]["check"]), str(more["lesson"]["when"])), agent.made)
+        elif kind == "remember" and more["entry"]["held"]:
+            explained.setdefault((family(more["entry"]["check"]), str(more["entry"]["when"])), agent.made)
+    with tempfile.TemporaryDirectory() as folder:
+        lab = Lab(FakeSarvam(tuple(faults), seed, often=0.85), voices(), Budget(1e9), Path(folder))
+        agent = goal(lab, LANGUAGES[seed % len(LANGUAGES)], "payment", seed, None, tell, clips, looks=LOOKS, notes=Notebook(voice, data))
+        agent.run()
+    return sum(1 - at / (clips + 1) for at in explained.values()), sum(at is not None for at in explained.values())
+
+
+def trial(faults, data, voice, lesson, goal=Limits, seed=1, trials=TRIALS, clips=CLIPS):
+    """Does this lesson help? The same runs with it and without it, on a pretend voice with these faults.
+
+    It stays only if the runs with it did better. A tie is not enough, because every lesson costs clips to test."""
+    book = Notebook(voice, data)
+    book.lessons[:] = [n for n in book.lessons if n["state"] == "active"]
+    without = Notebook(voice, book.dump())
+    without.lessons[:] = [n for n in without.lessons if n["id"] != lesson]
+    scores = [(_worth(faults, book.dump(), voice, goal, seed * 100 + n, clips)[0], _worth(faults, without.dump(), voice, goal, seed * 100 + n, clips)[0]) for n in range(trials)]
+    better, worse = sum(a > b for a, b in scores), sum(a < b for a, b in scores)
+    luck = sum(comb(better + worse, k) for k in range(better, better + worse + 1)) / 2 ** (better + worse) if better + worse else 1.0
+    return {"with": round(sum(a for a, _ in scores) / trials, 2), "without": round(sum(b for _, b in scores) / trials, 2), "better": better, "worse": worse, "trials": trials, "keep": luck < 0.1}
 
 
 def pair(job):

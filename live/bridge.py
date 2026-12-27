@@ -11,7 +11,7 @@ import tomllib
 from dataclasses import replace
 from pathlib import Path
 
-from offscript import compare, details, facts, feelings, focus, mirror, pack, prove, repair, report, rules, strain, tone
+from offscript import compare, details, facts, feelings, focus, hearing, mirror, pack, prove, repair, report, rules, strain, tone
 from offscript.agent import Agent
 from offscript.budget import Budget
 from offscript.config import public_voice, read_voices
@@ -384,7 +384,7 @@ def about():
     """What the setup screen offers."""
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
                   "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
-                  "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS), ("mirror", mirror.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES),
+                  "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS), ("mirror", mirror.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES), "planted": hearing.PLANTED,
                   "hypotheses": [c._asdict() for c in CHECKS], "seeds": SEEDS, "fixes": FIXES})
 
 
@@ -409,6 +409,15 @@ def merge_notebooks(text, voice, others):
         except BadNotebook:
             continue
     return dumps({"type": "merged", "notes": book.all_but_empty(), "new": new})
+
+
+def judge_lessons(text, said):
+    """What people decided about lessons: {voice: {"3": "heard"}}. Only code writes the notebook, so the page asks for the change here."""
+    book, done = Notebook("", json.loads(text or "{}")), 0
+    for voice, answers in json.loads(said).items():
+        book = Notebook(voice, book.dump())
+        done += sum(book.judge(int(number), what) for number, what in answers.items())
+    return dumps({"type": "judged", "notes": book.all_but_empty(), "done": done})
 
 
 def compare_once(seed, tell):

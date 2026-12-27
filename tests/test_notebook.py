@@ -246,6 +246,79 @@ def test_a_fault_nobody_explained_stays_on_the_map(tmp_path):
     assert notes.mine["cells"]["limits|ta-IN|near|whisper"] == [6, 0]
 
 
+def test_the_example_for_visitors_has_something_of_everything():
+    text = (Path(__file__).parents[1] / "live/example-notebook.json").read_text(encoding="utf8")
+    [(name, book)] = Notebook("", text).all_but_empty()["voices"].items()
+    assert name.startswith("pretend voice") and "simulation" in json.loads(text)["about"]
+    assert {"active", "retired"} <= {n["state"] for n in book["lessons"]} and all(n["says"] for n in book["lessons"])
+    assert "stuck" in {r["state"] for r in book["suspects"]} and any(key.startswith("ears|") for key in book["cells"])
+
+
+def test_people_have_the_last_word():
+    notes = book({"push": ["near"]}, {"push": ["list"]})
+    near, other = (n["id"] for n in notes.lessons)
+    assert notes.judge(near, "heard") and notes.lessons[0]["people"] == "heard" and notes.lessons[0]["state"] == "active"
+    assert notes.judge(other, "mistake") and (notes.lessons[1]["state"], notes.lessons[1]["ended"]) == ("retired", "mistake")
+    assert notes.judge(other, "real") and notes.lessons[1]["state"] == "active"      # they changed their minds
+    assert notes.judge(near, "not heard") and notes.lessons[0]["ended"] == "people"
+    assert not notes.judge(99, "heard") and not notes.judge(near, "maybe")
+    again = Notebook(notes.voice, json.dumps(notes.dump()))
+    assert [n["people"] for n in again.lessons] == ["not heard", "heard"]
+
+
+def test_what_people_said_reaches_the_team():
+    mine, theirs = book({"push": ["near"]}, {"push": ["list"]}), book({"push": ["near"]}, {"push": ["list"]})
+    theirs.judge(theirs.lessons[0]["id"], "heard")
+    theirs.judge(theirs.lessons[1]["id"], "not heard")
+    mine.merge(theirs.dump())
+    assert [(n["state"], n["people"], n["ended"]) for n in mine.lessons] == [("active", "heard", ""), ("retired", "not heard", "people")]
+
+
+def test_a_lesson_proven_again_after_it_was_given_up_counts_again():
+    notes = book({"push": ["near"]})
+    notes.judge(notes.lessons[0]["id"], "mistake")
+    notes.learn(notes.lessons[0]["goal"], "hi-IN", notes.lessons[0]["check"], [], {"push": ["near"]}, "x")
+    assert (notes.lessons[0]["state"], notes.lessons[0]["ended"]) == ("active", "")
+
+
+@pytest.mark.parametrize("change", [{"people": "perhaps"}, {"ended": "bored"}])
+def test_made_up_answers_in_a_file_are_turned_down(change):
+    notes = book({"push": ["near"]})
+    notes.lessons[0].update(change)
+    with pytest.raises(BadNotebook):
+        Notebook("v", json.dumps(notes.dump()))
+
+
+def test_the_page_can_judge_lessons_about_several_voices(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "live"))
+    import bridge
+    one, two = book({"push": ["near"]}), Notebook("another voice")
+    two.learn("limits", "hi-IN", "loop", [], {"push": ["long"]}, "It happens with long messages")
+    both = {"version": 1, "voices": {**one.dump()["voices"], **two.dump()["voices"]}}
+    out = json.loads(bridge.judge_lessons(json.dumps(both), json.dumps({one.voice: {"1": "heard"}, "another voice": {"1": "mistake"}})))
+    assert out["done"] == 2 and [out["notes"]["voices"][v]["lessons"][0]["people"] for v in (one.voice, "another voice")] == ["heard", "not heard"]
+    assert "" not in out["notes"]["voices"]
+
+
+@pytest.mark.parametrize("faults, lessons, tried, stays", [
+    (("code", "echo", "filler", "tail"), [("fact:code", {"push": ["code"]})], 0, True),
+    (("code", "echo", "filler", "tail"), [("fact:amount", {"style": ["angry"]})], 0, False),
+    ((), [("fact:amount", {"push": ["near"]})], 0, False)])
+def test_a_lesson_stays_only_if_runs_with_it_do_better(faults, lessons, tried, stays):
+    notes = Notebook("v")
+    notes.open_run()
+    for check, when in lessons:
+        notes.learn("limits", "hi-IN", check, [], when, "It happens there")
+    found = compare.trial(faults, notes.dump(), "v", notes.lessons[tried]["id"], trials=4)
+    assert found["keep"] is stays and found["trials"] == 4
+
+
+def test_a_lesson_that_did_not_help_is_given_up():
+    notes = book({"push": ["near"]})
+    notes.give_up(notes.lessons[0]["id"])
+    assert (notes.lessons[0]["state"], notes.lessons[0]["ended"]) == ("retired", "trial")
+
+
 def test_lessons_from_the_team_have_to_be_proven_again():
     theirs, mine = Notebook("v"), Notebook("v")
     theirs.open_run()
