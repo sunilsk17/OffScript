@@ -325,14 +325,16 @@ class Lab:
         self.made += 1
         return Sent(200, wav, meta, body)
 
-    def route(self, voice_name, language, text, **change):
-        """The same request on the streaming route. Returns the status and the number of bytes that came back."""
+    def route(self, voice_name, language, text, api=None, **change):
+        """The same request on the streaming route. Returns the status and the number of bytes that came back.
+
+        `api` sends it from another account."""
         voice = self.voices[voice_name]
         body = self.built("stream", {"model": voice.model, "text": text, "language_code": language, "speaker": voice.speaker(language)}, change)
         cost = speech_cost(len(text), self.price(voice))
 
         def ask():
-            reply = self.api.stream(body, timeout=voice.timeout)
+            reply = (api or self.api).stream(body, timeout=voice.timeout)
             return reply, cost if reply.ok else 0   # a refusal is free
 
         return self._buy("speech", cost, ask)
