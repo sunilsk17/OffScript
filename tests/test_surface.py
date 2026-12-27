@@ -66,8 +66,8 @@ def test_a_healthy_service_holds_the_new_ideas_too(tmp_path):
 
 
 GOOD = json.dumps([{"title": "A list of dictionaries is returned", "asks": "?", "severity": "low", "steps": [{"op": "dict_create", "as": "d", "words": {"a": "b"}}, {"op": "dict_list", "as": "l"}],
-                    "must": [{"step": "l", "status": "accepted"}]},
-                   {"title": "Read dict p_00000009", "asks": "?", "severity": "high", "steps": [{"op": "dict_get", "as": "g", "id": "p_00000009"}], "must": [{"step": "g", "status": "refused"}]}])
+                    "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "l", "status": "accepted"}]},
+                   {"title": "Read dict p_00000009", "asks": "?", "severity": "high", "steps": [{"op": "dict_get", "as": "g", "id": "p_00000009"}], "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "g", "status": "refused"}]}])
 
 
 def test_ideas_from_a_model_are_filtered_and_run(tmp_path):
@@ -95,7 +95,7 @@ def test_the_loop_writes_follow_ups_from_what_it_found(tmp_path):
     told, prompts, fake = [], [], FakeSarvam(("wobble",), 3)
     lab = Lab(fake, voices(), Budget(1e9), tmp_path)
     slow = lambda title, pace: json.dumps([{"title": title, "asks": "?", "severity": "low", "steps": [{"op": "speak", "as": "a", "text": "Your parcel is here."},
-                                     {"op": "speak", "as": "b", "text": "Your parcel is here.", "settings": {"pace": pace}}], "must": [{"ratio": ["b", "a"], "max": 1.5}]}])
+                                     {"op": "speak", "as": "b", "text": "Your parcel is here.", "settings": {"pace": pace}}], "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"ratio": ["b", "a"], "max": 1.5}]}])
 
     def think(prompt, most=500):
         prompts.append(prompt)
@@ -131,7 +131,7 @@ def test_scout_ideas_without_a_check_wait_for_deepseek_and_become_checks(tmp_pat
 
 def test_a_check_can_listen_to_what_was_said_and_is_skipped_when_listening_is_off(tmp_path):
     check = {"title": "A direction is not read aloud", "asks": "?", "severity": "medium", "seed": "G3",
-             "steps": [{"op": "speak", "as": "s", "text": "Hello there {whisper} friend"}], "must": [{"step": "s", "heard_not_contains": "whisper"}]}
+             "steps": [{"op": "speak", "as": "s", "text": "Hello there {whisper} friend"}], "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "s", "heard_not_contains": "whisper"}]}
     assert spec.problems(check, 400) == []
     for listen, expected in ((True, "held"), (False, "skipped")):
         fake = FakeSarvam(("capitals",), 3)
@@ -208,7 +208,7 @@ def test_each_check_keeps_what_it_sent_what_came_back_and_how_it_was_judged(tmp_
     speaks = [step for step in broke["evidence"] if step["op"] == "speak"]
     assert len(speaks) >= 2 and all(step["request"]["text"] and step["response"]["audio"] for step in speaks)
     assert all((tmp_path / step["clip"]).exists() for step in speaks), "the sound of every request is saved"
-    assert broke["judge"]["verdict"] == "broke" and broke["judge"]["question"] and "rule" in broke["judge"]["judged_by"]
+    assert broke["judge"]["verdict"] == "broke" and broke["judge"]["question"] and broke["judge"]["judged_by"] == "Sarvam 105B, checked by Prism" and broke["judge"]["judgements"][0]["prompt"]
     assert broke["judge"]["reason"] == broke["detail"]
     refused = results["G1-x1"]["evidence"][0]
     assert refused["response"]["error"] and refused["response"]["status"] == 422 or refused["response"]["status"] in (400, 422)
@@ -265,14 +265,17 @@ def test_real_requests_are_logged_with_their_answer_and_never_with_the_key(monke
             if self.status == 0:
                 raise ConnectionError("blocked")
 
-    monkeypatch.setitem(sys.modules, "js", SimpleNamespace(Blob=SimpleNamespace(new=lambda *_: None), FormData=SimpleNamespace(new=lambda: SimpleNamespace(append=lambda *_: None)), XMLHttpRequest=SimpleNamespace(new=Request)))
+    blobs = []
+    monkeypatch.setitem(sys.modules, "js", SimpleNamespace(Blob=SimpleNamespace(new=lambda *a: blobs.append(a) or "blob"), FormData=SimpleNamespace(new=lambda: SimpleNamespace(append=lambda *_: None)),
+                                                           Object=SimpleNamespace(fromEntries=lambda pairs: pairs), XMLHttpRequest=SimpleNamespace(new=Request)))
     monkeypatch.setitem(sys.modules, "pyodide", SimpleNamespace())
-    monkeypatch.setitem(sys.modules, "pyodide.ffi", SimpleNamespace(JsException=ConnectionError, to_js=lambda value: value))
+    monkeypatch.setitem(sys.modules, "pyodide.ffi", SimpleNamespace(JsException=ConnectionError, to_js=lambda value, **_: value))
     lines = []
     monkeypatch.setattr(bridge, "_note", lines.append)
     api = bridge.Browser("sk_secret_key")
     assert api.post("/text-to-speech", json={"text": "hello"}).status_code == 429
     api.post("/speech-to-text", files={"file": ("a.wav", b"123", "audio/wav")}, data={"model": "saaras:v4"})
+    assert blobs[-1][1] == {"type": "audio/wav"}, "the file part must carry its content type, or Sarvam sees octet-stream"
     Request.status = 0
     with pytest.raises(OSError):
         api.post("/text-to-speech", json={"text": "hello"})
@@ -280,3 +283,27 @@ def test_real_requests_are_logged_with_their_answer_and_never_with_the_key(monke
     assert [t["level"] for t in told] == ["info", "warn", "info", "warn", "info", "error"]
     assert told[0]["data"]["sent"]["text"] == "hello" and "slow down" in told[1]["data"]["answer"] and told[2]["data"]["sent"]["fields"]["model"] == "saaras:v4"
     assert "sk_secret_key" not in "".join(lines)
+
+
+# A request in plain words
+
+def test_what_a_person_asks_scout_for_reaches_the_model_and_the_scope_check_still_holds():
+    from offscript.spec import from_model
+    seen = []
+    from_model(lambda p, m=500: (seen.append(p) or GOOD, {}), [], 400, wish="pronunciation  dictionaries " + "x" * 900)
+    assert "asked for checks about: \"pronunciation dictionaries" in seen[0] and "x" * 601 not in seen[0]
+    from_model(lambda p, m=500: (seen.append(p) or GOOD, {}), [], 400)
+    assert "The person running this" not in seen[1]
+
+
+def test_an_auto_run_keeps_to_the_request_in_every_round(tmp_path):
+    seen = []
+    Surface(Lab(FakeSarvam((), 3), voices(), Budget(1e9), tmp_path), "hi-IN", "payment", 1, lambda p, m=500: (seen.append(p) or GOOD, {}), lambda kind, **more: None,
+            queue={"auto": True, "rounds": 3, "wish": "deleted dictionaries"}).run()
+    assert len(seen) > 1 and all("deleted dictionaries" in p for p in seen if "Write each one again" not in p)
+
+
+def test_the_pretend_service_applies_each_entry_once():
+    fake = FakeSarvam((), 3)
+    own = fake.dict_create({"hi-IN": {"parcel": "box box", "box": "crate crate"}}).made_id
+    assert fake._with_dictionary({"text": "a parcel, a box", "dict_id": own})["text"] == "a box box, a crate crate"

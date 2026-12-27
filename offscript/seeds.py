@@ -8,6 +8,13 @@ SEEDS = {
     "G2": "a message with nothing to say is accepted and billed",
     "G3": "the same request gives noticeably different results each time",
 }
+# A short, plain-language category for each seed, shown instead of the raw code on the New test page.
+# Generic examples; a private pack adds the real ones. A seed with no entry falls back to its code.
+CATEGORIES = {
+    "G1": "Length limits",
+    "G2": "Empty requests",
+    "G3": "Repeatability",
+}
 # What to tell the owner of the service when a check from a seed breaks.
 FIXES = {
     "G1": "Enforce the documented limit, counted the same way, on every route.",

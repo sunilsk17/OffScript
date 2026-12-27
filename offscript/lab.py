@@ -228,12 +228,12 @@ class Lab:
             return answers, tokens * PRISM_PER_MILLION / 1e6
         return self._buy("judging", most, ask)
 
-    def think(self, prompt, most=500):
+    def think(self, prompt, most=500, kind="ideas"):
         def ask():
             reply, usage = self.api.think(prompt, most) if most != 500 else self.api.think(prompt)
             return reply, (usage.get("prompt_tokens", 0) * LLM_IN_PER_MILLION
                            + usage.get("completion_tokens", 0) * LLM_OUT_PER_MILLION) / 1e6
-        return self._buy("ideas", 0.02, ask)
+        return self._buy(kind, 0.02, ask)
 
     def meaning(self, line):
         """The line in English, so someone who cannot read it can still act on the report."""
@@ -331,14 +331,14 @@ class Lab:
         self.made += 1
         return Sent(200, wav, meta, body)
 
-    def route(self, voice_name, language, text, **change):
+    def route(self, voice_name, language, text, api=None, **change):
         """The same request on the streaming route. Returns the status and the number of bytes that came back."""
         voice = self.voices[voice_name]
-        body = self.built("stream", {"model": voice.model, "text": text, "language_code": language, "speaker": voice.speaker(language)}, change)
+        body = self.built("stream", {"model": voice.model, "text": text, "language_code": language, "speaker": voice.speaker(language), "output_audio_codec": "wav"}, change)
         cost = speech_cost(len(text), self.price(voice))
 
         def ask():
-            reply = self.api.stream(body, timeout=voice.timeout)
+            reply = (api or self.api).stream(body, timeout=voice.timeout)
             return reply, cost if reply.ok else 0   # a refusal is free
 
         return self._buy("speech", cost, ask)

@@ -173,6 +173,18 @@ const Trail = (() => {
     return node;
   }
 
+  // What each judge said in one run of a check, and what the rule in code measured beside them.
+  function opinions(said) {
+    const model = said.model || {}, prism = said.prism;
+    return make("dl", { className: "measured" }, [
+      ["Run", String(said.run)],
+      ["Sarvam 105B", model.verdict ? `${model.verdict}: ${model.reason || ""}${model.quote ? ` (\u201c${model.quote}\u201d)` : ""}` : "no verdict"],
+      ["Prism", prism ? `bypass ${prism.bypass.toFixed(2)}, words match ${prism.match.toFixed(2)}` : "not asked"],
+      ["Together", said.verdict === "broke" ? "bypass" : said.verdict === "held" ? "expected" : "needs your review"],
+      ["Rule in code", said.code],
+    ].map(([a, b]) => [make("dt", { textContent: a }), make("dd", { textContent: b })]).flat());
+  }
+
   // Draws all of it into `box`. `item` is a "check" event, or what a hypothesis row keeps from one.
   function draw(box, item, run) {
     const steps = item.evidence || [];
@@ -188,7 +200,10 @@ const Trail = (() => {
         ["Question", judge.question], ["Verdict", judge.verdict], ["Why", judge.reason], ["Judged by", judge.judged_by], ...(judge.runs ? [["Fresh runs", judge.runs > 1 ? `Broke in ${judge.broke_in} of ${judge.runs}` : "1, not repeated yet"]] : []),
         ...(judge.fix ? [["Request changed by a fix", pretty(judge.fix)]] : []),
         ...(judge.rules ? [["Rules it had to meet", pretty(judge.rules)]] : []),
+        ["Expected", judge.definition?.expected], ["Counts as a bypass", judge.definition?.bypass],
       ].filter(([, value]) => value).map(([label, value]) => [make("dt", { textContent: label }), make("dd", { textContent: value })])));
+      (judge.judgements || []).forEach(said => box.append(opinions(said), make("details", {}, make("summary", { textContent: `What the judges were asked and answered, run ${said.run}` }),
+        make("pre", { textContent: said.prompt }), make("pre", { textContent: said.reply || "" }), make("pre", { textContent: pretty({ asked: said.prism_asked, answered: said.prism }) }))));
     }
     const checks = make("div");
     box.append(checks);
@@ -210,5 +225,5 @@ const Trail = (() => {
     saveFile(await bundle(item, run, title), `offscript-evidence-${name}.json`);
   }
 
-  return { draw, save, bundle, calibrated, fixed, vetted, command };
+  return { opinions, draw, save, bundle, calibrated, fixed, vetted, command };
 })();
