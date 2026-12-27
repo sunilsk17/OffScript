@@ -11,6 +11,7 @@ from pathlib import Path
 from . import messages
 from .budget import OutOfBudget
 from .checks import S2, Flag
+from .digits import indian
 from .explore import PLAIN, TWIN, Explorer, OutOfClips
 from .languages import LANGUAGES
 from .lines import parse
@@ -174,7 +175,7 @@ class Limits(Explorer):
         kind, facts, text = point["push"], [], message["text"]
         for mark, key, value in (("[A]", "amount", a), ("{n}", "amount", a), ("[B]", "second amount", b), ("[C]", "third amount", c)):
             if mark in text:
-                text = text.replace(mark, f"₹{value:,}")
+                text = text.replace(mark, f"₹{indian(value)}")
                 facts.append({"key": key, "kind": "number", "value": str(value)})
         if "[CODE]" in text:
             text = text.replace("[CODE]", code)
@@ -185,7 +186,7 @@ class Limits(Explorer):
             # Several everyday messages in a row, each with its own amount.
             for n, more in enumerate(m for m in [*self.bank, *self.held] if m["text"] != message["text"]):
                 value = SETS[(number + n + 1) % len(SETS)][0][0]
-                extra = " " + more["text"].replace("{n}", f"₹{value:,}")
+                extra = " " + more["text"].replace("{n}", f"₹{indian(value)}")
                 if len(text) + len(extra) > min(LONGEST, self.voice.max_chars - 40):
                     break
                 text += extra
@@ -193,7 +194,7 @@ class Limits(Explorer):
         elif kind == "marks":
             text = re.sub(r",(?!\d)", "...", re.sub(r"[.।]+$", "", text)) + "...!!! ?!"     # the commas inside numbers stay
         elif kind == "tiny":
-            text = f"₹{a:,}."
+            text = f"₹{indian(a)}."
         elif kind == "combining":
             room = [max(0, min(LONGEST, self.voice.max_chars - 40) - len(text))]
 

@@ -11,13 +11,13 @@ import tomllib
 from dataclasses import replace
 from pathlib import Path
 
-from offscript import compare, details, facts, feelings, focus, hearing, mirror, pack, prove, repair, report, rules, strain, tone
+from offscript import compare, details, digits, facts, feelings, focus, hearing, mirror, pack, prove, repair, report, rules, strain, tone
 from offscript.agent import Agent
-from offscript.budget import Budget
+from offscript.budget import Budget, OutOfBudget
 from offscript.config import public_voice, read_voices
 from offscript.deepseek import BASE as DEEPSEEK, TOKEN_FACTORY, TOKEN_FACTORY_MODEL, DeepSeek
-from offscript.explore import Explorer, Watched, again, refusal
-from offscript.fake import API_PLANTED, FLAT, HARDER, LOOP_PLANTED, PLANTED, FakeSarvam, voices
+from offscript.explore import REPLAYS, SAYS, Explorer, Refused, Watched, again, recheck, refusal
+from offscript.fake import API_PLANTED, SWEEP_PLANTED, FLAT, HARDER, LOOP_PLANTED, PLANTED, FakeSarvam, voices
 from offscript.lab import Lab, offered_speakers
 from offscript.trail import Recorded, plain
 from offscript.languages import LANGUAGES
@@ -28,8 +28,10 @@ from offscript.notebook import BadNotebook, Notebook
 from offscript.sarvam import BASE, ApiError, NoAccess, Sarvam
 from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
-from offscript.seeds import FIXES, SEEDS
+from offscript.seeds import CATEGORIES, FIXES, SEEDS
 from offscript.surface import CHECKS, Surface
+from offscript.grid import RELATED
+from offscript.sweep import EVERY, Sweep, amount_ideas, strain_ideas
 from offscript.threats import THREATS, CustomerText, summary as threat_summary
 from offscript.variants import SETTINGS
 
@@ -78,7 +80,7 @@ class Browser:
         return self.request("POST", path, timeout, json=json, data=data, files=files)
 
     def request(self, method, path, timeout=60, json=None, data=None, files=None, params=None):
-        from js import Blob, FormData, XMLHttpRequest
+        from js import Blob, FormData, Object, XMLHttpRequest
         from pyodide.ffi import JsException, to_js
         from urllib.parse import urlencode
         binary = path.endswith("/stream")  # the streaming route answers with sound, which text would damage
@@ -100,8 +102,10 @@ class Browser:
             body = FormData.new()
             for name, value in (data or {}).items():
                 body.append(name, value)
-            for name, (title, content, _) in files.items():
-                body.append(name, Blob.new(to_js([to_js(content)])), title)
+            for name, (title, content, kind) in files.items():
+                # The MIME type has to ride on the Blob, or the browser sends the part as octet-stream and Sarvam refuses it (400).
+                blob = Blob.new(to_js([to_js(content)]), to_js({"type": kind}, dict_converter=Object.fromEntries) if kind else None)
+                body.append(name, blob, title)
         try:
             request.send(body)
         except JsException as error:
@@ -374,9 +378,13 @@ LOOP = Path("/loop")
 VOICES = Path("/voices.toml")     # where the settings from the page are written, to be read back
 HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
 WILD = ("zero", "tail", "code", "english", "echo", "filler")
-POOLS = {"feelings": tuple(FLAT), "details": tuple(details.FAULTS), "mirror": tuple(mirror.FAULTS), "strain": tuple(strain.FAULTS)}
-EXAMINED = ("mistakes", "limits", "details", "mirror")      # tests whose faults rest on what a listener wrote down
+POOLS = {"feelings": tuple(FLAT), "details": tuple(details.FAULTS), "mirror": tuple(mirror.FAULTS), "strain": tuple(strain.FAULTS), "sweep": tuple(SWEEP_PLANTED)}
+# Faults that a plain voice shows, so a run in every language can meet them. Each lives in one language, or in one family.
+SHOWS = {"mistakes": tuple(SWEEP_PLANTED), "limits": ("code", "english", "echo", "filler", "tail", "inflate"), "details": tuple(details.FAULTS), "feelings": ("flatsad",),
+         "mirror": tuple(mirror.FAULTS), "strain": tuple(strain.FAULTS)}
+EXAMINED = ("mistakes", "sweep", "limits", "details", "mirror")      # tests whose faults rest on what a listener wrote down
 LOOP_HABITS = {**HABITS, "emoji": "obeys directions, and an angry emoji too", "tolerant": "also obeys a direction with spaces inside it or the wrong closing bracket"}
+MOST_EVERY = 900       # most clips of a run in every language. With a key, the spending limit comes long before
 trip = {}
 
 
@@ -384,8 +392,10 @@ def about():
     """What the setup screen offers."""
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
                   "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
-                  "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS), ("mirror", mirror.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES), "planted": hearing.PLANTED,
-                  "hypotheses": [c._asdict() for c in CHECKS], "seeds": SEEDS, "fixes": FIXES})
+                  "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS), ("mirror", mirror.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES), "planted": hearing.PLANTED, "cards": {row["id"]: {"title": row["title"], "asks": row["asks"]} for row in amount_ideas()},
+                  "strains": strain_ideas(),
+                  "amounts": {"ending": SAYS["ending"], "size": SAYS["size"]},
+                  "hypotheses": [c._asdict() for c in CHECKS], "seeds": SEEDS, "categories": CATEGORIES, "fixes": FIXES, "suspects": digits.SUSPECTS})
 
 
 def read_focus(text, live, key, settings):
@@ -438,7 +448,8 @@ def writer(ideas_key, sarvam_key):
     return None
 
 
-def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False, shuffle=False):
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False, shuffle=False, suspects=True, every=False):
+    """`every` runs each idea in all of the languages, one clip each, instead of one language for the whole run."""
     trip.clear()
     random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
     shutil.rmtree(LOOP, ignore_errors=True)
@@ -456,13 +467,15 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         extra = {"made": agent.made, "spent": agent.lab.budget.spent} if agent else {}
         if kind in ("case", "done"):
             extra["map"] = agent.coverage()
-            if goal == "customer":
+            if every:
+                pass        # the grid says it all
+            elif goal == "customer":
                 extra["threats"] = threat_summary(agent)
-            if goal == "strain":
+            elif goal == "strain":
                 extra["strain"] = strain.summary(agent)
-            if goal == "feelings":
+            elif goal == "feelings":
                 extra["feelings"] = feelings.summary(agent)
-            if goal in ("limits", "details", "mirror"):
+            elif goal in ("limits", "details", "mirror"):
                 extra["kinds"] = limit_summary(agent)
         if kind == "done":
             extra["costs"] = {k: round(v, 4) for k, v in agent.lab.budget.by_kind.items()}
@@ -478,7 +491,10 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
     luck, asked = random.Random(f"cast {seed}"), list(LANGUAGES) if language == "random" else language.split(",")
     language, languages = asked[0], asked
     wanted = focus.check(json.loads(wanted)) if wanted else None
-    planted, habit, Loop = [], "", {"customer": CustomerText, "limits": Limits, "feelings": feelings.Feelings, "details": details.Details, "mirror": mirror.Mirror, "strain": strain.Strain, "api": Surface}.get(goal, Explorer)
+    planted, only, habit, Loop = [], {}, "", {"customer": CustomerText, "limits": Limits, "feelings": feelings.Feelings, "details": details.Details, "mirror": mirror.Mirror, "strain": strain.Strain, "api": Surface}.get(goal, Explorer)
+    every = bool(every) or goal == "sweep"
+    if every:
+        Loop = EVERY.get(goal, Loop)
     def book(lab):
         """An empty text means no notebook, and {} means a new one."""
         name = lab.voices["new"].model if live else f"pretend voice {voice}, {hidden} hidden"
@@ -525,12 +541,20 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             habit = (random.Random(f"habit {voice}") if voice else random).choice(list(LOOP_HABITS))
         elif goal == "api":
             planted = random.sample(tuple(API_PLANTED), max(0, min(6, 2 * int(hidden), len(API_PLANTED))))
+        elif every:
+            pool = SHOWS["mistakes" if goal == "sweep" else goal]
+            planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden), len(pool))))
+            where = random.Random(f"where {voice}") if voice else random
+            for bug in planted if goal != "sweep" and goal != "mistakes" else []:       # those two say where they are themselves
+                home = where.choice([code for code in asked if code != "en-IN"] or asked)
+                family = next((group for group in RELATED if home in group), (home,))
+                only[bug] = list(family) if where.random() < 0.5 else [home]
         else:
             # A numbered voice keeps its faults from run to run, so there is something to learn about it.
             pool = POOLS.get(goal) or (HIDEABLE + WILD if voice and goal == "limits" else HIDEABLE)
             pool = pool + (tuple(LOOP_PLANTED) if goal == "limits" and not voice else ())
             planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden))))
-        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", **({"acts": True, "says": details.aloud} if goal in POOLS else {}))
+        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", only=only, **({"acts": True, "says": details.aloud} if goal in ("feelings", "details") else {}))
         api, other, ideas = Watched(fake, say), fake.other(), None
         if goal == "api" or queue:
             api = Recorded(api, before=sending)
@@ -538,17 +562,21 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         lab = Lab(api, voices(), Budget(1e9), LOOP)
         more = {"other": other, "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {"exam": True, "ears": True} if goal in EXAMINED else {}
         agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
-    mixed = len(languages) > 1
+    mixed = len(languages) > 1 or every
     if goal == "api":
-        agent.languages = languages
+        agent.languages, agent.every = languages, every
+    elif every:
+        agent.mix(languages)
+        agent.max_clips = MOST_EVERY
     elif mixed and hasattr(agent, "voice") and goal == "customer":
         language = luck.choice(languages)      # learning what this voice sounds like is paid for again in every language, so one has to do
         agent.language = language
     elif mixed:
         agent.mix(languages)
         agent.looks = min(max(4, min(120, int(tests))), len(agent.points))
+    one = "Every language" if every and len(languages) == len(LANGUAGES) else f"{len(languages)} languages" if every else "Mixed languages" if mixed and goal != "customer" else LANGUAGES[language].name
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
-    say("start", live=live, goal=goal, language="Mixed languages" if mixed and goal != "customer" else LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
+    say("start", live=live, goal=goal, every=every, language=one, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
         styles=agent.styles, feels=agent.feels, looks=agent.looks, focus=wanted, book=agent.notes and agent.notes.voice, lessons=len(agent.notes.trusted(agent.GOAL)) if agent.notes else 0)
     if mixed or shuffle:
         speakers = lab.voices["new"].speakers
@@ -569,14 +597,15 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             fake.bugs |= set(extra)
         service = Surface(lab, language, scene, int(seed), ideas, say, other=other, owner_ok=bool(owner), share=bool(share), queue={**json.loads(queue), "rounds": 1, "auto": False})
         say("stage", stage="service")
-        service.languages = languages
+        service.languages, service.every = languages, every
         service.run()
         if not live:
             fake.bugs -= set(extra)      # what is wrong with the service must not colour the voice test
+    agent.try_listed = bool(suspects)
     why = agent.run()
     if why not in ("spending limit", "refused"):
         agent.finish()
-    say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **FLAT, **details.FAULTS, **mirror.FAULTS, **strain.FAULTS}[name] for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
+    say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **SWEEP_PLANTED, **FLAT, **details.FAULTS, **mirror.FAULTS, **strain.FAULTS}[name] + (f" (only in {', '.join(LANGUAGES[code].name for code in only[name])})" if name in only else "") for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
 
 
 def _why_not(problem, model, language):
@@ -592,22 +621,24 @@ def _why_not(problem, model, language):
     return f"The voice refused a one-word test, so nothing was tested. It answered {no['status']}" + (f": {no['says']}" if no["says"] else ".") + " Check the model and the speakers in Settings."
 
 
-def scout(live, ideas_key, settings, count, second, past, sarvam_key="", share=False, have=""):
+def scout(live, ideas_key, settings, count, second, past, sarvam_key="", share=False, have="", wish=""):
     """Burst mode: write new checks and hand them back to be queued. Nothing is tested here. With a key DeepSeek writes them, also
-    for a simulation. `have` lists the titles already written."""
+    for a simulation. `have` lists the titles already written. `wish` is what the person asked for, in plain words."""
     from offscript import spec
     from offscript.surface import CHECKS
     cap = good_settings(settings)["new"].max_chars if live else voices()["new"].max_chars
     if ideas_key.strip():
         good_key(ideas_key.strip())
     think = writer(ideas_key, good_key(sarvam_key.strip()) if sarvam_key.strip() else "")
+    if wish.strip() and not think:
+        raise ValueError("Built-in code cannot follow a request in words. Add a Sarvam or DeepSeek key in Settings, or empty the box.")
     history = [(item.get("spec"), item.get("status", ""), item["title"], str(item.get("detail", ""))) for item in json.loads(past or "[]") if item.get("title")]
     if think and not share:
         history = []        # what we found on a real voice does not go to another company's model
     known = [c.title for c in CHECKS] + [h[2] for h in history] + [str(title) for title in json.loads(have or "[]")]
     count = max(1, min(10, int(count)))
     try:
-        ideas = (spec.from_model(think, known, cap, n=count, history=history, checks=[f"{c.id}: {c.title}. {c.asks}" for c in CHECKS]) if think
+        ideas = (spec.from_model(think, known, cap, n=count, history=history, checks=[f"{c.id}: {c.title}. {c.asks}" for c in CHECKS], wish=wish) if think
                  else spec.more_from_code(history, known, count))
     except (ApiError, NoAccess, spec.NoIdeas, OSError) as problem:
         raise ValueError(f"DeepSeek wrote no ideas. {problem}") from None
@@ -616,7 +647,7 @@ def scout(live, ideas_key, settings, count, second, past, sarvam_key="", share=F
         ideas = spec.rewrite(think, ideas, known, cap, second=bool(second))
     ready, dropped, mended = [], [], sum(new is not old for new, old in zip(ideas, before))
     for idea in ideas:
-        problems = spec.problems(idea, cap, second=bool(second))
+        problems = spec.problems(idea, cap, second=bool(second), defined=bool(think))
         idea["seed"] = spec.seed_of(idea)
         (dropped if problems else ready).append(idea if not problems else {"title": str(idea.get("title", "")), "why": problems[0]})
     return dumps({"type": "scouted", "ideas": ready, "dropped": dropped, "mended": mended, "by": "DeepSeek" if think else "code"})
@@ -687,6 +718,36 @@ def loop_again(index, repaired, tell):
         agent.cleaning = False
     if not trip["live"] and trip["goal"] != "customer":
         agent.lab.api._api.bugs = set(trip["planted"])
+
+
+def recheck_all(items, key, settings, limit, tell):
+    """Says every saved fault again, for example after the model was updated."""
+    items = json.loads(items)
+    key = good_key(key)
+    if not 0 < limit <= 50:
+        raise ValueError("The spending limit must be between \u20b91 and \u20b950.")
+    lab = Lab(Sarvam(key, http=Browser(key)), good_settings(settings), Budget(limit), LOOP)
+    recheck_each(lab, items, lambda **more: tell(dumps({"type": "rechecked_all", **more})))
+
+
+def recheck_each(lab, items, say):
+    loops = {"limits": Limits, "details": details.Details}
+    for number, item in enumerate(items, 1):
+        where = {"run": item["run"], "index": item["index"], "number": number, "of": len(items)}
+        if item["goal"] not in REPLAYS and not item["entry"].get("digits"):
+            say(**where, verdict="cannot rerun here", failed=0, takes=0)
+            continue
+        amounts = any("ending" in test["point"] for test in (item["entry"].get("rule") or {}).get("tests", []))      # found by a run in every language
+        agent = (Sweep if amounts else loops.get(item["goal"], Explorer))(lab, item["language"], item["scene"], 0, None, lambda kind, **more: None, max_clips=1000)
+        try:
+            result = recheck(agent, item["entry"])
+        except OutOfBudget:
+            return say(**where, verdict="stopped at your limit", failed=0, takes=0, last=True)
+        except (ApiError, NoAccess, Refused) as problem:
+            say(**where, verdict="cannot tell", failed=0, takes=0, why=str(getattr(problem, "status", "")))
+            continue
+        say(**where, verdict=result["verdict"], failed=result["failed"], takes=result["takes"], spent=lab.budget.spent)
+    say(done=True, spent=lab.budget.spent)
 
 
 def loop_pack(index):

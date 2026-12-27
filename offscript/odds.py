@@ -28,9 +28,9 @@ def real(bad, n):
     return _mean(seen(bad, n, rate) for rate in FAULT) / _mean(seen(bad, n, rate) for rate in CLEAN)
 
 
-def settled(bad, n):
+def settled(bad, n, least=LEAST):
     """True: it came back. False: it did not. None: take another clip."""
-    if n < LEAST:
+    if n < least:
         return None
     worth = real(bad, n)
     return True if worth >= BACK and bad >= 2 else False if worth <= GONE or n >= MOST else None

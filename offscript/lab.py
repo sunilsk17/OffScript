@@ -228,12 +228,12 @@ class Lab:
             return answers, tokens * PRISM_PER_MILLION / 1e6
         return self._buy("judging", most, ask)
 
-    def think(self, prompt, most=500):
+    def think(self, prompt, most=500, kind="ideas"):
         def ask():
             reply, usage = self.api.think(prompt, most) if most != 500 else self.api.think(prompt)
             return reply, (usage.get("prompt_tokens", 0) * LLM_IN_PER_MILLION
                            + usage.get("completion_tokens", 0) * LLM_OUT_PER_MILLION) / 1e6
-        return self._buy("ideas", 0.02, ask)
+        return self._buy(kind, 0.02, ask)
 
     def meaning(self, line):
         """The line in English, so someone who cannot read it can still act on the report."""
@@ -336,7 +336,7 @@ class Lab:
 
         `api` sends it from another account."""
         voice = self.voices[voice_name]
-        body = self.built("stream", {"model": voice.model, "text": text, "language_code": language, "speaker": voice.speaker(language)}, change)
+        body = self.built("stream", {"model": voice.model, "text": text, "language_code": language, "speaker": voice.speaker(language), "output_audio_codec": "wav"}, change)
         cost = speech_cost(len(text), self.price(voice))
 
         def ask():

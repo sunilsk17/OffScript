@@ -33,7 +33,7 @@ def one(job):
         lab = Lab(FakeSarvam(bugs, seed, mishears=now_and_then, hard=always, often=0.7), voices(), Budget(1e9), Path(folder))
         agent = goal(lab, LANGUAGES[seed % len(LANGUAGES)], seed=seed, max_clips=CLIPS, looks=LOOKS, exam=True)
         agent.run()
-        held = [(truth(agent, entry), (entry["exam"] or {}).get("grade")) for entry in agent.memory if entry["held"]]
+        held = [(truth(agent, entry), (entry.get("exam") or {}).get("grade")) for entry in agent.memory if entry["held"]]
     real = {fault for fault, _ in held if fault and fault not in LISTENER}
     false = [grade for fault, grade in held if not fault or fault in LISTENER]
     return {"ears": ears, "planted": len([bug for bug in bugs if bug not in LISTENER]), "found": len(real), "false": len(false), "false_top": sum(grade in ("A", "B") for grade in false),

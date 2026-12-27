@@ -36,6 +36,7 @@ class Answer:
 
     def __init__(self, status, body=None, headers=None, size=0):
         self.status, self.body, self.headers, self.size = status, body if isinstance(body, dict) else {}, headers or {}, size
+        self.audio = None      # the sound, when the streaming route gave one
 
     @property
     def ok(self):
@@ -129,7 +130,10 @@ class Sarvam:
                 body = {} if binary and 200 <= reply.status_code < 300 else reply.json()     # a refusal comes in words on every route
             except ValueError:
                 body = {}
-            return Answer(reply.status_code, body, dict(reply.headers), len(reply.content) if binary else 0)
+            answer = Answer(reply.status_code, body, dict(reply.headers), len(reply.content) if binary else 0)
+            if binary and answer.ok:
+                answer.audio = reply.content
+            return answer
 
     # Pronunciation dictionaries. Each returns an Answer, so a refusal is data.
     DICTIONARIES = "/text-to-speech/pronunciation-dictionary"
@@ -154,7 +158,7 @@ class Sarvam:
         return self.call("DELETE", self.DICTIONARIES, params={"dict_id": dict_id}, **more)
 
     def stream(self, body, timeout=60):
-        """The streaming route. Only the status and the number of bytes are kept."""
+        """The streaming route. The sound is kept too, so it can be listened to."""
         return self.call("POST", "/text-to-speech/stream", timeout=timeout, binary=True, json=body, strict=False)
 
     def speak(self, body, timeout=60, tries=4):

@@ -80,11 +80,13 @@ def _worth(faults, data, voice, goal, seed, clips):
 def trial(faults, data, voice, lesson, goal=Limits, seed=1, trials=TRIALS, clips=CLIPS):
     """Does this lesson help? The same runs with it and without it, on a pretend voice with these faults.
 
-    It stays only if the runs with it did better. A tie is not enough, because every lesson costs clips to test."""
-    book = Notebook(voice, data)
-    book.lessons[:] = [n for n in book.lessons if n["state"] == "active"]
-    without = Notebook(voice, book.dump())
-    without.lessons[:] = [n for n in without.lessons if n["id"] != lesson]
+    It is alone in the notebook, because a run has time for two lessons and others would take its turn. It stays only if the runs
+    with it did better. A tie is not enough, because every lesson costs clips to test."""
+    book, without = Notebook(voice, data), Notebook(voice)
+    book.lessons[:] = [n for n in book.lessons if n["id"] == lesson]
+    book.mine.update(suspects=[], open=[])
+    for notes in (book, without):
+        notes.mine["runs"] = Notebook(voice, data).run
     scores = [(_worth(faults, book.dump(), voice, goal, seed * 100 + n, clips)[0], _worth(faults, without.dump(), voice, goal, seed * 100 + n, clips)[0]) for n in range(trials)]
     better, worse = sum(a > b for a, b in scores), sum(a < b for a, b in scores)
     luck = sum(comb(better + worse, k) for k in range(better, better + worse + 1)) / 2 ** (better + worse) if better + worse else 1.0

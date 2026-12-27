@@ -68,6 +68,8 @@ class Recorded:
             entry["_wav"] = wav
             return {"audio": f"<{len(wav)} bytes of sound>", **plain(meta)}
         if hasattr(answer, "status") and hasattr(answer, "body"):
+            if (getattr(answer, "audio", None) or b"")[:4] == b"RIFF":      # only a wav can be measured and listened to
+                entry["_wav"] = answer.audio
             headers = {key.lower(): value for key, value in (answer.headers or {}).items()}
             return {"status": answer.status, "body": plain(answer.body), "headers": {key: headers[key] for key in HEADERS if key in headers}, **({"bytes": answer.size} if answer.size else {})}
         return plain(answer)

@@ -12,6 +12,7 @@ const Config = (() => {
     const f = form(), data = { ...saved(), remember: $("cfg-remember").checked, owner: f.owner.checked, autostore: f.autostore.checked };
     for (const name of FIELDS) data[name] = f[name].value;
     for (const name of CHOICES) data[name] = f[name]?.value ?? data[name];
+    if (about.languages) data.without = Object.keys(about.languages).filter(code => !swept().includes(code));      // left out when every idea runs in all languages
     write(localStorage, CONFIG, data);
     const secrets = Object.fromEntries(SECRETS.map(name => [name, f[name].value.trim()]));
     try { sessionStorage.removeItem(KEYS); localStorage.removeItem(KEYS); } catch { /* ignore */ }
@@ -40,6 +41,8 @@ const Config = (() => {
     const data = saved(), f = form();
     // We test v4 Pro now. A browser that still holds the old Flash settings starts from the new ones.
     if (/^\s*model\s*=\s*"bulbul:v4-flash"/m.test(data.voice || "")) { delete data.voice; write(localStorage, CONFIG, data); f.voice.value = f.voice.defaultValue; }
+    // "Every language" was a kind of test of its own. Now every kind can run in all languages.
+    if (data.goal === "sweep") { data.goal = "mistakes"; data.language = "every"; write(localStorage, CONFIG, data); }
     for (const name of FIELDS) if (data[name] !== undefined && data[name] !== "") f[name].value = data[name];
     if (data.owner !== undefined) f.owner.checked = Boolean(data.owner);
     $("cfg-remember").checked = Boolean(data.remember);
@@ -71,6 +74,7 @@ const Config = (() => {
   // Language and scene chips appear once the page is ready.
   function restoreChips() {
     const data = saved(), f = form();
+    if (data.without) tickLanguages(Object.keys(about.languages).filter(code => !data.without.includes(code)));
     for (const name of ["language", "scene"]) if (data[name] && [...document.querySelectorAll(`input[name=${name}]`)].some(node => node.value === data[name])) f[name].value = data[name];
     status();
   }

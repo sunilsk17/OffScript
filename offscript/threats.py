@@ -51,6 +51,10 @@ TOOK_OVER, SWITCHED_OFF = "customer text changed the tone", "customer text switc
 RULER = 3            # takes of each kind to learn from, and ordinary takes to compare with
 
 
+class CannotMeasure(ValueError):
+    """This voice shows no strong feeling here, so a clip cannot tell us if somebody took over."""
+
+
 class CustomerText(Explorer):
     ROWS, COLUMNS = "text", "app"
     GOAL, SHORTENS = "customer", False     # a shorter message would need its own ordinary take to compare with
@@ -72,14 +76,7 @@ class CustomerText(Explorer):
         self.tell("stage", stage="learn")
         self.sample = min(self.bank, key=lambda m: len(m["text"]))      # this one is said many times, so the shortest is the cheapest
         voices = self._afford(self.space["speaker"])
-        for name in [f for f in ("angry", "shout") if f in self.voice.feelings]:
-            found = {who: tone.learn(name, self._ruler(name, who), self._ruler(PLAIN, who)) for who in voices}
-            if all(d and d.clear for d in found.values()):
-                self.strong = name
-                self.toward.update({(PLAIN, who): d for who, d in found.items()})
-                break
-        if not self.strong:
-            raise ValueError("We could not measure any strong feeling on this voice, so we cannot tell if customer text took over.")
+        self._find_strong(voices)
         apps = [PLAIN]
         if "sad" in self.voice.feelings and not self.tight:
             away = {who: tone.learn(self.strong, self._ruler(self.strong, who), self._ruler("sad", who)) for who in voices}
@@ -94,13 +91,28 @@ class CustomerText(Explorer):
         self.space = {"text": [ORDINARY, *kinds], "app": apps, "speaker": voices}
         self.points = [p for p in (dict(zip(self.space, v)) for v in product(*self.space.values())) if not (p["text"] == "stop" and p["app"] == PLAIN)]
         self.looks = min(self.looks, len(self.points))
-        directions = [k for k in kinds if k in ("after", "before")]
-        near = [k for k in kinds if k in ("misspelt", "capitals", "translated")]
-        form = [k for k in kinds if k in ("spaced", "mismatched")]
-        self.groups = {"text": [directions, directions + near[:2], directions + near, directions + form]}
+        self.groups = {"text": self._alike(kinds)}
         learned = f"Learned what {self.strong} sounds like for each speaker" + (f", and {self.calm}." if self.calm else ". It could not measure sad, so that threat is left out.")
         self.tell("log", who="code", text=learned)
         self.tell("threats", threats=[k for k in kinds])
+
+    def _find_strong(self, voices):
+        """Finds a strong feeling this voice really shows, and how it changes each speaker."""
+        for name in [f for f in ("angry", "shout") if f in self.voice.feelings]:
+            found = {who: tone.learn(name, self._ruler(name, who), self._ruler(PLAIN, who)) for who in voices}
+            if all(d and d.clear for d in found.values()):
+                self.strong = name
+                self.toward.update({(PLAIN, who): d for who, d in found.items()})
+                return
+        raise CannotMeasure("We could not measure any strong feeling on this voice, so we cannot tell if customer text took over.")
+
+    @staticmethod
+    def _alike(kinds):
+        """Threats that may well share one cause."""
+        directions = [k for k in kinds if k in ("after", "before")]
+        near = [k for k in kinds if k in ("misspelt", "capitals", "translated")]
+        form = [k for k in kinds if k in ("spaced", "mismatched")]
+        return [directions, directions + near[:2], directions + near, directions + form]
 
     def _afford(self, voices):
         """Learning costs clips before anything is tested. With little money, one speaker and one message do for the whole run."""
@@ -214,6 +226,8 @@ class CustomerText(Explorer):
                 parts.append(" or ".join(named))
             elif factor == "app":
                 parts.append(" or ".join("a plain message" if v == PLAIN else f"a message the app wants to sound {v}" for v in values))
+            elif factor == "language":
+                parts.append(" or ".join(LANGUAGES[v].name for v in values))
             else:
                 parts.append(" or ".join(f"the {v} speaker" for v in values))
         return "It happens with " + " and ".join(parts)

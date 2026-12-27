@@ -6,7 +6,8 @@ const Hypotheses = (() => {
   const memory = {};
   const get = (key, fallback) => memory[key] ?? store(key, fallback);
   const QUEUE = "offscript-queue", IMPORTED = "offscript-imported", IDEAS = "offscript-ideas", OPTIONS = "offscript-scout";
-  const queue = () => get(QUEUE, { keys: [], specs: {} }), options = () => ({ mode: "manual", count: 5, listen: false, ...get(OPTIONS, {}) });
+  const wished = () => $("focus-text").value.trim();     // the one box at the top also says what Scout should look at
+  const queue = () => get(QUEUE, { keys: [], specs: {} }), options = () => ({ mode: "manual", count: 5, listen: true, ...get(OPTIONS, {}) });
   const SAYS = { held: "Held", broke: "Broke", noted: "Noted", unclear: "No clear answer", skipped: "Not run", invalid: "Test needs fixing", survived: "Survived", wrong: "Ruled out", open: "Open" };
   const GOOD = ["held", "noted", "survived"];
   const NEEDS = { "second key": "A second key", feelings: "Feelings in the voice settings", flash: "A Flash voice", owner: "The owner's OK", websocket: "The command line" };
@@ -17,7 +18,7 @@ const Hypotheses = (() => {
   async function rows() {
     const list = (about.hypotheses || []).map(item => ({ ...item, key: item.id, origin: "Built-in", tested: 0 })), byKey = new Map(list.map(row => [row.key, row]));
     const add = row => { byKey.set(row.key, row); list.push(row); return row; };
-    for (const item of get(IDEAS, [])) add({ key: item.key, id: "New", seed: item.spec.seed || "new", title: item.spec.title, asks: item.spec.asks, axis: item.spec.axis, severity: item.spec.severity || "low", needs: "", spec: item.spec, origin: "Scout", by: item.by, tested: 0 });
+    for (const item of get(IDEAS, [])) add({ key: item.key, id: "New", seed: item.spec.seed || "new", title: item.spec.title, asks: item.spec.asks, axis: item.spec.axis, severity: item.spec.severity || "low", needs: "", spec: item.spec, origin: "Scout", by: item.by, at: item.at, tested: 0 });
     for (const item of get(IMPORTED, [])) {
       if (!byKey.has(item.id)) add({ key: `scout:${item.id}`, id: item.id, seed: String(item.id).split("-")[0], title: item.mechanism, asks: item.why || "", needs: REQUIRES[item.requires] ?? "", severity: item.severity_if_confirmed || "low", origin: "Imported", item: { id: item.id, mechanism: item.mechanism, why: item.why }, tested: 0 });
     }
@@ -42,7 +43,9 @@ const Hypotheses = (() => {
           row = add({ key, id: "New", seed: plan.seed || "new", title: event.title, asks: event.asks, axis: plan.axis, severity: event.severity || plan.severity || "low", needs: "", spec: plan.spec, origin: "Scout", by: plan.needs, tested: 0 });
         }
         if (!["skipped", "invalid"].includes(event.status)) row.tested += 1;
-        row.last ||= { status: event.status, detail: event.detail, severity: event.severity, rows: event.rows || [], at: run.created, sim, run: run.id, evidence: event.evidence || [], judge: event.judge, clips: event.clips || [], id: event.id, fault: event.fault, review: run.reviews?.[event.id] };
+        const result = { status: event.status, detail: event.detail, severity: event.severity, rows: event.rows || [], at: run.created, sim, run: run.id, evidence: event.evidence || [], judge: event.judge, clips: event.clips || [], id: event.id, fault: event.fault, language: event.language, review: run.reviews?.[start.every ? `${event.id} ${event.language}` : event.id] };
+        if (!row.last) row.last = { ...result, all: [result] };
+        else if (start.every && row.last.run === run.id) { const all = [...row.last.all, result]; row.last = { ...worst(all), all }; }      // one result in each language
       }
     }
     return list;
@@ -57,27 +60,42 @@ const Hypotheses = (() => {
     return { ids: q.keys.filter(key => !/^(idea|scout):/.test(key)), specs: pick("idea:"), seeds: pick("scout:") };
   }
   const count = () => queue().keys.length;
+  const running = () => count() || (setup().goal.value === "api" && options().mode !== "auto" ? fresh().length : 0);      // how many ideas about the service a run would test
+  // Not tested yet. A simulation does not count as a test of the real voice.
+  const untested = row => !row.last || (isReal() && row.last.sim) || (row.last.status === "skipped" && /limit/i.test(row.last.detail));     // one that cannot run here is not tried again
+  const fresh = () => cache.rows.filter(row => queueable(row) && untested(row));
+  // With nothing ticked, a service-only run takes what has not been tested. Auto mode writes its own.
+  function onlyFresh() {
+    const picked = chosen(), list = fresh();
+    if (count() || options().mode === "auto" || setup().goal.value !== "api") return picked;
+    return { ids: list.filter(row => !/^(idea|scout):/.test(row.key)).map(row => row.key), specs: list.filter(row => row.key.startsWith("idea:")).map(row => row.spec), seeds: list.filter(row => row.key.startsWith("scout:")).map(row => row.item) };
+  }
+  // A tick is used up once its idea has a result newer than the tick. Ticking it again runs it again.
+  function untick() {
+    const q = queue(), used = new Set(cache.rows.filter(row => !untested(row) && row.last.at >= (q.at?.[row.key] || 0)).map(row => row.key));
+    if (q.keys.some(key => used.has(key))) save(QUEUE, { ...q, keys: q.keys.filter(key => !used.has(key)) });
+  }
   function queueText(rounds) {
     if (again) return JSON.stringify(again);
     const o = options(), past = cache.past;
-    return JSON.stringify({ ...chosen(), rounds: o.mode === "auto" ? 20 : Number.isFinite(rounds) ? rounds : 2, auto: o.mode === "auto", listen: o.listen, past, fixes: fixes() });
+    return JSON.stringify({ ...onlyFresh(), rounds: o.mode === "auto" ? 20 : Number.isFinite(rounds) ? rounds : 2, auto: o.mode === "auto", listen: o.listen, wish: wished(), past, fixes: fixes() });
   }
   function describe() {
     const o = options();
     $("queue-note").textContent = o.mode === "auto" ? "Auto mode: a service-only run keeps writing, testing and following up until you press Stop or the spending limit is reached."
-      : count() ? `${count()} ideas are ticked under New test, and only those run.` : "With nothing ticked, a service-only run tries every idea, then writes and tests new ones for the rounds set above.";
+      : count() ? `${count()} ideas are ticked under New test, and only those run.` : "With nothing ticked, a service-only run tries only the ideas not tested yet.";
   }
   function toggle(row, on) {
     const q = queue(), has = q.keys.includes(row.key);
     if (on === undefined) on = !has;
-    if (on && !has) { q.keys.push(row.key); if (row.spec || row.item) q.specs[row.key] = row.spec || row.item; }
+    if (on && !has) { q.keys.push(row.key); (q.at ||= {})[row.key] = Date.now(); if (row.spec || row.item) q.specs[row.key] = row.spec || row.item; }
     if (!on && has) q.keys = q.keys.filter(key => key !== row.key);
     save(QUEUE, q);
   }
   const queueable = row => row.origin !== "Agent";
 
   // What the last results say, for Scout to read
-  const pastOf = (list, live) => list.filter(row => row.last && !(live && row.last.sim) && (row.origin !== "Agent" || row.last.status === "survived")).map(row => ({ title: row.title, status: row.last.status, detail: String(row.last.detail || "").slice(0, 200), spec: row.spec }))
+  const pastOf = (list, live) => list.filter(row => row.last && !(live && row.last.sim) && (row.origin !== "Agent" || row.last.status === "survived")).map(row => ({ title: row.title, status: row.last.status, detail: `${row.last.all?.length > 1 && row.last.status === "broke" ? `Broke in ${brokeIn(row.last.all)}. ` : ""}${row.last.detail || ""}`.slice(0, 200), spec: row.spec }))
     .sort((a, b) => (b.status === "broke") - (a.status === "broke")).slice(0, 30);
 
   // Scout
@@ -88,36 +106,43 @@ const Hypotheses = (() => {
     busy = true;
     note = "";
     Board.render();
-    worker.postMessage({ type: "scout", live, ideas: f.ideas.value.trim(), settings: voiceSettings(), count: o.count, second: live ? Boolean(f.key2.value.trim()) : true, past: JSON.stringify(cache.past), key: ideaKey(), share: f.share.checked, have: JSON.stringify(get(IDEAS, []).map(item => item.spec.title)) });
+    worker.postMessage({ type: "scout", live, ideas: f.ideas.value.trim(), settings: voiceSettings(), count: o.count, second: live ? Boolean(f.key2.value.trim()) : true, past: JSON.stringify(cache.past), key: ideaKey(), share: f.share.checked, have: JSON.stringify(get(IDEAS, []).map(item => item.spec.title)), wish: wished() });
   }
   function scouted(data) {
     busy = false;
     problem("hyp-problem");
     const ideas = get(IDEAS, []), q = queue();
     let added = 0;
+    // A new batch is what runs next, so the ticks from before are cleared.
+    if (data.ideas.length) q.keys = [], q.at = {};
+    for (const spec of data.ideas) q.keys.push(`idea:${spec.title}`), (q.at ||= {})[`idea:${spec.title}`] = Date.now();
+    q.keys = [...new Set(q.keys)];
+    const at = Date.now();     // one stamp for the whole batch, so the list can tell the latest from the older ones
     for (const spec of data.ideas) {
       const key = `idea:${spec.title}`;
-      if (!ideas.some(item => item.key === key)) added += 1, ideas.push({ key, spec, by: data.by, at: Date.now() });
-      if (!q.keys.includes(key)) q.keys.push(key);
+      if (!ideas.some(item => item.key === key)) added += 1, ideas.push({ key, spec, by: data.by, at });
       q.specs[key] = spec;
     }
     save(IDEAS, ideas);
     save(QUEUE, q);
     const left = (data.mended ? ` DeepSeek had to write ${many(data.mended, "idea")} a second time, because the first version could not run.` : "") + (data.dropped.length ? ` ${data.dropped.length} left out${data.by === "code" ? "" : ", also after a second try"}: ${[...new Set(data.dropped.map(item => item.why))].join("; ")}.` : "");
     note = added ? `${many(added, "new idea")} from ${data.by === "code" ? "built-in code" : data.by}, already ticked.${left}` : "";
-    if (!added) problem("hyp-problem", data.by === "code" ? `Built-in code has no more ideas. Add a key in Settings, and DeepSeek writes new ones.${left}` : `DeepSeek wrote nothing new.${left || " Every idea was already on the list."} Try again.`);
+    if (!added) problem("hyp-problem", data.by === "a file" ? "Every idea in that file is already on the list." : data.by === "code" ? `Built-in code has no more ideas. Add a key in Settings, and DeepSeek writes new ones.${left}` : `DeepSeek wrote nothing new.${left || " Every idea was already on the list."} Try again.`);
     refresh().then(setupReady);
   }
   function scoutFailed(text) { busy = false; note = ""; problem("hyp-problem", text); draw(); }
   function setOption(change) { save(OPTIONS, { ...options(), ...change }); draw(); }
 
-  // Import what `harness scout --out` wrote. Ideas no check covers go straight into the queue.
+  // Import what `harness scout --out` wrote, or whole checks written as data. Ideas no check covers go straight into the queue.
   async function importScout(event) {
     const [file] = event.target.files;
     event.target.value = "";
     if (!file) return;
     let items;
     try { items = JSON.parse(await file.text()); } catch { items = null; }
+    if (Array.isArray(items) && items.length && items.every(item => item && item.title && Array.isArray(item.steps) && Array.isArray(item.must))) {
+      return scouted({ ideas: items.map(item => ({ asks: "", severity: "low", ...item })), by: "a file", dropped: [] });      // vetted when they run, like every idea
+    }
     if (!Array.isArray(items) || !items.every(item => item && item.id && item.mechanism)) return problem("hyp-problem", "That is not a file of ideas.");
     problem("hyp-problem");
     const have = new Map(get(IMPORTED, []).map(item => [item.id, item]));
@@ -136,7 +161,7 @@ const Hypotheses = (() => {
   // Drawing the ideas about the voice. board.js draws the ones about the service.
 
   const FEW = 3;
-  let allVoice = false;
+  let allVoice = false, tryWeak = true;
   const badge = (text, mood = "") => make("span", { className: `tag${mood}`, textContent: text });
 
   function idea({ on, title, asks, mark, flip }) {
@@ -148,20 +173,21 @@ const Hypotheses = (() => {
   function voiceIdeas() {
     const goal = setup().goal.value, feelings = goal === "feelings", where = $("voice-ideas");
     if (goal === "api") return where.replaceChildren();
-    const rows = feelings ? about.styles.filter(id => id !== "plain").map(id => [id, `${styleName(id)} sounds ${id === "shout" ? "like shouting" : id === "whisper" ? "like a whisper" : id}`, "Does it change next to the plain take, the way that feeling usually does?"])
-      : Object.entries(about.kinds).filter(([, kind]) => kind.goal === goal).map(([id, kind]) => [id, kind.title, kind.asks]);
+    const every = isEvery(), rows = aims(goal) ? voiceRows(goal) : [];
     const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = isReal() ? modelId() : pretendName(setup());
     const shown = allVoice ? rows : [...rows.filter(([id]) => picked.includes(id)), ...rows.filter(([id]) => !picked.includes(id))].slice(0, Math.max(FEW, picked.length));
-    where.replaceChildren(make("h4", { textContent: "About the voice" }), rows.length ? make("p", { className: "soft", textContent: picked.length ? `${picked.length} ticked. ${plan.share}% of the tests stay on them.` : "Nothing ticked, so the agent looks at all of them." }) : make("p", { className: "soft", textContent: goal === "customer" ? `The security test tries all ${Object.keys(about.threats).length} kinds of customer text.` : "Everyday messages use their own list of tests." }),
+    const weak = !every && (goal === "limits" || goal === "mistakes") && about.suspects?.[setup().language.value];
+    const first = weak?.length ? [make("ul", {}, idea({ on: tryWeak, title: `Weak amounts: ${weak.map(n => n.toLocaleString("en-IN")).join(", ")}`, asks: "Under suspicion already. They are tried first, then explained digit by digit.", mark: badge("Suspect amounts", " none"), flip: on => { tryWeak = on; } }))] : [];
+    where.replaceChildren(make("h4", { textContent: "About the voice" }), ...first, rows.length ? make("p", { className: "soft", textContent: picked.length ? every ? `${picked.length} ticked. Only these run, in every language.` : `${picked.length} ticked. ${plan.share}% of the tests stay on them.` : every ? "Nothing ticked, so all of them run, in every language." : "Nothing ticked, so the agent looks at all of them." }) : make("p", { className: "soft", textContent: goal === "customer" ? `The security test tries all ${Object.keys(about.threats).length} kinds of customer text.` : "Everyday messages use their own list of tests." }),
       rows.length ? make("ul", {}, shown.map(([id, title, asks]) => {
-        const [takes, bad] = Learn.tally(goal, voice, id);
+        const [takes, bad] = Learn.tally(every && goal === "mistakes" ? "sweep" : goal, voice, id);
         return idea({ on: picked.includes(id), title, asks, mark: badge(!takes ? "Not tested yet" : bad ? `${bad} of ${takes} unexplained` : `Fine in ${takes} takes`, !takes ? " none" : bad ? " bad" : ""), flip: on => { pickIdea(name, id, on); } });
       })) : "", rows.length > FEW ? button(allVoice ? "Show fewer" : `Show all ${rows.length}`, () => { allVoice = !allVoice; voiceIdeas(); }, { className: "text" }) : "");
   }
 
   const clear = () => save(QUEUE, { keys: [], specs: {} });
   function draw() {
-    $("ideas-about").textContent = "Each idea is something that should be true. The agent tries to prove it wrong.";
+    $("ideas-about").textContent = "Each idea is something that should be true. Scout writes them, tests them, and the agent tries to prove them wrong.";
     voiceIdeas();
     Board.render();
     describe();
@@ -192,10 +218,10 @@ const Hypotheses = (() => {
 
   // Runs one check again from scratch, several times, with the setup of the run it came from. What is ticked is left alone.
   let again = null, exact = null;      // exact: the speakers and pretend voice of the run being checked
-  function verify(id, spec, run, repeat = 3) {
+  function verify(id, spec, run, repeat = 3, language = "") {
     if (state?.going) return "A run is going on. Wait for it to finish, or stop it.";
     if (!ready) return "The engine is still loading. Try again in a moment.";
-    const f = setup(), names = ["goal", "language", "scene", "mode", "hidden"], before = names.map(name => f[name].value), asked = run.events.find(event => event.kind === "check" && event.id === id)?.language, spoken = asked || run.settings?.language, used = { ...run.settings, language: spoken, goal: "api", mode: run.settings?.live ? "live" : "sim" };
+    const f = setup(), names = ["goal", "language", "scene", "mode", "hidden"], before = names.map(name => f[name].value), asked = language || run.events.find(event => event.kind === "check" && event.id === id)?.language, spoken = asked || run.settings?.language, used = { ...run.settings, language: spoken, every: false, goal: "api", mode: run.settings?.live ? "live" : "sim" };
     for (const name of [...names, "seed"]) if (used[name] != null) f[name].value = used[name];
     again = { ids: spec ? [] : [id], specs: spec ? [spec] : [], seeds: [], rounds: 0, auto: false, listen: options().listen, past: [], repeat, fixes: fixes() };
     exact = { speakers: run.settings?.cast?.speakers[spoken] || used.speakers, language: spoken, voice: used.live ? 0 : used.voice };
@@ -211,6 +237,6 @@ const Hypotheses = (() => {
   // A request in plain words can point at checks of the service too.
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
-  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); draw(); }
-  return { show: refresh, refresh, draw, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, queueText, options, setOption, note: draw, scouted, scoutFailed, fixes, specOf, saveFix, dropFix };
+  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); untick(); draw(); }
+  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, fresh, queueText, options, setOption, note: draw, scouted, scoutFailed, fixes, specOf, saveFix, dropFix };
 })();

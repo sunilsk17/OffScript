@@ -141,7 +141,7 @@ Suspicions matter most when runs are short. We gave 40 pretend voices three shor
 | 70 | 0 explained | **41** explained |
 | 100 | 74 explained | **81** explained |
 
-**Does one lesson help?** `offscript trial notebook.json --faults code echo` runs a pretend voice with each lesson and without it, and gives up the lessons that do no better. In our tests it kept a true lesson 6 times out of 6, and a made-up or too wide one 0 times out of 15.
+**Does one lesson help?** `offscript trial notebook.json --faults code echo` runs a pretend voice with each lesson and without it, and gives up the lessons that do no better. On voices with three faults it kept 11 of 12 true lessons, and 1 of 12 made-up ones.
 
 One kind it almost never explains is English words that go missing from a mixed sentence: 3 of 20 with the notebook.
 
@@ -373,7 +373,7 @@ offscript agree --name explore                     # how often do people agree w
 
 `tools.html` has the older single tools: the fault hunt, a prediction game about text in a name field, a listening test, and the text cleaner.
 
-**When one amount comes out wrong, which others will?** `offscript digits` swaps one digit at a time, writes a rule, and tests it on eight new amounts that it seals first. It only claims a rule when at least seven of the eight come out as it said.
+**When one amount comes out wrong, which others will?** `offscript digits` swaps one digit at a time, writes a rule, and tests it on eight new amounts that it seals first. It only claims a rule when at least seven of the eight come out as it said. This is the laptop tool (`amounts.py`). Live runs explain digits by themselves (`digits.py`), and there all eight must be right.
 
 ```bash
 offscript digits --language kn-IN                         # amounts worth trying first. Free, nothing is recorded

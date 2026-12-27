@@ -59,10 +59,12 @@ class Variant:
     odd: str = ""       # untrusted text: what was slipped in
     cleaned: bool = False
     voice: str = "new"
+    normalised: bool = False     # the service's own number cleaning switched on
 
     @property
     def settings(self):
-        return dict([SETTINGS[self.rule]]) if self.rule in SETTINGS else {}
+        more = {"enable_preprocessing": True} if self.normalised else {}
+        return {**(dict([SETTINGS[self.rule]]) if self.rule in SETTINGS else {}), **more}
 
     @property
     def twisted(self):

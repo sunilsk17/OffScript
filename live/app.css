@@ -187,6 +187,21 @@ table.hyp tr.more td { padding: 0 14px 16px 86px; background: var(--paper); } ta
 table.hyp tr.more dt { color: var(--soft); } table.hyp tr.more dd { margin: 0; overflow-wrap: anywhere; } table.hyp tr.more pre { max-height: 220px; overflow: auto; padding: 10px; border-radius: 8px; background: var(--card); font-size: 12px; }
 
 table.hyp td:last-child { white-space: nowrap; padding-right: 20px; }
+table.hyp tr.more td:last-child { white-space: normal; }
+table.hyp .name small.from { display: block; margin-top: 4px; color: var(--soft); font-size: 12px; }
+table.hyp .name small.from.new { width: fit-content; padding: 1px 8px; border-radius: 99px; background: var(--tint); color: var(--on-tint); font-weight: 600; }
+.badge.none { background: var(--track); color: var(--soft); }
+table.hyp .name small.verdict { display: block; margin-top: 4px; color: var(--soft); font-size: 13px; font-style: italic; white-space: normal; }
+table.hyp .cat { line-height: 1.4; }
+table.hyp .cat .code { display: block; margin-top: 4px; color: var(--soft); font: 500 11px ui-monospace, monospace; letter-spacing: .02em; cursor: help; }
+table.hyp .cat .code .info { font-family: system-ui, sans-serif; opacity: .8; }
+
+/* The ideas header, dedup note and the Auto collapse */
+.ideas-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 8px 0 4px; }
+.ideas-head h4 { margin: 0; font-size: 15px; } .ideas-head p { margin: 0; }
+.dedup { margin: 8px 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--warn-wash); color: var(--warn); font-size: 13px; }
+.auto-note { margin: 4px 0 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.auto-note p { margin: 0; }
 
 /* Settings */
 .cfg { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; align-items: start; }
@@ -217,6 +232,25 @@ table.hyp td:last-child { white-space: nowrap; padding-right: 20px; }
 .startbar { position: sticky; bottom: 0; z-index: 2; margin-top: 20px; padding: 12px 24px; border: 1px solid var(--line); border-radius: 16px 16px 0 0; background: var(--card); } .startbar > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .startbar .main { flex: none; } .startbar .problem { margin: 0 0 10px; }
 #api-panel { margin-top: 24px; }
 @media (max-width: 860px) { .startbar { padding: 12px 16px; } .startbar > div { flex-direction: column; align-items: stretch; gap: 8px; } }
+
+/* The expanded idea, as a pipeline */
+.aim { margin: 4px 0 8px; padding: 14px 16px; border-radius: 12px; background: var(--tint); color: var(--on-tint); }
+.aim p { margin: 0; }
+.aim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; font-size: 13px; overflow-wrap: anywhere; }
+.aim-k { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; opacity: .75; }
+.pipe { display: grid; gap: 12px; margin: 14px 0; }
+.stage { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+.stage:not(:last-child)::before { content: ""; position: absolute; left: 12px; top: 30px; bottom: -12px; width: 2px; background: var(--line); }
+.stage-n { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-top: 6px; border-radius: 50%; background: var(--accent); color: var(--on); font-size: 13px; font-weight: 700; }
+.scard { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.scard h5 { display: flex; gap: 10px; margin: 0; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 14px; } .scard h5 span { color: var(--soft); font-weight: 400; }
+.scard > div { padding: 10px 14px; } .scard p { margin: 0 0 6px; }
+.scard .heard { font-size: 17px; font-weight: 600; }
+.scard audio { display: block; width: 100%; height: 40px; margin: 2px 0 8px; }
+.scard .measured { margin: 0; }
+.finding-link { margin: 14px 0; padding: 12px 14px; border-radius: 10px; background: var(--bad-wash); color: var(--bad); }
+.finding-link a { color: inherit; font-weight: 600; }
+@media (max-width: 800px) { .aim-grid { grid-template-columns: 1fr; } }
 
 /* Evidence for one check */
 .trail { margin-top: 12px; }
@@ -253,6 +287,7 @@ table.hyp td:last-child { white-space: nowrap; padding-right: 20px; }
 .hyp-tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 @media (max-width: 1100px) { .hyp-flow { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } .hyp-scout { grid-template-columns: 1fr; } }
 .hyp-scout p { margin: 6px 0 0; } .scout-side .line { margin-top: 0; }
+.seg-field { display: grid; gap: 5px; } .seg-label { color: var(--soft); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 table.hyp td small { white-space: nowrap; }
 
 /* Fixing a test whose request was wrong */
@@ -265,6 +300,16 @@ table.hyp td small { white-space: nowrap; }
 .hyp-bar button.main { border-color: transparent; background: var(--accent); color: var(--on); font-weight: 600; }
 .stored { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; } #runs-list .stored .tag.bad { background: var(--bad-wash); color: var(--bad); white-space: normal; } #runs-list .stored .tag:not(.bad, .off, .none) { background: var(--good-wash); color: var(--good); } #view-shared > .soft { margin-bottom: 20px; } #view-shared .head h2 { margin: 0; }
 #runs-list td:not(:first-child) { overflow-wrap: normal; }
+
+/* The one box, inside the Scout card */
+#intent { margin-top: 12px; } #intent .block { font-weight: 600; } #intent textarea { width: 100%; }
+.mode-note { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: var(--track); color: var(--soft); font-size: 14px; } .mode-note b { color: var(--ink); }
+
+/* Ideas by languages */
+table.grid { border-collapse: collapse; font-size: 13px; } #sweep-note { margin-top: 10px; }
+table.grid { width: 100%; } table.grid th, table.grid td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+table.grid .badge { padding: 2px 7px; font-size: 12px; } table.grid tbody th { white-space: normal; } table.grid thead th { font-size: 12px; } table.grid button.badge { border: 0; font-family: inherit; cursor: pointer; } table.grid button.badge:hover { text-decoration: underline; } #sweep-grid .sheet + .sheet { margin-top: 16px; }
+
 @media (max-width: 480px) { .seg { grid-auto-flow: row; } }
 
 /* Analytics and the report */
