@@ -229,7 +229,7 @@ def test_the_page_loads_every_module_the_bridge_needs():
     worker = (root / "live" / "worker.js").read_text(encoding="utf8")
     listed = set(json.loads("[" + worker.split("const files = [")[1].split("]")[0] + "]"))
     here = {p.stem for p in (root / "offscript").glob("*.py")}
-    assert here - listed == {"campaign", "cli", "evals", "guard"}
+    assert here - listed == {"campaign", "cli", "evals", "guard", "teamsync"}
 
 
 def test_a_fault_nobody_explained_stays_on_the_map(tmp_path):
