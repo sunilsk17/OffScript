@@ -21,6 +21,18 @@ const Faults = (() => {
   const dates = one => day(one.first) === day(one.last) ? day(one.last) : `${day(one.first)} to ${day(one.last)}`;
   const person = one => one.note.state ? `${one.note.by || "The team"}, ${day(one.note.at)}${one.note.why ? `: ${one.note.why}` : ""}` : one.got.heard ? "People listened and agreed. The team has not reviewed it" : "Not checked by a person yet";
 
+  // What a customer can do until it is fixed. These are ideas: nobody has shown that they work, so the page says so.
+  const UNTIL = [[/^fact:time of day/, "Write the part of the day in words, such as “8:30 in the evening”"], [/^fact:(lower|upper) end/, "Write the range in words, such as “ten to fifteen”"], [/^fact:date/, "Write the month as a word, such as “12 August 2026”"],
+    [/^fact:(amount|number)/, "Write the number in words"], [/^(audio out of proportion|too long|added words|loop)/, "Remove marks and symbols that are not part of the language before sending the text"], [/changed the tone|switched off/, "Remove < > [ ] from customer text before sending it"]];
+  const until = one => one.kind === "voice" && one.state !== "mistake" ? UNTIL.find(([shape]) => shape.test(one.check || ""))?.[1] || "" : "";
+  // How someone who has only this page can hear the fault too
+  function steps(one) {
+    const bad = one.sample?.bad;
+    if (!bad?.request) return [];
+    return ["Send the request below to https://api.sarvam.ai/text-to-speech with your own key in the header api-subscription-key.", "The answer holds the sound as base64 text, in “audios”. Turn it into a WAV file and listen.",
+      `Compare it with the text. ${bad.heard ? `We heard: ${bad.heard.replace(/[.।|\s]+$/, "")}` : "We heard no words"}.${bad.flags.length ? ` What was wrong: ${bad.flags.join("; ")}.` : ""}`, `Do it at least ${one.of && one.bad === one.of ? 4 : 10} times, because takes differ. We heard it in ${often(one)}.`];
+  }
+
   // The facts about a fault, as [label, value]. Both pages and the text copy use these, so a new one is added here only.
   function facts(one) {
     const rate = one.rate, cause = one.kind === "voice" && one.says;
@@ -40,6 +52,7 @@ const Faults = (() => {
       ["Be careful", one.ears && one.state !== "mistake" ? "Only speech recognition says so. Someone who speaks the language should listen first" : ""],
       ["Checked by a person", person(one)],
       ["Suggestion", one.state === "mistake" ? "" : advice(one)],
+      ["Until it is fixed", until(one) && `${until(one)}. An idea, not tested yet`],
       ["Seen in", `${many(one.runs.length, "run")}, ${dates(one)}`],
       ["Request IDs", one.ids.length ? `${one.ids.slice(0, 5).join(", ")}${one.ids.length > 5 ? `, and ${one.ids.length - 5} more in the data` : ""}` : ""],
     ].filter(([, value]) => value);
@@ -77,7 +90,7 @@ const Faults = (() => {
     if (!sample) return [make("p", { className: "soft", textContent: "The example is in the run itself. Open the run to see it." })];
     if (sample.steps) return [sample.rows.length > 0 && list(sample.rows), ...sample.clips.map((name, n) => player(from, name, `Play clip ${n + 1}`)),
       sample.steps.length > 0 && make("details", {}, make("summary", { textContent: "What was sent" }), sample.steps.map(step => [make("p", { className: "soft", textContent: `${cap(step.op.replace(/_/g, " "))}, ${step.account === "second" ? "second account" : "our account"}. Answer: ${step.status}${step.warned ? ", with a warning" : ""}` }), step.request && code(step.request)]))].filter(Boolean);
-    return [make("div", { className: "takes" }, sample.bad && take(from, sample.bad, "A take that went wrong"), sample.good && take(from, sample.good, "A take that was fine")), sample.bad?.request && make("details", {}, make("summary", { textContent: "The exact request, to repeat it" }), code(sample.bad.request))].filter(Boolean);
+    return [make("div", { className: "takes" }, sample.bad && take(from, sample.bad, "A take that went wrong"), sample.good && take(from, sample.good, "A take that was fine")), sample.bad?.request && make("details", {}, make("summary", { textContent: "How to repeat it" }), make("ol", {}, steps(one).map(text => make("li", { textContent: text }))), code(sample.bad.request))].filter(Boolean);
   }
 
   // For the team: say what this fault really is. Everyone who opens the page sees it.
@@ -125,5 +138,5 @@ const Faults = (() => {
     row.ontoggle = () => { if (row.open && !body.childNodes.length) body.append(list(facts(one)), ...example(one), make("div", { className: "do" }, one.runs.slice(0, 3).map(run => openRunButton(run, one.runs.length > 1 ? `Open the run of ${when(run.created)}` : "Open the run"))), ...[review(one, others)].filter(Boolean)); };
     return row;
   }
-  return { STATES, title, where, nameOf, tag, often, likely, range, advice, facts, list, example, item, openRunButton, quiet, dates, day, person };
+  return { steps, STATES, title, where, nameOf, tag, often, likely, range, advice, facts, list, example, item, openRunButton, quiet, dates, day, person };
 })();
