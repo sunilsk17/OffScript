@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import product
@@ -306,9 +307,12 @@ def digit_run(text):
     return [r for r in runs + [current] if r]
 
 
-def _may_be(code, hay):
-    """Would the code fit if we could read every word? Then one of its digits is only spelt in a way we do not know."""
-    said = "".join(DIGIT_WORDS.get(bare(word), word if word.isdigit() else "?") for word in hay.split())
+def _may_be(code, hay, script):
+    """Would the code fit if we could read every word? Then one of its digits is only spelt in a way we do not know.
+
+    A word of the message itself is no such digit, unless it is heard more often than it is written: "for" may be a 4."""
+    heard, written = Counter(hay.split()), Counter(plain(script).split())
+    said = "".join(DIGIT_WORDS.get(bare(word), word if word.isdigit() else "-" if heard[word] <= written[word] else "?") for word in hay.split())
     gap = "|".join(f"{code[:i]}[?]{code[i + 1:]}" for i in range(len(code)))
     return bool(re.search(rf"(?<!\d)(?:{gap})(?!\d)", said))
 
@@ -401,7 +405,7 @@ def _digits(fact, line, hay, hearings):
     if any(_find(r, hay) >= 0 and digit_run(r) != [code] for r in fact.readings):
         return Result(fact.key, "kept")
     longest = max((r for r in runs if r not in script), key=len, default="")
-    if len(longest) >= 3 and not _may_be(code, hay):
+    if len(longest) >= 3 and not _may_be(code, hay, line.text):
         return Result(fact.key, "changed", longest)
     if any(n.value is not None and _same(n.value, float(code)) for n in hearings[0]):
         return Result(fact.key, "changed", "read as one big number")

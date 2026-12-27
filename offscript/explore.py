@@ -22,7 +22,7 @@ from collections import Counter
 from dataclasses import replace
 from itertools import combinations, product
 
-from . import digits, facts, focus, forecast, messages, odds, rules, stats
+from . import digits, examine, facts, focus, forecast, messages, odds, rules, stats
 from .budget import OutOfBudget
 from .checks import OPINIONS, S1, S2, doubt, even
 from .languages import LANGUAGES
@@ -42,6 +42,7 @@ SAYS = {
     "speaker": {"first": "the first speaker", "second": "the second speaker"},
     "length": {"short": "a short message", "long": "a long message"},
 }
+EARS = {"lost words", "added words", "changed words", "different meaning", "extra words", "loop"}      # faults that rest on a transcript
 PLANNED, SCREEN, FRESH, TAKES = 4, 2, 4, 4
 PROOF_TAKES = (6, 8, 10, 12)      # takes for each new message: more when the fault strikes less often
 GIVE_UP, GIVE_UP_LATER = 4, 8     # refusals in a row before we stop: from the start, and after something has worked
@@ -140,7 +141,7 @@ class Explorer:
     WORKERS = 1                           # requests side by side. A web page has no threads, so there it stays 1
 
     def __init__(self, lab, language="hi-IN", situation="payment", seed=0, think=None, tell=lambda kind, **more: None,
-                 max_clips=400, finds=3, looks=None, notes=None, wanted=None):
+                 max_clips=400, finds=3, looks=None, notes=None, wanted=None, exam=False, ears=False):
         self.lab, self.language, self.situation = lab, language, situation
         self.waiting = set()      # clips that are made and paid for, and not looked at yet
         self.random, self.think, self.tell = random.Random(seed), think, tell
@@ -160,7 +161,10 @@ class Explorer:
         self.memory, self.made, self.unexplained, self.rounds, self.cases = [], 0, [], 0, 0
         self.bank, self.held, self.endings, self.dropped = [], [], [], set()
         self.groups = {"style": [list(self.styles)]} if len(self.styles) > 1 else {}     # values that belong together in one cause
-        self.tongues, self.mixed = {}, False
+        self.tongues, self.mixed, self.spoken = {}, False, [language]
+        self.returned = []      # suspicions of an earlier run that came back: (check, point, the clips)
+        self.ears = ears      # test our own listeners first, once for each language
+        self.exam, self.suspects, self.blamed = exam, [], []     # blamed: what turned out to be the listener's mistake
         self.swapped, self.reserved, self.try_listed = set(), False, True
         self.rule = None    # the last digit rule that was proven here
 
@@ -171,7 +175,7 @@ class Explorer:
         voice = self.lab.voices["new"]
         self.space = {**self.space, "language": list(languages)}
         self.points = [{**p, "language": code} for p in self.points for code in languages if p["speaker"] == "first" or voice.speaker(code, 1)]
-        self.mixed = True
+        self.mixed, self.spoken = True, list(languages)
 
     def at(self, point):
         """Turns to the language of this test, with its own messages. They are written the first time a language comes up."""
@@ -268,7 +272,7 @@ class Explorer:
         prompt = (
             f"You plan tests for an AI voice that reads {name} messages aloud. {self.brief()}\n"
             f"Scene: {messages.SITUATIONS[self.situation][1]}.\n"
-            f"Results so far: {json.dumps(results) if results else 'none yet'}\n"
+            f"Results so far: {json.dumps(results) if results else 'none yet'}\n{self.remembered()}"
             f"Tests you can choose from: {json.dumps(options)}\n"
             f"Choose the {PLANNED} most useful tests. If something went wrong, choose ones close to it. If nothing did, choose ones that differ most.\n"
             f"For each, write one new natural {name} sentence in {name} script, with the mark {messages.AMOUNT} where the amount goes. "
@@ -342,6 +346,7 @@ class Explorer:
             clip = self._take(line, variant, first)
             if clip is None:
                 continue
+            clip.asked = say, amount        # enough to say exactly this again in another run
             clip.english = self.meaning(say, amount)
             self.inspect(clip, point, say, amount)
             out.append(clip)
@@ -382,7 +387,7 @@ class Explorer:
             self.turned_down(problem)
             return None
         self.went_through()
-        even(clip)
+        examine.fair(self.lab, clip) if self.exam else even(clip)
         clip.saved = self.lab.note(clip.path)
         return clip
 
@@ -589,7 +594,7 @@ class Explorer:
         return [tuple(row) for row in rows.values()]
 
     def _known(self, point, check):
-        return (any(entry["check"] == check and matches(entry["when"], point) for entry in self.memory + self.unexplained)
+        return (any(entry["check"] == check and matches(entry["when"], point) for entry in self.memory + self.unexplained + self.blamed)
                 or self._learned(point, check))
 
     def _learned(self, point, check):
@@ -630,17 +635,40 @@ class Explorer:
         for check, _ in sorted(serious.items(), key=lambda item: (not item[0].startswith("fact:"), item[0] in OPINIONS, -item[1])):
             if self._known(point, check) or (json.dumps(point), check) in self.dropped:
                 continue
-            again, back = [], None
-            while back is None:      # a clear answer stops early, and a fault that strikes now and then gets more takes
-                more = self.record(point, 1 if len(again) >= FRESH else FRESH, doing="again")
-                again += more
-                bad = sum(c.has(check) for c in again)
-                back = odds.settled(bad, len(again))      # a failed request says nothing, so ask again. Too many in a row end the run
+            again, bad, back = self._fresh(point, check)
+            self.suspects = again
             self.case("again", point, again, check, failed=bad, back=back, why="Is it real, or was that take just unlucky?", by="code", round=self.rounds)
             if back:
                 return check, point
             self.dropped.add((json.dumps(point), check))
         return None
+
+    def _fresh(self, point, check, **exactly):
+        """Takes new clips until it is clear if a fault comes back. Returns the clips, how many went wrong, and the answer."""
+        again, back = [], None
+        while back is None:      # a clear answer stops early, and a fault that strikes now and then gets more takes
+            again += self.record(point, 1 if len(again) >= FRESH else FRESH, doing="again", **exactly)
+            bad = sum(c.has(check) for c in again)
+            back = odds.settled(bad, len(again))      # a failed request says nothing, so ask again. Too many in a row end the run
+        return again, bad, back
+
+    def examined(self, check, point):
+        """Is it the voice, or the listener? Returns what was found, or None for faults that no listener decides."""
+        if not self.exam or not (check.startswith("fact:") or check in EARS):
+            return None
+        found = examine.examine(self.lab, check, self.suspects)
+        self.made += (found["control"] or {}).get("takes", 0)
+        self.tell("examined", point=point, says=examine.in_words(found), means=examine.GRADES[found["grade"]], **found)
+        return found
+
+    def blame(self, check, point):
+        """Remembers where the listener goes wrong. Two such places with something in common are a blind spot, so the rest of it is left alone."""
+        before = [row["when"] for row in self.blamed if row["check"] == check]
+        same = next((f for f in (self.ROWS, self.COLUMNS) if before and all(when.get(f) == [point[f]] for when in before)), None)
+        shared = {same: point[same]} if same else {}
+        self.blamed.append({"check": check, "when": {f: [v] for f, v in (shared or point).items()}})
+        if shared:
+            self.tell("log", who="code", text=f"The listener keeps making this mistake, so it is not counted against the voice: {self.words(self.blamed[-1]['when'])[16:]}.")
 
     def _spread(self, points):
         """An order that visits every value of every factor early."""
@@ -672,6 +700,95 @@ class Explorer:
 
     # Learning between runs
 
+    def recheck(self):
+        """Mistakes that an earlier run heard and had no clips left to look into go first, word for word."""
+        self._explained()
+        for row in self.notes.first_up(self.GOAL, self.spoken):
+            point = {k: v for k, v in row["point"].items() if k != "language"} | ({"language": row["language"]} if self.mixed else {})
+            if point not in self.points:
+                continue        # this voice has no such setting any more
+            message = {"text": row["text"], "english": row["english"], "by": "an earlier run", **({"must": row["must"]} if row["must"] else {})}
+            again, bad, back = self._fresh(point, row["check"], message=message, number=row["number"], counts=True)
+            self.case("again", point, again, row["check"], failed=bad, back=back, by="code", round=0,
+                      why=f"An earlier run heard this {row['failed']} times and ended before it could look into it. So it goes first.")
+            if back:
+                self.returned.append((row["check"], point, again))
+            else:
+                self.dropped.add((json.dumps(point), row["check"]))
+                self.notes.keep_suspect(row, bad, len(again), "cleared")
+
+    def _explained(self):
+        """A suspicion that a proven lesson accounts for is no longer one."""
+        for row in self.notes.open_suspicions(self.GOAL):
+            if any(family(row["check"]) in map(family, note["signs"]) and matches(note["when"], {"language": row["language"], **row["point"]}) for note in self.notes.trusted(self.GOAL)):
+                row["state"] = "solved"
+
+    def remembered(self):
+        """What the planner may know from earlier runs: settings and counts. Never what the voice said, so the voice cannot give it instructions."""
+        if not self.notes:
+            return ""
+        name = lambda check: re.sub(r"[^a-z: ]", "", check.lower())
+        proven = [{"settings": n["when"], "mistake": name(n["check"]), "came true again": f"{n['right']} of {n['right'] + n['wrong']}"} for n in self.notes.trusted(self.GOAL)][:10]
+        open_ = [{"settings": r["point"], "mistake": name(r["check"]), "went wrong": r["failed"], "takes": r["takes"]} for r in self.notes.open_suspicions(self.GOAL, self.spoken)][:10]
+        return ((f"Already proven in earlier runs, so do not spend tests on these: {json.dumps(proven)}\n" if proven else "")
+                + (f"Heard in earlier runs and not explained yet, so tests close to these are worth more: {json.dumps(open_)}\n" if open_ else ""))
+
+    def _keep_suspicions(self):
+        """What was heard at least twice and is still not explained. One mistake may be luck, and a model's opinion is not something we heard."""
+        lessons = [(n["when"], n["signs"]) for n in self.known if "id" in n]
+
+        def rows(flags_of):
+            found = {}
+            for point, clip in self.clips:
+                if any(matches(when, point) and any(clip.has(sign) for sign in signs) for when, signs in lessons):
+                    continue        # a lesson explains this clip, so whatever else is wrong with it may only be a side effect
+                language, facts = point.get("language", self.spoken[0]), {f"fact:{f.key}": f.value for f in clip.line.facts}
+                bad = {f.check for f in flags_of(clip) if f.severity in (S1, S2) and f.check not in OPINIONS}
+                for check in bad:
+                    row = found.setdefault((language, family(check), facts.get(check, point[self.ROWS])), {"bad": [], "of": 0})
+                    row["bad"].append((point, clip, check))
+            for (language, kind, value), row in found.items():      # every take of the same thing, also the ones that were right
+                row["of"] = sum(point.get("language", self.spoken[0]) == language and (value in {f.value for f in clip.line.facts} if kind == "fact" else point[self.ROWS] == value) for point, clip in self.clips)
+            return found
+        ended = {}
+        for state, entries in (("solved", [e for e in self.memory if e["held"]]), ("listener", self.blamed), ("stuck", self.unexplained + [e for e in self.memory if not e["held"]])):
+            for entry in entries:
+                ended.setdefault(state, []).append((family(entry["check"]), entry["when"]))
+        for flags_of, plain in ((lambda clip: clip.flags, True), (lambda clip: getattr(clip, "overruled", None) or [], False)):
+            covered = {}        # one fault can spoil every amount. The clearest one stands for the others that went wrong in the same places
+            for (language, kind, value), row in sorted(rows(flags_of).items(), key=lambda item: (-len(item[1]["bad"]) / item[1]["of"], -len(item[1]["bad"]))):
+                spots, seen = {json.dumps(point) for point, _, _ in row["bad"]}, covered.setdefault((language, kind), set())
+                if len(row["bad"]) >= 2 and len(spots & seen) * 2 >= len(spots):
+                    continue
+                # The place where it went wrong most often, and there the shortest message.
+                places = Counter(json.dumps(point) for point, _, _ in row["bad"])
+                point, clip, check = min(row["bad"], key=lambda one: (-places[json.dumps(one[0])], len(one[1].line.text)))
+                if len(row["bad"]) < 2 or odds.real(len(row["bad"]), row["of"]) <= 1 or (json.dumps(point), check) in self.dropped or set(clip.asked[0]["text"]) & set("<>"):
+                    continue
+                state = next((name for name, those in ended.items() if any(kind == k and matches(when, point) for k, when in those)), "waiting") if plain else "listener"
+                seen |= spots
+                (message, number), told = clip.asked, {"goal": self.GOAL, "language": language, "check": check, "value": str(value)}
+                old = next((r for r in self.notes.mine["suspects"] if self.notes._same(r, told)), None)
+                if state in ("solved", "listener") and not plain and old or state == "solved" and not old:
+                    continue        # the lesson says it already, or the voice is a suspect in its own right
+                self.notes.keep_suspect({**told, "point": dict(point), "text": message["text"][:400], "english": str(message.get("english", ""))[:400], "must": str(message.get("must", ""))[:100], "number": number}, len(row["bad"]), row["of"], state)
+        self._explained()
+
+    def test_ears(self):
+        """Once for each language: do our listeners catch mistakes we planted? See hearing.py."""
+        from . import hearing      # it needs the messages in limits.py, which is built on this file
+        language = next((code for code in (self.tongues if self.mixed else [self.language]) if not self.notes.heard(code)), None)
+        if not self.ears or not language or "control" not in self.lab.voices:
+            return
+        found = hearing.test(self.lab, language, self.random.random())
+        if not found:
+            return
+        for kind, row in found["rows"].items():
+            self.notes.count("ears", language, kind, "caught", row["of"], row["of"] - row["caught"])
+        self.notes.count("ears", language, "clean", "accused", found["right"], found["accused"])
+        self.made += found["right"] + sum(row["of"] for row in found["rows"].values())
+        self.tell("hearing", says=hearing.in_words(found), name=LANGUAGES[language].name, **found)
+
     def recall(self):
         """Tests what earlier runs learned. Each lesson is a prediction, and it can be wrong."""
         due = self.notes.due(self.GOAL)
@@ -701,9 +818,10 @@ class Explorer:
             when = {f: [v for v in self.space.get(f, []) if v in values] for f, values in note["when"].items()}
             if when != note["when"] or not any(not matches(when, p) for p in self.points):
                 continue
-            self._settle({"when": when, "says": self.words(when), "by": "an earlier run"}, note["check"], note)
+            note["says"] = note["says"] or self.words(when)
+            self._settle({"when": when, "says": note["says"], "by": "an earlier run"}, note["check"], note)
 
-    def _settle(self, idea, check, note=None):
+    def _settle(self, idea, check, note=None, exam=None):
         """Seals a prediction, tests it on new messages, and writes down how it went."""
         rule = self.lock(idea, check)
         self.tell("stage", stage="lock")
@@ -715,7 +833,14 @@ class Explorer:
             if self.notes and not note:
                 self.notes.suppose(self.GOAL, self.language, check, idea["when"], idea["says"], "unfinished")
             raise
-        entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, "ears": check in OPINIONS, **result}
+        if exam is None and result["held"]:      # an idea from an earlier run was never cross-examined, so that happens now
+            names = {name for row in result["rows"] if row["fails"] for name in row["bad"]}
+            self.suspects = [clip for _, clip in self.heard if clip.path.name in names]
+            try:
+                exam = self.examined(check, next(row["point"] for row in result["rows"] if row["fails"]))
+            except (OutOfClips, OutOfBudget):
+                pass        # what was proven stays proven, only without a grade
+        entry = {"check": check, "when": idea["when"], "says": idea["says"], "by": idea["by"], "rule": rule, "ears": check in OPINIONS, "exam": exam, **result}
         if entry["held"]:
             self.proven(entry)
         self.memory.append(entry)
@@ -765,6 +890,7 @@ class Explorer:
                     self.notes.suspect(point.get("language", self.language), number)
         for (language, row, column), (takes, bad) in table.items():
             self.notes.count(self.GOAL, language, row, column, takes, bad)
+        self._keep_suspicions()
         self.tell("notes", notes=self.notes.dump())
 
     def shorten(self, entry):
@@ -1022,16 +1148,27 @@ class Explorer:
             if self.notes:
                 self.notes.open_run()
                 self.tell("stage", stage="recall")
+                self.recheck()
+                self.test_ears()
                 self.recall()
                 self.try_guesses()
             self.try_suspects()
             # A sign that one misheard word can cause does not use up a place that a clear fault may need.
             while sum(entry["check"] not in OPINIONS for entry in self.memory + self.unexplained) < self.finds:
                 self.tell("stage", stage="notice")
-                found = self.notice()
-                if not found:
-                    return "looked everywhere"
-                check, point = found
+                if self.returned:
+                    check, point, self.suspects = self.returned.pop(0)
+                    if self._known(point, check):
+                        continue        # a lesson, or the fault before it, explains this one too
+                else:
+                    found = self.notice()
+                    if not found:
+                        return "looked everywhere"
+                    check, point = found
+                exam = self.examined(check, point)
+                if exam and exam["grade"] == "listener":
+                    self.blame(check, point)      # a cause for this would say nothing about the voice
+                    continue
                 number = self._wrong_amount(check, [c for p, c in self.clips if p == point])
                 if number is not None and self.swap_digits(check, point, number):
                     continue
@@ -1040,12 +1177,12 @@ class Explorer:
                 if idea is None:
                     # Leave this place alone from now on, or the loop would meet it again.
                     here = {f: [v] for f, v in point.items()}
-                    self.unexplained.append({"check": check, "when": here if self.everywhere is None else {}})      # {} is every place
-                    self.tell("unexplained", check=check, point=point, everywhere=self.everywhere, ears=check in OPINIONS)
+                    self.unexplained.append({"check": check, "when": here if self.everywhere is None else {}, "exam": exam})      # {} is every place
+                    self.tell("unexplained", check=check, point=point, exam=exam, everywhere=self.everywhere, ears=check in OPINIONS)
                     if self.notes:
                         self.notes.leave_open(self.GOAL, self.language, check, here)
                     continue
-                self._settle(idea, check)
+                self._settle(idea, check, exam=exam)
             return "found enough"
         except OutOfClips:
             return "clip limit"
@@ -1173,8 +1310,8 @@ def _note(clip, check=None):
     }
     return {"clip": clip.path.name, "sent": clip.text, "text": clip.line.text, "english": getattr(clip, "english", ""), "heard": clip.transcript or "",
             "request_id": clip.request_id or "", "warnings": clip.warnings, "wait": clip.wait, "seconds": clip.sound.get("seconds"),
-            "doubt": doubt(clip), "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
-            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None), "feeling": getattr(clip, "feeling", None),
+            "doubt": doubt(clip), "overruled": [f"{f.check}: {f.detail}" for f in getattr(clip, "overruled", None) or []], "bad": clip.has(check) if check else _serious(clip), "flags": [f"{f.check}: {f.detail}" for f in clip.flags if f.severity in (S1, S2)],
+            "fact": {"status": fact.status, "heard": fact.heard, "by": fact.by} if fact else None, "meaning": clip.meaning, "extra": clip.extra, "tone": getattr(clip, "tone", None), "feeling": getattr(clip, "feeling", None), "mirror": getattr(clip, "mirror", None), "strain": getattr(clip, "strain", None),
             "steps": steps}
 
 

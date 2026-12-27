@@ -48,7 +48,7 @@ def test_every_square_comes_once_and_every_language_early():
     assert [language for _, language in grid.order(list("ab"), FEW, together=True)][:2] == ["hi-IN", "hi-IN"]
 
 
-@pytest.mark.parametrize("goal", ["mistakes", "limits", "details", "feelings"])
+@pytest.mark.parametrize("goal", ["mistakes", "limits", "details", "feelings", "mirror", "strain"])
 def test_a_healthy_voice_fills_the_whole_grid(tmp_path, goal):
     agent, _ = run(tmp_path, goal)
     assert agent.why == "looked everywhere" and not agent.memory and not agent.unexplained
@@ -58,11 +58,25 @@ def test_a_healthy_voice_fills_the_whole_grid(tmp_path, goal):
 @pytest.mark.parametrize("goal, bug, idea, says", [
     ("limits", "code", "code", "It happens with a long code, in Telugu and Kannada"),
     ("details", "nominus", "minus", "It happens with a number below zero, in Telugu and Kannada"),
-    ("feelings", "flatsad", "sad", "It happens with the sad feeling, in Telugu and Kannada")])
+    ("feelings", "flatsad", "sad", "It happens with the sad feeling, in Telugu and Kannada"),
+    ("mirror", "localdigits", "digits", "It happens with the amount in local digits, in Telugu and Kannada")])
 def test_a_fault_two_languages_share_is_proven_for_both(tmp_path, goal, bug, idea, says):
-    agent, _ = run(tmp_path, goal, (bug,), {bug: ["te-IN", "kn-IN"]})
+    agent, _ = run(tmp_path, goal, (bug,), {bug: ["te-IN", "kn-IN"]}, seed=3 if goal == "mirror" else 1)      # a fault strikes 85% of the time, so some seeds miss it
     assert {square for square, state in states(agent).items() if state == "failed"} == {(idea, "te-IN"), (idea, "kn-IN")}
     assert (agent.memory[0]["says"], agent.memory[0]["held"]) == (says, True)
+
+
+def test_a_weak_spot_in_noise_is_found_in_the_languages_that_have_it(tmp_path):
+    agent, _ = run(tmp_path, "strain", ("mumblesad",), {"mumblesad": ["te-IN", "kn-IN"]})
+    assert {square for square, state in states(agent).items() if state == "failed"} == {("sad", "te-IN"), ("sad", "kn-IN")}
+    assert agent.memory and agent.memory[0]["held"]
+
+
+def test_a_fault_the_listener_made_up_gets_no_cause(tmp_path, monkeypatch):
+    monkeypatch.setattr(EVERY["limits"], "examined", lambda self, check, point: {"grade": "listener"})
+    agent, seen = run(tmp_path, "limits", ("code",), {"code": ["te-IN", "kn-IN"]})
+    assert not agent.memory and not [data for kind, data in seen if kind == "unexplained"]
+    assert states(agent)["code", "te-IN"] == "not sure"
 
 
 def test_customer_text_is_tried_in_every_language(tmp_path):
@@ -128,7 +142,7 @@ def test_two_fresh_takes_are_enough_when_both_fail():
     assert odds.settled(2, 2, 2) is True and odds.settled(2, 2) is None and odds.settled(0, 2, 2) is None and odds.settled(0, 4, 2) is False
 
 
-@pytest.mark.parametrize("goal", ["mistakes", "limits", "details", "feelings", "customer"])
+@pytest.mark.parametrize("goal", ["mistakes", "limits", "details", "feelings", "customer", "mirror", "strain"])
 def test_the_page_can_run_each_kind_in_every_language(tmp_path, monkeypatch, goal):
     told = bridge_run(tmp_path, monkeypatch, goal, "hi-IN,te-IN", hidden=1)
     start = next(m for m in told if m.get("kind") == "start")

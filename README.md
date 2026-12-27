@@ -6,7 +6,7 @@
 
 [![A simulated test. Someone describes what to test, checks the plan and starts. The agent finds a fault and explains it, and the Learning page shows what it will remember.](docs/demo.gif)](https://sunilsk17.github.io/OffScript/)
 
-**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: say what you want to test, choose a language, then press **Start the simulation**. It is free and needs no key. The simulation uses a pretend voice with faults we hide in it, and tells you at the end what they were. To test a real Sarvam voice, use your own key.
+**[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: say what you want to test, choose a language, then press **Start the simulation**. It is free and needs no key. The simulation uses a pretend voice with faults we hide in it, and tells you at the end what they were. To test a real Sarvam voice, use your own key, or **Real voice, on us** when we have switched it on.
 
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in **all 11 languages Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
 
@@ -52,6 +52,8 @@ Say what you want to test in your own words, such as "our bank reads long accoun
 | **Wild limits** | Ten kinds of hard message: ₹9,990 next to ₹9,909, long codes, a "not" that matters, mixed languages, very long messages, two feelings at once and more |
 | **Feelings** | Ask for angry, sad or a whisper. Does it sound that way? |
 | **Dates and details** | Is 12/08 read as 12 August? Times, doses, percentages, lakh amounts, phone numbers, ranges and minus signs too |
+| **Mirror tests** | The same message, written two ways that look alike. Does it sound the same? |
+| **Breaking point** | How much noise on a phone line until the amount is lost? |
 | **Security** | Can something a customer types into a name field take over how the voice speaks, or change the amount? |
 | **Everyday messages** | Does it say the right amount in every feeling? |
 | **The service only** | Does Sarvam's service keep its own rules, such as the length limit? No voice test |
@@ -75,14 +77,38 @@ Then one loop runs:
 | **Judge** | Code, then Prism | Code compares amounts and codes. Prism settles what code cannot, and says if the meaning changed |
 | **Decide** | Code | Moves on, or digs in. The results go back to 105B, which plans the next round |
 
-When something goes wrong, four more steps decide if it is a real fault:
+When something goes wrong, six more steps decide if it is a real fault:
 
 | Step | What happens |
 | --- | --- |
 | **Repeat** | New takes of the same message, until the answer is clear: 4 when it is obvious, up to 16 when it is not. One slip is never called a fault |
+| **Ask for a second opinion** | When Saaras hears a mistake, Saaras in another mode and Dictate listen to the same clip. Two of three have to hear the same mistake in the same place. A clip that only one of them doubts counts for nobody, and a person can still listen to it |
+| **Cross-examine** | Is it the voice, or the listener? An older voice says the same words, Saaras listens again in another mode and with the right answer as a hint, and Dictate listens too. If the older voice is heard wrong as well, the listener is to blame and the voice is not |
 | **Explain** | Rival causes, some from Sarvam 105B and some from code, are tested against each other. The agent learns how often the fault strikes, and records next where the causes disagree most. "Just luck" is always one of the rivals |
 | **Predict** | The agent writes down which of 8 new messages will go wrong, and how many takes must fail to count. It seals that before recording. A fault that strikes less often gets more takes |
 | **Ask people** | A blind test for people who speak the language, in one file you can send. For a wrong amount, they type what they hear **before** they see the message, so a mistake of speech recognition cannot pass as a fault. Some questions have an answer we already know, and careless listeners do not count |
+
+### Two tests that need no answer key
+
+**Mirror tests** say the same message twice, written differently. A person sees no difference, so the voice should make none. Many Indian letters can be stored in two ways that look identical: बड़ा, বড়, கொ and ಕೋ are examples. They are not rare. Of the 28 ready messages we have for each language, 22 in Kannada, Malayalam and Bengali contain one. The test also tries local digits, amounts without commas, Rs. for ₹ and a hidden character. One kind changes nothing at all, which shows how much two takes differ by themselves.
+
+**Breaking point** takes clips that are right, sends them down a phone line, and adds noise step by step until the amount is lost. A take that breaks much earlier than usual has a weak spot, although nothing has gone wrong yet. Every clip is brought to the same loudness first.
+
+In the simulation, each traced the planted fault to its true cause: 29 of 30 runs together, some with a fault in fewer than half of the takes. 12 runs on healthy voices gave no false alarm. Neither has run on a real voice yet.
+
+### Who checks the checkers?
+
+A listener can hear a mistake that is not there. It can also write down what *should* have been said, and hide a real one. So once for each language, an older voice says short messages with a mistake we planted: another amount, a code without its last digit, a missing "not", a missing word. It also says them without. The run shows how many we caught and how many clean clips we accused, and so does the report. It needs no native speaker, because we know what was sent.
+
+`offscript evaluate` tests the whole loop in the same spirit, on pretend voices with listeners that make mistakes. It is free. This is what the second opinion and the other fixes changed, on voices we did not tune with:
+
+| The listener makes | Planted faults explained, before | Now | False alarms, before | Now |
+|---|---|---|---|---|
+| no mistakes | 60 of 70 | 61 of 70 | 0 | 0 |
+| some mistakes | 38 of 70 | **55 of 70** | 5 | **0** |
+| many mistakes | 34 of 70 | **55 of 70** | 3 | **0** |
+
+False alarms are rare, not impossible. On other voices we counted 11 in 144 runs, all when the listener made mistakes. None of them got grade A or B.
 
 ### It learns between runs
 
@@ -91,8 +117,13 @@ The agent keeps a **notebook** for each voice. A cause gets in only after it has
 1. **Tests its old lessons first,** with a few clips each. A lesson that stops coming true is retired.
 2. **Leaves alone what it can already explain,** so its clips go to new faults.
 3. **Finishes what the last run could not.** An idea that ran out of clips, or turned out too wide, gets a full sealed proof.
+4. **Starts with what it suspects.** A mistake heard at least twice in a run that ended too early is kept, with the exact message. The next run in that language says it first. If it does not come back, the page lists it under **Where we were wrong**.
 
-Code writes the notebook. No model can edit it or change how anything is scored.
+**The team shares it.** A stored run carries its lessons, so everyone starts from what all the others learned. A lesson from someone else is only an idea at first, and has to pass a proof again.
+
+**People have the last word.** When careful listeners agree, the lesson says **Confirmed by people**, or it is given up.
+
+Code writes the notebook. No model can edit it or change how anything is scored. The planner may read settings and counts from it, and never a message or what the voice said.
 
 **Does it help?** We tested pretend voices both ways, with the same limit of 600 clips each:
 
@@ -101,6 +132,16 @@ Code writes the notebook. No model can edit it or change how anything is scored.
 | Kinds of fault we did not use while building it | 38 of 80 found | **59 of 80** found, ahead on 16, behind on none |
 | Kinds of fault we did use | 45 of 80 found | **54 of 80** found, ahead on 9, behind on 2 |
 | False alarms | 0 | 0 |
+
+Suspicions matter most when runs are short. We gave 40 pretend voices three short runs each, in one language, with 120 planted faults in all:
+
+| Clips in each run | Without suspicions | With them |
+| --- | --- | --- |
+| 50 | 0 explained | 0 explained |
+| 70 | 0 explained | **41** explained |
+| 100 | 74 explained | **81** explained |
+
+**Does one lesson help?** `offscript trial notebook.json --faults code echo` runs a pretend voice with each lesson and without it, and gives up the lessons that do no better. On voices with three faults it kept 11 of 12 true lessons, and 1 of 12 made-up ones.
 
 One kind it almost never explains is English words that go missing from a mixed sentence: 3 of 20 with the notebook.
 
@@ -142,7 +183,7 @@ Two or more changes the right way, and more right than wrong, is a yes. No chang
 - **Repeatable:** the same seed gives the same simulation. A real voice varies, so a repeat there means the same request, not the same sound.
 - **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
 - **A private store for the team, optional:** real runs can also go to a private dataset. See [Keep real runs for the team](#keep-real-runs-for-the-team).
-- **Learning:** what the notebook holds, how often it came true, and where to look next.
+- **Learning:** what we believe and how sure we are, what we suspect, where we were wrong, how well our listeners hear, and where to look next. A visitor without a notebook sees an example from a simulation.
 - **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
 
 ### How it did
@@ -223,13 +264,14 @@ All of this sits in one file, [`languages.py`](offscript/languages.py), so addin
 
 ## Sarvam inside
 
-Sarvam is the voice, the ears and the second opinion. Six models, one job each:
+Sarvam is the voice, the ears and the second opinion. Each product has one job:
 
 | Product | Its job here | Code |
 | --- | --- | --- |
 | **Bulbul v4 Pro**, Sarvam's latest TTS model | The voice we test | [`lab.py`](offscript/lab.py) |
 | **Bulbul v4 Flash** | The comparison. Is the problem new, or was it always there? | [`agent.py`](offscript/agent.py) |
 | **Saaras v4** | Writes down every word it hears, exactly as spoken | [`sarvam.py`](offscript/sarvam.py) |
+| **Dictate** | A second pair of ears, when a clip is in doubt | [`examine.py`](offscript/examine.py) |
 | **Sarvam Prism** | Says how likely it is that the meaning is still the same | [`lab.py`](offscript/lab.py), [`checks.py`](offscript/checks.py) |
 | | Forecasts which new messages will go wrong, before we record them | [`forecast.py`](offscript/forecast.py) |
 | **Sarvam 105B** | Plans the tests, writes the messages and suggests causes. Code turns down what breaks the rules | [`explore.py`](offscript/explore.py), [`limits.py`](offscript/limits.py), [`ideas.py`](offscript/ideas.py) |
@@ -243,7 +285,6 @@ Sarvam 105B and Prism are called through **Token Factory**, Sarvam's API for lan
 | --- | --- |
 | **Voice Agents** | Test a whole phone agent, not only its voice. Do the amount and the "no" survive a real conversation? |
 | **Document AI** | Read a rate card or a medicine leaflet, and turn its numbers into test lines |
-| **Dictate** | Let listeners say what they heard instead of typing it |
 | **Content Studio** | Check a dubbed video the same way: is every number still right in the new language? |
 
 ## Can you trust it?
@@ -363,6 +404,14 @@ Real runs can go to a **private dataset on Hugging Face**, with every clip, piec
 
 **To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Evidence Library** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
 
+### One report from every run
+
+In the **Evidence Library**, press **Write one report for Sarvam**. It reads every stored run, counts the same fault found twice as one, and gives each finding a rate, a grade, request IDs and the exact request.
+
+### Runs by themselves, overnight
+
+**Actions > Night campaign > Run workflow** makes many runs, stores each one in the library, and starts every run from what the ones before it learned. You choose the most it may cost. It needs the secrets `SARVAM_API_KEY` and `HF_TOKEN`, and only works from `main`. The log is public, so it shows counts and cost, and never what was tested or found. On your own computer: `offscript campaign --rupees 50`.
+
 ## Let others test without a key
 
 GitHub Pages cannot keep a secret: whatever the page uses, visitors can read. So a small server, a Cloudflare Worker in [`server/`](server/worker.js), holds the keys. You enter them once, in GitHub Secrets, and a GitHub job sends them to the server. The page only ever has a code.
@@ -424,6 +473,7 @@ Names like "Happy Singh" and text like "5 < 10" stay as they are. Pass your voic
 - [x] Prism as a second forecaster, and a queue for clips the machine is not sure about. Simulation only so far
 - [x] A notebook that carries proven causes from run to run, and a plan made from plain words. Simulation only so far
 - [x] A feelings test, a dates and details test, and a page to hear each take next to what was asked. Simulation only so far
+- [x] Mirror tests, breaking point, cross-examination, shared lessons and night campaigns. Simulation only so far
 - [ ] Full wild and security runs on the real model. Only short ones so far
 - [ ] Longer runs in all 11 languages
 - [ ] Bugs confirmed by native listeners and reported to Sarvam
@@ -436,6 +486,7 @@ We test Bulbul v4 Pro, with early access from Sarvam. Its audio and any bugs we 
 | Role | Files in `offscript/` |
 | --- | --- |
 | The agent loop | `explore.py` (plan, explain, predict), `limits.py` (wild tests), `threats.py` (security), `tone.py` (did the feeling change?), `messages.py` |
+| New tests | `mirror.py` (the same message, written another way), `strain.py` (how much noise it takes), `examine.py` (a second opinion, and the voice or the listener?), `hearing.py` (a hearing test for our listeners), `evals.py` (how good is the loop?), `campaign.py` (many runs by themselves) |
 | Feelings and details | `feelings.py` (did the feeling come through?), `details.py` (dates, times, doses) |
 | Learning | `notebook.py` (lessons), `focus.py` (plain words to a plan), `compare.py` (does the notebook help?) |
 | Predictions and listeners | `rules.py` and `prove.py` (lock a rule, then score it), `forecast.py` (Prism's own forecast), `pack.py` (listening files) |

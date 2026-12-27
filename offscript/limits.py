@@ -249,7 +249,7 @@ class Limits(Explorer):
         kinds = "\n".join(f'- "{k}": a sentence that {ASKS[k]}' if k in ASKS else f'- "{k}": {KINDS[k][0].lower()}. We build this one, so leave "say" empty' for k in self.space["push"])
         prompt = (
             f"You plan tests for an AI voice that reads {name} messages aloud. {self.brief()} You are a tough but fair tester.\n"
-            f"Kinds of test:\n{kinds}\nResults so far: {json.dumps(results) if results else 'none yet'}\n"
+            f"Kinds of test:\n{kinds}\nResults so far: {json.dumps(results) if results else 'none yet'}\n{self.remembered()}"
             f"Tests you can choose from: {json.dumps(options)}\nChoose the 4 most likely to make the voice fail. If something went wrong, go close to it.\n"
             f"For each, write one new natural {name} sentence in {name} script of that kind. We fill in the marks, so never write a number, not even in words. "
             "No currency sign, no word for rupees, no names, threats or other brackets.\n"

@@ -2,13 +2,14 @@
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import time
-from dataclasses import fields
+from dataclasses import fields, replace
 from pathlib import Path
 
-from . import audio, checks, compare, details, explore, feelings, focus, forecast, limits, messages, notebook, pack, prove, report, review, rules, stats, threats
+from . import audio, checks, compare, details, explore, feelings, focus, forecast, limits, messages, mirror, notebook, pack, prove, report, review, rules, stats, strain, threats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, public_voice, read_env, read_voices
@@ -264,7 +265,7 @@ def cmd_replay(args):
             say_spending(lab)
 
 
-LOOPS = {"customer": threats.CustomerText, "limits": limits.Limits, "feelings": feelings.Feelings, "details": details.Details}
+LOOPS = {"customer": threats.CustomerText, "limits": limits.Limits, "feelings": feelings.Feelings, "details": details.Details, "mirror": mirror.Mirror, "strain": strain.Strain}
 
 
 def loop_for(point):
@@ -272,12 +273,14 @@ def loop_for(point):
     if "text" in point:
         return threats.CustomerText
     if "push" in point:
-        return details.Details if point["push"] in details.KINDS else limits.Limits
+        return next((loop for loop, module in ((details.Details, details), (mirror.Mirror, mirror)) if point["push"] in module.KINDS), limits.Limits)
     return explore.Explorer if "number" in point else feelings.Feelings
 
 
 def practice_voice(Loop):
     from .fake import FakeSarvam
+    if Loop.GOAL in ("mirror", "strain"):
+        return FakeSarvam(tuple((mirror if Loop.GOAL == "mirror" else strain).FAULTS)[:1], often=0.85)
     return FakeSarvam(("flatsad", "monthfirst", "nopoint"), often=0.85, acts=True, says=details.aloud) if Loop.GOAL in ("feelings", "details") else FakeSarvam()
 
 
@@ -296,6 +299,8 @@ def cmd_explore(args):
             print(f"  {more['text']}")
         if kind == "plan":
             print(f"\nRound {more['round']}: " + "; ".join(f"{', '.join(t['point'].values())} ({t['by']})" for t in more["tests"]))
+        if kind == "examined":
+            print(f"  Grade {more['grade']}. {more['means']}. {more['says']}")
         if kind == "settled":
             for idea in more["ideas"]:
                 print(f"  { {'survived': 'survived ', 'open': 'still open'}.get(idea['state'], 'ruled out') } {idea['says']} ({idea['by']})")
@@ -327,7 +332,9 @@ def cmd_explore(args):
         wanted = focus.read(args.focus, None if args.practice else lab.think)
         wanted["share"] = max(0, min(100, args.share))
         print(f"Focus, read by {wanted['by']}: {', '.join(wanted['kinds'] + wanted['styles']) or 'nothing we can aim at, so it looks everywhere'}")
-    agent = Loop(lab, args.language, args.scene, args.seed, None if args.practice else lab.think, tell, args.takes, looks=args.tests, notes=notes, wanted=wanted)
+    if exam := args.goal in ("mistakes", "limits", "details", "mirror"):
+        lab.voices.setdefault("control", replace(public_voice(), name="control"))      # an older voice, to tell a fault of this one from a mistake of the listener
+    agent = Loop(lab, args.language, args.scene, args.seed, None if args.practice else lab.think, tell, args.takes, looks=args.tests, notes=notes, wanted=wanted, exam=exam)
     try:
         if not args.practice and (found := lab.ready(args.language)):
             print(f"The model does not know the speakers in voices.local.toml, so this run uses {' and '.join(found)}. Change the file to keep them.")
@@ -351,9 +358,13 @@ def cmd_explore(args):
         print("\nDid each feeling come through?")
         for style, (takes, yes, no, unsure, like) in feelings.summary(agent).items():
             print(f"  {style:10} yes in {yes} of {takes} takes, no in {no}, not sure in {unsure}" + (f". It moves much like {like}" if like else ""))
-    if args.goal in ("limits", "details"):
+    if args.goal == "strain":
+        print("\nHow much noise it takes")
+        for style, (takes, steps, of) in strain.summary(agent).items():
+            print(f"  {style:10} " + (f"half of {takes} takes still have the amount after {steps} of {of} steps" if takes else "no take was right to begin with"))
+    if args.goal in ("limits", "details", "mirror"):
         print("\nHow hard we pushed")
-        titles = {**limits.KINDS, **details.KINDS}
+        titles = {**limits.KINDS, **details.KINDS, **mirror.KINDS}
         for kind, (takes, bad) in limits.summary(agent).items():
             print(f"  {titles[kind][0]:32} went wrong in {bad} of {takes} takes")
     print(f"\nStopped: {why}. {agent.made} clips, {sum(e['held'] for e in agent.memory)} rules held.\nSaved: {path}")
@@ -377,6 +388,64 @@ def cmd_compare(args):
         saved = {"faults": "practice" if args.practice_faults else "held out", "runs": compare.RUNS, "clips": compare.CLIPS, "seed": args.seed, **total,
                  "curves": {side: compare.curve(rows, side) for side in ("fresh", "learns")}, "rows": rows}
         Path(args.save).write_text(json.dumps(saved, indent=1) + "\n", encoding="utf8")
+
+
+def cmd_trial(args):
+    """Tries every lesson of a notebook with it and without it, on a pretend voice. Gives up the ones that do not help."""
+    from concurrent.futures import ProcessPoolExecutor
+    from functools import partial
+    from .fake import HARDER, PLANTED
+    known = {**PLANTED, **HARDER}
+    if unknown := [name for name in args.faults if name not in known]:
+        sys.exit(f"Unknown faults: {', '.join(unknown)}. Choose from: {', '.join(known)}.")
+    path = Path(args.file)
+    if not path.exists():
+        sys.exit(f"There is no file {path}.")
+    data = json.loads(path.read_text(encoding="utf8"))
+    voice = args.voice or next(iter(data.get("voices", {})), "")
+    book = notebook.Notebook(voice, data)
+    lessons = [n for n in book.lessons if n["state"] == "active" and n["goal"] == "limits"]
+    if not lessons:
+        sys.exit("This notebook has no lesson in use from the wild tests.")
+    print("On a pretend voice only. This says nothing about a real voice.")
+    with ProcessPoolExecutor() as workers:
+        found = list(workers.map(partial(compare.trial, tuple(args.faults), book.dump(), voice, trials=args.trials), [n["id"] for n in lessons]))
+    for note, row in zip(lessons, found):
+        print(f"  {'Keep   ' if row['keep'] else 'Give up'} {note['says']}: better with it in {row['better']} of {row['trials']} runs, worse in {row['worse']}")
+        if not row["keep"]:
+            book.give_up(note["id"])
+    if args.save:
+        Path(args.save).write_text(json.dumps(book.dump(), ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+
+
+def cmd_evaluate(args):
+    """The loop on pretend voices, with listeners that make mistakes."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    from . import evals
+    with ProcessPoolExecutor() as workers:
+        rows = list(workers.map(evals.one, evals.jobs(args.rounds, args.seed)))
+    for ears, got in evals.summary(rows).items():
+        print(f"  Listener makes {ears if ears != 'perfect' else 'no mistakes':14} {got['found']} of {got['planted']} planted faults explained, {got['false']} false alarms in {got['runs']} runs, {got['false_top']} of them with a good grade")
+
+
+def cmd_campaign(args):
+    """Many runs by themselves. Only starts with --rupees, so a limit is always a choice."""
+    from . import campaign
+    env = read_env()
+    goals = [g for g in args.goals.replace(",", " ").split()] or list(campaign.GOALS)
+    languages = [c for c in args.languages.replace(",", " ").split()] or list(LANGUAGES)
+    if unknown := [g for g in goals if g not in campaign.GOALS] + [c for c in languages if c not in LANGUAGES]:
+        sys.exit(f"Unknown: {', '.join(unknown)}. Tests: {', '.join(campaign.GOALS)}. Languages: {', '.join(LANGUAGES)}.")
+    if not 1 <= args.each <= 50 or args.rupees < args.each:
+        sys.exit("Each run may cost Rs 1 to 50, and all of them together at least as much as one.")
+    key, token = env.get("SARVAM_API_KEY", ""), env.get("HF_TOKEN") or os.environ.get("HF_TOKEN", "")
+    if missing := [name for name, value in (("SARVAM_API_KEY", key), ("HF_TOKEN", token)) if not value]:
+        sys.exit(f"Missing: {', '.join(missing)}.")
+    try:
+        campaign.run(key, campaign.Library(token), args.rupees, args.each, goals, languages, args.workers)
+    except campaign.Stopped as problem:
+        sys.exit(f"Stopped: {problem}")
 
 
 def cmd_recheck(args):
@@ -517,7 +586,7 @@ def main(argv=None):
     trip.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees. Asks first above 10")
     trip.add_argument("--language", default="hi-IN", choices=list(LANGUAGES), metavar="CODE", help=", ".join(LANGUAGES))
     trip.add_argument("--scene", default="payment", choices=list(messages.SITUATIONS))
-    trip.add_argument("--goal", default="mistakes", choices=["mistakes", *LOOPS], help="limits: wild tests. feelings: does angry sound angry? details: dates, times and doses. customer: can text in a name field take over the voice?")
+    trip.add_argument("--goal", default="mistakes", choices=["mistakes", *LOOPS], help="limits: wild tests. feelings: does angry sound angry? details: dates, times and doses. mirror: the same message written two ways. strain: how much noise hides the amount. customer: can text in a name field take over the voice?")
     trip.add_argument("--tests", type=int, default=16, help="how many different settings to try")
     trip.add_argument("--takes", type=int, default=400, help="most clips")
     trip.add_argument("--seed", type=int, default=0)
@@ -525,6 +594,21 @@ def main(argv=None):
     trip.add_argument("--focus", help="what to look at, in plain words")
     trip.add_argument("--share", type=int, default=80, help="how many of 100 tests stay on the focus")
     trip.add_argument("--fresh", action="store_true", help="do not use or change the notebook")
+    tryout = add("trial", cmd_trial, "does each lesson of a notebook help? Free, on a pretend voice")
+    tryout.add_argument("file", help="a notebook saved from the Learning page")
+    tryout.add_argument("--faults", nargs="*", default=[], help="what is wrong with the pretend voice, for example: code echo")
+    tryout.add_argument("--voice", default="", help="which voice in the notebook. The first one if empty")
+    tryout.add_argument("--trials", type=int, default=compare.TRIALS)
+    tryout.add_argument("--save", help="write the notebook without the lessons that did not help")
+    exam = add("evaluate", cmd_evaluate, "how good is the loop when its listeners make mistakes? Free, on pretend voices")
+    exam.add_argument("--rounds", type=int, default=2, help="voices for each kind of fault. Two take a few minutes")
+    exam.add_argument("--seed", type=int, default=1)
+    night = add("campaign", cmd_campaign, "many real runs by themselves, stored in the Evidence Library")
+    night.add_argument("--rupees", type=float, required=True, help="the most that all runs together may cost")
+    night.add_argument("--each", type=float, default=25, help="the most one run may cost")
+    night.add_argument("--goals", default="", help="which tests, for example: mirror strain. Empty means all")
+    night.add_argument("--languages", default="", help="which languages, for example: hi-IN ta-IN. Empty means all")
+    night.add_argument("--workers", type=int, default=3, help="how many runs at the same time")
     recheck = add("recheck", cmd_recheck, "repeat every rule that held")
     recheck.add_argument("file", help="the learned.json file")
     versus = add("compare", cmd_compare, "does the notebook help? Free, on pretend voices")

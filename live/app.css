@@ -63,6 +63,9 @@ details { margin-top: 14px; font-size: 15px; } summary { color: var(--soft); cur
 
 .heat { width: auto; } .heat th:first-child { padding: 12px 40px 12px 0; color: var(--ink); font-weight: 500; }
 
+.lead-in { padding: 0 24px; } .flush > .empty { padding: 20px 24px 28px; } .heat .group th { padding-top: 20px; color: var(--soft); font-size: 14px; } .lessons td.num { white-space: nowrap; } .lessons small { white-space: normal; } .lessons { min-width: 640px; }
+.example-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 28px 0 14px; } .example-head p { margin: 0; color: var(--soft); }
+
 /* Setting up */
 #start h2 { margin-bottom: 18px; font-size: 20px; }
 fieldset { margin: 24px 0 0; padding: 0; border: 0; min-width: 0; } legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
@@ -132,7 +135,7 @@ figure { margin: 16px 0; } figcaption { margin-bottom: 6px; font-size: 14px; col
 .chart { display: block; width: 100%; max-width: 720px; } .chart text { font: 13px system-ui, sans-serif; fill: var(--soft); } .chart .grid { stroke: var(--line); } .chart polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; } .chart polyline.fresh { stroke: var(--mark-off); } .chart polyline.learns { stroke: var(--bar); } .chart circle.fresh { fill: var(--mark-off); } .chart circle.learns { fill: var(--bar); } .chart .name { font-weight: 600; fill: var(--ink); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; } .stat { padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); } .stat b { display: block; font-size: 22px; line-height: 1.4; } .stat span { font-size: 14px; color: var(--soft); }
 .panels { columns: 2; column-gap: 16px; } .panel { break-inside: avoid; margin-bottom: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); min-width: 0; } .panel h2 { margin-bottom: 4px; font-size: 17px; } .panel > p { font-size: 14px; color: var(--soft); }
-#report-text { padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
+#report-text, #shared-text { padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; } footer a { color: inherit; }
 
 @media (max-width: 860px) {

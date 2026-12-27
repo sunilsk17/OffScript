@@ -1,0 +1,50 @@
+# Many real runs by themselves, stored in the team's private Evidence Library. Spends Sarvam credits.
+# Needs the secrets SARVAM_API_KEY and HF_TOKEN. The log of this repository is public, so it shows only counts and cost.
+name: Night campaign
+
+# Only by hand, so nothing is ever spent without a person choosing the amount.
+on:
+  workflow_dispatch:
+    inputs:
+      rupees:
+        description: The most all runs together may cost, in rupees
+        required: true
+        default: "50"
+      each:
+        description: The most one run may cost, in rupees
+        required: true
+        default: "25"
+      goals:
+        description: "Which tests. Empty means all: mirror strain limits details customer feelings mistakes"
+        default: ""
+      languages:
+        description: "Which languages, such as hi-IN ta-IN. Empty means all eleven"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency: campaign
+
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Run the tests
+        env:      # what a person typed is passed as a variable, so it can never become part of the command
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          RUPEES: ${{ inputs.rupees }}
+          EACH: ${{ inputs.each }}
+          GOALS: ${{ inputs.goals }}
+          LANGUAGES: ${{ inputs.languages }}
+        run: offscript campaign --rupees "$RUPEES" --each "$EACH" --goals "$GOALS" --languages "$LANGUAGES"

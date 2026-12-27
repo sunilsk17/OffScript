@@ -42,6 +42,8 @@
         <label><input type="radio" name="goal" value="details"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span><b>Dates and details</b>Dates, times, doses, percentages, phone numbers and more</span></label>
         <label><input type="radio" name="goal" value="customer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Security</b>Can something typed into a name field take over how the voice speaks?</span></label>
         <label><input type="radio" name="goal" value="mistakes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span><b>Everyday messages</b>Does it say the right amount in every feeling?</span></label>
+        <label><input type="radio" name="goal" value="mirror"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span><b>Mirror tests</b>The same message, written two ways that look alike. Does it sound the same?</span></label>
+        <label><input type="radio" name="goal" value="strain"><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg><span><b>Breaking point</b>How much noise on a phone line until the amount is lost? Finds weak spots before they fail</span></label>
         <label><input type="radio" name="goal" value="api"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>The service only</b>Plain rules about Sarvam's service, such as length limits and timing. No voice test</span></label>
       </fieldset>
     </div>
@@ -249,16 +251,21 @@ sigh = "[SIGH]"</textarea></label>
 <section id="view-shared" hidden>
   <h1>Evidence Library</h1><p id="shared-about" class="soft" role="status"></p>
   <p id="shared-problem" class="problem" role="alert" hidden></p>
+  <div id="shared-tools" class="line" hidden><button type="button" id="shared-write" class="second">Write one report for Sarvam</button><span class="soft">From every real run here. The same fault found twice counts as one.</span></div>
+  <section id="shared-report" class="sheet" hidden aria-labelledby="shared-report-title"><div class="head"><h2 id="shared-report-title">One report, from every run</h2><div class="head-side"><button type="button" id="shared-copy" class="second">Copy</button><button type="button" id="shared-save" class="second">Save as a file</button></div></div>
+    <p class="note">Send this privately. It can include results Sarvam has not seen.</p><pre id="shared-text" tabindex="0"></pre></section>
   <div id="shared-list"></div>
 </section>
 
 <section id="view-learning" hidden>
-  <div class="head"><div><h1>Learning</h1><p class="soft">What the agent carries from one run to the next. Only causes that predicted new messages get in.</p></div>
+  <div class="head"><div><h1>Learning</h1><p class="soft">What we believe about a voice, how sure we are, and where we were wrong. The next run starts from here.</p></div>
     <div class="head-side"><button type="button" id="notes-save" class="second">Save notebook</button><button type="button" id="notes-open" class="second">Open notebook</button><input type="file" id="notes-file" accept=".json,application/json" hidden></div></div>
   <p id="notes-problem" class="problem" role="alert" hidden></p>
+  <p id="notes-team" class="note" role="status" hidden></p>
   <div id="notes-body"></div>
-  <section class="sheet" aria-labelledby="proof-title"><h2 id="proof-title">Does the notebook help?</h2><div id="proof-body"></div>
+  <section class="sheet" aria-labelledby="proof-title"><h2 id="proof-title">What learning changed</h2><div id="proof-body"></div>
     <div class="again"><button type="button" id="compare-go" class="second">Try it here</button> <span class="soft">One pretend voice, tested both ways. Free, and takes about a minute.</span><div id="compare-out" role="status"></div></div></section>
+  <div id="notes-next"></div>
 </section>
 
 <section id="view-analytics" hidden>
@@ -275,6 +282,6 @@ sigh = "[SIGH]"</textarea></label>
 </section>
 <footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/server.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/insight.js"></script><script src="live/learn.js"></script>
+<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/server.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/insight.js"></script><script src="live/learn.js"></script><script src="live/combine.js"></script>
 </body>
 </html>

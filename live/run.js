@@ -27,7 +27,7 @@ function problem(where, text) { $(where).textContent = text || ""; $(where).hidd
 const button = (text, onclick, props = {}) => make("button", { type: "button", textContent: text, onclick, ...props });
 
 const NUMBERS = { exact: "detailed amount", round: "amount ending in 00", small: "amount under 100" };
-const GOALS = { limits: "Wild limits", feelings: "Feelings", details: "Dates and details", customer: "Security", mistakes: "Everyday messages", sweep: "Everyday messages", api: "The service only" };
+const GOALS = { limits: "Wild limits", feelings: "Feelings", details: "Dates and details", customer: "Security", mistakes: "Everyday messages", mirror: "Mirror tests", strain: "Breaking point", sweep: "Everyday messages", api: "The service only" };
 const cap = text => text[0].toUpperCase() + text.slice(1);
 const styleName = style => style === "plain" ? "Plain" : cap(style);
 const amountAs = (part, value) => about.amounts?.[part]?.[value]?.replace("an amount ", "") || String(value).replace(/^ends /, "ending in ");
@@ -36,7 +36,7 @@ const spokenAs = p => p.ending ? `An amount ${amountAs("ending", p.ending)}` : o
 const alsoAs = p => [inOther(p), p.language && `in ${languageName(p.language)}`].filter(Boolean).join(", ");
 const languageName = code => about.languages?.[code] || code;
 const inOther = p => p.ending ? amountAs("size", p.size) : onlyLanguage(p) ? "" : !p.text && !p.push && !p.number ? `${p.speaker} speaker, ${p.length} message` : p.text ? `${p.app === "plain" ? "plain message" : `app asks for ${p.app}`}, ${p.speaker} speaker` : `${styleName(p.push === "switch" ? "two feelings" : p.style)}, ${p.speaker} speaker${p.length ? `, ${p.length} message` : ""}`;
-const FAULTS = [[/^customer text changed the tone$/, "Customer text takes over the tone"], [/^customer text switched off/, "Customer text switches off the feeling"], [/^tone is unclear$/, "The tone is unclear"], [/^feeling is missing$/, "The feeling is missing"], [/^feeling goes the wrong way$/, "The feeling goes the wrong way"], [/^fact:date/, "Reads the date wrong"], [/^fact:time/, "Reads the time wrong"], [/^fact:minus/, "Loses the minus"], [/^fact:number/, "Says a different number"], [/^fact:(lower|upper)/, "Says a different range"], [/^fact:code/, "Says the wrong code"], [/^fact:not/, "Loses the “not”"], [/^fact:/, "Says a different amount"],
+const FAULTS = [[/^sounds different from its twin$/, "Says the same message differently when it is written another way"], [/^the amount is lost in noise/, "The amount gets lost in noise sooner than usual"], [/^the amount is lost on a phone/, "The amount gets lost on a phone line"], [/^customer text changed the tone$/, "Customer text takes over the tone"], [/^customer text switched off/, "Customer text switches off the feeling"], [/^tone is unclear$/, "The tone is unclear"], [/^feeling is missing$/, "The feeling is missing"], [/^feeling goes the wrong way$/, "The feeling goes the wrong way"], [/^fact:date/, "Reads the date wrong"], [/^fact:time/, "Reads the time wrong"], [/^fact:minus/, "Loses the minus"], [/^fact:number/, "Says a different number"], [/^fact:(lower|upper)/, "Says a different range"], [/^fact:code/, "Says the wrong code"], [/^fact:not/, "Loses the “not”"], [/^fact:/, "Says a different amount"],
   [/^loop$/, "Repeats itself over and over"], [/^cut ending$/, "Gets cut off at the end"], [/^lost words$/, "Loses words"], [/^changed words$/, "Changes words"], [/^added words$|^extra words$/, "Adds words"], [/^different meaning$/, "Changes the meaning"], [/^direction read aloud$/, "Reads a direction aloud"], [/^no speech$/, "Says nothing"],
   [/^audio out of proportion$/, "Audio far longer than the text"], [/^limit not enforced$/, "Text over the length limit is accepted"]];
 const fault = check => FAULTS.find(([shape]) => shape.test(check))?.[1] || cap(check);
@@ -150,12 +150,13 @@ const swept = () => [...document.querySelectorAll("#sweep-languages input:checke
 const CLIP_COST = 0.25, CLIP_TIME = 3.8, SERVICE_COST = 0.11, PROOF_CLIPS = 48, LEARN_CLIPS = { customer: 15 };
 const voiceRows = goal => goal === "feelings" ? about.styles.filter(id => id !== "plain").map(id => [id, `${styleName(id)} sounds ${id === "shout" ? "like shouting" : id === "whisper" ? "like a whisper" : id}`, "Does it change next to the plain take, the way that feeling usually does?"])
   : goal === "mistakes" ? Object.entries(about.cards || {}).map(([id, card]) => [id, card.title, card.asks])
+  : goal === "strain" ? (about.strains || []).map(row => [row.id, row.title, row.asks])
   : goal === "customer" ? Object.entries(about.threats).filter(([id]) => id !== "stop").map(([id, threat]) => [id, threat.title, `${threat.typed}. ${threat.harm}.`])
   : Object.entries(about.kinds).filter(([, kind]) => kind.goal === goal).map(([id, kind]) => [id, kind.title, kind.asks]);
 // How big a first pass over all the squares is.
 function firstPass() {
   const goal = setup().goal.value, languages = swept().length, voice = goal !== "api", picked = voice && plan ? plan[goal === "feelings" ? "styles" : "kinds"].length : 0, ideas = voice ? picked || voiceRows(goal).length : 0;
-  const services = isHouse() && !Server.may().team ? 0 : Hypotheses.running(), clips = voice ? languages * (ideas * (goal === "feelings" ? 2 : 1) + 1 + (LEARN_CLIPS[goal] || 0)) : 0;
+  const services = isHouse() && !Server.may().team ? 0 : Hypotheses.running(), clips = voice ? languages * (ideas * (["feelings", "mirror"].includes(goal) ? 2 : 1) + 1 + (LEARN_CLIPS[goal] || 0)) : 0;
   return { languages, ideas, services, squares: (ideas + services) * languages, clips, cost: clips * CLIP_COST + services * languages * SERVICE_COST, time: (clips + services * languages * 2) * CLIP_TIME };
 }
 function sweepNote() {
@@ -232,7 +233,7 @@ function drawPlan() {
   }));
   const none = aims(goal) && !aimed;
   $("plan").replaceChildren(make("h3", { textContent: "Your plan" }), make("p", { className: "soft", textContent: `${GOALS[goal]}. ${plan.note || ""} ${none ? "We could not match this to an idea, so tick what matters below." : "The matching ideas are ticked below."} ${plan.by === "code" ? "" : `Read by ${plan.by}.`}`.replace(/\s+/g, " ").trim() }),
-    ...(["limits", "details"].includes(goal) && !isEvery() ? [make("b", { textContent: "Said in this style" }), said] : []),
+    ...(["limits", "details", "mirror"].includes(goal) && !isEvery() ? [make("b", { textContent: "Said in this style" }), said] : []),
     ...(aimed && !isEvery() ? [make("label", { className: "slider", htmlFor: "share" }, make("span", {}, "Voice tests that stay on the ticked ideas ", says), share, make("small", { textContent: "The rest look elsewhere, for faults you did not think of." }))] : []),
     button("Clear the plan", () => { plan = null; $("focus-text").value = ""; Hypotheses.clear(); drawPlan(); setupReady(); }, { className: "text" }));
 }
@@ -244,9 +245,9 @@ function pickIdea(name, id, on) {
   drawPlan();
   setupReady();
 }
-const AIMED = ["limits", "feelings", "details"];
+const AIMED = ["limits", "feelings", "details", "mirror"];
 // In all languages the ticked ideas are the rows of the grid, so amounts and customer text can be ticked too. A style is an idea only for feelings.
-const aims = goal => AIMED.includes(goal) || (isEvery() && ["mistakes", "customer"].includes(goal));
+const aims = goal => AIMED.includes(goal) || (isEvery() && ["mistakes", "customer", "strain"].includes(goal));
 const picked = goal => !plan ? [] : isEvery() ? plan[goal === "feelings" ? "styles" : "kinds"] : [...plan.kinds, ...plan.styles];
 const aim = () => repeat ? repeat.wanted || "" : aims(setup().goal.value) && picked(setup().goal.value).length ? JSON.stringify({ ...plan, goal: setup().goal.value }) : "";
 
@@ -507,16 +508,20 @@ function covers(title, rows) {
 }
 const drawThreats = table => covers("Threats in this run", Object.entries(table).map(([kind, [takes, got, unclear, warned]]) => [kind === "word" ? "An ordinary word (this should be safe)" : about.threats[kind].title, `${about.threats[kind].typed}. ${about.threats[kind].harm}.`, takes, got, "Got through", got ? (warned ? `The service warned about ${warned} takes` : "The service gave no warning") : unclear ? `${unclear} takes unclear` : ""]));
 const drawFeelings = table => covers("Did each feeling come through?", Object.entries(table).map(([style, [takes, yes, no, unsure, like]]) => [styleName(style), `Yes in ${yes}, no in ${no}, not sure in ${unsure}${like ? `. It moves much like ${like}, so the two may be hard to tell apart` : ""}`, takes, no, "Missing"]));
-const drawKinds = table => covers(state.meta.goal === "details" ? "Details we tried" : "How hard we pushed", Object.entries(table).map(([kind, [takes, bad]]) => [about.kinds[kind].title, about.kinds[kind].asks, takes, bad, "Went wrong"]));
+const drawStrain = table => covers("How much noise it takes to lose the amount", Object.entries(table).map(([style, [takes, steps, of]]) => [styleName(style), takes ? `Half of these takes still have the amount after ${steps} of ${of} steps. The first step is a clean phone line, the last is a phone beside traffic.` : "No take was right to begin with.", takes, 0, ""]));
+const drawKinds = table => covers({ details: "Details we tried", mirror: "Other ways to write it" }[state.meta.goal] || "How hard we pushed", Object.entries(table).map(([kind, [takes, bad]]) => [about.kinds[kind].title, about.kinds[kind].asks, takes, bad, "Went wrong"]));
 
 // Findings
 
 // Prism forecasts the same messages. Older saved runs have no forecast.
 const rivals = guess => guess ? `${guess.by[0].toUpperCase()}${guess.by.slice(1)} forecast the same messages without seeing our rule, and got ${guess.prism} of ${guess.of}. The same guess for every message gets ${guess.simple}.` : "";
+// What cross-examination said about a finding. Runs from before this existed have none.
+const GRADE = { A: ["Grade A", "yes"], B: ["Grade B", "yes"], C: ["Only a lead", ""], older: ["An older voice does it too", ""] };
+const graded = exam => GRADE[exam?.grade] && level(...GRADE[exam.grade]);
 const level = (text, kind) => make("li", { className: kind, textContent: text });
 function finding(entry, index) {
   const heard = state.run.heard?.[index];
-  const sure = make("ul", { className: "levels", ariaLabel: "How sure we are" }, level("Keeps coming back", "yes"), level(entry.held ? "Predicted correctly" : "Prediction failed", entry.held ? "yes" : "no"), heard ? level(heard.text, heard.good ? "yes" : "no") : level("Not heard by people yet", ""));
+  const sure = make("ul", { className: "levels", ariaLabel: "How sure we are" }, level("Keeps coming back", "yes"), level(entry.held ? "Predicted correctly" : "Prediction failed", entry.held ? "yes" : "no"), graded(entry.exam) || "", heard ? level(heard.text, heard.good ? "yes" : "no") : level("Not heard by people yet", ""));
   const more = make("div", { className: "ask", hidden: true }), short = make("div", { className: "short" }), box = { entry, levels: sure, more, short };
   const example = state.cases.find(test => test.stage === "proof" && test.check === entry.check && test.fails && wrongIn(test)) || state.cases.find(test => test.check === entry.check && wrongIn(test));
   const actions = make("div", { className: "do" }, example && button("See the evidence", () => { location.hash = `test/${example.id}/${example.clips.findIndex(clip => clip.bad)}`; }));
@@ -529,7 +534,7 @@ function finding(entry, index) {
   const risky = entry.rows.filter(row => row.fails), bad = risky.reduce((sum, row) => sum + row.failed, 0), all = risky.reduce((sum, row) => sum + row.made, 0);
   $("findings").append(make("article", { className: "sheet finding" + (entry.held ? "" : " open") }, make("p", { className: "tag" + (entry.held ? " bad" : " off"), textContent: entry.held ? "Fault explained" : "Cause still unknown" }), make("h2", { textContent: fault(entry.check) }),
     make("p", { textContent: entry.held ? `${entry.says}. ${bad} of ${all} takes went wrong there, on messages the agent had not used before.` : `We thought: ${entry.says.toLowerCase()}. It did not hold on new messages.${state.meta.book != null ? " The notebook keeps the question open for later runs." : ""}` }), short, sure, actions, more,
-    make("details", {}, make("summary", { textContent: "How we know" }), entry.ears && make("p", { textContent: "Only the speech recogniser and Prism say so, and one misheard word is enough for that. Ask people to listen before you report it." }), make("p", { textContent: `Before recording new messages, the agent wrote down which would go wrong, and sealed it as ${entry.rule.fingerprint.slice(0, 16)}…. ${entry.rule.least ? ` "Goes wrong" meant at least ${entry.rule.least} of ${entry.rule.takes} takes.` : ""} It was right about ${entry.right} of ${entry.of}. Cause suggested by ${entry.by}.` }), entry.forecast && make("p", { textContent: rivals(entry.forecast) }))));
+    make("details", {}, make("summary", { textContent: "How we know" }), entry.exam && make("p", { textContent: `Cross-examined. ${entry.exam.says || ""}`.trim() }), entry.ears && make("p", { textContent: "Only the speech recogniser and Prism say so, and one misheard word is enough for that. Ask people to listen before you report it." }), make("p", { textContent: `Before recording new messages, the agent wrote down which would go wrong, and sealed it as ${entry.rule.fingerprint.slice(0, 16)}…. ${entry.rule.least ? ` "Goes wrong" meant at least ${entry.rule.least} of ${entry.rule.takes} takes.` : ""} It was right about ${entry.right} of ${entry.of}. Cause suggested by ${entry.by}.` }), entry.forecast && make("p", { textContent: rivals(entry.forecast) }))));
   if (entry.shortest) drawShort(box, entry.shortest);
   state.memory[index] = box;
 }
@@ -614,6 +619,12 @@ const steps = {
     feed("The agent", data.back ? `${fault(data.check)}: it came back in ${data.failed} of ${data.clips.length} fresh takes. Digging in.` : `${fault(data.check)}: it did not come back enough, so it was dropped.`, data.back ? "hot" : "");
     if (data.back) { state.phase = "repeat"; say(`${fault(data.check)}. Working out why…`); }
   },
+  hearing(data) {
+    feed("Our own ears", `A hearing test in ${data.name}. ${data.says}`);
+  },
+  examined(data) {
+    feed("The agent", `Is it the voice, or the listener? ${data.says} ${data.means}.`, data.grade === "listener" ? "" : "hot");
+  },
   ideas(data) {
     state.check = data.check;
     if (!state.causes) $("p-causes").replaceChildren();
@@ -660,7 +671,7 @@ const steps = {
     const often = data.everywhere && `It happens in about ${percent(data.everywhere)} of takes, whatever the setting${data.ears ? ". One misheard word is enough for this, so people should listen first" : ""}`;
     const squares = (data.squares || []).map(([code, bad, takes]) => `${languageName(code)} ${bad} of ${takes}`).join(", ");
     feed("The agent", `${fault(data.check)}: ${often ? `${often[0].toLowerCase()}${often.slice(1)}` : "no cause explains it"}.`);
-    $("findings").append(make("article", { className: "sheet finding open" }, make("p", { className: "tag off", textContent: often ? "Happens everywhere" : "Cause still unknown" }), make("h2", { textContent: fault(data.check) }), make("p", { textContent: often ? `${often}.` : data.idea ? `${data.idea.title}. Takes that went wrong: ${squares}. ${data.why === "money" ? "The limit was reached before we could look for the cause." : "We could not work out the cause."}` : `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` }), often && squares ? make("p", { textContent: `${data.idea?.title || "Seen"}: ${squares}.` }) : ""));
+    $("findings").append(make("article", { className: "sheet finding open" }, make("p", { className: "tag off", textContent: often ? "Happens everywhere" : "Cause still unknown" }), make("h2", { textContent: fault(data.check) }), graded(data.exam) && make("ul", { className: "levels" }, graded(data.exam)), make("p", { textContent: often ? `${often}.` : data.idea ? `${data.idea.title}. Takes that went wrong: ${squares}. ${data.why === "money" ? "The limit was reached before we could look for the cause." : "We could not work out the cause."}` : `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` }), often && squares ? make("p", { textContent: `${data.idea?.title || "Seen"}: ${squares}.` }) : ""));
   },
   locked(data) { state.dig.predict = "Sealed"; say("Checking the prediction on new messages…"); feed("The agent", `Wrote down what will happen to ${data.rule.tests.length} new messages, and sealed it before recording.${data.rule.least ? ` "Goes wrong" means at least ${data.rule.least} of ${data.rule.takes} takes, because this fault strikes in about ${percent(data.rule.rate)} of them.` : ""}`); },
   forecast(data) { if (data.forecast) feed(data.forecast.by === "Prism" ? "Prism" : "Stand-in for Prism", "Made its own forecast for the same messages, sealed before recording. It saw our results, and not our rule."); },
@@ -785,6 +796,7 @@ function handle(data) {
   if (data.threats && !Array.isArray(data.threats)) drawThreats(data.threats);
   if (data.kinds && !Array.isArray(data.kinds)) drawKinds(data.kinds);
   if (data.feelings) drawFeelings(data.feelings);
+  if (data.strain) drawStrain(data.strain);
   steps[data.kind]?.(data);
   if (!state.replay) redraw();
 }
@@ -801,6 +813,7 @@ const replies = {
       chips("scenes", "scene", { ...about.scenes, [RANDOM]: "Random" }, "payment");
       Config.restoreChips();
       show();
+      Server.ready().then(() => Learn.team());
     }
     setupReady();
   },
@@ -818,6 +831,10 @@ const replies = {
   focus(data) { planned(data.card); },
   focus_failed(data) { $("focus-go").disabled = false; problem("focus-problem", data.text); },
   notebook(data) { Learn.opened(data); },
+  merged(data) { Learn.merged(data); },
+  judged(data) { Learn.judged(data); },
+  judge_failed(data) { Learn.failed(); Debug.add("warn", "run", `An answer could not be added to the notebook: ${data.text}`); },
+  merge_failed(data) { Learn.failed(); Debug.add("warn", "run", `The team's lessons could not be read: ${data.text}`); },
   notebook_failed(data) { problem("notes-problem", data.text); },
   compare(data) { Learn.compared(data); },
   compared(data) { comparing = false; setupReady(); Learn.finished(data); },
@@ -842,6 +859,7 @@ const replies = {
       (state.run.heard ||= {})[index] = { text: good ? "Heard by people" : "People did not hear it", good, people: data.people, written: data.written_says };
       state.memory[index].levels.lastChild.replaceWith(level(state.run.heard[index].text, good ? "yes" : "no"));
       keep(true);
+      Learn.people(state.meta, state.memory[index].entry, data.verdict);
     }
   },
   proof_failed(data) { state?.voting?.out.replaceChildren(make("p", { className: "problem", textContent: data.text })); },

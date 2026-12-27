@@ -38,10 +38,11 @@ const text = value => typeof value === "string";
 const GUEST = {
   "/text-to-speech": { most: 0.05 * MB, cost: body => !VOICES.includes(body.model) ? "That voice cannot be tested here." : !text(body.text) || body.text.length > 2500 ? "That text is too long." : 0.002 + body.text.length * 0.0022 },
   "/speech-to-text": { most: 4 * MB, form: true, cost: (_, bytes) => 0.002 + bytes / 48000 / 60 * 0.55 },
+  "/v2/dictate": { most: 4 * MB, form: true, cost: (_, bytes) => 0.002 + bytes / 48000 / 60 * 0.55 },
   "/v2/systemone": { most: 0.1 * MB, cost: (body, bytes) => body.model === "sarvam-prism" ? 0.001 + bytes * 3e-6 : "Not available here." },
   "/v2/chat/completions": { most: 0.1 * MB, cost: (body, bytes) => body.model === "sarvam-105b" && body.max_tokens > 0 && body.max_tokens <= 2000 && !body.stream ? body.max_tokens * 3e-5 + bytes * 5e-6 : "Not available here." },
 };
-const TEAM = /^\/(text-to-speech(\/stream|\/pronunciation-dictionary(\/[\w.%-]+)?)?|speech-to-text|translate|v2\/systemone|v2\/chat\/completions)$/;
+const TEAM = /^\/(text-to-speech(\/stream|\/pronunciation-dictionary(\/[\w.%-]+)?)?|speech-to-text|translate|v2\/dictate|v2\/systemone|v2\/chat\/completions)$/;
 
 const keysOf = env => [env.SARVAM_API_KEY, env.SARVAM_API_KEY_2, env.SARVAM_API_KEY_3].filter(there);
 let first = 0;      // the key that worked last, so an empty one is not tried every time

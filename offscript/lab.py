@@ -152,6 +152,12 @@ class Lab:
                 note.update(request_id=shared.get("request_id"), warnings=shared.get("warnings", []), wait=shared.get("wait"))
             return self._examine(Clip(line, variant, number, body["text"], path), note, listen)
 
+    def take_as(self, line, said, variant, number):
+        """Has the voice say one text, and judges it as if it had been asked for another. Used to test our own checks."""
+        clip = self.take(replace(line, text=said, facts=()), variant, number, listen=False)
+        note = self._note(clip.path)
+        return self._examine(Clip(line, variant, number, clip.text, clip.path), note)
+
     def note(self, path):
         """What was saved beside a clip: the request, its ID, the time and any warnings."""
         return self._note(path)
@@ -337,10 +343,20 @@ class Lab:
 
         return self._buy("speech", cost, ask)
 
-    def hear(self, wav, language):
+    def settle(self, line, said):
+        """What became of each detail in a transcript. Code decides, and Prism where code cannot."""
+        def ask(state, questions):
+            def judge():
+                answers, tokens = self.api.judge(state, questions)
+                return answers, tokens * PRISM_PER_MILLION / 1e6
+            return self._buy("judging", 0.01, judge)
+        found = facts.check(line, said)
+        return checks.judge(line, said, found, ask)[0] if any(r.status == "unclear" for r in found) else found
+
+    def hear(self, wav, language, **how):
         """What Saaras hears in a clip, or None if it is too long for it. Costs a little, so it is only used when a check asks."""
         seconds = audio.measure(wav).get("seconds", 0)
         if seconds > STT_LIMIT:
             return None
         cost = seconds / 60 * STT_PER_MINUTE
-        return self._buy("listening", cost, lambda: (self.api.listen(wav, language)["text"], cost))
+        return self._buy("listening", cost, lambda: (self.api.listen(wav, language, **how)["text"], cost))

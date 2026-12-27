@@ -60,7 +60,7 @@ const Insight = (() => {
   }
 
   // Every clip a run points to
-  const soundsOf = run => new Set(cases(run).flatMap(test => test.clips.flatMap(clip => [clip.clip, clip.tone?.plain_clip, clip.feeling?.plain_clip])).concat(of(run, "check").flatMap(item => [...(item.clips || []).map(clip => clip.clip), ...(item.evidence || []).map(step => step.clip)])).filter(Boolean));
+  const soundsOf = run => new Set(cases(run).flatMap(test => test.clips.flatMap(clip => [clip.clip, clip.tone?.plain_clip, clip.feeling?.plain_clip, clip.mirror?.clip])).concat(of(run, "check").flatMap(item => [...(item.clips || []).map(clip => clip.clip), ...(item.evidence || []).map(step => step.clip)])).filter(Boolean));
   async function bundle(run) {
     const sounds = {};
     for (const file of soundsOf(run)) {
@@ -101,7 +101,24 @@ const Insight = (() => {
 
   const summary = run => ({ id: run.id, title: name(run), created: run.created, ended: run.ended || null, goal: start(run).goal, language: start(run).language, clips: clipsIn(run), spent: spent(run), sounds: soundsOf(run).size,
     missed: cases(run).flatMap(test => test.clips).filter(clip => clip.bad).length,
-    findings: found(run).map(one => ({ title: fault(one.check), status: one.status, failed: one.failed, of: one.of, unit: one.unit || "takes", cause: one.cause })) });
+    findings: found(run).map(one => ({ title: fault(one.check), status: one.status, failed: one.failed, of: one.of, unit: one.unit || "takes", cause: one.cause, grade: one.exam?.grade || "" })), ...(start(run).live && Learn.lessons(start(run).model) ? { book: Learn.lessons(start(run).model) } : {}) });
+  // One report from every stored run. The sound is not needed for it, so this loads quickly.
+  async function combined(rows) {
+    const go = $("shared-write");
+    problem("shared-problem");
+    go.disabled = true;
+    try {
+      const runs = [];
+      for (const [n, row] of rows.entries()) { go.textContent = `Reading run ${n + 1} of ${rows.length}`; runs.push(tidy((await Vault.fetchRun(row, () => {}, false)).run)); }
+      $("shared-text").textContent = Combine.write(runs);
+      $("shared-report").hidden = false;
+      $("shared-report").scrollIntoView();
+    } catch (error) { Debug.add("error", "store", `Could not write the report: ${error.message}`, { trace: error.stack }); problem("shared-problem", `The report could not be written. ${error.message}`); }
+    go.disabled = false;
+    go.textContent = "Write one report for Sarvam";
+  }
+  $("shared-copy").onclick = async event => { const node = event.target; try { await navigator.clipboard.writeText($("shared-text").textContent); node.textContent = "Copied"; } catch { getSelection().selectAllChildren($("shared-text")); node.textContent = "Selected. Press Ctrl+C"; } setTimeout(() => { node.textContent = "Copy"; }, 2500); };
+  $("shared-save").onclick = () => saveFile($("shared-text").textContent, "sarvam-feedback-all-runs.md", "text/markdown");
   async function shared() {
     const list = $("shared-list"), about = $("shared-about"), shut = text => { about.textContent = text; list.replaceChildren(); };
     problem("shared-problem");
@@ -112,6 +129,9 @@ const Insight = (() => {
     try { rows = await Vault.list(); }
     catch (error) { return shut([401, 403, 404].includes(error.status) ? `These results are not open yet.${Vault.canStore() ? " Your code or token cannot read them. Check it in Settings." : ""}` : error.message); }
     about.textContent = rows.length ? `${many(rows.length, "real run")}, with every clip and log. ${await Vault.isOpen() ? "Anyone with this page can see them." : "Only people with a code or a token can see them."}` : "No runs are stored yet.";
+    $("shared-tools").hidden = !rows.length;
+    $("shared-write").onclick = () => combined(rows);
+    Learn.team(rows);
     list.replaceChildren(...rows.map(row => {
       const open = button("Open this run", async () => {
         if (state?.going) return problem("shared-problem", "A run is still going. Stop it or let it finish first.");
@@ -127,7 +147,7 @@ const Insight = (() => {
         open.textContent = "Open this run";
       }, { className: "second" });
       return make("article", { className: "sheet" }, make("div", { className: "head" }, make("div", {}, make("h2", { textContent: row.title }), make("p", { className: "soft", textContent: `${when(row.created)}. ${many(row.clips, "clip")}, about ${rupees(row.spent)}${row.ended ? "" : ". Stopped early"}` })), open),
-        row.findings.length ? make("ul", { className: "plain-list" }, row.findings.map(one => make("li", {}, make("span", { className: "tag" + (/confirmed|every time/i.test(one.status) && !/not/i.test(one.status) ? " bad" : " off"), textContent: one.status }), make("b", { textContent: one.title }), make("small", { textContent: `${one.failed} of ${one.of} ${one.unit}. ${one.cause}` })))) : make("p", { className: "soft", textContent: row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet.` : "No mistake was heard in this run." }));
+        row.findings.length ? make("ul", { className: "plain-list" }, row.findings.map(one => make("li", {}, make("span", { className: "tag" + (/confirmed|every time/i.test(one.status) && !/not/i.test(one.status) ? " bad" : " off"), textContent: one.status }), make("b", { textContent: fault(one.title) }), make("small", { textContent: `${one.failed} of ${one.of} ${one.unit}. ${one.cause}${GRADE[one.grade] ? ` ${GRADE[one.grade][0]}.` : ""}` })))) : make("p", { className: "soft", textContent: row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet.` : "No mistake was heard in this run." }));
     }));
   }
 
@@ -180,7 +200,7 @@ const Insight = (() => {
     const all = cases(run).flatMap(test => test.clips.map((clip, at) => ({ test, clip, at })));
     const explained = rules(run).map((entry, index) => {
       const risky = entry.rows.filter(row => row.fails), names = new Set(risky.flatMap(row => row.bad));
-      return { run, check: entry.check, entry, index, point: risky[0]?.point, takes: all.filter(take => take.test.stage === "proof" && take.test.check === entry.check),
+      return { run, check: entry.check, entry, exam: entry.exam, index, point: risky[0]?.point, takes: all.filter(take => take.test.stage === "proof" && take.test.check === entry.check),
         bad: all.filter(take => names.has(take.clip.clip)), failed: risky.reduce((sum, row) => sum + row.failed, 0), of: risky.reduce((sum, row) => sum + row.made, 0),
         facts: entry.facts, status: entry.held ? "Cause confirmed" : "Cause not confirmed", cause: entry.held ? `${entry.says}.` : `We thought: ${entry.says.toLowerCase()}. It did not hold on new messages.` };
     });
@@ -192,7 +212,7 @@ const Insight = (() => {
           cause: item.why === "money" ? "It kept coming back, but the limit was reached before we could look for the cause." : `It kept coming back, but we could not work out the cause.${everywhere}` };
       }
       const takes = all.filter(take => take.test.check === item.check && JSON.stringify(take.test.point) === JSON.stringify(item.point)), bad = takes.filter(take => take.clip.bad);
-      return { run, check: item.check, point: item.point, takes, bad, failed: bad.length, of: takes.length, status: "Cause unknown", cause: "It kept coming back, but we could not work out the cause." };
+      return { run, check: item.check, exam: item.exam, point: item.point, takes, bad, failed: bad.length, of: takes.length, status: "Cause unknown", cause: "It kept coming back, but we could not work out the cause." };
     });
     const refused = of(run, "contract").filter(item => !item.good && !item.unclear).map(item => ({ run, check: item.check, takes: [], bad: [], failed: 1, of: 1, unit: "requests", confirmed: true, status: "Confirmed in one request",
       cause: `${item.name}: the voice answered ${item.status} instead of refusing.`, facts: [["What we sent", item.name], ["What should happen", item.detail]] }));
@@ -227,6 +247,7 @@ const Insight = (() => {
       ["How often", `${finding.failed} of ${finding.of} ${finding.unit || "takes"} went wrong`],
       ["Where", finding.point ? `${spokenAs(finding.point)}, ${alsoAs(finding.point).toLowerCase()}` : ""],
       ["Prediction", entry ? `${entry.right} of ${entry.of} new messages went as written down before recording. Cause suggested by ${entry.by}.` : ""],
+      ["Cross-examined", finding.exam?.says || ""],
       ["Heard by people", (entry && run.heard?.[finding.index]?.text) || "Not checked yet"],
       ["Suggestion", finding.fix || FIXES.find(([shape]) => shape.test(finding.check))?.[1] || "Listen to the examples and check this condition."],
       ["Run", `${name(run)}, ${voice(run)}, ${when(run.created)}`], ...(finding.facts || [])].filter(([, value]) => value);
@@ -367,7 +388,8 @@ const Insight = (() => {
 
   // The report
 
-  const FIXES = [[/^feeling/, "Check that each feeling changes the sound for every speaker and message length before release."], [/^fact:date/, "Read dates day first for Indian languages, or say in the docs which order is used."], [/changed the tone|switched off/, "Offer a separate field for directions, or an option to treat text as plain words. Warn whenever a direction is used."], [/^fact:not/, "Check that words that carry a “not” survive every feeling."], [/^fact:/, "Check amounts and codes in this condition before each release."], [/^loop/, "Stop a clip that repeats the same words."], [/^limit not enforced/, "Check the length on the server as well, and refuse anything over the limit with a clear error."], [/^audio out of proportion/, "Remove combining marks that are not part of the language before sending text, and cap the audio length of one request."], [/^cut ending/, "Check that a clip ends in silence before returning it."], [/read aloud/, "Reject marks the model does not know, with a clear error."]];
+  const advice = check => FIXES.find(([shape]) => shape.test(check))?.[1] || "Listen to the examples and check this condition.";
+  const FIXES = [[/^sounds different from its twin/, "Bring every text to one form before speaking: Unicode NFC, amounts with one kind of digit and comma, and no hidden characters."], [/^the amount is lost/, "Check how clearly amounts are said in this condition over a phone line, not only in full quality."], [/^feeling/, "Check that each feeling changes the sound for every speaker and message length before release."], [/^fact:date/, "Read dates day first for Indian languages, or say in the docs which order is used."], [/changed the tone|switched off/, "Offer a separate field for directions, or an option to treat text as plain words. Warn whenever a direction is used."], [/^fact:not/, "Check that words that carry a “not” survive every feeling."], [/^fact:/, "Check amounts and codes in this condition before each release."], [/^loop/, "Stop a clip that repeats the same words."], [/^limit not enforced/, "Check the length on the server as well, and refuse anything over the limit with a clear error."], [/^audio out of proportion/, "Remove combining marks that are not part of the language before sending text, and cap the audio length of one request."], [/^cut ending/, "Check that a clip ends in silence before returning it."], [/read aloud/, "Reject marks the model does not know, with a clear error."]];
   const table = (head, rows) => rows.length ? `| ${head.join(" | ")} |\n|${head.map(() => "---").join("|")}|\n${rows.map(row => `| ${row.map(cell => String(cell).replace(/\|/g, "/").replace(/\n/g, " ")).join(" | ")} |`).join("\n")}\n` : "";
 
   function write(run, notes) {
@@ -388,7 +410,7 @@ const Insight = (() => {
       const proof = cases(run).filter(test => test.stage === "proof" && test.check === entry.check), risky = proof.filter(test => test.fails), bad = risky.flatMap(test => test.clips).filter(clip => clip.bad), all = risky.flatMap(test => test.clips);
       const sample = bad[0] || every.find(clip => clip.bad), warned = bad.filter(clip => clip.warnings.length).length;
       out.push(`### ${index + 1}. ${fault(entry.check)}`, "", `- **When:** ${entry.held ? entry.says.replace("It happens with ", "") : `not explained. We thought "${entry.says.toLowerCase()}", but that failed on new messages`}`, `- **How often:** ${bad.length} of ${all.length} takes, on messages the agent had not used before`, `- **Predicted before recording:** ${entry.right} of ${entry.of} right`,
-        `- **Did the service warn?** ${bad.length ? (warned ? `Yes, on ${warned} of ${bad.length}` : "No") : "Not seen"}`, `- **Heard by people:** ${run.heard?.[index]?.text || "not checked yet"}${run.heard?.[index]?.written ? `. ${run.heard[index].written}` : ""}`, ...(run.rechecks || []).filter(r => r.index === index).map(r => `- **${r.cleaned ? "With the text cleaned first" : "Checked again"}:** ${r.words}. ${r.text}`),
+        `- **Did the service warn?** ${bad.length ? (warned ? `Yes, on ${warned} of ${bad.length}` : "No") : "Not seen"}`, ...(entry.exam?.says ? [`- **Cross-examined:** ${entry.exam.says}`] : []), `- **Heard by people:** ${run.heard?.[index]?.text || "not checked yet"}${run.heard?.[index]?.written ? `. ${run.heard[index].written}` : ""}`, ...(run.rechecks || []).filter(r => r.index === index).map(r => `- **${r.cleaned ? "With the text cleaned first" : "Checked again"}:** ${r.words}. ${r.text}`),
         ...(entry.shortest ? [`- **Shortest text that still fails:** ${entry.shortest.text} (${entry.shortest.failed} of ${entry.shortest.takes} takes)`] : []), `- **Suggestion:** ${FIXES.find(([shape]) => shape.test(entry.check))?.[1] || "Listen to the examples and check this condition."}`);
       for (const [label, value] of entry.facts || []) out.push(`- **${label}:** ${value}`);
       if (entry.ears) out.push("- **Be careful:** only the speech recogniser and Prism say so. One misheard word is enough for that, so people should listen first");
@@ -436,5 +458,5 @@ const Insight = (() => {
   $("copy-report").onclick = async event => { const node = event.target; try { await navigator.clipboard.writeText($("report-text").textContent); node.textContent = "Copied"; } catch { getSelection().selectAllChildren($("report-text")); node.textContent = "Selected. Press Ctrl+C"; } setTimeout(() => { node.textContent = "Copy"; }, 2500); };
   $("save-report").onclick = () => saveFile($("report-text").textContent, "sarvam-feedback.md", "text/markdown");
 
-  return { rechecked, home, findings, runs, analytics, report, write, shared, summary, soundsOf };
+  return { rechecked, home, findings, runs, analytics, report, write, shared, summary, soundsOf, found, advice };
 })();
