@@ -1,7 +1,7 @@
 // Runs the Python agent away from the page, so the page stays responsive.
 let ready;
 
-async function start(base, pyodideBase) {
+async function start(base, pyodideBase, privateFiles) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
@@ -14,11 +14,20 @@ async function start(base, pyodideBase) {
     if (!reply.ok) throw new Error("Could not load " + file);
     python.FS.writeFile("/app/" + file, await reply.text());
   }));
-  // The private checks, only on a computer that has them. A host without them answers 404 or the home page, and both are ignored.
-  const extra = await fetch(base + "private/pack.py", { cache: "no-cache" }).catch(() => null);
-  if (extra?.ok && !(extra.headers.get("content-type") || "").includes("text/html")) {
-    python.FS.mkdirTree("/app/private");
-    python.FS.writeFile("/app/private/pack.py", await extra.text());
+  // The private checks. From the team's Hugging Face dataset when the page has access (so app-only sessions stay
+  // current), otherwise from this host if it ships them. A host without them answers 404 or the home page, both ignored.
+  if (privateFiles && Object.keys(privateFiles).length) {
+    for (const [sub, text] of Object.entries(privateFiles)) {
+      const full = "/app/private/" + sub;
+      python.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+      python.FS.writeFile(full, text);
+    }
+  } else {
+    const extra = await fetch(base + "private/pack.py", { cache: "no-cache" }).catch(() => null);
+    if (extra?.ok && !(extra.headers.get("content-type") || "").includes("text/html")) {
+      python.FS.mkdirTree("/app/private");
+      python.FS.writeFile("/app/private/pack.py", await extra.text());
+    }
   }
   python.runPython("import sys; sys.path[:0] = ['/app', '/app/live']");
   const bridge = python.pyimport("bridge");
@@ -29,7 +38,7 @@ async function start(base, pyodideBase) {
 onmessage = async ({ data }) => {
   try {
     if (data.type === "load") {
-      ready = start(data.base, data.pyodide);
+      ready = start(data.base, data.pyodide, data.private);
       return postMessage({ type: "ready", planted: JSON.parse((await ready).planted()), about: JSON.parse((await ready).about()) });
     }
     const agent = await ready;

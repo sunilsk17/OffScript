@@ -7,7 +7,7 @@ const Hypotheses = (() => {
   const get = (key, fallback) => memory[key] ?? store(key, fallback);
   const QUEUE = "offscript-queue", IMPORTED = "offscript-imported", IDEAS = "offscript-ideas", OPTIONS = "offscript-scout";
   const wished = () => $("focus-text").value.trim();     // the one box at the top also says what Scout should look at
-  const queue = () => get(QUEUE, { keys: [], specs: {} }), options = () => ({ mode: "manual", count: 5, listen: true, ...get(OPTIONS, {}) });
+  const queue = () => get(QUEUE, { keys: [], specs: {} }), options = () => ({ mode: "manual", count: 5, ...get(OPTIONS, {}), listen: true });      // listening is always on
   const SAYS = { held: "Held", broke: "Broke", noted: "Noted", unclear: "No clear answer", skipped: "Not run", invalid: "Test needs fixing", survived: "Survived", wrong: "Ruled out", open: "Open" };
   const GOOD = ["held", "noted", "survived"];
   const NEEDS = { "second key": "A second key", feelings: "Feelings in the voice settings", flash: "A Flash voice", owner: "The owner's OK", websocket: "The command line" };
