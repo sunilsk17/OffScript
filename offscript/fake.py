@@ -94,12 +94,12 @@ def _no_tens(written):
 class FakeSarvam:
     simulated = True
 
-    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None, account="A", cloud=None, acts=False, says=None):
-        """`often` sets how often the digits, ending and loop bugs strike, instead of 0.4 to 0.6.
+    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None, account="A", cloud=None, acts=False, says=None, only=None):
+        """`often` sets how often the digits, ending and loop bugs strike, instead of 0.4 to 0.6. `only` limits a bug to some languages: {bug: languages}.
 
         `obeys` is how it treats directions: exact, loose (also misspelt or in capitals), early (only near the start) or none."""
         self.bugs, self.seed, self.mishears, self.obeys = set(bugs), seed, mishears, obeys
-        self.often = often
+        self.often, self.only = often, only or {}
         self.account, self.cloud = account, cloud if cloud is not None else {"dicts": {}, "gone": {}, "next": 0}
         self.acts, self.says = acts, says     # act each feeling out more fully, and how figures are read out
         self.calls = Counter()
@@ -111,9 +111,13 @@ class FakeSarvam:
 
     def other(self):
         """A second account on the same service."""
-        second = FakeSarvam(self.bugs, self.seed, account="B", cloud=self.cloud)
+        second = FakeSarvam(self.bugs, self.seed, account="B", cloud=self.cloud, only=self.only)
         second._said, second._lock = self._said, self._lock      # one Saaras listens to both accounts' clips
         return second
+
+    def _here(self, bug, body):
+        """Does this voice have this fault, in this language?"""
+        return bug in self.bugs and body["language_code"] in self.only.get(bug, LANGUAGES)
 
     def speak(self, body, timeout=None, tries=4):
         body = self._with_dictionary(body)
@@ -123,8 +127,8 @@ class FakeSarvam:
             key = repr(sorted(body.items()))
             self.calls[key] += 1
             luck = np.random.default_rng(int(hashlib.sha256(f"{self.seed}{key}{self.calls[key]}".encode()).hexdigest()[:12], 16))
-        bugs = self.bugs if body["model"] == "practice-new" else set()
-        if "wobble" in self.bugs and self.calls[key] % 2 == 0:
+        bugs = {bug for bug in self.bugs if self._here(bug, body)} if body["model"] == "practice-new" else set()
+        if self._here("wobble", body) and self.calls[key] % 2 == 0:
             body = {**body, "pace": body.get("pace", 1.0) * 0.5}
         samples, heard = self._perform(body, bugs, luck)
         with self._lock:
@@ -245,7 +249,7 @@ class FakeSarvam:
 
     def _validate(self, body, limit=400):
         text, known = body["text"], {name for names in SPEAKERS.values() for name in names}
-        if not re.sub(r"\{[^{}]*\}", "", text).strip() and "emptyok" not in self.bugs:
+        if not re.sub(r"\{[^{}]*\}", "", text).strip() and not self._here("emptyok", body):
             raise ApiError(400, "text is empty")
         size = self._size(text)
         if size > limit and "overrun" not in self.bugs:

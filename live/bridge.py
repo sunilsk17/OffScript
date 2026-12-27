@@ -14,7 +14,7 @@ from offscript.agent import Agent
 from offscript.budget import Budget, OutOfBudget
 from offscript.config import read_voices
 from offscript.deepseek import BASE as DEEPSEEK, TOKEN_FACTORY, TOKEN_FACTORY_MODEL, DeepSeek
-from offscript.explore import REPLAYS, Explorer, Refused, Watched, again, recheck, refusal
+from offscript.explore import REPLAYS, SAYS, Explorer, Refused, Watched, again, recheck, refusal
 from offscript.fake import API_PLANTED, SWEEP_PLANTED, FLAT, HARDER, LOOP_PLANTED, PLANTED, FakeSarvam, voices
 from offscript.lab import Lab, offered_speakers
 from offscript.trail import Recorded, plain
@@ -28,7 +28,8 @@ from offscript.selftest import DEMO_LANGUAGES, SIGNS
 from offscript.shield import clean
 from offscript.seeds import CATEGORIES, FIXES, SEEDS
 from offscript.surface import CHECKS, Surface
-from offscript.sweep import Sweep
+from offscript.grid import RELATED
+from offscript.sweep import EVERY, Sweep, amount_ideas
 from offscript.threats import THREATS, CustomerText, summary as threat_summary
 from offscript.variants import SETTINGS
 
@@ -376,7 +377,10 @@ VOICES = Path("/voices.toml")     # where the settings from the page are written
 HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
 WILD = ("zero", "tail", "code", "english", "echo", "filler")
 POOLS = {"feelings": tuple(FLAT), "details": tuple(details.FAULTS), "sweep": tuple(SWEEP_PLANTED)}
+# Faults that a plain voice shows, so a run in every language can meet them. Each lives in one language, or in one family.
+SHOWS = {"mistakes": tuple(SWEEP_PLANTED), "limits": ("code", "english", "echo", "filler", "tail", "inflate"), "details": tuple(details.FAULTS), "feelings": ("flatsad",)}
 LOOP_HABITS = {**HABITS, "emoji": "obeys directions, and an angry emoji too", "tolerant": "also obeys a direction with spaces inside it or the wrong closing bracket"}
+MOST_EVERY = 900       # most clips of a run in every language. With a key, the spending limit comes long before
 trip = {}
 
 
@@ -384,7 +388,8 @@ def about():
     """What the setup screen offers."""
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
                   "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
-                  "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES),
+                  "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES), "cards": {row["id"]: {"title": row["title"], "asks": row["asks"]} for row in amount_ideas()},
+                  "amounts": {"ending": SAYS["ending"], "size": SAYS["size"]},
                   "hypotheses": [c._asdict() for c in CHECKS], "seeds": SEEDS, "categories": CATEGORIES, "fixes": FIXES, "suspects": digits.SUSPECTS})
 
 
@@ -418,7 +423,8 @@ def writer(ideas_key, sarvam_key):
     return None
 
 
-def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False, shuffle=False, suspects=True):
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False, shuffle=False, suspects=True, every=False):
+    """`every` runs each idea in all of the languages, one clip each, instead of one language for the whole run."""
     trip.clear()
     random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
     shutil.rmtree(LOOP, ignore_errors=True)
@@ -436,11 +442,13 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         extra = {"made": agent.made, "spent": agent.lab.budget.spent} if agent else {}
         if kind in ("case", "done"):
             extra["map"] = agent.coverage()
-            if goal == "customer":
+            if every:
+                pass        # the grid says it all
+            elif goal == "customer":
                 extra["threats"] = threat_summary(agent)
-            if goal == "feelings":
+            elif goal == "feelings":
                 extra["feelings"] = feelings.summary(agent)
-            if goal in ("limits", "details"):
+            elif goal in ("limits", "details"):
                 extra["kinds"] = limit_summary(agent)
         if kind == "done":
             extra["costs"] = {k: round(v, 4) for k, v in agent.lab.budget.by_kind.items()}
@@ -456,7 +464,10 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
     luck, asked = random.Random(f"cast {seed}"), list(LANGUAGES) if language == "random" else language.split(",")
     language, languages = asked[0], asked
     wanted = focus.check(json.loads(wanted)) if wanted else None
-    planted, habit, Loop = [], "", {"customer": CustomerText, "limits": Limits, "feelings": feelings.Feelings, "details": details.Details, "api": Surface, "sweep": Sweep}.get(goal, Explorer)
+    planted, only, habit, Loop = [], {}, "", {"customer": CustomerText, "limits": Limits, "feelings": feelings.Feelings, "details": details.Details, "api": Surface}.get(goal, Explorer)
+    every = bool(every) or goal == "sweep"
+    if every:
+        Loop = EVERY.get(goal, Loop)
     def book(lab):
         """An empty text means no notebook, and {} means a new one."""
         name = lab.voices["new"].model if live else f"pretend voice {voice}, {hidden} hidden"
@@ -499,12 +510,20 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             habit = (random.Random(f"habit {voice}") if voice else random).choice(list(LOOP_HABITS))
         elif goal == "api":
             planted = random.sample(tuple(API_PLANTED), max(0, min(6, 2 * int(hidden), len(API_PLANTED))))
+        elif every:
+            pool = SHOWS["mistakes" if goal == "sweep" else goal]
+            planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden), len(pool))))
+            where = random.Random(f"where {voice}") if voice else random
+            for bug in planted if goal != "sweep" and goal != "mistakes" else []:       # those two say where they are themselves
+                home = where.choice([code for code in asked if code != "en-IN"] or asked)
+                family = next((group for group in RELATED if home in group), (home,))
+                only[bug] = list(family) if where.random() < 0.5 else [home]
         else:
             # A numbered voice keeps its faults from run to run, so there is something to learn about it.
             pool = POOLS.get(goal) or (HIDEABLE + WILD if voice and goal == "limits" else HIDEABLE)
             pool = pool + (tuple(LOOP_PLANTED) if goal == "limits" and not voice else ())
             planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden))))
-        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", **({"acts": True, "says": details.aloud} if goal in ("feelings", "details") else {}))
+        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", only=only, **({"acts": True, "says": details.aloud} if goal in ("feelings", "details") else {}))
         api, other, ideas = Watched(fake, say), fake.other(), None
         if goal == "api" or queue:
             api = Recorded(api, before=sending)
@@ -512,17 +531,21 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
         lab = Lab(api, voices(), Budget(1e9), LOOP)
         more = {"other": other, "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {}
         agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
-    mixed = len(languages) > 1
+    mixed = len(languages) > 1 or every
     if goal == "api":
-        agent.languages = languages
+        agent.languages, agent.every = languages, every
+    elif every:
+        agent.mix(languages)
+        agent.max_clips = MOST_EVERY
     elif mixed and hasattr(agent, "voice") and goal == "customer":
         language = luck.choice(languages)      # learning what this voice sounds like is paid for again in every language, so one has to do
         agent.language = language
     elif mixed:
         agent.mix(languages)
         agent.looks = min(max(4, min(120, int(tests))), len(agent.points))
+    one = "Every language" if every and len(languages) == len(LANGUAGES) else f"{len(languages)} languages" if every else "Mixed languages" if mixed and goal != "customer" else LANGUAGES[language].name
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
-    say("start", live=live, goal=goal, language="Mixed languages" if mixed and goal != "customer" else LANGUAGES[language].name, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
+    say("start", live=live, goal=goal, every=every, language=one, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
         styles=agent.styles, feels=agent.feels, looks=agent.looks, focus=wanted, book=agent.notes and agent.notes.voice, lessons=len(agent.notes.trusted(agent.GOAL)) if agent.notes else 0)
     if mixed or shuffle:
         speakers = lab.voices["new"].speakers
@@ -543,7 +566,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             fake.bugs |= set(extra)
         service = Surface(lab, language, scene, int(seed), ideas, say, other=other, owner_ok=bool(owner), share=bool(share), queue={**json.loads(queue), "rounds": 1, "auto": False})
         say("stage", stage="service")
-        service.languages = languages
+        service.languages, service.every = languages, every
         service.run()
         if not live:
             fake.bugs -= set(extra)      # what is wrong with the service must not colour the voice test
@@ -551,7 +574,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
     why = agent.run()
     if why not in ("spending limit", "refused"):
         agent.finish()
-    say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **SWEEP_PLANTED, **FLAT, **details.FAULTS}[name] for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
+    say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **SWEEP_PLANTED, **FLAT, **details.FAULTS}[name] + (f" (only in {', '.join(LANGUAGES[code].name for code in only[name])})" if name in only else "") for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
 
 
 def _why_not(problem, model, language):
@@ -677,13 +700,14 @@ def recheck_all(items, key, settings, limit, tell):
 
 
 def recheck_each(lab, items, say):
-    loops = {"limits": Limits, "details": details.Details, "sweep": Sweep}
+    loops = {"limits": Limits, "details": details.Details}
     for number, item in enumerate(items, 1):
         where = {"run": item["run"], "index": item["index"], "number": number, "of": len(items)}
         if item["goal"] not in REPLAYS and not item["entry"].get("digits"):
             say(**where, verdict="cannot rerun here", failed=0, takes=0)
             continue
-        agent = loops.get(item["goal"], Explorer)(lab, item["language"], item["scene"], 0, None, lambda kind, **more: None, max_clips=1000)
+        amounts = any("ending" in test["point"] for test in (item["entry"].get("rule") or {}).get("tests", []))      # found by a run in every language
+        agent = (Sweep if amounts else loops.get(item["goal"], Explorer))(lab, item["language"], item["scene"], 0, None, lambda kind, **more: None, max_clips=1000)
         try:
             result = recheck(agent, item["entry"])
         except OutOfBudget:

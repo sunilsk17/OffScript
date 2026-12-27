@@ -12,6 +12,9 @@ Code writes every line in here. No model can edit it, change how it is scored, o
 import json
 from copy import deepcopy
 
+from .digits import PLACES
+from .grid import relatives
+
 MOST_LESSONS, MOST_OPEN, CHECKS, PROOFS = 60, 40, 2, 2     # at the start of each run: lessons tested, and guesses put to the proof
 MISSES = 2                                      # wrong this many times in a row, and a lesson is retired
 STATES = ("active", "guess", "retired", "merged")
@@ -19,7 +22,7 @@ WHY = ("unfinished", "narrower", "wider", "")     # where a guess came from, the
 EMPTY = {"runs": 0, "lessons": [], "open": [], "cells": {}}
 
 
-MOST_AMOUNTS = 30
+MOST_AMOUNTS, MOST_RULES = 30, 12
 
 
 class BadNotebook(ValueError):
@@ -141,6 +144,20 @@ class Notebook:
         amounts.append([language, number])
         del amounts[:-MOST_AMOUNTS]
 
+    # Digit rules
+
+    def rules_for(self, language):
+        """Digit rules proven in a related language and not tried in this one yet, the newest first. They are ideas here, not facts."""
+        near = relatives(language)
+        return [rule for rule in reversed(self.mine.get("rules", [])) if rule["language"] in near and language not in rule["tried"]]
+
+    def keep_rule(self, language, fits, number, says):
+        rules = self.mine.setdefault("rules", [])
+        rules[:] = [r for r in rules if (r["language"], r["fits"]) != (language, fits)]
+        rules.append({"language": language, "fits": fits, "number": number, "says": says, "tried": [language]})
+        del rules[:-MOST_RULES]
+        return rules[-1]
+
     def count(self, goal, language, row, column, takes, new_faults):
         cell = self.mine["cells"].setdefault(f"{goal}|{language}|{row}|{column}", [0, 0])
         cell[0] += takes
@@ -164,7 +181,8 @@ def _checked(data):
             cells = {str(k): [_whole(v[0]), min(_whole(v[0]), _whole(v[1]))] for k, v in list(book["cells"].items())[:5000] if str(k).count("|") == 3}
             opened = [{"goal": str(r["goal"]), "language": str(r["language"]), "check": str(r["check"])[:80], "when": _when(r["when"]), "run": _whole(r["run"])} for r in book["open"][:MOST_OPEN]]
             amounts = [[str(code)[:10], _whole(number)] for code, number in book.get("amounts", [])[-MOST_AMOUNTS:]]
-            out["voices"][str(voice)[:80]] = {"runs": _whole(book["runs"]), "lessons": lessons, "open": opened, "cells": cells, **({"amounts": amounts} if amounts else {})}
+            rules = [_rule(r) for r in book.get("rules", [])[-MOST_RULES:]]
+            out["voices"][str(voice)[:80]] = {"runs": _whole(book["runs"]), "lessons": lessons, "open": opened, "cells": cells, **({"amounts": amounts} if amounts else {}), **({"rules": rules} if rules else {})}
         return out
     except BadNotebook:
         raise
@@ -182,6 +200,13 @@ def _when(when):
     if not isinstance(when, dict) or not when or not all(isinstance(v, list) and v and all(isinstance(x, str) for x in v) for v in when.values()):
         raise BadNotebook("That file is not a notebook.")
     return {str(k)[:40]: [x[:40] for x in v] for k, v in when.items()}
+
+
+def _rule(rule):
+    fits = {str(int(place)): sorted({_whole(d) for d in allowed}) for place, allowed in rule["fits"].items()}
+    if not fits or any(int(place) not in PLACES or not allowed or allowed[-1] > 9 for place, allowed in fits.items()):
+        raise BadNotebook("That file is not a notebook.")
+    return {"language": str(rule["language"])[:10], "fits": fits, "number": _whole(rule["number"]), "says": str(rule["says"])[:300], "tried": [str(x)[:10] for x in rule["tried"][:20]]}
 
 
 def _lesson(note):

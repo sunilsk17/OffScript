@@ -10,10 +10,11 @@ in this repository) that registers itself here through `install()` when it is pr
 
 import json
 import random
-from collections import namedtuple
+from collections import Counter, namedtuple
 
-from . import audio, judge as judging, repair, spec
+from . import audio, grid, judge as judging, repair, spec
 from .budget import OutOfBudget
+from .languages import LANGUAGES
 from .seeds import CATEGORIES, FIXES, SEEDS
 from .sarvam import ApiError, Lost, NoAccess
 from .trail import Recorded
@@ -69,6 +70,7 @@ class Surface:
         self.now = None      # the check that is running
         self.languages, self.random = [language], random.Random(seed)      # with several, every check draws one
         self.spoken = {}
+        self.every, self.rows, self.squares = False, [], {}      # every: each check runs in all languages, instead of in one
         self.share = share      # may the model that writes ideas see what real runs found?
         self.notes = notes      # a notebook and a plain-words focus belong to the other goals. This one has neither
         self.voice = lab.voices["new"]
@@ -131,13 +133,13 @@ class Surface:
                 wav = entry.pop("_wav", None)
                 steps.append({**entry, "clip": self.file(wav)} if wav else entry)
             self.mark = len(self.trail)
-        key = self.work(check)
+        key = self.place(check)
         if steps:
             self.proof[key] = steps
         elif key in self.proof and result.status != "skipped":
             steps = [{**step, "shared_with": key} for step in self.proof[key]]      # a check that reuses another's requests shows them
         judge = {"verdict": result.status, "reason": result.detail, "question": check.asks, "judged_by": "a fixed rule in code, not a model", "severity_if_broken": check.severity,
-                 "definition": judging.definition(key, self.specs.get(check.id))}
+                 "definition": judging.definition(self.work(check), self.specs.get(check.id))}
         if self.judgements.get(key) and result.status != "skipped":
             judge["judged_by"], judge["judgements"] = "Sarvam 105B, checked by Prism", self.judgements[key]
         if key in self.tally and result.status != "skipped":
@@ -191,7 +193,9 @@ class Surface:
         self.tell("checks", checks=[c._asdict() for c in self.todo])
         why = "finished"
         try:
-            for check in self.todo:
+            if self.every:
+                why = self.sweep(self.todo, self.attempt)
+            for check in [] if self.every else self.todo:
                 if not self.can(check):
                     continue
                 key = self.work(check)
@@ -212,6 +216,7 @@ class Surface:
                     self.report(check, result)
                     break
                 self.report(check, result)
+                self.clean_up()      # a dictionary left behind counts against the account's cap of 10
             ticked = self.queue and (self.queue.get("specs") or self.queue.get("seeds"))
             if ticked and why in ("finished", "spending limit") or why == "finished" and self.rounds and not self.queue:
                 why = self.new_ideas(why)      # what a person ticked is always tried or reported, also when little money is left
@@ -222,6 +227,66 @@ class Surface:
 
     def draw(self):
         self.language = self.random.choice(self.languages)
+
+    def sweep(self, checks, attempt, history=None):
+        """Every check in every language, one square at a time. One that breaks is tried next in related languages."""
+        checks, why = [c for c in checks if self.can(c)], "finished"
+        self.rows += checks
+        queue, seen = grid.order(checks, self.languages), {c.id: [] for c in checks}
+        self.show()
+        while queue:
+            check, self.language = queue.pop(0)
+            self.lab.fix, key = self.patch(check), self.place(check)
+            try:
+                if key not in self.results:
+                    self.results[key] = self.tried(check, lambda: attempt(check))
+                result = self.results[key]
+            except OutOfBudget:
+                why = "spending limit"      # a cheaper one may still fit
+                continue
+            except NoAccess as error:
+                self.report(check, Result("skipped", f"{error}."))
+                return "key refused"
+            except (ApiError, Lost):
+                result = Result("unclear", "The service gave no clear answer, so this could not be judged.")
+            finally:
+                self.clean_up()       # what one square made may not help or hurt the next
+            result = self.report(check, result)
+            seen[check.id].append((self.language, result))
+            self.squares[check.id, self.language] = result.status
+            if result.status == "skipped":      # what is missing here is missing in every language
+                queue = [square for square in queue if square[0] is not check]
+            if result.status == "broke":
+                grid.chase(queue, check, self.language)
+            self.show()
+        for check in checks:
+            if not seen[check.id]:
+                self.report(check, Result("skipped", "It would cost more than your spending limit."))
+            elif history is not None:
+                status, detail = self.together(seen[check.id])
+                history.append((self.specs[check.id], status, check.title, detail))
+        return why
+
+    @staticmethod
+    def together(rows):
+        """One result for a check that ran in several languages, for whoever writes the follow-ups."""
+        broke = [LANGUAGES[code].name for code, result in rows if result.status == "broke"]
+        if broke:
+            return "broke", f"Broke in {len(broke)} of {len(rows)} languages: {', '.join(broke)}. {next(r.detail for _, r in rows if r.status == 'broke')}"
+        status = Counter(result.status for _, result in rows).most_common(1)[0][0]
+        return status, f"The same in {len(rows)} languages. {next(r.detail for _, r in rows if r.status == status)}"
+
+    def show(self):
+        """The grid of checks by languages."""
+        states = {"broke": "failed", "held": "passed once", "noted": "passed once", "skipped": "left out"}
+        cells = []
+        for check in self.rows:
+            for code in self.languages:
+                status = self.squares.get((check.id, code))
+                failed, runs = self.tally.get(f"{self.work(check)} {code}", (int(status == "broke"), int(bool(status))))
+                state = states.get(status, "not sure") if status else "to test"
+                cells.append([check.id, code, runs if status else 0, failed if status else 0, "passed" if state == "passed once" and runs > 1 else state])
+        self.tell("grid", part="service", cards=[{"id": c.id, "title": c.title, "asks": c.asks} for c in self.rows], languages=self.languages, cells=cells)
 
     def patch(self, check):
         """How this check's requests are changed, because somebody fixed them. Checks that share requests share the fix."""
@@ -295,7 +360,11 @@ class Surface:
                 continue
             empty = 0
             self.tell("checks", checks=[{**c._asdict(), "spec": self.specs[c.id], "axis": self.specs[c.id].get("axis", "")} for c in ready], more=True, round=round_)
-            for check in ready:
+            if self.every:
+                why = self.sweep(ready, lambda check: spec.run(self, self.specs[check.id]), history)
+                if why == "key refused":
+                    break
+            for check in [] if self.every else ready:
                 self.draw()
                 try:
                     idea, self.lab.fix = self.specs[check.id], self.patch(check)
@@ -307,6 +376,7 @@ class Surface:
                 except (ApiError, Lost):
                     result = Result("unclear", "The service gave no clear answer, so this could not be judged.")
                 result = self.report(check, result)
+                self.clean_up()      # same: nothing one idea made may fill the account's 10 dictionaries
                 history.append((self.specs[check.id], result.status, check.title, result.detail))
             if why == "spending limit":
                 break
@@ -342,14 +412,14 @@ class Surface:
         facts = judging.evidence(self.trail[start:], result.rows)
         pretend = {"code_verdict": result.status, "code_reason": result.detail} if getattr(self.lab.api, "pretend", False) else {}
         status, why, record = judging.decide(self.lab, judging.definition(self.work(self.now), self.specs.get(self.now.id)), {**facts, **pretend})
-        self.judgements.setdefault(self.work(self.now), []).append({"run": number, "verdict": status, "code": result.status, **record})
+        self.judgements.setdefault(self.place(self.now), []).append({"run": number, "verdict": status, "code": result.status, **record})
         return result._replace(status=status, detail=why)
 
     def tried(self, check, work):
         """Runs a check from scratch as often as asked. The verdict only stands if every run agrees."""
         self.now = check
         if self.repeat == 1:
-            return self.confirmed(self.work(check), work)
+            return self.confirmed(self.place(check), work)
         results = []
         for number in range(1, self.repeat + 1):
             try:
@@ -364,7 +434,7 @@ class Surface:
                 return results[-1]
             self.clean_up()      # nothing one run made may help or hurt the next
         broke, of = sum(r.status == "broke" for r in results), len(results)
-        self.tally[self.work(check)] = (broke, of)
+        self.tally[self.place(check)] = (broke, of)
         rows = [[f"Run {number}", f"{r.status}: {r.detail}"] for number, r in enumerate(results, 1)]
         clips = [{**clip, "label": f"Run {number}: {clip['label']}"} for number, r in enumerate(results, 1) for clip in r.clips]
         if len({r.status for r in results}) == 1:
@@ -395,6 +465,10 @@ class Surface:
     def work(self, check):
         """Checks that ask the same question share one set of requests."""
         return SHARED.get(check.id, check.id)
+
+    def place(self, check):
+        """What a result is filed under: its check, and also the language when it runs in all of them."""
+        return f"{self.work(check)} {self.language}" if self.every else self.work(check)
 
     def can(self, check):
         reason = NEEDS[check.needs](self) if check.needs in NEEDS else ""

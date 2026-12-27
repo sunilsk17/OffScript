@@ -132,6 +132,27 @@ def explain(number, say, luck=None, tell=lambda **more: None, words_twin=None, c
     return result
 
 
+def offer(rule, number, say, luck=None, tell=lambda **more: None):
+    """Tries a rule that was proven somewhere else: eight sealed amounts, said once each. The first one that goes against it ends it."""
+    sealed = _seal(number, rule, 1, {}, luck or random.Random(number))
+    if sealed is None:
+        return {"claim": None, "why": "There are no safe amounts to compare with."}
+    tell(stage="sealed", rule=sealed)
+    rows = []
+    for test in sealed["tests"]:
+        answers = [say(test["number"])]
+        if answers[0] is not test["fails"]:        # one take may be bad luck, so two more decide
+            answers += [say(test["number"]) for _ in range(2)]
+        wrong = None if answers.count(True) == answers.count(False) else answers.count(True) > answers.count(False)
+        rows.append({**test, "wrong": wrong, "right": wrong is test["fails"]})
+        tell(stage="proof", row=rows[-1], number=len(rows), of=len(sealed["tests"]))
+        if not rows[-1]["right"]:
+            break
+    right = sum(row["right"] for row in rows)
+    return {"claim": words(rule), "rule": rule, "sealed": sealed, "rows": rows, "right": right, "of": len(sealed["tests"]), "held": right == len(sealed["tests"]),
+            "takes": 1, "failed": rows[0]["number"], "tried": {}, "fixes": {}}
+
+
 def _seal(number, rule, takes, tried, luck):
     """Eight amounts nobody has tried: four inside the rule, and four that miss it by one digit."""
     top = max(p for p in PLACES if p <= number)

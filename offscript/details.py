@@ -123,6 +123,10 @@ class Details(Limits):
         self.bank, self.held = rows[:2], rows[2:]
         self.tell("written", messages=self.bank, held=len(self.held))
 
+    def everyday(self):
+        """The sentences here have room for a detail. An amount needs one of the everyday messages."""
+        return messages.ready_made(self.language, self.situation)[0][0]
+
     def brief(self):
         return "We want to find which dates, times, doses and other details it misreads."
 

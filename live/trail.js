@@ -93,7 +93,7 @@ const Trail = (() => {
         if (data.problem) return says(data.problem, "problem");
         Hypotheses.saveFix(key, { ...fix, by: by.name, why: by.why, language, every: every.checked }, spec);
         if (!then) { says("Saved. Every later run of this check uses it.", "note"); return undo.hidden = false; }
-        const no = Hypotheses.verify(item.id, fix.spec || spec, run, 1);
+        const no = Hypotheses.verify(item.id, fix.spec || spec, run, 1, item.language);
         if (no) says(no, "problem");
       });
       worker.postMessage({ type: "vet", id: item.id, patch: JSON.stringify(fix.patch), spec: fix.spec ? JSON.stringify(fix.spec) : "", live, second: live ? Boolean(f.key2.value.trim()) : true, settings: f.voice.value });
@@ -138,15 +138,15 @@ const Trail = (() => {
       });
       worker.postMessage({ type: "calibrate", id: item.id, spec: spec ? JSON.stringify(spec) : "", language: item.language || run.settings?.language || "hi-IN" });
     });
-    const repeat = button(live ? "Run it 3 more times on the real voice (spends credits)" : "Run it 3 more times (simulation, free)", () => says(Hypotheses.verify(item.id, spec, run)));
-    const mine = run.reviews?.[item.id], note = make("input", { type: "text", placeholder: "Why? Optional", value: mine?.note || "", ariaLabel: "Your note" }), choices = make("div", { className: "seg", role: "group", ariaLabel: "Your verdict" });
+    const repeat = button(live ? "Run it 3 more times on the real voice (spends credits)" : "Run it 3 more times (simulation, free)", () => says(Hypotheses.verify(item.id, spec, run, 3, item.language)));
+    const filed = reviewKey(run, item), mine = run.reviews?.[filed], note = make("input", { type: "text", placeholder: "Why? Optional", value: mine?.note || "", ariaLabel: "Your note" }), choices = make("div", { className: "seg", role: "group", ariaLabel: "Your verdict" });
     const mark = async verdict => {
-      item.review = (run.reviews ||= {})[item.id] = { verdict, note: note.value.trim(), at: Date.now() };
+      item.review = (run.reviews ||= {})[filed] = { verdict, note: note.value.trim(), at: Date.now() };
       paint();
       try { if (state?.run === run && state.going) await keep(true); else await Store.putRun(run); } catch (error) { says(`Your verdict could not be stored: ${error.message}`, "problem"); }
     };
-    const paint = () => choices.replaceChildren(...["agree", "disagree", "not sure"].map(verdict => make("button", { type: "button", textContent: verdict[0].toUpperCase() + verdict.slice(1), ariaPressed: String(run.reviews?.[item.id]?.verdict === verdict), onclick: () => mark(verdict) })));
-    note.onchange = () => { const now = run.reviews?.[item.id]; if (now) mark(now.verdict); };
+    const paint = () => choices.replaceChildren(...["agree", "disagree", "not sure"].map(verdict => make("button", { type: "button", textContent: verdict[0].toUpperCase() + verdict.slice(1), ariaPressed: String(run.reviews?.[filed]?.verdict === verdict), onclick: () => mark(verdict) })));
+    note.onchange = () => { const now = run.reviews?.[filed]; if (now) mark(now.verdict); };
     paint();
     box.append(make("h4", { textContent: "Verify it" }), make("ol", { className: "verify" },
       make("li", {}, make("b", { textContent: "Is the judge right? " }), "Tries this check on pretend voices with known faults.", make("div", {}, judgeTest)),
@@ -218,7 +218,7 @@ const Trail = (() => {
       if (bytes) { let text = ""; for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768)); sounds[name] = btoa(text); }
     }
     return JSON.stringify({ offscript: "evidence", version: 1, run, hypothesis: { id: item.id, title: title || item.title, asks: item.asks, seed: item.seed }, result: { status: item.status, detail: item.detail, rows: item.rows || [] },
-      judge: item.judge, your_verdict: (await find(run))?.reviews?.[item.id], requests: item.evidence || [], sounds }, null, 2);
+      judge: item.judge, your_verdict: await find(run).then(kept => kept?.reviews?.[reviewKey(kept, item)]), language: item.language, requests: item.evidence || [], sounds }, null, 2);
   }
   async function save(item, run, title) {
     const name = String(item.id || title || "hypothesis").toLowerCase().replace(/[^a-z0-9]+/g, "-");

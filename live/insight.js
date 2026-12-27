@@ -14,17 +14,22 @@ const Insight = (() => {
 
   // Saved runs
 
-  // One table out of every run that swept. Real runs if there are any, else the simulations, never the two mixed.
+  // The last grid of each part of a run: ideas about the voice, and ideas about the service.
+  const gridsOf = run => ["service", "voice"].map(part => run.events.findLast(event => event.kind === "grid" && (event.part || "voice") === part)).filter(Boolean);
+  // One table out of every run in all languages. Real runs if there are any, else the simulations, never the two mixed.
   function savedGrid(all) {
-    const last = run => ({ run, grid: run.events.findLast(event => event.kind === "grid") }), found = all.map(last).filter(one => one.grid);
+    const found = all.flatMap(run => gridsOf(run).map(grid => ({ run, grid })));
+    // The same id can mean something else in another kind of test, and a new idea gets a new number in every run.
+    const unique = (run, grid, id) => id === "easy" ? id : grid.part === "service" && /^N-/.test(id) ? grid.cards.find(card => card.id === id)?.title || id : `${start(run).goal === "sweep" ? "mistakes" : grid.part === "service" ? "service" : start(run).goal} ${id}`;
     const real = found.filter(one => start(one.run).live), use = real.length ? real : found;
     $("runs-grid").hidden = !use.length;
     if (!use.length) return;
-    const cards = new Map(), languages = new Set(), cells = new Map(), RANK = ["to test", "left out", "passed once", "passed", "not sure", "failed"];
-    for (const { grid } of use) {
-      grid.cards.forEach(card => cards.set(card.id, card));
+    const cards = new Map(), languages = new Set(), cells = new Map(), RANK = ["to test", "not here", "left out", "passed once", "passed", "not sure", "failed"];
+    for (const { run, grid } of use) {
+      grid.cards.forEach(card => { const id = unique(run, grid, card.id); cards.set(id, { ...card, id }); });
       grid.languages.forEach(code => languages.add(code));
-      for (const [card, language, takes, bad, state] of grid.cells) {
+      for (const [id, language, takes, bad, state] of grid.cells) {
+        const card = unique(run, grid, id);
         const cell = cells.get(`${card} ${language}`) || [card, language, 0, 0, "to test"];
         cell[2] += takes, cell[3] += bad;
         if (RANK.indexOf(state) > RANK.indexOf(cell[4])) cell[4] = state;
@@ -32,8 +37,8 @@ const Insight = (() => {
         cells.set(`${card} ${language}`, cell);
       }
     }
-    $("runs-grid").replaceChildren(make("h2", { textContent: "Every idea, every language" }), make("p", { className: "soft", textContent: `From ${many(use.length, real.length ? "saved real run" : "saved simulation")}.${real.length ? "" : " A simulation says nothing about a real voice."}` }),
-      gridTable({ cards: [...cards.values()], languages: [...languages], cells: [...cells.values()] }));
+    $("runs-grid").replaceChildren(make("h2", { textContent: "Every idea, every language" }), make("p", { className: "soft", textContent: `From ${many(new Set(use.map(one => one.run)).size, real.length ? "saved real run" : "saved simulation")}.${real.length ? "" : " A simulation says nothing about a real voice."}` }),
+      gridTable({ cards: [...cards.values()], languages: [...languages], cells: [...cells.values()] }), make("p", { className: "soft", textContent: GRID_KEY }));
   }
 
   async function runs() {
@@ -128,6 +133,9 @@ const Insight = (() => {
 
   // Home page figures
 
+  // One verdict for each idea about the service. In a run in all languages the worst one speaks for the idea, and `all` has the rest.
+  const verdicts = run => { const ideas = new Map(); for (const item of of(run, "check")) ideas.set(item.id, [...(ideas.get(item.id) || []), item]); return [...ideas.values()].map(all => ({ ...worst(all), all })); };
+
   // A hypothesis is a possible cause of a fault. It is tested once it gets a verdict, and passes if it then predicts new messages.
   function hypotheses(run) {
     const proposed = new Set(), tested = new Set();
@@ -141,7 +149,7 @@ const Insight = (() => {
       }
     }
     // The API checks are hypotheses too. One counts as tested once it ran, whatever it found.
-    const ran = of(run, "check").filter(item => !["skipped", "invalid"].includes(item.status)).length;
+    const ran = verdicts(run).filter(item => !["skipped", "invalid"].includes(item.status)).length;
     return { proposed: proposed.size + of(run, "checks").reduce((sum, item) => sum + item.checks.length, 0), tested: tested.size + ran };
   }
 
@@ -157,7 +165,7 @@ const Insight = (() => {
     const figures = [
       [total(run => hypotheses(run).proposed), "Hypotheses", "possible causes proposed"],
       [total(run => hypotheses(run).tested), "Tested", "given a verdict by tests"],
-      [total(run => rules(run).filter(entry => entry.held).length + of(run, "check").filter(item => ["held", "noted"].includes(item.status)).length), "Passed", "predictions held, API checks held"],
+      [total(run => rules(run).filter(entry => entry.held).length + verdicts(run).filter(item => ["held", "noted"].includes(item.status)).length), "Passed", "predictions held, API checks held"],
       [total(run => found(run).length), "Findings", "faults that kept coming back"],
     ];
     $("kpis").replaceChildren(...figures.map(([value, label, about]) => make(label === "Findings" ? "a" : "div", { className: "stat", ...(label === "Findings" && { href: "#findings" }) }, make("b", { textContent: value }), label, make("span", { textContent: `, ${about}${label === "Findings" ? ". See the list" : ""}` }))));
@@ -177,16 +185,24 @@ const Insight = (() => {
         facts: entry.facts, status: entry.held ? "Cause confirmed" : "Cause not confirmed", cause: entry.held ? `${entry.says}.` : `We thought: ${entry.says.toLowerCase()}. It did not hold on new messages.` };
     });
     const unexplained = of(run, "unexplained").map(item => {
+      if (item.squares) {      // one idea, in every language it failed in
+        const card = gridsOf(run).find(grid => grid.part !== "service")?.cards.find(one => one.id === item.idea?.id) || {}, takes = all.filter(take => item.squares.some(([code]) => casesOf([take.test], card, code).length)), bad = takes.filter(take => take.clip.bad);
+        const everywhere = item.everywhere ? ` It happens in about ${percent(item.everywhere)} of takes, whatever the setting.` : "";
+        return { run, check: item.check, point: item.point, takes, bad, failed: item.squares.reduce((sum, row) => sum + row[1], 0), of: item.squares.reduce((sum, row) => sum + row[2], 0), status: "Cause unknown", facts: [["Idea", item.idea?.title], ["Languages", squaresIn(item)]],
+          cause: item.why === "money" ? "It kept coming back, but the limit was reached before we could look for the cause." : `It kept coming back, but we could not work out the cause.${everywhere}` };
+      }
       const takes = all.filter(take => take.test.check === item.check && JSON.stringify(take.test.point) === JSON.stringify(item.point)), bad = takes.filter(take => take.clip.bad);
       return { run, check: item.check, point: item.point, takes, bad, failed: bad.length, of: takes.length, status: "Cause unknown", cause: "It kept coming back, but we could not work out the cause." };
     });
     const refused = of(run, "contract").filter(item => !item.good && !item.unclear).map(item => ({ run, check: item.check, takes: [], bad: [], failed: 1, of: 1, unit: "requests", confirmed: true, status: "Confirmed in one request",
       cause: `${item.name}: the voice answered ${item.status} instead of refusing.`, facts: [["What we sent", item.name], ["What should happen", item.detail]] }));
-    const broke = of(run, "check").filter(item => item.status === "broke").map(item => ({ run, check: `${item.id}: ${item.title}`, takes: [], bad: [], failed: item.judge?.broke_in ?? 1, of: item.judge?.runs ?? 1, unit: "runs", confirmed: item.judge?.runs > 1, api: item,
+    const broke = verdicts(run).filter(item => item.status === "broke").map(item => item.all.length > 1 ? { run, check: `${item.id}: ${item.title}`, takes: [], bad: [], failed: item.all.filter(one => one.status === "broke").length, of: item.all.length, unit: "languages", confirmed: item.all.some(one => one.status === "broke" && one.judge?.runs > 1), api: item,
+      status: `Broke in ${brokeIn(item.all)}, ${item.severity}`, cause: item.detail, fix: API_FIX(item.seed), facts: item.all.map(one => [languageName(one.language), `${STATUS[one.status]}. ${one.detail}`]) } : ({ run, check: `${item.id}: ${item.title}`, takes: [], bad: [], failed: item.judge?.broke_in ?? 1, of: item.judge?.runs ?? 1, unit: "runs", confirmed: item.judge?.runs > 1, api: item,
       status: item.judge?.runs > 1 ? `Broke every time, ${item.severity}` : `Broke once, not repeated, ${item.severity}`, cause: item.detail, fix: API_FIX(item.seed), facts: item.rows.map(([label, value]) => [label, value]) }));
     return [...explained, ...unexplained, ...refused, ...broke];
   }
 
+  const squaresIn = item => item.squares.map(([code, bad, takes]) => `${languageName(code)} ${bad} of ${takes}`).join(", ");
   const API_FIX = seed => (about.fixes || {})[seed] || "Find out why this broke and tell the service's owner.";
 
   let urls = [];
@@ -221,11 +237,16 @@ const Insight = (() => {
       if (good) nodes.push(make("h3", { textContent: "A take that was fine, to compare" }), make("p", { textContent: `Sent: ${good.clip.sent}` }), make("p", { textContent: `Heard: ${good.clip.heard || "No words"}` }), await player(run, good.clip));
       nodes.push(make("details", {}, make("summary", { textContent: "The exact request, to repeat it" }), make("pre", { textContent: JSON.stringify(clip.steps?.speak?.request || { text: clip.sent }, null, 2) })));
     } else if (finding.api) {
-      for (const item of finding.api.clips || []) nodes.push(make("p", { className: "soft", textContent: item.label }), await player(run, item));
-      const box = make("div", { className: "trail" });
-      Trail.draw(box, finding.api, run.id);
-      box.append(button("Download all evidence", () => Trail.save(finding.api, run.id), { className: "plain" }));
-      nodes.push(box);
+      const all = finding.api.all || [finding.api], holder = make("div"), show = async item => {
+        const parts = all.length > 1 ? [languagePicker(all, item.language, language => show(all.find(one => one.language === language)))] : [];
+        for (const clip of item.clips || []) parts.push(make("p", { className: "soft", textContent: clip.label }), await player(run, clip));
+        const box = make("div", { className: "trail" });
+        Trail.draw(box, item, run.id);
+        box.append(button("Download all evidence", () => Trail.save(item, run.id), { className: "plain" }));
+        holder.replaceChildren(...parts, box);
+      };
+      await show(finding.api);
+      nodes.push(holder);
     } else nodes.push(make("p", { textContent: "No failing take is stored for this finding." }));
     if (finding.bad.length) nodes.push(make("h3", { textContent: "All takes that went wrong" }), make("ul", {}, finding.bad.map(other => make("li", {}, button(`Heard: ${other.clip.heard || "no words"}`, () => openTake(finding, other), { className: "plain" })))));
     where.replaceChildren(...nodes);
@@ -354,10 +375,15 @@ const Insight = (() => {
     const wrong = clips.filter(clip => clip.bad).length, entries = rules(run);
     out.push(`# Product feedback: ${meta.live ? modelName(meta.model) : "SIMULATION, not a real voice"}`, "", `- **Test:** ${name(run)}`, `- **When:** ${new Date(run.created).toLocaleString()}`, `- **Voice:** ${meta.live ? meta.model : "a pretend voice with faults we planted"}`,
       `- **Size:** ${clipsIn(run)} clips, ${cases(run).length} tests${meta.live ? `, about ${rupees(spent(run))}` : ""}${run.ended ? "" : ". The run was stopped early"}`, `- **Made with:** OffScript. ${meta.live ? "Messages by Sarvam 105B, heard by Saaras v4, judged by code and Prism" : "The voice, the hearing and the judging were all simulated. Do not send this as feedback"}`, "");
-    out.push("## In short", "", `${wrong} of ${clips.length} first takes went wrong. ${entries.filter(e => e.held).length ? `${many(entries.filter(e => e.held).length, "fault")} kept coming back, with a cause that predicted new messages.` : "No fault was explained in this run."} **People have ${Object.values(run.heard || {}).some(h => h.good) ? "confirmed at least one by ear." : "not confirmed anything by ear yet, so treat these as leads."}**`, "");
+    const ideas = verdicts(run).filter(item => !["skipped", "invalid"].includes(item.status));
+    out.push("## In short", "", `${ideas.length ? `${ideas.filter(item => item.status === "broke").length} of ${many(ideas.length, "idea")} about the service broke. ` : ""}${clips.length || !ideas.length ? `${wrong} of ${clips.length} first takes went wrong. ` : ""}${!clips.length && ideas.length ? "" : entries.filter(e => e.held).length ? `${many(entries.filter(e => e.held).length, "fault")} kept coming back, with a cause that predicted new messages.` : "No fault was explained in this run."} **People have ${Object.values(run.heard || {}).some(h => h.good) ? "confirmed at least one by ear." : "not confirmed anything by ear yet, so treat these as leads."}**`, "");
     if (notes.trim()) out.push("## Our comments", "", notes.trim(), "");
     out.push("## What we found", "");
-    if (!entries.length && !of(run, "unexplained").length) out.push("Nothing serious kept coming back. Rare faults are easy to miss in a run this size.", "");
+    if (!entries.length && !of(run, "unexplained").length && !verdicts(run).some(one => one.status === "broke")) out.push("Nothing serious kept coming back. Rare faults are easy to miss in a run this size.", "");
+    for (const grid of gridsOf(run)) {
+      const cells = new Map(grid.cells.map(([card, code, takes, bad, state]) => [`${card} ${code}`, state === "failed" ? `**failed ${bad}/${takes}**` : state === "passed" ? `passed ${takes - bad}/${takes}` : state]));
+      out.push(grid.part === "service" ? "### The service, idea by language" : "### The voice, idea by language", "", table(["Idea", ...grid.languages.map(languageName)], grid.cards.map(card => [card.title, ...grid.languages.map(code => cells.get(`${card.id} ${code}`) || "to test")])), "\"Passed once\" is one take. It does not mean safe.", "");
+    }
     entries.forEach((entry, index) => {
       const proof = cases(run).filter(test => test.stage === "proof" && test.check === entry.check), risky = proof.filter(test => test.fails), bad = risky.flatMap(test => test.clips).filter(clip => clip.bad), all = risky.flatMap(test => test.clips);
       const sample = bad[0] || every.find(clip => clip.bad), warned = bad.filter(clip => clip.warnings.length).length;
@@ -371,7 +397,11 @@ const Insight = (() => {
       if (sample) out.push("", `Message: ${sample.text}`, "", `${meta.live ? "Saaras heard" : "Simulated hearing"}: ${sample.heard}`, "", "To repeat it, send this:", "", "```json", JSON.stringify(sample.steps?.speak?.request || { text: sample.sent }, null, 2), "```");
       out.push("");
     });
-    for (const item of of(run, "unexplained")) out.push(`### ${fault(item.check)}, ${item.everywhere ? "everywhere" : "cause unknown"}`, "", item.everywhere ? `It happened in about ${Math.round(item.everywhere * 100)}% of takes, whatever the setting.${item.ears ? " One misheard word is enough for this, so people should listen first." : ""}` : `It kept coming back with: ${spokenAs(item.point).toLowerCase()}, ${alsoAs(item.point).toLowerCase()}.`, "");
+    for (const item of of(run, "unexplained")) out.push(`### ${fault(item.check)}, ${item.everywhere ? "everywhere" : "cause unknown"}`, "", item.everywhere ? `It happened in about ${Math.round(item.everywhere * 100)}% of takes, whatever the setting.${item.ears ? " One misheard word is enough for this, so people should listen first." : ""}` : item.squares ? `${item.idea?.title}. ${item.why === "money" ? "The limit was reached before we could look for the cause." : "We could not work out the cause."}` : `It kept coming back with: ${spokenAs(item.point).toLowerCase()}, ${alsoAs(item.point).toLowerCase()}.`, ...(item.squares ? ["", `Takes that went wrong: ${squaresIn(item)}.`] : []), "");
+    for (const item of verdicts(run).filter(one => one.status === "broke")) {
+      const where = item.all.filter(one => one.status === "broke"), ids = where.flatMap(one => one.evidence || []).map(step => step.response?.headers?.["x-request-id"] || step.response?.headers?.["request-id"]).filter(Boolean);
+      out.push(`### ${item.id}: ${item.title}`, "", `- **What broke:** ${item.detail}`, ...(item.all.length > 1 ? [`- **Languages:** ${brokeIn(item.all)} (${where.length} of ${item.all.length})`] : []), `- **Severity:** ${item.severity}`, `- **Suggestion:** ${API_FIX(item.seed)}`, `- **Request IDs:** ${ids.slice(0, 5).join(", ") || "none"}`, "");
+    }
     const felt = every.filter(clip => clip.feeling).reduce((rows, clip) => { const cell = rows[clip.feeling.asked] ||= [0, 0, 0]; cell[{ yes: 0, unsure: 2 }[clip.feeling.verdict] ?? 1] += 1; return rows; }, {});
     if (Object.keys(felt).length) out.push("## Did each feeling come through?", "", "Each take was compared with the same voice saying the same sentence plainly. This shows if the sound moved the usual way. It cannot tell anger from excitement.", "", table(["Asked for", "Yes", "No", "Not sure"], Object.entries(felt).map(([style, cells]) => [style, ...cells])));
     const votes = Object.values(run.ears || {}), both = votes.filter(v => v.answer !== "unsure" && v.machine !== "unsure");
@@ -391,7 +421,7 @@ const Insight = (() => {
 
   let reporting;
   async function report() {
-    const all = (await Store.runs()).filter(run => cases(run).length);
+    const all = (await Store.runs()).filter(run => cases(run).length || of(run, "check").length);
     if (!all.length) { $("report-pick").replaceChildren(); $("report-text").textContent = "Finish a run first. The report is written from its evidence."; reporting = null; return; }
     const first = all.find(run => run.id === reporting?.id) || (state && all.find(run => run.id === state.run.id)) || all.find(run => start(run).live) || all[0];
     const select = make("select", { onchange: event => choose(all.find(run => run.id === event.target.value)) }, all.map(run => make("option", { value: run.id, textContent: `${name(run)}, ${voice(run)}, ${when(run.created)}` })));
