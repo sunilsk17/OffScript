@@ -390,6 +390,17 @@ def cmd_compare(args):
         Path(args.save).write_text(json.dumps(saved, indent=1) + "\n", encoding="utf8")
 
 
+def cmd_evaluate(args):
+    """The loop on pretend voices, with listeners that make mistakes."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    from . import evals
+    with ProcessPoolExecutor() as workers:
+        rows = list(workers.map(evals.one, evals.jobs(args.rounds, args.seed)))
+    for ears, got in evals.summary(rows).items():
+        print(f"  Listener makes {ears if ears != 'perfect' else 'no mistakes':14} {got['found']} of {got['planted']} planted faults explained, {got['false']} false alarms in {got['runs']} runs, {got['false_top']} of them with a good grade")
+
+
 def cmd_campaign(args):
     """Many runs by themselves. Only starts with --rupees, so a limit is always a choice."""
     from . import campaign
@@ -555,6 +566,9 @@ def main(argv=None):
     trip.add_argument("--focus", help="what to look at, in plain words")
     trip.add_argument("--share", type=int, default=80, help="how many of 100 tests stay on the focus")
     trip.add_argument("--fresh", action="store_true", help="do not use or change the notebook")
+    exam = add("evaluate", cmd_evaluate, "how good is the loop when its listeners make mistakes? Free, on pretend voices")
+    exam.add_argument("--rounds", type=int, default=2, help="voices for each kind of fault. Two take a few minutes")
+    exam.add_argument("--seed", type=int, default=1)
     night = add("campaign", cmd_campaign, "many real runs by themselves, stored in the Evidence Library")
     night.add_argument("--rupees", type=float, required=True, help="the most that all runs together may cost")
     night.add_argument("--each", type=float, default=25, help="the most one run may cost")

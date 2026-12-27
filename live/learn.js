@@ -105,7 +105,7 @@ const Learn = (() => {
     worker.postMessage({ type: "notebook", text: await file.text() });     // the engine checks the file, because it may come from anyone
   };
   // The team's lessons. Each stored run carries the notebook it ended with, so everyone starts from what all have learned.
-  const lessons = voice => { const book = read().voices[voice]; return book?.lessons.length ? { version: 1, voices: { [voice]: { runs: book.runs, lessons: book.lessons, open: [], cells: {} } } } : null; };
+  const lessons = voice => { const book = read().voices[voice]; const ears = Object.fromEntries(Object.entries(book?.cells || {}).filter(([key]) => key.startsWith("ears|"))); return book?.lessons.length || Object.keys(ears).length ? { version: 1, voices: { [voice]: { runs: book.runs, lessons: book.lessons, open: [], cells: ears } } } : null; };
   let known = "";
   async function team(rows) {
     if (!Vault.canStore() || !ready || state?.going) return;

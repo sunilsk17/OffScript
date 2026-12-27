@@ -98,8 +98,11 @@ class Notebook:
 
         An idea they ran out of clips for comes along too, or every short run would start the same search again.
         Their lessons come from a file, so they are checked like any notebook. Returns how many are new to us."""
-        found = _checked(others)["voices"].get(self.voice, EMPTY)["lessons"]
-        new = 0
+        book = _checked(others)["voices"].get(self.voice, EMPTY)
+        found, new = book["lessons"], 0
+        for key, value in book["cells"].items():
+            if key.startswith("ears|"):
+                self.mine["cells"].setdefault(key, value)      # one hearing test is enough for everyone
         for theirs in sorted((n for n in found if n["state"] == "active" or n["state"] == "guess" and n["why"] == "unfinished"), key=lambda n: (n["state"] != "active", -n["right"], n["id"])):
             mine = next((n for n in self.lessons if n["goal"] == theirs["goal"] and n["when"] == theirs["when"] and family(n["check"]) == family(theirs["check"])), None)
             if mine:
@@ -144,6 +147,14 @@ class Notebook:
     def resting_as_known(self, goal, language):
         """Dead ends from the last run. They get one run off, then another chance."""
         return [{**row, "signs": [row["check"]]} for row in self.mine["open"] if row["goal"] == goal and row["language"] == language and row["run"] == self.run - 1]
+
+    # How well our listeners hear, one test for each language
+
+    def heard(self, language):
+        return any(key.startswith(f"ears|{language}|") for key in self.mine["cells"])
+
+    def ears(self):
+        return {key: value for key, value in self.mine["cells"].items() if key.startswith("ears|")}
 
     # The map
 
