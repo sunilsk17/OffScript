@@ -259,19 +259,19 @@ sigh = "[SIGH]"</textarea></label>
 </section>
 
 <section id="view-analytics" hidden>
-  <h1>Analytics</h1><p class="soft" id="an-about"></p>
-  <form id="an-filters" class="filters"></form><div id="an-body"></div>
+  <div class="head"><div><h1>Analytics</h1><p class="soft" id="an-about"></p></div><div class="head-side"><a href="#report" class="second">Report for Sarvam</a><button type="button" id="an-refresh" class="second">Refresh</button></div></div>
+  <form id="an-filters" class="filters"></form><p class="soft" id="an-state" role="status"></p><div id="an-body"></div>
 </section>
 
 <section id="view-report" hidden>
-  <div class="head"><h1>Report for Sarvam</h1><div class="head-side"><button type="button" id="copy-report" class="second">Copy</button><button type="button" id="save-report" class="second">Save as a file</button></div></div>
+  <div class="head"><h1>Report for Sarvam</h1><div class="head-side"><button type="button" id="print-report" class="second">Save as PDF</button><button type="button" id="copy-report" class="second">Copy as text</button><button type="button" id="save-report" class="second">Save the text</button><button type="button" id="data-report" class="second">Download the data</button></div></div>
   <p class="note">Send this privately. It can include results Sarvam has not seen.</p>
-  <form id="report-pick" class="filters"></form>
-  <label class="block">Your own comments. What was it like to use? What would you change? <textarea id="report-notes" rows="5"></textarea></label>
-  <pre id="report-text" tabindex="0"></pre>
+  <form id="report-pick" class="filters"></form><p class="soft" id="report-state" role="status"></p>
+  <div id="report-comments" class="block" hidden><label>Our own comments, for everyone who reads the report. What was it like to use? What would you change? <textarea id="report-notes" rows="4" maxlength="6000"></textarea></label><div class="do"><button type="button" id="save-notes">Save the comments</button><span class="soft" id="notes-state" role="status"></span></div></div>
+  <div id="report-page"></div>
 </section>
 <footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/server.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/insight.js"></script><script src="live/learn.js"></script><script src="live/combine.js"></script>
+<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/server.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/digest.js"></script><script src="live/library.js"></script><script src="live/insight.js"></script><script src="live/faults.js"></script><script src="live/analytics.js"></script><script src="live/report.js"></script><script src="live/learn.js"></script><script src="live/combine.js"></script>
 </body>
 </html>

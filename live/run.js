@@ -58,8 +58,8 @@ function show() {
   if (view === "settings") Config.show();
   if (view === "findings") Insight.findings();
   if (view === "runs") Insight.runs();
-  if (view === "analytics") Insight.analytics();
-  if (view === "report") Insight.report();
+  if (view === "analytics") Analytics.open(rest[0]);
+  if (view === "report") Dossier.open();
   if (view === "debug") Debug.show();
   if (view === "learning") Learn.show();
   if (view === "shared") Insight.shared();
@@ -698,6 +698,7 @@ const replies = {
   ready(data) {
     ready = true;
     about = data.about;
+    Library.names();
     Hypotheses.refresh();
     if (!$("languages").children.length) {
       chips("languages", "language", { ...about.languages, [RANDOM]: "Random" }, "ta-IN");
