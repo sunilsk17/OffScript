@@ -147,3 +147,8 @@ def test_the_command_checks_what_it_is_given(monkeypatch):
     for words, why in ((["--rupees", "20", "--goals", "nonsense"], "nonsense"), (["--rupees", "5"], "at least as much"), (["--rupees", "900", "--each", "60"], "50")):
         with pytest.raises(SystemExit, match=why):
             cli.main(["campaign", *words])
+
+
+def test_no_test_can_reach_the_internet():
+    with pytest.raises(AssertionError, match="tried to reach api.example.test"):
+        campaign._direct("no key", "https://api.example.test").post("/text-to-speech")
