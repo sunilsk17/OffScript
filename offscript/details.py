@@ -205,7 +205,7 @@ def usable(say, language):
     rest = text.replace("[X]", " ")
     letters = [c for c in rest if c.isalpha()]
     share = sum(bool(re.match(f"[{LANGUAGES[language].letters}]", c)) for c in letters) / max(len(letters), 1)
-    good = text.count("[X]") == 1 and 12 <= len(text) <= 200 and not re.search(r"\d", rest) and not set(rest) & set("<>[]{}₹") and share >= 0.7
+    good = text.count("[X]") == 1 and 12 <= len(text) <= 200 and not re.search(r"\d", rest) and not set(rest) & set("<>[]{}₹%°") and share >= 0.7
     return text if good else None
 
 

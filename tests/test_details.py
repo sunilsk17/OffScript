@@ -52,6 +52,10 @@ def test_decimals_and_english_digits_are_understood():
     assert status("masked", "XXXX4417", "எக்ஸ் எக்ஸ் எக்ஸ் எக்ஸ் ஃபோர் ஃபோர் ஒன் செவன்", "ta-IN") == ["kept"]
 
 
+def test_a_symbol_beside_the_mark_would_be_doubled():
+    assert usable("The offer is [X] for you today.", "en-IN") and not usable("The offer is [X]% for you today.", "en-IN") and not usable("It is [X]°C outside today.", "en-IN")
+
+
 def test_half_past_eight_can_be_one_word():
     assert status("clock", "8:30 PM", "साढ़े आठ बजे", "hi-IN") == ["kept"] and status("clock", "8:30 PM", "எட்டரை மணி", "ta-IN") == ["kept"]
 
