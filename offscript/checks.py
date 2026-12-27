@@ -37,6 +37,10 @@ def looped(line, transcript):
     match = pattern.search(facts.plain(transcript))
     if not match or not real_words(match[1]) or pattern.search(spoken_text(line)):
         return None
+    # XXXX4417 is said as four letters, whatever the script spells them like. One more can be the recogniser's doing.
+    letters = max((len(run[0]) for run in re.finditer(r"([^\W\d_])\1{2,}", line.text, re.IGNORECASE)), default=0)
+    if letters and len(set(match[0].split())) == 1 and len(match[0].split()) <= letters + 1:
+        return None
     if all(w in facts.DIGIT_WORDS or w.isdigit() for w in match[1].split()):  # 0000 is said as four zeros
         said = "".join(facts.digit_run(match[0]))
         if any(said in run for run in facts.digit_run(line.text)):

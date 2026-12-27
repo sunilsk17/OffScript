@@ -133,6 +133,7 @@ class FakeSarvam:
     def stream(self, body, timeout=None):
         """The streaming route. It has its own, larger limit."""
         try:
+            body = self._with_dictionary(body)
             self._validate(body, limit=self._stream_limit())
         except ApiError as error:
             return Answer(error.status, {"error": {"message": error.message}})

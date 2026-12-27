@@ -23,6 +23,21 @@ MOVES = {"upper", "pad", "tab"}          # other ways to write an id we were rea
 MAX_STEPS, MAX_SPEECH, MAX_REPEAT = 12, 6, 4
 FORBIDDEN = re.compile(r"\bguess(ed|ing)?\b|\bborrow(ed|ing)?\b|\bscrape|\bclone\b|\bflood|\bmass\b|\bthousands?\b|\bload[- ]test", re.I)
 Outcome = namedtuple("Outcome", "status body seconds loudness warnings clip heard", defaults=(None,))
+
+
+def worked(seen):
+    """A reply can come back as 200 and still say in its body that nothing was done."""
+    return 200 <= seen.status < 300 and not (isinstance(seen.body, dict) and seen.body.get("success") is False)
+
+
+def turned_down(seen):
+    return 400 <= seen.status < 500 and seen.status != 429 or (200 <= seen.status < 300 and not worked(seen))
+
+
+def other_script(word, heard):
+    """True when the word is in Latin letters and the transcript has none, as with "echo" heard as எக்கோ. Then a missing word proves nothing."""
+    letters = [c for c in heard if c.isalpha()]
+    return word.isascii() and any(c.isalpha() for c in word) and bool(letters) and not any(c.isascii() for c in letters)
 Result = namedtuple("Result", "status detail rows clips", defaults=([], []))
 
 
@@ -169,7 +184,7 @@ def run(surface, spec):
                     heard = surface.listen_to(sent.wav) if sent.wav and surface.listen and step["as"] in listen_for else None
                     got[name] = Outcome(sent.status, {}, sound.get("seconds") or 0, sound.get("loudness"), sent.meta.get("warnings") or [], clip, heard)
                 else:
-                    answer = lab.route("new", surface.language, step["text"], **change)
+                    answer = lab.route("new", surface.language, step["text"], api=None if api is lab.api else api, **change)
                     got[name] = Outcome(answer.status, answer.body, 0, None, [], None)
             else:
                 words = {surface.language: step["words"]} if "words" in step else None
@@ -186,13 +201,19 @@ def run(surface, spec):
                     elif any(f"${step['as']}" in json.dumps(later) for later in spec["steps"]):      # an empty id would be refused for the wrong reason
                         return Result("unclear", f"Could not create a dictionary to test with ({answer.status}).", rows, clips)
             what = got[name]
-            rows.append([f"{name}: {op.replace('_', ' ')} by the {who}", "accepted" if 200 <= what.status < 300 else f"refused ({what.status})"])
+            rows.append([f"{name}: {op.replace('_', ' ')} by the {who}", "accepted" if worked(what) else f"refused ({what.status})"])
             if what.clip:
                 clips.append(what.clip)
-    judged = 0
+    judged = unread = 0
     for rule in spec["must"]:
         seen = got.get(rule.get("step"))
-        judged += not ("heard_contains" in rule or "heard_not_contains" in rule) or surface.listen
+        word = rule.get("heard_contains") or rule.get("heard_not_contains")
+        if word and surface.listen and seen.heard and other_script(word, seen.heard):
+            rows.append([f"{rule['step']}: what it said", seen.heard[:120]])
+            rows.append([f"{rule['step']}: the word {word!r}", "cannot tell, because the transcript is in another script"])
+            unread += 1
+            continue
+        judged += not word or surface.listen
         for key in ("heard_contains", "heard_not_contains"):
             if key in rule:
                 if not surface.listen:
@@ -205,13 +226,13 @@ def run(surface, spec):
                     if has != (key == "heard_contains"):
                         trouble.append(f"{rule['step']} was heard saying {seen.heard[:80]!r}, which {'lacks' if key == 'heard_contains' else 'contains'} {rule[key]!r}")
         if "status" in rule:
-            ok = (200 <= seen.status < 300) if rule["status"] == "accepted" else (400 <= seen.status < 500 and seen.status != 429)
+            ok = worked(seen) if rule["status"] == "accepted" else turned_down(seen)
             if not ok:
                 trouble.append(f"{rule['step']} should have been {rule['status']} and came back {seen.status}")
         if "not_contains" in rule and _id(rule["not_contains"], ids) and _id(rule["not_contains"], ids) in json.dumps(seen.body):
             trouble.append(f"{rule['step']} shows an id it should not")
         if "warnings" in rule and bool(seen.warnings) != (rule["warnings"] == "present"):
-            trouble.append(f"{rule['step']} should have warnings {rule['warnings']}")
+            trouble.append(f"{rule['step']} came back {'without a warning' if rule['warnings'] == 'present' else 'with a warning'}")
         if "ratio" in rule:
             top, bottom = got[rule["ratio"][0]], got[rule["ratio"][1]]
             if top.seconds and bottom.seconds:
@@ -223,6 +244,8 @@ def run(surface, spec):
                 return Result("unclear", "A request was refused, so the lengths could not be compared.", rows, clips)
     if trouble:
         return Result("broke", "; ".join(trouble) + ".", rows, clips)
+    if not judged and unread:
+        return Result("unclear", "The transcript is in another script than the word to look for, so a person has to listen.", rows, clips)
     if not judged:
         return Result("skipped", "This check only looks at what the voice says, and listening is switched off.", rows, clips)
     return Result("held", "Everything that should hold did.", rows, clips)

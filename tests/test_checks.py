@@ -218,3 +218,12 @@ def test_extra_words_only_when_nothing_else_explains_them():
     one.extra, one.transcript = 0.95, "Come home now okay"
     one.variant = SimpleNamespace(control=lambda: "plain")  # compared word by word with its plain take instead
     assert checks.clip_flags(one.line, one, []) == []
+
+
+def test_hidden_digits_are_not_a_loop():
+    """Card numbers are often written XXXX4417. Saying each X is right, and every script spells it its own way."""
+    line = SimpleNamespace(text="ನಿಮ್ಮ ಕಾರ್ಡ್ XXXX4417.")
+    assert checks.looped(line, "ನಿಮ್ಮ ಕಾರ್ಡ್ ಎಕ್ಸ್ ಎಕ್ಸ್ ಎಕ್ಸ್ ಎಕ್ಸ್ ಫೋರ್ ಫೋರ್ ಒನ್ ಸೆವೆನ್") is None
+    assert checks.looped(line, "ನಿಮ್ಮ ಕಾರ್ಡ್ " + "ಎಕ್ಸ್ " * 9 + "ಫೋರ್") is not None      # far more than were written
+    assert checks.looped(line, "ನಿಮ್ಮ ನಿಮ್ಮ ನಿಮ್ಮ ನಿಮ್ಮ ನಿಮ್ಮ ನಿಮ್ಮ ಕಾರ್ಡ್") is not None
+    assert checks.looped(SimpleNamespace(text="ನಿಮ್ಮ ಕಾರ್ಡ್ ಇಲ್ಲಿದೆ."), "ನಿಮ್ಮ ಕಾರ್ಡ್ ಕಾರ್ಡ್ ಕಾರ್ಡ್ ಕಾರ್ಡ್") is not None
