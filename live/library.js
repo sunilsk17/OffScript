@@ -12,10 +12,11 @@ const Library = (() => {
   // The names of tests come from the engine, which takes a few seconds to load
   let named;
   const names = new Promise(done => { named = done; });
-  const words = () => ({ kinds: about.kinds, threats: about.threats, fixes: about.fixes });
+  const words = () => ({ kinds: about.kinds, threats: about.threats, amounts: about.amounts, fixes: about.fixes });
 
   const fresh = () => ({ from: "team", rows: [], notes: {}, comments: null, reading: null, failed: [], saved: null, trouble: "" });
-  const good = (index, folder, seal) => { const row = index.get(folder); return row?.v === Digest.VERSION && row.seal === seal ? row : null; };
+  // A row from a newer version is kept. Else two people with different versions of this page would make each other's rows again on every visit.
+  const good = (index, folder, seal) => { const row = index.get(folder); return row?.v >= Digest.VERSION && row.seal === seal ? row : null; };
   const rowsOf = data => new Map((data?.offscript === "analytics index" && Array.isArray(data.rows) ? data.rows : []).map(row => [row.folder, row]));
 
   async function team(mine) {
@@ -28,7 +29,7 @@ const Library = (() => {
     show(now, mine);
     if (!missing.length) return tidyUp(had, folders);
     // Rows from an older version of this page still say something, so they stay until the new ones are there.
-    const old = new Map(missing.map(({ folder }) => [folder, had.get(folder)]).filter(([, row]) => row?.v === Digest.VERSION));
+    const old = new Map(missing.map(({ folder }) => [folder, had.get(folder)]).filter(([, row]) => row?.v >= Digest.VERSION));
     const ready = now.rows, made = new Map();
     let next = 0, tried = 0;
     const draw = () => { now.rows = [...ready, ...made.values(), ...[...old].filter(([folder]) => !made.has(folder)).map(([, row]) => row)]; now.reading = tried < missing.length ? [tried, missing.length] : null; show(now, mine); };

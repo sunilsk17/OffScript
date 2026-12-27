@@ -14,7 +14,7 @@ const Faults = (() => {
   const title = one => one.note.title || (one.kind === "voice" ? fault(one.check) : one.rule ? `Did not hold: ${one.title}` : one.title);
   const tag = (one, more = "") => make("span", { className: `tag${STATES[one.state][1]}${more}`, textContent: STATES[one.state][0], title: STATES[one.state][2] });
   const range = (bad, of) => { const found = Digest.range(bad, of); return found ? `${percent(found[0])} to ${percent(found[1])}` : ""; };
-  const often = one => one.kind === "service" ? `${many(one.of, "check")} did not hold${one.of === 1 && one.got.again ? ", and again when repeated" : ""}` : `${one.bad} of ${one.of} ${one.unit}`;
+  const often = one => one.kind === "service" ? `${one.bad < one.of ? `${one.bad} of ` : ""}${many(one.of, "check")} did not hold${one.of === 1 && one.got.again ? ", and again when repeated" : ""}` : `${one.bad} of ${one.of} ${one.unit}`;
   const likely = one => one.kind === "service" || !one.of ? "" : `The true rate is probably ${range(one.bad, one.of)}`;
   const advice = one => one.fix || (one.kind === "service" ? (one.rule ? `Make sure this is always true: ${one.title[0].toLowerCase()}${one.title.slice(1)}.` : "Find out why this did not hold.") : Insight.advice(one.check));
   const day = time => new Date(time).toLocaleDateString([], { day: "numeric", month: "short" });
@@ -25,6 +25,8 @@ const Faults = (() => {
   const UNTIL = [[/^fact:time of day/, "Write the part of the day in words, such as “8:30 in the evening”"], [/^fact:(lower|upper) end/, "Write the range in words, such as “ten to fifteen”"], [/^fact:date/, "Write the month as a word, such as “12 August 2026”"],
     [/^fact:(amount|number)/, "Write the number in words"], [/^(audio out of proportion|too long|added words|loop)/, "Remove marks and symbols that are not part of the language before sending the text"], [/changed the tone|switched off/, "Remove < > [ ] from customer text before sending it"]];
   const until = one => one.kind === "voice" && one.state !== "mistake" ? UNTIL.find(([shape]) => shape.test(one.check || ""))?.[1] || "" : "";
+  // A run may have tried the amount in words already
+  const tested = one => /^fact:(amount|number)/.test(one.check || "") ? (one.facts || []).find(([label]) => label === "With words")?.[1] || "" : "";
   // How someone who has only this page can hear the fault too
   function steps(one) {
     const bad = one.sample?.bad;
@@ -43,6 +45,7 @@ const Faults = (() => {
       ["Other takes", one.kind === "voice" && rate.proof[1] && rate.first[1] ? `${rate.first[0]} of ${rate.first[1]} first tries${rate.again[1] ? `, ${rate.again[0]} of ${rate.again[1]} follow-ups` : ""}` : ""],
       ["Compared with", one.elsewhere ? `None of ${one.elsewhere} first tries with other names or texts` : ""],
       ["Cause", cause ? (one.state === "proven" || one.level === "proven" ? `${one.says}. This predicted ${one.proof.reduce((sum, row) => sum + row.right, 0)} of ${one.proof.reduce((sum, row) => sum + row.of, 0)} new messages` : `We think: ${one.says.toLowerCase()}. Not proven`) : ""],
+      ...(one.state === "mistake" ? [] : one.facts || []),
       ["Languages", one.languages.join(", ")],
       ["Styles", one.styles.map(styleName).join(", ")],
       ["Did the service warn?", one.warned[1] ? (one.warned[0] ? `Yes, on ${one.warned[0]} of ${one.warned[1]}` : "No") : ""],
@@ -52,7 +55,7 @@ const Faults = (() => {
       ["Be careful", one.ears && one.state !== "mistake" ? "Only speech recognition says so. Someone who speaks the language should listen first" : ""],
       ["Checked by a person", person(one)],
       ["Suggestion", one.state === "mistake" ? "" : advice(one)],
-      ["Until it is fixed", until(one) && `${until(one)}. An idea, not tested yet`],
+      ["Until it is fixed", until(one) && `${until(one)}. ${tested(one) ? `We tried it: ${tested(one)}` : "An idea, not tested yet"}`],
       ["Seen in", `${many(one.runs.length, "run")}, ${dates(one)}`],
       ["Request IDs", one.ids.length ? `${one.ids.slice(0, 5).join(", ")}${one.ids.length > 5 ? `, and ${one.ids.length - 5} more in the data` : ""}` : ""],
     ].filter(([, value]) => value);
