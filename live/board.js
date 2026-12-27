@@ -30,7 +30,7 @@ const Board = (() => {
   function scoutPanel() {
     const typing = document.activeElement?.id === "focus-text", at = typing && document.activeElement.selectionStart;
     const o = options(), f = setup(), live = isReal(), api = f.goal.value === "api", auto = o.mode === "auto";
-    const engine = f.ideas.value.trim() ? "DeepSeek" : f.key.value.trim() ? "DeepSeek via Sarvam" : "Built-in code";
+    const engine = f.ideas.value.trim() ? "DeepSeek" : ideaKey() ? "DeepSeek via Sarvam" : "Built-in code";
     const seg = (label, on, pick) => make("button", { type: "button", ariaPressed: String(on), textContent: label, onclick: pick });
     const target = value => () => { const radio = [...document.querySelectorAll('#start [name="mode"]')].find(node => node.value === value); radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); };
     const picker = make("select", { ariaLabel: "How many ideas", onchange: event => setOption({ count: Number(event.target.value) }) }, [3, 5, 10].map(n => make("option", { value: n, textContent: `${n} ideas`, selected: n === o.count })));
@@ -46,7 +46,7 @@ const Board = (() => {
       make("div", { className: "scout-side" },
         make("div", { className: "line" },
           make("div", { className: "seg-field" }, make("span", { className: "seg-label", textContent: "How Scout works" }), make("div", { className: "seg", role: "group", ariaLabel: "How Scout works" }, seg("Manual (burst)", !auto, () => setOption({ mode: "manual" })), seg("Auto", auto, () => setOption({ mode: "auto" })))),
-          make("div", { className: "seg-field" }, make("span", { className: "seg-label", textContent: "Test on" }), make("div", { className: "seg", role: "group", ariaLabel: "Test on" }, seg("Simulation", !live, target("sim")), seg("Real Sarvam models", live, target("live"))))),
+          make("div", { className: "seg-field" }, make("span", { className: "seg-label", textContent: "Test on" }), make("div", { className: "seg", role: "group", ariaLabel: "Test on" }, seg("Simulation", !live, target("sim")), Server.may().tests ? seg("Real voice, on us", isHouse(), target("house")) : "", seg("Real Sarvam models", live && !isHouse(), target("live"))))),
         make("div", { className: "scout-actions" }, ...(auto ? [api ? "" : ready] : [picker, make("button", { className: "go", type: "button", textContent: busy ? "Writing…" : "Write new ideas", disabled: busy, onclick: scoutNow })]),
           make("label", { className: "text file" }, "Add ideas from a file", make("input", { type: "file", accept: ".json,application/json", onchange: importScout }))),
         make("label", { className: "tick" }, make("input", { type: "checkbox", checked: o.listen, onchange: event => setOption({ listen: event.target.checked }) }), "Judge with Sarvam 105B and Prism (Saaras transcribes every clip)")));
