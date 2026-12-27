@@ -67,7 +67,7 @@ def pretend(bugs=()):
 def campaign_on(hub, monkeypatch, bugs=("splitletter",), rupees=75, **more):
     monkeypatch.setattr(campaign, "page_settings", lambda: SETTINGS)
     said = []
-    run("made-up-key", Library("made-up-token", http=hub), rupees, 25, ("mirror",), ("kn-IN",), workers=1, seed=3, say=said.append, work=more.pop("work", pretend(bugs)), pool=Now, **more)
+    run("made-up-key", Library("made-up-token", http=hub), rupees, 25, ("mirror",), ("kn-IN",), workers=1, seed=3, say=said.append, work=more.pop("work", pretend(bugs)), pool=Now, able=more.pop("able", lambda key, settings, languages: languages), **more)
     return said
 
 
@@ -117,6 +117,25 @@ def test_a_public_dataset_or_a_bad_token_stops_it_before_it_spends(monkeypatch):
     for hub, why in ((Hub(private=False), "public"), (type("No", (Hub,), {"request": lambda self, *a, **b: type("R", (), {"status_code": 401})()})(), "HF_TOKEN")):
         with pytest.raises(Stopped, match=why):
             campaign_on(hub, monkeypatch, work=lambda *a: pytest.fail("it must not start"))
+
+
+def test_a_language_without_a_speaker_is_left_out_for_free():
+    from offscript.sarvam import ApiError
+
+    class Api:
+        def speak(self, body):
+            raise ApiError(400, "Speaker 'nobody_xx_nothing' is not recognized. Available speakers for bulbul:v4-pro are: gokul_ta_narration, chetan_kn_conversation, debasish_or_narration")
+    assert campaign.able("k", page_settings(), ("ta-IN", "ml-IN", "kn-IN", "od-IN"), Api()) == ["ta-IN", "kn-IN", "od-IN"]
+
+    class Silent:
+        def speak(self, body):
+            raise ApiError(500, "try later")
+    assert campaign.able("k", page_settings(), ("ta-IN", "ml-IN"), Silent()) == ["ta-IN", "ml-IN"]      # no list, so nothing is left out
+
+
+def test_nothing_starts_when_no_language_can_be_spoken(monkeypatch):
+    with pytest.raises(Stopped, match="no speaker"):
+        campaign_on(Hub(), monkeypatch, able=lambda *a: [], work=lambda *a: pytest.fail("it must not start"))
 
 
 def test_three_failures_in_a_row_end_it(monkeypatch):

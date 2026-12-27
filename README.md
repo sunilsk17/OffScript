@@ -98,7 +98,7 @@ In the simulation, each traced the planted fault to its true cause: 29 of 30 run
 
 ### Who checks the checkers?
 
-A listener can hear a mistake that is not there. It can also write down what *should* have been said, and hide a real one. So once for each language, an older voice says short messages with a mistake we planted: another amount, a code without its last digit, a missing "not", a missing word. It also says them without. The run shows how many we caught and how many clean clips we accused, and so does the report. It needs no native speaker, because we know what was sent.
+A listener can hear a mistake that is not there. It can also write down what *should* have been said, and hide a real one. So once for each language, an older voice says short messages with a mistake we planted: another amount, a code without its last digit, a missing "not", a missing word. It also says them without. The run shows how many we caught and how many clean clips we accused, and so does the report. It needs no native speaker, because we know what was sent. It costs about ₹2, so smaller runs skip it: it needs a limit of a little over ₹20.
 
 `offscript evaluate` tests the whole loop in the same spirit, on pretend voices with listeners that make mistakes. It is free. This is what the second opinion and the other fixes changed, on voices we did not tune with:
 
