@@ -15,12 +15,16 @@ Everything here is a Sarvam product. The ears may share a weakness, so agreement
     older     the control goes wrong too, and the other ears hear it: probably an old fault, not a new one
 """
 
-from .checks import word_changes, S1, S2
+from difflib import SequenceMatcher
+from math import ceil, log
+
+from . import facts
+from .checks import OPINIONS, S1, S2, even, missing, word_changes
 from .budget import OutOfBudget
 from .sarvam import ApiError, NoAccess
 from .variants import Variant
 
-CONTROLS, CLIPS, FAR = 4, 2, 70000        # takes by the control, bad clips heard again, and take numbers no other part uses
+CONTROLS, MOST, CLIPS, FAR = 4, 8, 2, 70000        # takes by the control, at least and at most, bad clips heard again, and take numbers no other part uses
 GRADES = {
     "A": "Every check agrees: the voice says it wrong", "B": "Most checks agree: the voice probably says it wrong", "C": "A lead: only one listener heard it",
     "listener": "Probably the listener's mistake, and not the voice's", "older": "An older voice does it too, so it is probably not new",
@@ -35,8 +39,71 @@ def wrong(lab, check, line, said):
         status = next((r.status for r in lab.settle(line, said) if f"fact:{r.key}" == check), None)
         return {"changed": True, "kept": False}.get(status)
     if check in ("lost words", "added words", "changed words", "different meaning", "extra words", "loop"):
-        return any(f.severity in (S1, S2) for f in word_changes(said, line.text, line.text))
+        return any(f.severity in (S1, S2) for f in word_changes(said, line.text, line.text) + missing(line, said))
     return None
+
+
+def places(said, script):
+    """Where a transcript leaves the script: positions in the script. Spelling and numbers do not count. A number has a check of its own."""
+    a, b, out = facts.plain(script).split(), facts.plain(said).split(), set()
+    for kind, a1, a2, b1, b2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        old, new = "".join(a[a1:a2]), "".join(b[b1:b2])
+        if kind == "equal" or any(c.isdigit() for c in old) or SequenceMatcher(None, old, new, autojunk=False).ratio() >= 0.6:
+            continue
+        out |= set(range(a1, a2)) or {a1}
+    return out
+
+
+def agrees(lab, check, clip, said):
+    """Does another listener hear the same fault in this clip? None when it cannot tell.
+
+    In a long message every listener slips somewhere. Two slips in different places are no agreement, so for words the place has to match.
+    """
+    vote = wrong(lab, check, clip.line, said)
+    if not vote or check.startswith("fact:"):
+        return vote
+    return bool(places(said, clip.line.text) & places(clip.transcript or "", clip.line.text))
+
+
+RESTS_ON_EARS = ("lost words", "added words", "changed words", "different meaning", "extra words", "loop")
+OTHERS = (("Saaras, numbers as digits", {"mode": "transcribe"}), ("Dictate", {"route": "dictate"}))
+
+
+def fair(lab, clip):
+    """Every check that a clip has to face, whoever spoke it. The voices are only comparable when they face the same ones."""
+    even(clip)
+    if not any(flag.severity in (S1, S2) for flag in clip.flags):
+        clip.flags = [*clip.flags, *missing(clip.line, clip.transcript)]
+    second_opinion(lab, clip)
+
+
+def second_opinion(lab, clip):
+    """Every fault that rests on what one listener wrote down goes to two others, and the majority decides.
+
+    One recogniser alone makes a voice look two to three times worse than it is (arXiv 2610.31470). Hearing a clip again costs
+    far less than a new clip. An accusation that falls stays visible in `clip.overruled`, so a person can still listen to it:
+    the others may have repaired what was really said wrong.
+    """
+    kept, clip.overruled = [], []
+    for flag in clip.flags:
+        votes = []
+        if flag.severity in (S1, S2) and (flag.check.startswith("fact:") or flag.check in RESTS_ON_EARS):
+            for name, how in OTHERS:
+                vote = agrees(lab, flag.check, clip, ear(lab, clip, name, how))
+                if vote:
+                    votes = []
+                    break       # two of three hear it
+                votes += [name] if vote is False else []
+        (clip.overruled if len(votes) == len(OTHERS) else kept).append(flag)
+    clip.flags = kept
+
+
+def ear(lab, clip, name, how):
+    """What one more listener wrote down. Each is asked once for each clip."""
+    clip.others = getattr(clip, "others", None) or {}
+    if name not in clip.others:
+        clip.others[name] = _hear(lab, clip, **how)
+    return clip.others[name]
 
 
 def hints(check, line):
@@ -50,20 +117,20 @@ def hints(check, line):
 
 def examine(lab, check, clips, control="control"):
     """Asks the questions above about clips that showed this fault. Costs about as much as five new clips."""
-    bad = [clip for clip in clips if clip.has(check)][:CLIPS]
-    out = {"check": check, "control": None, "ears": {}, "hinted": None, "grade": "C"}
+    bad, rate = [clip for clip in clips if clip.has(check)][:CLIPS], sum(clip.has(check) for clip in clips) / max(len(clips), 1)
+    out = {"check": check, "rate": round(rate, 2), "control": None, "ears": {}, "hinted": None, "grade": "C"}
     if not bad:
         return out
     if control in lab.voices:
         takes = failed = 0
-        for n in range(CONTROLS):
+        for n in range(controls(rate)):
             clip = bad[n % len(bad)]
             if again := control_takes(lab, clip.line, clip.variant.speaker, FAR + n, control):
-                takes, failed = takes + 1, failed + again.has(check)
+                takes, failed = takes + 1, failed + (again.has(check) or check in OPINIONS and any(f.severity in (S1, S2) for f in again.flags))      # another fault hides an opinion
         if takes >= 2:
             out["control"] = {"failed": failed, "takes": takes, "model": lab.voices[control].model}
-    for name, how in (("Saaras, numbers as digits", {"mode": "transcribe"}), ("Dictate", {"route": "dictate"})):
-        votes = [vote for clip in bad if (vote := wrong(lab, check, clip.line, _hear(lab, clip, **how))) is not None]
+    for name, how in OTHERS:
+        votes = [vote for clip in bad if (vote := agrees(lab, check, clip, ear(lab, clip, name, how))) is not None]
         if votes:
             out["ears"][name] = {"wrong": sum(votes), "of": len(votes)}
     told = [vote for clip in bad if (words := hints(check, clip.line)) and (vote := wrong(lab, check, clip.line, _hear(lab, clip, keyterms=words))) is not None]
@@ -73,10 +140,17 @@ def examine(lab, check, clips, control="control"):
     return out
 
 
+def controls(rate):
+    """How many clean takes by an older voice mean something. A fault that strikes now and then could miss a few by luck."""
+    return MOST if rate <= 0 else max(CONTROLS, min(MOST, CONTROLS if rate >= 0.99 else ceil(log(0.1) / log(1 - rate))))
+
+
 def control_takes(lab, line, speaker, first, control="control"):
     """One line, said by the older voice in a plain way. None if it cannot."""
     try:
-        return lab.take(line, Variant("plain", "plain", voice=control, speaker=speaker if lab.voices[control].speaker(line.language, speaker) else 0), first)
+        clip = lab.take(line, Variant("plain", "plain", voice=control, speaker=speaker if lab.voices[control].speaker(line.language, speaker) else 0), first)
+        fair(lab, clip)
+        return clip
     except (ApiError, NoAccess):
         return None     # an older voice may not know a speaker or a language. Then there is no control
 
@@ -93,7 +167,7 @@ def _hear(lab, clip, **how):
 def grade(found):
     most = lambda row: row["wrong"] * 2 > row["of"]
     agree, control = [most(row) for row in found["ears"].values()], found["control"]
-    if control and control["failed"] * 2 >= control["takes"]:
+    if control and control["failed"] and control["failed"] / control["takes"] >= found.get("rate", 1) / 2:
         return "older" if any(agree) or not agree else "listener"
     if agree and not any(agree):
         return "listener" if control is None or control["failed"] else "C"

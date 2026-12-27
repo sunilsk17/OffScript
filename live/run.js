@@ -543,6 +543,9 @@ const steps = {
     feed("The agent", data.back ? `${fault(data.check)}: it came back in ${data.failed} of ${data.clips.length} fresh takes. Digging in.` : `${fault(data.check)}: it did not come back enough, so it was dropped.`, data.back ? "hot" : "");
     if (data.back) { state.phase = "repeat"; say(`${fault(data.check)}. Working out why…`); }
   },
+  hearing(data) {
+    feed("Our own ears", `A hearing test in ${data.name}. ${data.says}`);
+  },
   examined(data) {
     feed("The agent", `Is it the voice, or the listener? ${data.says} ${data.means}.`, data.grade === "listener" ? "" : "hot");
   },
