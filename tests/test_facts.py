@@ -158,3 +158,13 @@ def test_every_accepted_reading_is_kept(path):
                 heard = one.text.replace(fact.written, reading, 1) if one.text.count(fact.written) == 1 else None
                 if heard:
                     assert status(one, heard)[fact.key] == "kept", (one.id, fact.key, reading)
+
+
+def test_a_code_that_lost_its_last_digit_is_wrong_and_not_a_question_of_opinion():
+    """The next word of the message was taken for a digit with an odd spelling, so Prism had to guess."""
+    order = line("hi-IN", "सामान से पहले 338805 सत्यापित करें।", ("c", "digits", "338805", []))
+    assert status(order, "सामान से पहले 33880 सत्यापित करें।") == {"c": "changed"}
+    assert status(order, "सामान से पहले तीन तीन आठ आठ शून्य सत्यापित करें।") == {"c": "changed"}
+    assert status(order, "सामान से पहले तीन तीन आठ आठ शून्य पन्च सत्यापित करें।") == {"c": "unclear"}      # that may be a five
+    table = line("en-IN", "Order 4474 for you.", ("c", "digits", "4474", []))
+    assert status(table, "Order 4 4 7 for for you.") == {"c": "unclear"} and status(table, "Order 4 4 7 for you.") == {"c": "changed"}

@@ -288,6 +288,18 @@ def added(clip):
     return [Flag("extra words", S2, f"{extra:.2f} sure something was added")] if extra is not None and extra > 0.8 else []
 
 
+def missing(line, transcript):
+    """Words of the message that were skipped, with nothing said in their place. Prism forgives one lost word, and a customer may not."""
+    if not transcript or nothing_to_say(line.text):
+        return []
+    script, heard = spoken_text(line).split(), _respaced(transcript, line.text).split()
+    whole = "".join(heard)
+    gone = [" ".join(script[a1:a2]) for kind, a1, a2, _, _ in SequenceMatcher(None, script, heard, autojunk=False).get_opcodes() if kind == "delete"]
+    # Four characters, not four letters: to Python the vowel signs of Indian scripts are no letters.
+    gone = [words for words in gone if len(words.replace(" ", "")) >= 4 and any(map(str.isalpha, words)) and not any(map(str.isdigit, words)) and words.replace(" ", "") not in whole]
+    return [Flag("lost words", S2, f"missing '{gone[0]}'")] if gone else []
+
+
 def even(clip):
     """Asks the same of every take. The agent loop compares settings, so a check that only looks at plain takes would
     make plain takes look worse than the rest."""
@@ -299,6 +311,8 @@ def doubt(clip):
     """Why the machine cannot decide about this clip, or "". Such a clip goes to a person. It is not a fault, and not a pass."""
     if any(f.severity in (S1, S2) for f in clip.flags):
         return ""       # it did decide
+    if getattr(clip, "overruled", None):
+        return "one listener heard a mistake and two others did not"
     unclear = next((result.key for result in clip.facts if result.status == "unclear"), None)
     if unclear:
         return f"the {unclear} is unclear"
