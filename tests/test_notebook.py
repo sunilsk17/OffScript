@@ -313,6 +313,21 @@ def test_a_lesson_stays_only_if_runs_with_it_do_better(faults, lessons, tried, s
     assert found["keep"] is stays and found["trials"] == 4
 
 
+def test_the_trial_command_gives_up_a_made_up_lesson(tmp_path, capsys):
+    notes, path, out = Notebook("v"), tmp_path / "notes.json", tmp_path / "after.json"
+    notes.open_run()
+    notes.learn("limits", "hi-IN", "fact:code", [], {"push": ["code"]}, "It happens with a long code")
+    notes.learn("limits", "hi-IN", "loop", [], {"style": ["whisper"]}, "It happens with the whisper feeling")
+    path.write_text(json.dumps(notes.dump()), encoding="utf8")
+    cli.main(["trial", str(path), "--faults", "code", "--trials", "4", "--save", str(out)])
+    said = capsys.readouterr().out
+    assert "Keep    It happens with a long code" in said and "Give up It happens with the whisper" in said and "nothing about a real voice" in said
+    assert [n["state"] for n in Notebook("v", out.read_text(encoding="utf8")).lessons] == ["active", "retired"]
+    for words, why in (([str(tmp_path / "gone.json")], "no file"), ([str(path), "--faults", "nonsense"], "nonsense")):
+        with pytest.raises(SystemExit, match=why):
+            cli.main(["trial", *words])
+
+
 def test_a_lesson_that_did_not_help_is_given_up():
     notes = book({"push": ["near"]})
     notes.give_up(notes.lessons[0]["id"])

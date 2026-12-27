@@ -141,7 +141,7 @@ Suspicions matter most when runs are short. We gave 40 pretend voices three shor
 | 70 | 0 explained | **41** explained |
 | 100 | 74 explained | **81** explained |
 
-**Does one lesson help?** `offscript trial notebook.json --faults code echo` runs a pretend voice with each lesson and without it, and gives up the lessons that do no better. In our tests it kept a true lesson 6 times out of 6, and a made-up or too wide one 0 times out of 15.
+**Does one lesson help?** `offscript trial notebook.json --faults code echo` runs a pretend voice with each lesson and without it, and gives up the lessons that do no better. On voices with three faults it kept 11 of 12 true lessons, and 1 of 12 made-up ones.
 
 One kind it almost never explains is English words that go missing from a mixed sentence: 3 of 20 with the notebook.
 
