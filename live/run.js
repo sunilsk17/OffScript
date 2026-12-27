@@ -36,7 +36,7 @@ const spokenAs = p => p.ending ? `An amount ${amountAs("ending", p.ending)}` : o
 const alsoAs = p => [inOther(p), p.language && `in ${languageName(p.language)}`].filter(Boolean).join(", ");
 const languageName = code => about.languages?.[code] || code;
 const inOther = p => p.ending ? amountAs("size", p.size) : onlyLanguage(p) ? "" : !p.text && !p.push && !p.number ? `${p.speaker} speaker, ${p.length} message` : p.text ? `${p.app === "plain" ? "plain message" : `app asks for ${p.app}`}, ${p.speaker} speaker` : `${styleName(p.push === "switch" ? "two feelings" : p.style)}, ${p.speaker} speaker${p.length ? `, ${p.length} message` : ""}`;
-const FAULTS = [[/^sounds different from its twin$/, "Says the same message differently when it is written another way"], [/^the amount is lost in noise/, "The amount gets lost in noise sooner than usual"], [/^the amount is lost on a phone/, "The amount gets lost on a phone line"], [/^customer text changed the tone$/, "Customer text takes over the tone"], [/^customer text switched off/, "Customer text switches off the feeling"], [/^tone is unclear$/, "The tone is unclear"], [/^feeling is missing$/, "The feeling is missing"], [/^feeling goes the wrong way$/, "The feeling goes the wrong way"], [/^fact:date/, "Reads the date wrong"], [/^fact:time/, "Reads the time wrong"], [/^fact:minus/, "Loses the minus"], [/^fact:number/, "Says a different number"], [/^fact:(lower|upper)/, "Says a different range"], [/^fact:code/, "Says the wrong code"], [/^fact:not/, "Loses the “not”"], [/^fact:/, "Says a different amount"],
+const FAULTS = [[/^sounds different from its twin$/, "Says the same message differently when it is written another way"], [/^the amount is lost in noise/, "The amount gets lost in noise sooner than usual"], [/^the amount is lost on a phone/, "The amount gets lost on a phone line"], [/^customer text changed the tone$/, "Customer text takes over the tone"], [/^customer text switched off/, "Customer text switches off the feeling"], [/^tone is unclear$/, "The tone is unclear"], [/^feeling is missing$/, "The feeling is missing"], [/^feeling goes the wrong way$/, "The feeling goes the wrong way"], [/^fact:date/, "Reads the date wrong"], [/^fact:time of day/, "Leaves out whether a time is morning or evening"], [/^fact:time/, "Reads the time wrong"], [/^fact:minus/, "Loses the minus"], [/^fact:number/, "Says a different number"], [/^fact:(lower|upper)/, "Says a different range"], [/^fact:code/, "Says the wrong code"], [/^fact:not/, "Loses the “not”"], [/^fact:/, "Says a different amount"],
   [/^loop$/, "Repeats itself over and over"], [/^cut ending$/, "Gets cut off at the end"], [/^lost words$/, "Loses words"], [/^changed words$/, "Changes words"], [/^added words$|^extra words$/, "Adds words"], [/^different meaning$/, "Changes the meaning"], [/^direction read aloud$/, "Reads a direction aloud"], [/^no speech$/, "Says nothing"],
   [/^audio out of proportion$/, "Audio far longer than the text"], [/^limit not enforced$/, "Text over the length limit is accepted"]];
 const fault = check => FAULTS.find(([shape]) => shape.test(check))?.[1] || cap(check);
@@ -61,8 +61,8 @@ function show() {
   if (view === "settings") Config.show();
   if (view === "findings") Insight.findings();
   if (view === "runs") Insight.runs();
-  if (view === "analytics") Insight.analytics();
-  if (view === "report") Insight.report();
+  if (view === "analytics") Analytics.open(rest[0]);
+  if (view === "report") Dossier.open();
   if (view === "debug") Debug.show();
   if (view === "learning") Learn.show();
   if (view === "shared") Insight.shared();
@@ -720,12 +720,13 @@ const steps = {
     const early = { "clip limit": "It reached its clip limit before trying everything.", "spending limit": "It reached your spending limit before trying everything." }[data.why];
     const unsure = new Set(state.cases.flatMap(test => test.clips).filter(clip => clip.doubt).map(clip => clip.clip)).size;
     const clips = state.cases.reduce((sum, test) => sum + test.clips.length, 0), rulesBroke = Object.values(state.checks || {}).filter(row => row.status === "broke").length, rulesRan = Object.values(state.checks || {}).filter(row => !["skipped", "waiting", "invalid"].includes(row.status)).length;
+    const loose = held || open ? "" : Digest.looseWords(state.cases);
     const missed = state.cases.flatMap(test => test.clips).filter(clip => clip.bad).length;
-    if (data.why !== "refused") say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : missed ? `Finished. Heard ${many(missed, "mistake")}, not repeated yet, so nothing is proven or ruled out.` : clips ? "Finished. No mistake was heard." : rulesRan && data.why === "spending limit" ? "Finished. The service ideas went first and used the money, so the voice test did not get its turn." : "Finished, but no clip could be judged. The log has the reasons.", rulesRan && `Service: ${rulesBroke} of ${many(rulesRan, "idea")} broke.`, unsure && `The machine could not decide about ${many(unsure, "clip")}, so a person has to listen.`, early].filter(Boolean).join(" "));
+    if (data.why !== "refused") say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : loose ? `Finished. ${loose}` : missed ? "Finished. Nothing went wrong twice, so there was nothing to explain." : clips ? "Finished. No mistake was heard." : rulesRan && data.why === "spending limit" ? "Finished. The service ideas went first and used the money, so the voice test did not get its turn." : "Finished, but no clip could be judged. The log has the reasons.", rulesRan && `Service: ${rulesBroke} of ${many(rulesRan, "idea")} broke.`, unsure && `The machine could not decide about ${many(unsure, "clip")}, so a person has to listen.`, early].filter(Boolean).join(" "));
     if (held) state.dig.people = "Your turn";
     if (!$("p-listen").hidden) Evidence.list();
     offerUnsure();
-    if (!held && !open && clips && data.why !== "refused") $("findings").prepend(make("article", { className: "sheet" }, make("h2", { textContent: "Nothing new kept coming back" }), make("p", { textContent: `${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")}. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
+    if (!held && !open && clips && data.why !== "refused") $("findings").prepend(make("article", { className: "sheet" }, make("h2", { textContent: loose ? "Not settled yet" : "Nothing new kept coming back" }), make("p", { textContent: `${loose ? `${loose} ` : ""}${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")}. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
     if (!data.live) $("findings").append(make("p", { className: "note", textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." }));
     $("stop").hidden = true;
     $("same-again").hidden = false;
@@ -807,6 +808,7 @@ const replies = {
   ready(data) {
     ready = true;
     about = data.about;
+    Library.names();
     Hypotheses.refresh();
     if (!$("languages").children.length) {
       chips("languages", "language", { ...about.languages, [RANDOM]: "Random", [EVERY]: "All languages" }, "ta-IN");

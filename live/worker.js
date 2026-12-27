@@ -5,9 +5,9 @@ async function start(base, pyodideBase, privateFiles) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
-  const files = ["__init__", "agent", "audio", "budget", "checks", "compare", "config", "deepseek", "details", "digits", "explore", "facts", "fake", "feelings", "focus", "forecast", "grid", "ideas", "judge", "lab", "languages", "limits", "lines", "mirror", "strain", "examine", "hearing",
+  const files = ["__init__", "agent", "amounts", "audio", "budget", "checks", "compare", "config", "deepseek", "details", "digits", "explore", "facts", "fake", "feelings", "focus", "forecast", "grid", "ideas", "judge", "lab", "languages", "limits", "lines", "mirror", "strain", "examine", "hearing",
     "messages", "notebook", "odds", "pack", "prove", "repair", "report", "review", "rules", "sarvam", "seeds", "selftest", "shield", "spec", "stats", "surface", "sweep", "trail", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
-  files.push("live/bridge.py", "voices.example.toml", "lines/proof.json", "lines/messages.json", "lines/limits.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
+  files.push("live/bridge.py", "voices.example.toml", "lines/proof.json", "lines/messages.json", "lines/limits.json", "lines/numbers.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
   await Promise.all(files.map(async file => {
     const reply = await fetch(base + file, { cache: "no-cache" });

@@ -1,0 +1,9 @@
+{
+ "source": "indic-numtowords 1.1.0 (MIT), every amount from 1 to 1,99,999 in 12 Indian languages and English, on 27 December 2026",
+ "note": "Amounts that the library writes with the same words as another amount. These are ideas to test on a voice. They are not findings about one.",
+ "ideas": [
+  {"language": "kn-IN", "ends": [10, 20, 30, 50, 60, 70, 90], "after": "a hundreds digit", "says": "the tens are missing", "try": [9990, 150, 1230], "compare": [9980, 140, 1200]},
+  {"language": "kn-IN", "ends": [83], "after": "anything", "says": "83 is written as 82, also in 83,000", "try": [83, 183, 83000], "compare": [84, 182, 84000]},
+  {"language": "ml-IN", "ends": [53], "after": "a hundreds digit", "except hundreds": [9], "says": "53 is written as 54, in one of its two spellings", "try": [153, 1253, 9853], "compare": [53, 1252, 9953]}
+ ]
+}

@@ -184,7 +184,7 @@ Two or more changes the right way, and more right than wrong, is a yes. No chang
 - **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
 - **A private store for the team, optional:** real runs can also go to a private dataset. See [Keep real runs for the team](#keep-real-runs-for-the-team).
 - **Learning:** what we believe and how sure we are, what we suspect, where we were wrong, how well our listeners hear, and where to look next. A visitor without a notebook sees an example from a simulation.
-- **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
+- **Analytics** across every stored run, and a **report for Sarvam** with a rate, a clip that went wrong beside one that was fine, request IDs and the exact request for each finding. See [Analytics and the report](#analytics-and-the-report).
 
 ### How it did
 
@@ -373,6 +373,16 @@ offscript agree --name explore                     # how often do people agree w
 
 `tools.html` has the older single tools: the fault hunt, a prediction game about text in a name field, a listening test, and the text cleaner.
 
+**When one amount comes out wrong, which others will?** `offscript digits` swaps one digit at a time, writes a rule, and tests it on eight new amounts that it seals first. It only claims a rule when at least seven of the eight come out as it said. This is the laptop tool (`amounts.py`). Live runs explain digits by themselves (`digits.py`), and there all eight must be right.
+
+```bash
+offscript digits --language kn-IN                         # amounts worth trying first. Free, nothing is recorded
+offscript digits --amount 4120 --practice                 # free, on a voice with a planted fault
+offscript digits --amount 4120 --language ta-IN           # the real voice, about 50 clips. Stops at ₹10
+```
+
+On nine planted faults that are always there, its rules were right for 96 to 100% of new amounts. When we made the fault come and go, 6 times in 10, it claimed a rule in 3 of 3,600 runs. A fault that strikes 9 times in 10 is harder to tell from a steady one: it got a rule in about three runs of ten, right for about 90% of new amounts. If the listener also gets 2 clips in 100 wrong, it finds a rule in about two runs of three, and otherwise says that it cannot tell.
+
 ```bash
 offscript rule my-rule.json              # check and lock a rule
 offscript prove my-rule.locked.json      # record and score it (--practice for the free voice)
@@ -403,6 +413,19 @@ Real runs can go to a **private dataset on Hugging Face**, with every clip, piec
 **Who can see them:** people with a token, in the **Evidence Library**, at `#shared`. Everyone else reads "These results are not open yet".
 
 **To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Evidence Library** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
+
+### Analytics and the report
+
+Both pages read every stored run, for anyone with the team's code or the link for guests. Without one, they show the runs of your own browser.
+
+- **One fault, counted once.** The same fault in ten runs is one entry, with how often it came, the range where the true rate probably lies, and every run it was seen in.
+- **How sure we are:** proven, strong lead, lead or seen once. A person can then say that it is real, only a lead, our own mistake, or the same as another fault. Everyone sees the decision, and who made it.
+- **Our own mistakes stay in sight.** Results where our test or the speech recogniser was wrong are listed apart, and are never counted as faults.
+- **Save as PDF**, copy it as text, or download the data.
+
+**How it stays quick:** each run becomes one small row in `runs/_analytics/index.json`, next to the runs. A visitor loads that file and not every run, and a clip only when it is played. The index repairs itself: whoever opens the page reads the runs it lacks, and a team member's browser puts them in. Decisions are in `runs/_analytics/review.json`. Both stay in the private dataset.
+
+**To add something:** a new language, voice or kind of test shows up by itself. A new chart is one entry in `PARTS` in `live/analytics.js`, and a new section of the report is one entry in `SECTIONS` in `live/report.js`. If a row needs to hold something new, change `live/digest.js` and raise its `VERSION`, and all rows are made again from the stored runs.
 
 ### One report from every run
 

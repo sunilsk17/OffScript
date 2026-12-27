@@ -65,3 +65,10 @@ out/
 hypotheses*.json
 *.scout.json
 offscript-settings*.json
+
+# The team's test helper is shared. Everything else in this folder stays private.
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/offscript/

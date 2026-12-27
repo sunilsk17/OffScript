@@ -19,7 +19,7 @@ const Vault = (() => {
   async function ask(path, more = {}) {
     let reply;
     try { reply = await fetch((helped() ? `${Server.url}/hub` : HUB) + path, { cache: "no-store", credentials: "omit", ...more, headers: { ...(helped() ? Server.code() && { "x-offscript-code": Server.code() } : token() && { Authorization: `Bearer ${token()}` }), ...more.headers } }); }
-    catch { throw new Problem("No answer from Hugging Face. Either there is no connection, or it does not allow this from a web page."); }
+    catch { throw Object.assign(new Problem("No answer from Hugging Face. Either there is no connection, or it does not allow this from a web page."), { cut: true }); }
     Debug.add(reply.ok ? "info" : "warn", "store", `${more.method || "GET"} ${path.split("?")[0]}: ${reply.status}`);
     if (!reply.ok) throw Object.assign(new Problem(WHY[reply.status] || `Hugging Face answered ${reply.status}.`), { status: reply.status });
     return reply;
@@ -29,6 +29,14 @@ const Vault = (() => {
     for (const wait of [5, 20, 60]) {
       try { return await work(); }
       catch (error) { if (![409, 412, 429].includes(error.status) && !(error.status >= 500)) throw error; await new Promise(done => setTimeout(done, wait * pause)); }
+    }
+    return work();
+  }
+  // Reading again does no harm, so a connection that was cut is tried again as well. Nobody waits long for that.
+  async function steady(work) {
+    for (const wait of [1, 4]) {
+      try { return await work(); }
+      catch (error) { if (!error.cut && error.status !== 429 && !(error.status >= 500)) throw error; await new Promise(done => setTimeout(done, wait * pause)); }
     }
     return work();
   }
@@ -200,12 +208,52 @@ const Vault = (() => {
   async function fetchRun(row, say = () => {}, sound = true) {
     const names = Object.entries(row.parts).filter(([kind]) => sound || kind === "run").flatMap(([kind, count]) => Array.from({ length: count }, (_, n) => [kind, `${row.folder}/${kind}-${number(n)}.json`])), got = {};
     let next = 0, done = 0;
-    await Promise.all([0, 1, 2].map(async () => { while (next < names.length) { const [, path] = names[next++]; got[path] = JSON.parse(await patient(() => read(path))); say(++done, names.length); } }));
+    await Promise.all([0, 1, 2].map(async () => { while (next < names.length) { const [, path] = names[next++]; got[path] = JSON.parse(await steady(() => read(path))); say(++done, names.length); } }));
     const all = kind => names.filter(([which]) => which === kind).map(([, path]) => got[path]), clips = {};
     for (const [name, n, , text] of all("sounds").flat()) (clips[name] ||= [])[n] = Uint8Array.from(atob(text), c => c.charCodeAt(0));
     const sounds = Object.fromEntries(Object.entries(clips).map(([name, list]) => { const whole = new Uint8Array(list.reduce((sum, one) => sum + one.length, 0)); let at = 0; for (const one of list) { whole.set(one, at); at += one.length; } return [name, whole]; }));
     return { run: { ...JSON.parse(all("run").join("")), debug: sound ? JSON.parse(all("debug").join("")) : [] }, sounds };
   }
+  // The folders of the runs, without opening any. `seal` changes when anything in a folder does.
+  async function folders(root = "runs") {
+    try { return (await (await steady(() => ask(`/api/datasets/${where()}/tree/main/${root}?limit=1000`))).json()).filter(row => row.type === "directory" && !/\/_[^/]*$/.test(row.path)).map(row => ({ folder: row.path, seal: row.oid || "" })); }
+    catch (error) { if (error.status === 404) return []; throw error; }
+  }
+  // One small file that belongs to no run, such as the index. Null when there is none yet.
+  async function page(path) { try { return JSON.parse(await steady(() => read(path))); } catch (error) { if (error.status === 404) return null; throw error; } }
+  // Writes such files. The same care as for a run: only to a private dataset, and never with a key inside.
+  async function keep(summary, files) {
+    if (!canStore()) throw new Problem("Only the team can change this.");
+    const texts = Object.fromEntries(Object.entries(files).map(([path, value]) => [path, JSON.stringify(value)]));
+    for (const text of Object.values(texts)) safe(text, []);
+    if ((await (await steady(() => ask(`/api/datasets/${where()}`))).json()).private !== true) throw new Problem("Stopped: this dataset is public, so nothing was sent.");
+    return patient(() => commit(summary, texts));
+  }
+  // One clip of a stored run, without loading the others. The parts are in order of name, so the right one is found by halving.
+  const lately = new Map();
+  async function part(folder, n) {
+    const path = `${folder}/sounds-${number(n)}.json`;
+    if (!lately.has(path)) { lately.set(path, steady(() => read(path)).then(JSON.parse)); lately.get(path).catch(() => lately.delete(path)); if (lately.size > 3) lately.delete(lately.keys().next().value); }
+    return lately.get(path);
+  }
+  async function clip(row, name) {
+    let low = 0, high = (row.parts?.sounds || 0) - 1;
+    while (low <= high) {
+      const at = (low + high) >> 1, rows = await part(row.folder, at), mine = rows.filter(one => one[0] === name);
+      if (mine.length) {
+        const got = [], of = mine[0][2], take = list => { for (const one of list) if (one[0] === name) got[one[1]] = Uint8Array.from(atob(one[3]), c => c.charCodeAt(0)); };      // a long clip can go on in the next part
+        take(mine);
+        for (let next = at - 1; next >= 0 && !got[0]; next--) take(await part(row.folder, next));
+        for (let next = at + 1; next < row.parts.sounds && !got[of - 1]; next++) take(await part(row.folder, next));
+        return got.filter(Boolean).length === of ? new Blob(got, { type: "audio/wav" }) : null;
+      }
+      if (name < rows[0][0]) high = at - 1; else low = at + 1;
+    }
+    return null;
+  }
+  // May this visitor read the stored runs?
+  let public_;
+  async function canRead() { await Server.ready(); return Boolean(token() || helped() || await (public_ ||= isOpen())); }
   // Can anyone read the team's dataset? Asked without a token, so this is what a visitor would get.
   async function isOpen() {
     if (!SHARED) return false;
@@ -237,5 +285,5 @@ const Vault = (() => {
     go.disabled = false;
     go.textContent = "Test the connection";
   }
-  return { check, test, store, auto, status, show, list, fetchRun, isOpen, privatePack, canStore, isLive, where, hurry() { pause = 1; } };
+  return { check, test, store, auto, status, show, list, folders, page, keep, clip, canRead, fetchRun, isOpen, privatePack, canStore, isLive, where, hurry() { pause = 1; } };
 })();
