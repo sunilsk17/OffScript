@@ -20,6 +20,7 @@ from .lab import Lab
 from .languages import LANGUAGES
 from .lines import Fact, Line, load, parse
 from .sarvam import ApiError, NoAccess, Sarvam
+from .seeds import number_ideas
 from .shield import clean
 from .variants import FAMILIES, Variant
 
@@ -505,6 +506,12 @@ def _tens_lost(text, language, bugs=(), strikes=None):
 def cmd_digits(args):
     """Which digits make an amount go wrong? Starts from one amount that the voice said wrong."""
     from .fake import FakeSarvam
+    if args.amount is None:
+        ideas = number_ideas(args.language)
+        for idea in ideas:
+            print(f"{idea['says']}. Try {', '.join(map(digits.write, idea['try']))}, beside {', '.join(map(digits.write, idea['compare']))}.")
+        print("These come from a public number library, not from a voice. Nothing was recorded." if ideas else "No ideas for this language. Give an amount that the voice said wrong, with --amount.")
+        return
     if not 0 < args.amount <= digits.BIGGEST:
         sys.exit(f"Use an amount from 1 to {digits.write(digits.BIGGEST)}.")
     if not args.practice and not allowed(args.limit):
@@ -627,7 +634,7 @@ def main(argv=None):
     recheck.add_argument("--limit", type=float, default=ASK_ABOVE)
     recheck.add_argument("--practice", action="store_true", help="use the practice voice")
     dig = add("digits", cmd_digits, "find which digits make an amount go wrong, by swapping one at a time")
-    dig.add_argument("--amount", type=int, required=True, help="an amount that the voice said wrong, such as 9990")
+    dig.add_argument("--amount", type=int, help="an amount that the voice said wrong, such as 4120. Without it, lists amounts worth trying")
     dig.add_argument("--language", default="hi-IN", choices=list(LANGUAGES), metavar="CODE", help=", ".join(LANGUAGES))
     dig.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees. Asks first above 10")
     dig.add_argument("--seed", type=int, default=0)
