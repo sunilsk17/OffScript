@@ -55,6 +55,7 @@ KINDS = {  # name: (short name, what it pushes, examples: the first three to exp
 }
 FAULTS = {  # planted in the practice voice
     "monthfirst": "Dates in figures are often read month first, as in America",
+    "nohalf": "A time often loses its AM or PM",
     "nominus": "The minus in front of a number often goes missing",
     "nopoint": "The point in a decimal often goes missing",
     "shortphone": "Phone numbers often lose a digit",
@@ -73,7 +74,7 @@ def expected(kind, text, language):
         others = [w for n in range(1, 13) if n != month for lang in {language, "en-IN"} for w in names(lang, n)]
         return [{**fact("date", "date", f"{day} {names(language, month)[0]} {year}", [*names(language, month), *names("en-IN", month)]), "wrong": others}]
     if kind in ("clock", "railway"):
-        return [fact("time", "time", text)]
+        return [fact("time", "time", text), fact("time of day", "time of day", text)]
     if kind in ("dose", "percent", "lakh"):
         return [fact("amount", "number", re.sub(r"[^\d.]", "", text))]
     if kind in ("phone", "masked"):
@@ -92,6 +93,8 @@ def aloud(text, language, bugs=(), strikes=lambda bug: True):
             day, month = month, day
         return f"{day} {names(language, month)[0]} {m[3]}"
     text = re.sub(r"\b(\d\d)/(\d\d)/(\d{4})\b", date, text)
+    if "nohalf" in bugs and re.search(r"\b\d\d?:\d\d\b", text) and strikes("nohalf"):
+        text = re.sub(r"\b(\d\d?):(\d\d)(?: [AP]M)?\b", lambda m: f"{(int(m[1]) - 1) % 12 + 1}:{m[2]}", text)
     if "nominus" in bugs and re.search(r"(?<![\w\d])-(?=\d)", text) and strikes("nominus"):
         text = re.sub(r"(?<![\w\d])-(?=\d)", "", text)
     text = re.sub(r"(?<![\w\d])-(?=\d)", MINUS[language].split("/")[0] + " ", text)
