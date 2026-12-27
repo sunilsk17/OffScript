@@ -249,13 +249,14 @@ sigh = "[SIGH]"</textarea></label>
 </section>
 
 <section id="view-learning" hidden>
-  <div class="head"><div><h1>Learning</h1><p class="soft">What the agent carries from one run to the next. Only causes that predicted new messages get in.</p></div>
+  <div class="head"><div><h1>Learning</h1><p class="soft">What we believe about a voice, how sure we are, and where we were wrong. The next run starts from here.</p></div>
     <div class="head-side"><button type="button" id="notes-save" class="second">Save notebook</button><button type="button" id="notes-open" class="second">Open notebook</button><input type="file" id="notes-file" accept=".json,application/json" hidden></div></div>
   <p id="notes-problem" class="problem" role="alert" hidden></p>
   <p id="notes-team" class="note" role="status" hidden></p>
   <div id="notes-body"></div>
-  <section class="sheet" aria-labelledby="proof-title"><h2 id="proof-title">Does the notebook help?</h2><div id="proof-body"></div>
+  <section class="sheet" aria-labelledby="proof-title"><h2 id="proof-title">What learning changed</h2><div id="proof-body"></div>
     <div class="again"><button type="button" id="compare-go" class="second">Try it here</button> <span class="soft">One pretend voice, tested both ways. Free, and takes about a minute.</span><div id="compare-out" role="status"></div></div></section>
+  <div id="notes-next"></div>
 </section>
 
 <section id="view-analytics" hidden>

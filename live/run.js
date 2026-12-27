@@ -726,7 +726,9 @@ const replies = {
   focus_failed(data) { $("focus-go").disabled = false; problem("focus-problem", data.text); },
   notebook(data) { Learn.opened(data); },
   merged(data) { Learn.merged(data); },
-  merge_failed(data) { Debug.add("warn", "run", `The team's lessons could not be read: ${data.text}`); },
+  judged(data) { Learn.judged(data); },
+  judge_failed(data) { Learn.failed(); Debug.add("warn", "run", `An answer could not be added to the notebook: ${data.text}`); },
+  merge_failed(data) { Learn.failed(); Debug.add("warn", "run", `The team's lessons could not be read: ${data.text}`); },
   notebook_failed(data) { problem("notes-problem", data.text); },
   compare(data) { Learn.compared(data); },
   compared(data) { comparing = false; setupReady(); Learn.finished(data); },
@@ -751,6 +753,7 @@ const replies = {
       (state.run.heard ||= {})[index] = { text: good ? "Heard by people" : "People did not hear it", good, people: data.people, written: data.written_says };
       state.memory[index].levels.lastChild.replaceWith(level(state.run.heard[index].text, good ? "yes" : "no"));
       keep(true);
+      Learn.people(state.meta, state.memory[index].entry, data.verdict);
     }
   },
   proof_failed(data) { state?.voting?.out.replaceChildren(make("p", { className: "problem", textContent: data.text })); },
