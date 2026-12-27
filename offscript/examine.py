@@ -15,11 +15,12 @@ Everything here is a Sarvam product. The ears may share a weakness, so agreement
     older     the control goes wrong too, and the other ears hear it: probably an old fault, not a new one
 """
 
+from dataclasses import replace
 from difflib import SequenceMatcher
 from math import ceil, log
 
 from . import facts
-from .checks import OPINIONS, S1, S2, even, missing, word_changes
+from .checks import OPINIONS, S1, S2, even, looped, missing, word_changes
 from .budget import OutOfBudget
 from .sarvam import ApiError, NoAccess
 from .variants import Variant
@@ -38,9 +39,17 @@ def wrong(lab, check, line, said):
     if check.startswith("fact:"):
         status = next((r.status for r in lab.settle(line, said) if f"fact:{r.key}" == check), None)
         return {"changed": True, "kept": False}.get(status)
-    if check in ("lost words", "added words", "changed words", "different meaning", "extra words", "loop"):
+    line = as_heard(line)
+    if check == "loop":
+        return bool(looped(line, said))
+    if check in ("lost words", "added words", "changed words", "different meaning", "extra words"):
         return any(f.severity in (S1, S2) for f in word_changes(said, line.text, line.text) + missing(line, said))
     return None
+
+
+def as_heard(line):
+    """The message as a listener would write it. Nobody writes down the marks that a wild test stacks on letters, and with them no word would match."""
+    return replace(line, text=line.text.replace("\u0301", ""))
 
 
 def places(said, script):
@@ -60,9 +69,10 @@ def agrees(lab, check, clip, said):
     In a long message every listener slips somewhere. Two slips in different places are no agreement, so for words the place has to match.
     """
     vote = wrong(lab, check, clip.line, said)
-    if not vote or check.startswith("fact:"):
+    if not vote or check.startswith("fact:") or check == "loop":      # a detail and a repeat say themselves where they are
         return vote
-    return bool(places(said, clip.line.text) & places(clip.transcript or "", clip.line.text))
+    script = as_heard(clip.line).text
+    return bool(places(said, script) & places(clip.transcript or "", script))
 
 
 RESTS_ON_EARS = ("lost words", "added words", "changed words", "different meaning", "extra words", "loop")
@@ -73,7 +83,7 @@ def fair(lab, clip):
     """Every check that a clip has to face, whoever spoke it. The voices are only comparable when they face the same ones."""
     even(clip)
     if not any(flag.severity in (S1, S2) for flag in clip.flags):
-        clip.flags = [*clip.flags, *missing(clip.line, clip.transcript)]
+        clip.flags = [*clip.flags, *missing(as_heard(clip.line), clip.transcript)]
     second_opinion(lab, clip)
 
 

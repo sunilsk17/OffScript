@@ -63,6 +63,9 @@ details { margin-top: 14px; font-size: 15px; } summary { color: var(--soft); cur
 
 .heat { width: auto; } .heat th:first-child { padding: 12px 40px 12px 0; color: var(--ink); font-weight: 500; }
 
+.lead-in { padding: 0 24px; } .flush > .empty { padding: 20px 24px 28px; } .heat .group th { padding-top: 20px; color: var(--soft); font-size: 14px; } .lessons td.num { white-space: nowrap; } .lessons small { white-space: normal; } .lessons { min-width: 640px; }
+.example-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 28px 0 14px; } .example-head p { margin: 0; color: var(--soft); }
+
 /* Setting up */
 #start h2 { margin-bottom: 18px; font-size: 20px; }
 fieldset { margin: 24px 0 0; padding: 0; border: 0; min-width: 0; } legend { margin-bottom: 10px; padding: 0; font-weight: 600; }

@@ -136,8 +136,9 @@ def files(run, sounds, learned):
     summary = {"offscript": "stored run", "version": 1, "id": run["id"], "title": f"{TITLES[run['settings']['goal']]}, {start.get('language', '')}", "created": run["created"], "ended": run["ended"],
                "goal": run["settings"]["goal"], "language": start.get("language", ""), "clips": max((e.get("made", 0) for e in events), default=0), "spent": max((e.get("spent", 0) for e in events), default=0),
                "sounds": len(sounds), "findings": _findings(events), "parts": count, "stamp": hashlib.sha256(run["id"].encode()).hexdigest()[:24]}
-    if lessons or ears:
-        summary["book"] = {"version": 1, "voices": {voice: {"runs": 1, "lessons": lessons, "open": [], "cells": ears}}}
+    suspects = book.get("suspects", [])
+    if lessons or ears or suspects:
+        summary["book"] = {"version": 1, "voices": {voice: {"runs": 1, "lessons": lessons, "open": [], "cells": ears, "suspects": suspects}}}
     out[f"{folder}/summary.json"] = text(summary)
     return out
 

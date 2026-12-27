@@ -108,6 +108,8 @@ A listener can hear a mistake that is not there. It can also write down what *sh
 | some mistakes | 38 of 70 | **55 of 70** | 5 | **0** |
 | many mistakes | 34 of 70 | **55 of 70** | 3 | **0** |
 
+False alarms are rare, not impossible. On other voices we counted 11 in 144 runs, all when the listener made mistakes. None of them got grade A or B.
+
 ### It learns between runs
 
 The agent keeps a **notebook** for each voice. A cause gets in only after it has predicted new messages correctly. The next run then:
@@ -115,10 +117,13 @@ The agent keeps a **notebook** for each voice. A cause gets in only after it has
 1. **Tests its old lessons first,** with a few clips each. A lesson that stops coming true is retired.
 2. **Leaves alone what it can already explain,** so its clips go to new faults.
 3. **Finishes what the last run could not.** An idea that ran out of clips, or turned out too wide, gets a full sealed proof.
+4. **Starts with what it suspects.** A mistake heard at least twice in a run that ended too early is kept, with the exact message. The next run in that language says it first. If it does not come back, the page lists it under **Where we were wrong**.
 
 **The team shares it.** A stored run carries its lessons, so everyone starts from what all the others learned. A lesson from someone else is only an idea at first, and has to pass a proof again.
 
-Code writes the notebook. No model can edit it or change how anything is scored.
+**People have the last word.** When careful listeners agree, the lesson says **Confirmed by people**, or it is given up.
+
+Code writes the notebook. No model can edit it or change how anything is scored. The planner may read settings and counts from it, and never a message or what the voice said.
 
 **Does it help?** We tested pretend voices both ways, with the same limit of 600 clips each:
 
@@ -127,6 +132,16 @@ Code writes the notebook. No model can edit it or change how anything is scored.
 | Kinds of fault we did not use while building it | 38 of 80 found | **59 of 80** found, ahead on 16, behind on none |
 | Kinds of fault we did use | 45 of 80 found | **54 of 80** found, ahead on 9, behind on 2 |
 | False alarms | 0 | 0 |
+
+Suspicions matter most when runs are short. We gave 40 pretend voices three short runs each, in one language, with 120 planted faults in all:
+
+| Clips in each run | Without suspicions | With them |
+| --- | --- | --- |
+| 50 | 0 explained | 0 explained |
+| 70 | 0 explained | **41** explained |
+| 100 | 74 explained | **81** explained |
+
+**Does one lesson help?** `offscript trial notebook.json --faults code echo` runs a pretend voice with each lesson and without it, and gives up the lessons that do no better. In our tests it kept a true lesson 6 times out of 6, and a made-up or too wide one 0 times out of 15.
 
 One kind it almost never explains is English words that go missing from a mixed sentence: 3 of 20 with the notebook.
 
@@ -168,7 +183,7 @@ Two or more changes the right way, and more right than wrong, is a yes. No chang
 - **Repeatable:** the same seed gives the same simulation. A real voice varies, so a repeat there means the same request, not the same sound.
 - **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
 - **A private store for the team, optional:** real runs can also go to a private dataset. See [Keep real runs for the team](#keep-real-runs-for-the-team).
-- **Learning:** what the notebook holds, how often it came true, and where to look next.
+- **Learning:** what we believe and how sure we are, what we suspect, where we were wrong, how well our listeners hear, and where to look next. A visitor without a notebook sees an example from a simulation.
 - **Analytics** across every stored run, and a **report for Sarvam** with a rate, a clip that went wrong beside one that was fine, request IDs and the exact request for each finding. See [Analytics and the report](#analytics-and-the-report).
 
 ### How it did
