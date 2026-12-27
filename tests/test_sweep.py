@@ -42,12 +42,12 @@ def test_a_clean_voice_fills_the_grid_and_never_calls_a_square_safe(tmp_path):
 
 def test_a_fault_in_one_language_is_found_explained_and_proven(tmp_path):
     agent, _, seen = run(tmp_path, ("ninety",), FEW)
-    assert [(e["says"], e["held"]) for e in agent.memory] == [("It happens with an amount ending in 90 and Telugu", True)]
-    assert states(agent)["ends90", "te-IN"] == "failed" and states(agent)["ends90", "ta-IN"] == "passed once"
+    assert (agent.memory[0]["says"], agent.memory[0]["held"]) == ("It happens with an amount ending in 90, in Telugu", True)
+    assert states(agent)["ends90", "te-IN"] == "failed" and states(agent)["ends90", "ta-IN"].startswith("passed")
     assert any(kind == "grid" for kind, _ in seen)
 
 
-def test_the_sweep_stops_in_time_to_keep_a_fifth_for_the_proof(tmp_path):
+def test_a_small_limit_goes_to_the_grid_and_not_to_a_proof_it_cannot_pay_for(tmp_path):
     agent, _, _ = run(tmp_path, (), FEW, max_clips=20)
-    assert agent.made == 16
+    assert agent.made == 20
     assert "to test" in states(agent).values()

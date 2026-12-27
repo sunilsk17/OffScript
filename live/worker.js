@@ -5,7 +5,7 @@ async function start(base, pyodideBase) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
-  const files = ["__init__", "agent", "audio", "budget", "checks", "compare", "config", "deepseek", "details", "digits", "explore", "facts", "fake", "feelings", "focus", "forecast", "ideas", "judge", "lab", "languages", "limits", "lines",
+  const files = ["__init__", "agent", "audio", "budget", "checks", "compare", "config", "deepseek", "details", "digits", "explore", "facts", "fake", "feelings", "focus", "forecast", "grid", "ideas", "judge", "lab", "languages", "limits", "lines",
     "messages", "notebook", "odds", "pack", "prove", "repair", "report", "review", "rules", "sarvam", "seeds", "selftest", "shield", "spec", "stats", "surface", "sweep", "trail", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
   files.push("live/bridge.py", "lines/proof.json", "lines/messages.json", "lines/limits.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
@@ -52,7 +52,7 @@ onmessage = async ({ data }) => {
     if (data.type === "proof_setup") tell(agent.proof_setup(data.settings, data.language, data.practice));
     if (data.type === "lock") tell(agent.lock_rule(data.practice, data.key, data.settings, data.language, data.feeling, data.changes, data.stays, data.lines, data.approved_by, data.limit));
     if (data.type === "prove") agent.run_proof(tell);
-    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.goal, data.hidden, data.limit, data.tests, data.seed, tell, data.notes || "", data.wanted || "", data.voice || 0, data.key2 || "", data.owner || false, data.ideas || "", data.queue || "", data.share || false, data.shuffle || false, data.suspects !== false);
+    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.goal, data.hidden, data.limit, data.tests, data.seed, tell, data.notes || "", data.wanted || "", data.voice || 0, data.key2 || "", data.owner || false, data.ideas || "", data.queue || "", data.share || false, data.shuffle || false, data.suspects !== false, data.every || false);
     if (data.type === "focus") tell(agent.read_focus(data.text, data.live, data.key, data.settings));
     if (data.type === "recheck_all") agent.recheck_all(data.items, data.key, data.settings, data.limit, tell);
     if (data.type === "notebook") tell(agent.read_notebook(data.text));

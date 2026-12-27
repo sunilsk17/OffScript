@@ -43,7 +43,9 @@ const Hypotheses = (() => {
           row = add({ key, id: "New", seed: plan.seed || "new", title: event.title, asks: event.asks, axis: plan.axis, severity: event.severity || plan.severity || "low", needs: "", spec: plan.spec, origin: "Scout", by: plan.needs, tested: 0 });
         }
         if (!["skipped", "invalid"].includes(event.status)) row.tested += 1;
-        row.last ||= { status: event.status, detail: event.detail, severity: event.severity, rows: event.rows || [], at: run.created, sim, run: run.id, evidence: event.evidence || [], judge: event.judge, clips: event.clips || [], id: event.id, fault: event.fault, review: run.reviews?.[event.id] };
+        const result = { status: event.status, detail: event.detail, severity: event.severity, rows: event.rows || [], at: run.created, sim, run: run.id, evidence: event.evidence || [], judge: event.judge, clips: event.clips || [], id: event.id, fault: event.fault, language: event.language, review: run.reviews?.[start.every ? `${event.id} ${event.language}` : event.id] };
+        if (!row.last) row.last = { ...result, all: [result] };
+        else if (start.every && row.last.run === run.id) { const all = [...row.last.all, result]; row.last = { ...worst(all), all }; }      // one result in each language
       }
     }
     return list;
@@ -58,6 +60,7 @@ const Hypotheses = (() => {
     return { ids: q.keys.filter(key => !/^(idea|scout):/.test(key)), specs: pick("idea:"), seeds: pick("scout:") };
   }
   const count = () => queue().keys.length;
+  const running = () => count() || (setup().goal.value === "api" && options().mode !== "auto" ? fresh().length : 0);      // how many ideas about the service a run would test
   // Not tested yet. A simulation does not count as a test of the real voice.
   const untested = row => !row.last || (isReal() && row.last.sim) || (row.last.status === "skipped" && /limit/i.test(row.last.detail));     // one that cannot run here is not tried again
   const fresh = () => cache.rows.filter(row => queueable(row) && untested(row));
@@ -92,7 +95,7 @@ const Hypotheses = (() => {
   const queueable = row => row.origin !== "Agent";
 
   // What the last results say, for Scout to read
-  const pastOf = (list, live) => list.filter(row => row.last && !(live && row.last.sim) && (row.origin !== "Agent" || row.last.status === "survived")).map(row => ({ title: row.title, status: row.last.status, detail: String(row.last.detail || "").slice(0, 200), spec: row.spec }))
+  const pastOf = (list, live) => list.filter(row => row.last && !(live && row.last.sim) && (row.origin !== "Agent" || row.last.status === "survived")).map(row => ({ title: row.title, status: row.last.status, detail: `${row.last.all?.length > 1 && row.last.status === "broke" ? `Broke in ${brokeIn(row.last.all)}. ` : ""}${row.last.detail || ""}`.slice(0, 200), spec: row.spec }))
     .sort((a, b) => (b.status === "broke") - (a.status === "broke")).slice(0, 30);
 
   // Scout
@@ -170,15 +173,14 @@ const Hypotheses = (() => {
   function voiceIdeas() {
     const goal = setup().goal.value, feelings = goal === "feelings", where = $("voice-ideas");
     if (goal === "api") return where.replaceChildren();
-    const rows = feelings ? about.styles.filter(id => id !== "plain").map(id => [id, `${styleName(id)} sounds ${id === "shout" ? "like shouting" : id === "whisper" ? "like a whisper" : id}`, "Does it change next to the plain take, the way that feeling usually does?"])
-      : Object.entries(about.kinds).filter(([, kind]) => kind.goal === goal).map(([id, kind]) => [id, kind.title, kind.asks]);
+    const every = isEvery(), rows = aims(goal) ? voiceRows(goal) : [];
     const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = isReal() ? modelId() : pretendName(setup());
     const shown = allVoice ? rows : [...rows.filter(([id]) => picked.includes(id)), ...rows.filter(([id]) => !picked.includes(id))].slice(0, Math.max(FEW, picked.length));
-    const weak = (goal === "limits" || goal === "mistakes") && about.suspects?.[setup().language.value];
+    const weak = !every && (goal === "limits" || goal === "mistakes") && about.suspects?.[setup().language.value];
     const first = weak?.length ? [make("ul", {}, idea({ on: tryWeak, title: `Weak amounts: ${weak.map(n => n.toLocaleString("en-IN")).join(", ")}`, asks: "Under suspicion already. They are tried first, then explained digit by digit.", mark: badge("Suspect amounts", " none"), flip: on => { tryWeak = on; } }))] : [];
-    where.replaceChildren(make("h4", { textContent: "About the voice" }), ...first, rows.length ? make("p", { className: "soft", textContent: picked.length ? `${picked.length} ticked. ${plan.share}% of the tests stay on them.` : "Nothing ticked, so the agent looks at all of them." }) : make("p", { className: "soft", textContent: goal === "customer" ? `The security test tries all ${Object.keys(about.threats).length} kinds of customer text.` : "Everyday messages use their own list of tests." }),
+    where.replaceChildren(make("h4", { textContent: "About the voice" }), ...first, rows.length ? make("p", { className: "soft", textContent: picked.length ? every ? `${picked.length} ticked. Only these run, in every language.` : `${picked.length} ticked. ${plan.share}% of the tests stay on them.` : every ? "Nothing ticked, so all of them run, in every language." : "Nothing ticked, so the agent looks at all of them." }) : make("p", { className: "soft", textContent: goal === "customer" ? `The security test tries all ${Object.keys(about.threats).length} kinds of customer text.` : "Everyday messages use their own list of tests." }),
       rows.length ? make("ul", {}, shown.map(([id, title, asks]) => {
-        const [takes, bad] = Learn.tally(goal, voice, id);
+        const [takes, bad] = Learn.tally(every && goal === "mistakes" ? "sweep" : goal, voice, id);
         return idea({ on: picked.includes(id), title, asks, mark: badge(!takes ? "Not tested yet" : bad ? `${bad} of ${takes} unexplained` : `Fine in ${takes} takes`, !takes ? " none" : bad ? " bad" : ""), flip: on => { pickIdea(name, id, on); } });
       })) : "", rows.length > FEW ? button(allVoice ? "Show fewer" : `Show all ${rows.length}`, () => { allVoice = !allVoice; voiceIdeas(); }, { className: "text" }) : "");
   }
@@ -216,10 +218,10 @@ const Hypotheses = (() => {
 
   // Runs one check again from scratch, several times, with the setup of the run it came from. What is ticked is left alone.
   let again = null, exact = null;      // exact: the speakers and pretend voice of the run being checked
-  function verify(id, spec, run, repeat = 3) {
+  function verify(id, spec, run, repeat = 3, language = "") {
     if (state?.going) return "A run is going on. Wait for it to finish, or stop it.";
     if (!ready) return "The engine is still loading. Try again in a moment.";
-    const f = setup(), names = ["goal", "language", "scene", "mode", "hidden"], before = names.map(name => f[name].value), asked = run.events.find(event => event.kind === "check" && event.id === id)?.language, spoken = asked || run.settings?.language, used = { ...run.settings, language: spoken, goal: "api", mode: run.settings?.live ? "live" : "sim" };
+    const f = setup(), names = ["goal", "language", "scene", "mode", "hidden"], before = names.map(name => f[name].value), asked = language || run.events.find(event => event.kind === "check" && event.id === id)?.language, spoken = asked || run.settings?.language, used = { ...run.settings, language: spoken, every: false, goal: "api", mode: run.settings?.live ? "live" : "sim" };
     for (const name of [...names, "seed"]) if (used[name] != null) f[name].value = used[name];
     again = { ids: spec ? [] : [id], specs: spec ? [spec] : [], seeds: [], rounds: 0, auto: false, listen: options().listen, past: [], repeat, fixes: fixes() };
     exact = { speakers: run.settings?.cast?.speakers[spoken] || used.speakers, language: spoken, voice: used.live ? 0 : used.voice };
@@ -236,5 +238,5 @@ const Hypotheses = (() => {
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
   async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); untick(); draw(); }
-  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, fresh, queueText, options, setOption, note: draw, scouted, scoutFailed, fixes, specOf, saveFix, dropFix };
+  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, fresh, queueText, options, setOption, note: draw, scouted, scoutFailed, fixes, specOf, saveFix, dropFix };
 })();

@@ -78,7 +78,8 @@ const Board = (() => {
     if (!row.last) return { text: "Not tested yet", mood: "none" };
     const s = row.last.status;
     if (GOOD.includes(s)) return { text: "Passed", mood: "good" };
-    if (s === "broke") return { text: "Finding", mood: "bad" };
+    const all = row.last.all || [];
+    if (s === "broke") return { text: `Finding${all.length > 1 ? inLanguages(all) : ""}`, mood: "bad" };
     if (s === "invalid") return { text: "Needs fixing", mood: "warm" };
     if (s === "unclear") return { text: "No clear answer", mood: "warm" };
     if (s === "skipped") return { text: "Not run", mood: "none" };
@@ -98,10 +99,10 @@ const Board = (() => {
       make("td", { className: "q" }, queueable(row) ? make("input", { type: "checkbox", checked: queued.has(row.key), ariaLabel: `Test: ${row.title}`, onclick: event => event.stopPropagation(), onchange: event => { toggle(row, event.target.checked); change(); } }) : ""),
       make("td", { className: "name" }, make("b", {}, row.title), make("span", { textContent: row.asks }), make("small", { className: isNew(row) ? "from new" : "from", textContent: fromOf(row) }), verdict ? make("small", { className: "verdict", textContent: verdict }) : ""),
       make("td", { className: "cat" }, make("span", { className: "badge", textContent: catOf(row) }), make("small", { className: "code", title: idHint(row) }, make("span", { className: "info", textContent: "\u24D8 " }), code)),
-      make("td", {}, make("span", { className: `badge ${result.mood}`, textContent: result.text + (row.last?.sim ? ", simulated" : "") }), waits ? make("small", { textContent: "Fixed, not run again yet" }) : "", row.last?.judge?.runs > 1 ? make("small", { textContent: `${row.last.judge.runs} fresh runs` }) : "", row.last?.review ? make("small", { textContent: `You: ${row.last.review.verdict}` }) : ""),
+      make("td", {}, make("span", { className: `badge ${result.mood}`, textContent: result.text + (row.last?.sim ? ", simulated" : "") }), waits ? make("small", { textContent: "Fixed, not run again yet" }) : "", row.last?.judge?.runs > 1 ? make("small", { textContent: `${row.last.judge.runs} fresh runs` }) : "", row.last?.all?.length > 1 ? make("small", { textContent: row.last.status === "broke" ? brokeIn(row.last.all) : many(row.last.all.length, "language") }) : "", row.last?.review ? make("small", { textContent: `You: ${row.last.review.verdict}` }) : ""),
       make("td", {}, row.severity ? make("span", { className: `sev ${row.severity}`, textContent: row.severity }) : ""));
     const detail = () => {
-      const stamp = `${row.last?.run} ${row.last?.status} ${row.last?.review?.verdict}`;
+      const stamp = `${row.last?.run} ${row.last?.status} ${row.last?.review?.verdict} ${row.last?.all?.length}`;
       if (kept.get(row.key)?.stamp !== stamp) kept.set(row.key, { stamp, node: more(row) });
       return kept.get(row.key).node;
     };
@@ -167,7 +168,21 @@ const Board = (() => {
     return wrap;
   }
 
+  // An idea that ran in several languages shows one of them at a time.
   function more(row) {
+    const all = row.last?.all || [];
+    if (all.length < 2) return moreOf(row);
+    let node;
+    const show = language => {
+      const last = all.find(one => one.language === language) || worst(all), next = moreOf({ ...row, last });
+      next.firstChild.prepend(languagePicker(all, last.language, language => show(language)));
+      if (node) node.replaceChildren(...next.childNodes); else node = next;
+      return node;
+    };
+    return show(row.last.language);
+  }
+
+  function moreOf(row) {
     const last = row.last, agent = row.origin === "Agent", proof = last && !agent ? evidence(row) : null;
     const show = part => () => { proof.open = true; setTimeout(() => { const node = proof.querySelector(part); if (!node) return; if (node.tagName === "DETAILS") node.open = true; node.scrollIntoView({ behavior: "smooth", block: "center" }); }, 500); };
     const banner = last?.status === "broke" ? make("p", { className: "finding-link" }, last.sim ? "This broke in a simulation, so it says nothing about the real voice. " : "This reproduced on the real service and is logged as a finding. ", make("a", { href: "#findings", textContent: "Open in Findings \u2192" })) : null;
@@ -179,7 +194,7 @@ const Board = (() => {
 
   // The repair box, every request of the last test, its sounds, what Saaras heard and the verdict, kept with that run.
   function evidence(row) {
-    const last = row.last, item = { id: last.id || row.id, title: row.title, asks: row.asks, seed: row.seed, status: last.status, detail: last.detail, rows: last.rows, evidence: last.evidence, judge: last.judge, clips: last.clips, fault: last.fault };
+    const last = row.last, item = { id: last.id || row.id, title: row.title, asks: row.asks, seed: row.seed, status: last.status, detail: last.detail, rows: last.rows, evidence: last.evidence, judge: last.judge, clips: last.clips, fault: last.fault, language: last.language };
     const box = make("div", { className: "trail" }), details = make("details", { className: "trail-all" }, make("summary", { textContent: `Evidence, verify and fix (${many(last.evidence.length, "request")})` }), box);
     details.ontoggle = () => {
       if (!details.open || box.childElementCount) return;

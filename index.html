@@ -42,7 +42,6 @@
         <label><input type="radio" name="goal" value="details"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span><b>Dates and details</b>Dates, times, doses, percentages, phone numbers and more</span></label>
         <label><input type="radio" name="goal" value="customer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Security</b>Can something typed into a name field take over how the voice speaks?</span></label>
         <label><input type="radio" name="goal" value="mistakes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span><b>Everyday messages</b>Does it say the right amount in every feeling?</span></label>
-        <label><input type="radio" name="goal" value="sweep"><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg><span><b>Every language</b>The same amounts in every language, one clip each, to see what breaks and where</span></label>
         <label><input type="radio" name="goal" value="api"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>The service only</b>Plain rules about Sarvam's service, such as length limits and timing. No voice test</span></label>
       </fieldset>
     </div>
@@ -54,12 +53,12 @@
         <label><input type="radio" name="mode" value="live"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real Sarvam models</b>You hear the real voice. Uses your own key, and stops at your limit</span></label>
       </fieldset>
       <p class="note" id="using"></p>
-      <fieldset id="one-language"><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
-      <fieldset id="many-languages" hidden><legend>Languages to sweep</legend><div id="sweep-languages" class="chips"></div><p class="soft" id="sweep-note"></p></fieldset>
+      <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
+      <fieldset id="many-languages" hidden><legend>Untick a language to leave it out</legend><div id="sweep-languages" class="chips"></div><p class="soft" id="sweep-note"></p></fieldset>
       <fieldset><legend id="speaker-legend">Speaker</legend><div id="speakers" class="chips"></div><p class="soft" id="speaker-note"></p></fieldset>
       <fieldset><legend>Where the voice will be used</legend><div id="scenes" class="chips"></div></fieldset>
       <details class="more"><summary>More settings</summary><div class="fields">
-        <label>How many different tests <input name="tests" type="number" min="4" max="120" value="30"></label>
+        <label id="tests-label">How many different tests <input name="tests" type="number" min="4" max="120" value="30"></label>
         <label id="voice-label">Pretend voice number. Each keeps its own faults <input name="pretend" type="number" min="1" max="999" value="1"></label>
         <label id="hidden-label">Faults to hide <select name="hidden"><option value="2">Two</option><option value="1">One</option><option value="3">Three</option><option value="0">None. Will it invent one?</option></select></label>
         <label>Seed. The same seed repeats a simulation exactly <input name="seed" type="number" min="1" max="999999"></label>
@@ -123,7 +122,7 @@
     <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes"></span></button>
     <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
     <button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Log</button></div>
-  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><section id="sweep-grid" class="sheet" hidden></section><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Ideas about the service</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
+  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="sweep-grid" hidden></div><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Ideas about the service</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
   <div id="p-listen" role="tabpanel" aria-labelledby="t-listen" hidden><p id="ears" class="soft" role="status"></p><p id="beeps" class="note" hidden></p><div id="ask-unsure" class="ask" hidden></div><div id="listen-filter" class="chips small" role="group" aria-label="Which takes to show"></div><div id="listen-list"></div></div>
   <div id="p-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
     <div class="sheet"><div class="trace-head"><h2>Every take we judged, in order</h2><p class="key-marks"><span class="ok">Correct</span><span class="off">Not sure</span><span class="bad">Wrong</span></p></div><div id="trace" role="img" aria-label="No takes yet"></div></div>
