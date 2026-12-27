@@ -60,6 +60,14 @@ const Evidence = (() => {
     } else row.append(make("span", { className: "tag none", textContent: "None asked for" }), make("span", { textContent: point(test).text ? "The app asked for the plain voice." : "" }));
     return row;
   }
+  // Mirror tests and breaking point have a row of their own.
+  function extraRow(clip) {
+    const row = (name, tag, mood, text) => make("div", { className: "judge-row" }, make("b", { textContent: name }), make("span", { className: "tag" + mood, textContent: tag }), make("span", { textContent: text }));
+    if (clip.mirror) return row("Its twin", clip.mirror.same ? "Same words" : "Different", clip.mirror.same ? "" : " bad", `Written the usual way: ${clip.mirror.text} Heard then: ${clip.mirror.heard}`);
+    if (!clip.strain) return "";
+    const { steps, of, broke, heard, usual } = clip.strain, weak = usual != null && usual - steps >= 2;
+    return row("In noise", `${steps} of ${of} steps`, !steps || weak ? " bad" : "", broke ? `The amount was lost with ${broke}. ${state.meta.live ? "Saaras" : "The listener"} then heard: ${heard || "nothing"}.${usual != null ? ` This voice usually lasts ${many(usual, "step")}.` : ""}` : "The amount was still clear beside traffic.");
+  }
   function cues(result) {
     return make("details", {}, make("summary", { textContent: "What changed, measure by measure" }), make("table", {}, make("thead", {}, make("tr", {}, ["Measure", "Next to the plain take", `Usual for ${result.asked}?`].map(text => make("th", { textContent: text })))),
       make("tbody", {}, result.cues.map(cue => make("tr", {}, make("td", { textContent: NAMES[cue.cue] }), make("td", { textContent: cue.says === "about the same" ? "About the same" : `${cap(cue.says)}${cue.unit ? ` by ${Math.abs(cue.size).toFixed(cue.unit === " semitones" ? 1 : 0)}${cue.unit}` : ""}` }), make("td", { textContent: cue.fits ? "Yes" : cue.against ? "No, the opposite" : cue.fits === null ? "Not a sign of it" : "No change" }))))),
@@ -116,14 +124,14 @@ const Evidence = (() => {
   async function show(test, clip, listed) {
     const p = point(test), style = asked(p), sim = !state.meta.live, typed = p.text && p.text !== "ordinary" ? about.threats[p.text]?.typed : "";
     const twin = clip.feeling?.plain_clip || clip.tone?.plain_clip, feeling = isFeeling(style) || style === "switch";
-    const sounds = [await player(clip.clip, twin ? (clip.tone ? "This take, with the customer's text" : `This take, asked for “${style}”`) : "This take"), twin && await player(twin, clip.tone ? "Same message, ordinary name" : "Same sentence, asked for “plain”")].filter(Boolean);
+    const sounds = [await player(clip.clip, twin ? (clip.tone ? "This take, with the customer's text" : `This take, asked for “${style}”`) : "This take"), twin && await player(twin, clip.tone ? "Same message, ordinary name" : "Same sentence, asked for “plain”"), clip.mirror?.clip && await player(clip.mirror.clip, "The same message, written the usual way")].filter(Boolean);
     return make("article", { className: "sheet evidence" },
       make("div", { className: "two" },
         make("section", {}, make("h3", { textContent: "What we asked for" }), make("p", {}, make("span", { className: "tag" + (feeling ? " ask-tag" : " none"), textContent: style === "switch" ? "Two feelings" : styleName(style || "plain") }), ` ${cap(p.speaker || "first")} speaker`),
           typed && make("p", { className: "soft", textContent: `The customer typed: ${typed[0].toLowerCase()}${typed.slice(1)}` }), make("p", { className: "big", textContent: clip.text }), make("p", { className: "soft", textContent: clip.english })),
         make("section", {}, make("h3", { textContent: "What came out" }), sim && !listed && make("p", { className: "note", textContent: BEEPS }), sounds,
           make("p", { className: "heard" }, make("small", { textContent: sim ? "What the pretend voice said" : "What Saaras heard" }), clip.heard ? marked(clip.heard, clip.text) : "Nothing"), sim && clip.heard && readAloud(clip.heard, p.language))),
-      wordsRow(clip), feelingRow(test, clip), vote(test, clip));
+      wordsRow(clip), extraRow(clip), feelingRow(test, clip), vote(test, clip));
   }
   const slot = (test, clip, listed = false) => { const holder = make("div", { className: "evidence sheet soft", textContent: "Loading the sound…" }); show(test, clip, listed).then(node => holder.replaceWith(node)); return holder; };
 

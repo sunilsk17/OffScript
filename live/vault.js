@@ -197,14 +197,14 @@ const Vault = (() => {
     const found = await Promise.all(rows.filter(row => row.type === "directory").map(async row => { try { return { folder: row.path, ...JSON.parse(await read(`${row.path}/summary.json`)) }; } catch (error) { if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
     return found.filter(row => row?.offscript === "stored run" && row.version === 1).sort((a, b) => b.created - a.created);
   }
-  async function fetchRun(row, say = () => {}) {
-    const names = Object.entries(row.parts).flatMap(([kind, count]) => Array.from({ length: count }, (_, n) => [kind, `${row.folder}/${kind}-${number(n)}.json`])), got = {};
+  async function fetchRun(row, say = () => {}, sound = true) {
+    const names = Object.entries(row.parts).filter(([kind]) => sound || kind === "run").flatMap(([kind, count]) => Array.from({ length: count }, (_, n) => [kind, `${row.folder}/${kind}-${number(n)}.json`])), got = {};
     let next = 0, done = 0;
     await Promise.all([0, 1, 2].map(async () => { while (next < names.length) { const [, path] = names[next++]; got[path] = JSON.parse(await patient(() => read(path))); say(++done, names.length); } }));
     const all = kind => names.filter(([which]) => which === kind).map(([, path]) => got[path]), clips = {};
     for (const [name, n, , text] of all("sounds").flat()) (clips[name] ||= [])[n] = Uint8Array.from(atob(text), c => c.charCodeAt(0));
     const sounds = Object.fromEntries(Object.entries(clips).map(([name, list]) => { const whole = new Uint8Array(list.reduce((sum, one) => sum + one.length, 0)); let at = 0; for (const one of list) { whole.set(one, at); at += one.length; } return [name, whole]; }));
-    return { run: { ...JSON.parse(all("run").join("")), debug: JSON.parse(all("debug").join("")) }, sounds };
+    return { run: { ...JSON.parse(all("run").join("")), debug: sound ? JSON.parse(all("debug").join("")) : [] }, sounds };
   }
   // Can anyone read the team's dataset? Asked without a token, so this is what a visitor would get.
   async function isOpen() {

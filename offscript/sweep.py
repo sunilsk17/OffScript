@@ -15,7 +15,7 @@ from collections import Counter
 from dataclasses import replace
 from itertools import product
 
-from . import details, focus, grid, limits, messages, odds
+from . import details, focus, grid, limits, messages, mirror, odds
 from .budget import OutOfBudget
 from .checks import OPINIONS, S1, S2
 from .digits import fits, indian
@@ -23,10 +23,21 @@ from .explore import DIGITS as DIGIT_TAKES, FIRST, PLAIN, SAYS, Explorer, OutOfC
 from .feelings import Feelings
 from .languages import LANGUAGES
 from .lines import parse
+from .mirror import Mirror
 from .notebook import family
 from .rules import WORDS
+from .strain import Strain
 from .threats import ORDINARY, THREATS, CannotMeasure, CustomerText
 from .variants import Variant
+
+NOISY = {"exact": 4719, "round": 9900, "small": 47}      # one amount of each kind, the same in every language
+
+
+def strain_ideas(styles=("angry", "sad", "whisper")):
+    """What can lose an amount in noise: the kind of amount, or how it is said."""
+    return ([{"id": name, "title": f"{title} in noise", "asks": f"Is ₹{NOISY[name]:,} still clear on a bad phone line?", "when": {"style": PLAIN, "number": name}} for name, title in (("exact", "A detailed amount"), ("round", "An amount ending in 00"), ("small", "An amount under 100"))]
+            + [{"id": name, "title": f"{name.capitalize()} speech in noise", "asks": f"Is ₹4,719 still clear on a bad phone line when it is said {name}?", "when": {"style": name, "number": "exact"}} for name in styles])
+
 
 EASY, EASY_AMOUNT = "easy", 500
 EASY_ROW = {"id": EASY, "title": "An easy amount, as a check"}      # if this fails, the listener or the sentence is the problem
@@ -331,11 +342,18 @@ class Every:
             if self.room() < DEEP:
                 break
             self.at(point)
-            number = self._wrong_amount(check, [clip for p, clip in self.clips if p == point])
+            self.suspects = [clip for p, clip in self.clips if p == point]
+            number = self._wrong_amount(check, self.suspects)
+            exam = fault["exam"] = self.examined(check, point)
+            if exam and exam["grade"] == "listener":      # a cause for this would say nothing about the voice
+                self.blame(check, point)
+                self.states[fault["idea"]["id"], fault["language"]] = "not sure"
+                self.show()
+                continue
             self.tell("stage", stage="guess", check=check, point=point)
             cause = self.explain(check, point)
             if cause:
-                self._settle(cause, check)
+                self._settle(cause, check, exam=exam)
             else:
                 self.gave_up[kind(fault)] = self.everywhere
             if number is not None and not self.ruled(point["language"], number) and self.room() >= DIGIT_BY_DIGIT:
@@ -369,7 +387,7 @@ class Every:
                 squares.append([fault["language"], sum(bool(self.signs(c)) for c in clips), len(clips)])
             when = {**{name: [value] for name, value in idea["when"].items()}, **({"language": codes} if len(codes) < len(self.space["language"]) else {})}
             self.unexplained.append({"check": check, "when": when})
-            self.tell("unexplained", check=check, point=faults[0]["point"], everywhere=self.gave_up.get(kind), ears=check in OPINIONS,
+            self.tell("unexplained", check=check, point=faults[0]["point"], everywhere=self.gave_up.get(kind), ears=check in OPINIONS, exam=next((f["exam"] for f in faults if f.get("exam")), None),
                       idea={"id": idea["id"], "title": idea["title"]}, squares=squares, why="looked" if kind in self.gave_up else "money")
             if self.notes and kind not in self.gave_up:
                 self.notes.suppose(self.GOAL, codes[0], check, when, self.words(when), "unfinished")      # a suspicion, for the next run
@@ -429,6 +447,36 @@ class EveryLimit(Every, limits.Limits):
 
 class EveryDetail(Every, details.Details):
     rows = EveryLimit.rows
+
+
+class EveryMirror(Every, Mirror):
+    """The same message in two spellings. The usual one is said as well, so a square costs two clips."""
+    NAMES, rows = mirror.KINDS, EveryLimit.rows
+
+    def possible(self, name, language):
+        return name in self.kinds(language)
+
+    def same(self, point):
+        return self.bank[0], mirror.AMOUNTS[0][2]
+
+
+class EveryStrain(Every, Strain):
+    """How much noise an amount survives. Each language learns first what is usual for its plain takes."""
+    IDEA, FIXED = "style", {"speaker": "first", "length": "short"}
+
+    def rows(self):
+        return strain_ideas(self.styles)
+
+    def mix(self, languages):
+        """An idea is a style and a kind of amount."""
+        self.columns, self.mixed = list(languages), True
+        self.space = {"style": [PLAIN, *self.styles], "number": list(SAYS["number"]), "speaker": ["first"], "length": ["short"], "language": list(languages)}
+        self.points = [dict(zip(self.space, values)) for values in product(*self.space.values())]
+        self.groups = {**({"style": [list(self.styles)]} if len(self.styles) > 1 else {}), "language": grid.families(languages)}
+        self.looks = (len(self.ideas) + 1) * len(languages)
+
+    def same(self, point):
+        return self.bank[0], NOISY[point["number"]]
 
 
 class EveryFeeling(Every, Feelings):
@@ -631,5 +679,5 @@ def wrong_digits(said, heard):
     return "+".join(places[n] if n < len(places) else "higher" for n, (a, b) in enumerate(zip(said[::-1], heard[::-1])) if a != b)
 
 
-focus.IDEAS.update(mistakes=[row["id"] for row in amount_ideas()], customer=[name for name in THREATS if name != "stop"])
-EVERY = {"mistakes": Sweep, "sweep": Sweep, "limits": EveryLimit, "details": EveryDetail, "feelings": EveryFeeling, "customer": EveryThreat}
+focus.IDEAS.update(mistakes=[row["id"] for row in amount_ideas()], customer=[name for name in THREATS if name != "stop"], strain=[row["id"] for row in strain_ideas()])
+EVERY = {"mistakes": Sweep, "sweep": Sweep, "limits": EveryLimit, "details": EveryDetail, "feelings": EveryFeeling, "customer": EveryThreat, "mirror": EveryMirror, "strain": EveryStrain}
