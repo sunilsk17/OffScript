@@ -16,9 +16,9 @@ from offscript.trail import Recorded
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "live"))
 
-STREAM = {"title": "Streaming answers", "asks": "?", "severity": "low", "steps": [{"op": "stream", "as": "t", "text": "Hello."}], "must": [{"step": "t", "status": "accepted"}]}
-REFUSED = {**STREAM, "title": "Streaming refuses an empty text", "must": [{"step": "t", "status": "refused"}]}
-FAST = {"title": "Fast speech works", "asks": "?", "severity": "low", "steps": [{"op": "speak", "as": "s", "text": "Hello.", "settings": {"pace": 9}}], "must": [{"step": "s", "status": "accepted"}]}
+STREAM = {"title": "Streaming answers", "asks": "?", "severity": "low", "steps": [{"op": "stream", "as": "t", "text": "Hello."}], "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "t", "status": "accepted"}]}
+REFUSED = {**STREAM, "title": "Streaming refuses an empty text", "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "t", "status": "refused"}]}
+FAST = {"title": "Fast speech works", "asks": "?", "severity": "low", "steps": [{"op": "speak", "as": "s", "text": "Hello.", "settings": {"pace": 9}}], "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "s", "status": "accepted"}]}
 CODEC = "output_audio_codec is required. Use one of mp3, wav, opus"
 
 
@@ -26,7 +26,7 @@ class Picky(FakeSarvam):
     """A pretend service that also cares how a request is built."""
 
     def stream(self, body, timeout=None):
-        if "output_audio_codec" not in body:
+        if body.get("output_audio_codec") != "mp3":
             return Answer(400, {"error": {"message": CODEC}})
         return super().stream(body, timeout)
 
@@ -65,7 +65,7 @@ def test_a_setting_out_of_range_is_repaired_in_the_idea_itself(tmp_path):
 
 
 def test_a_refusal_the_check_asked_for_is_left_alone(tmp_path):
-    meant = {**FAST, "title": "Too fast is refused", "must": [{"step": "s", "status": "refused"}]}
+    meant = {**FAST, "title": "Too fast is refused", "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "s", "status": "refused"}]}
     assert run(tmp_path, meant)["Too fast is refused"]["status"] == "held"
     fixed = run(tmp_path / "b", None, ids=["G1-x1", "G2-x1"])
     assert {item["status"] for item in fixed.values()} == {"held"}, "too long and empty text are what these checks send on purpose"
@@ -95,7 +95,7 @@ ITEM = {"id": "N-1", "title": "Fast speech works", "asks": "?", "status": "inval
 
 def test_a_model_can_repair_an_idea_but_not_what_it_has_to_show():
     seen = []
-    changed = {**FAST, "title": "New title", "must": [{"step": "s", "status": "refused"}], "steps": [{**FAST["steps"][0], "settings": {"pace": 1.5}}]}
+    changed = {**FAST, "title": "New title", "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "s", "status": "refused"}], "steps": [{**FAST["steps"][0], "settings": {"pace": 1.5}}]}
 
     def think(prompt, most=500):
         seen.append(prompt)
@@ -165,7 +165,7 @@ def test_ideas_survive_a_wrapper_and_a_reply_that_was_cut_off():
 
 def test_a_badly_shaped_idea_is_dropped_and_does_not_stop_the_rest():
     for steps, must in (([None], []), ([{"op": "speak", "as": "s", "text": "x", "settings": None}], [{"status": "accepted"}]), (["speak"], ["held"])):
-        assert spec.problems({"title": "t", "asks": "?", "steps": steps, "must": must}, 400)
+        assert spec.problems({"title": "t", "asks": "?", "steps": steps, "expected": "what a correct service does", "bypass": "what it must not do", "must": must}, 400)
 
 
 def test_a_burst_says_why_it_failed_and_does_not_write_the_same_ideas_twice(monkeypatch):
@@ -181,7 +181,7 @@ def test_a_burst_says_why_it_failed_and_does_not_write_the_same_ideas_twice(monk
 # What a run against the real service showed
 
 def test_the_id_of_a_new_dictionary_is_read_the_way_the_service_writes_it_and_the_dictionary_is_removed(tmp_path):
-    idea = {"title": "Own dictionary", "asks": "?", "steps": [{"op": "dict_create", "as": "d", "words": {"a": "b"}}, {"op": "dict_get", "as": "g", "id": "$d"}], "must": [{"step": "g", "status": "accepted"}]}
+    idea = {"title": "Own dictionary", "asks": "?", "steps": [{"op": "dict_create", "as": "d", "words": {"a": "b"}}, {"op": "dict_get", "as": "g", "id": "$d"}], "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "g", "status": "accepted"}]}
     assert Answer(200, {"dictionary_id": "p_1"}).made_id == "p_1" and Answer(400, {"dictionary_id": "p_1"}).made_id is None
     got = run(tmp_path, idea)["Own dictionary"]
     assert got["status"] == "held" and got["evidence"][1]["request"]["args"] == [got["evidence"][0]["response"]["body"]["dictionary_id"]]
@@ -189,7 +189,7 @@ def test_the_id_of_a_new_dictionary_is_read_the_way_the_service_writes_it_and_th
 
 def test_a_dictionary_that_could_not_be_made_is_never_used_with_an_empty_id(tmp_path, monkeypatch):
     monkeypatch.setattr(Picky, "dict_create", lambda self, words, **more: Answer(500))
-    idea = {"title": "Own dictionary", "asks": "?", "steps": [{"op": "dict_create", "as": "d", "words": {"a": "b"}}, {"op": "dict_get", "as": "g", "id": "$d|upper"}], "must": [{"step": "g", "status": "refused"}]}
+    idea = {"title": "Own dictionary", "asks": "?", "steps": [{"op": "dict_create", "as": "d", "words": {"a": "b"}}, {"op": "dict_get", "as": "g", "id": "$d|upper"}], "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "g", "status": "refused"}]}
     got = run(tmp_path, idea)["Own dictionary"]
     assert got["status"] == "unclear" and len(got["evidence"]) == 1
 
@@ -206,12 +206,12 @@ MAKE = {"op": "dict_create", "as": "d", "words": {"a": "b"}}
     ([{"op": "speak", "as": "a", "text": "x"}, {"op": "speak", "as": "b", "text": "x"}], [{"ratio": ["a", "b"], "max": 1.1}]),
 ])
 def test_an_idea_that_a_correct_service_would_fail_is_dropped(steps, must):
-    assert spec.problems({"title": "t", "asks": "?", "steps": steps, "must": must}, 400)
+    assert spec.problems({"title": "t", "asks": "?", "steps": steps, "expected": "what a correct service does", "bypass": "what it must not do", "must": must}, 400)
 
 
 def test_a_deleted_dictionary_may_be_looked_for_in_the_list():
     steps = [MAKE, {"op": "dict_delete", "as": "x", "id": "$d"}, {"op": "dict_list", "as": "l"}]
-    assert not spec.problems({"title": "t", "asks": "?", "steps": steps, "must": [{"step": "l", "not_contains": "$d"}]}, 400)
+    assert not spec.problems({"title": "t", "asks": "?", "steps": steps, "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"step": "l", "not_contains": "$d"}]}, 400)
 
 
 def test_the_seed_of_an_idea_is_found_when_the_model_names_a_check():
@@ -223,7 +223,7 @@ def test_ticked_ideas_are_reported_when_the_money_runs_out(tmp_path):
     told, both = [], voices()
     both["new"] = replace(both["new"], price_per_1000=10)
     ideas = [{**FAST, "title": f"Idea {n}", "steps": [{"op": "speak", "as": "s", "text": "x" * size}]} for n, size in enumerate((200, 200, 5))]
-    why = Surface(Lab(Recorded(Picky((), 3)), both, Budget(0.9), tmp_path), "hi-IN", "payment", 1, None, lambda kind, **data: told.append(data) if kind == "check" else None,
+    why = Surface(Lab(Recorded(Picky((), 3)), both, Budget(1.2), tmp_path), "hi-IN", "payment", 1, None, lambda kind, **data: told.append(data) if kind == "check" else None,
                   queue={"ids": ["G3-x1"], "specs": ideas}).run()
     status = {item["title"]: item["status"] for item in told}
     assert why == "spending limit" and status["Idea 0"] == status["Idea 1"] == "skipped" and status["Idea 2"] == "held"
@@ -258,7 +258,7 @@ def test_a_setting_a_model_puts_in_the_patch_reaches_only_the_steps_that_set_it(
 
 
 def test_an_idea_that_cannot_run_goes_back_to_the_model_once_with_the_reason():
-    bad = {**STREAM, "title": "Broken", "must": [{"ratio": ["t", "x"], "max": 1.5}]}
+    bad = {**STREAM, "title": "Broken", "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"ratio": ["t", "x"], "max": 1.5}]}
     why, asked = spec.problems(bad, 400)[0], []
 
     def think(prompt, most):
@@ -270,7 +270,7 @@ def test_an_idea_that_cannot_run_goes_back_to_the_model_once_with_the_reason():
 
 
 def test_a_second_try_that_is_still_wrong_or_never_comes_changes_nothing():
-    bad = {**STREAM, "title": "Broken", "must": [{"ratio": ["t", "x"], "max": 1.5}]}
+    bad = {**STREAM, "title": "Broken", "expected": "what a correct service does", "bypass": "what it must not do", "must": [{"ratio": ["t", "x"], "max": 1.5}]}
 
     def silent(prompt, most):
         raise OSError("no connection")
