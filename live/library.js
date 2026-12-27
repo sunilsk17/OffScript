@@ -14,7 +14,7 @@ const Library = (() => {
   const names = new Promise(done => { named = done; });
   const words = () => ({ kinds: about.kinds, threats: about.threats, amounts: about.amounts, fixes: about.fixes });
 
-  const fresh = () => ({ from: "team", rows: [], notes: {}, comments: null, reading: null, failed: [], saved: null, trouble: "" });
+  const fresh = () => ({ from: "team", rows: [], notes: {}, comments: null, results: [], reading: null, failed: [], saved: null, trouble: "" });
   // A row from a newer version is kept. Else two people with different versions of this page would make each other's rows again on every visit.
   const good = (index, folder, seal) => { const row = index.get(folder); return row?.v >= Digest.VERSION && row.seal === seal ? row : null; };
   const rowsOf = data => new Map((data?.offscript === "analytics index" && Array.isArray(data.rows) ? data.rows : []).map(row => [row.folder, row]));
@@ -23,6 +23,7 @@ const Library = (() => {
     const [folders, data, notes] = await Promise.all([Vault.folders(), Vault.page(INDEX), Vault.page(NOTES)]), had = rowsOf(data), now = fresh();
     now.notes = notes?.faults || {};
     now.comments = notes?.comments || null;
+    now.results = (notes?.results || []).map(Digest.result).filter(Boolean);
     now.saved = data?.at || null;
     now.rows = folders.map(({ folder, seal }) => good(had, folder, seal)).filter(Boolean);
     const missing = folders.filter(({ folder, seal }) => !good(had, folder, seal)).sort((a, b) => b.folder.localeCompare(a.folder));
@@ -107,10 +108,22 @@ const Library = (() => {
     edit(data);
     data.at = Date.now();
     await Vault.keep("Update the review notes", { [NOTES]: data });
-    if (state_) { state_.notes = data.faults; state_.comments = data.comments || null; tell(); }
+    if (state_) { state_.notes = data.faults; state_.comments = data.comments || null; state_.results = (data.results || []).map(Digest.result).filter(Boolean); tell(); }
   }
   const decide = (key, note) => change(data => { if (note) data.faults[key] = { ...data.faults[key], ...note, at: Date.now() }; else delete data.faults[key]; });
   const comment = (text, by) => change(data => { data.comments = text.trim() ? { text: text.trim().slice(0, 6000), by, at: Date.now() } : null; });
 
-  return { load, decide, comment, names: () => named(), get: () => state_, watch(listener) { listeners.push(listener); } };
+  // Results measured outside the app, kept beside the runs in the private store. Without that store they stay on this page only.
+  async function addResult(one) {
+    if (state_?.from === "team" && Vault.canStore()) return change(data => { data.results = [...(data.results || []).filter(old => old.title !== one.title), one].slice(-20); });
+    state_.results = [...(state_.results || []).filter(old => old.title !== one.title), one];
+    tell();
+  }
+  async function dropResult(title) {
+    if (state_?.from === "team" && Vault.canStore()) return change(data => { data.results = (data.results || []).filter(old => old.title !== title); });
+    state_.results = (state_.results || []).filter(old => old.title !== title);
+    tell();
+  }
+
+  return { load, decide, comment, addResult, dropResult, names: () => named(), get: () => state_, watch(listener) { listeners.push(listener); } };
 })();

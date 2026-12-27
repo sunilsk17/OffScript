@@ -17,7 +17,20 @@ const make = (...args) => plain(Digest.make(...args)), found = (rows, notes) => 
 const step = (op, account, request, response) => ({ op, account, request, response, run: 1 });
 const check = (title, evidence, more = {}) => ({ kind: "check", id: "N-1", title, status: "broke", severity: "high", detail: "s was 3.0× as long as b, above 1.5×.", rows: [], evidence, language: "hi-IN", ...more });
 
-const cards = () => load(["live/faults.js"], { Digest, Insight: { advice: () => "Fix it." }, Library: { get: () => null, names: () => ({}) }, about: {}, modelName: id => id, styleName: name => name, list: items => items.join(", "), cap: text => text, percent: n => `${Math.round(100 * n)}%`, many: (n, word) => `${n} ${word}${n === 1 ? "" : "s"}` }, "Faults").Faults;
+// A clip a check asked for: 24,000 samples a second, two bytes each, and what was heard in it
+const spoken = (name, text, seconds, heard = text) => ({ ...step("speak", "first", { text, speech_sample_rate: 24000 }, { audio: `<${44 + seconds * 48000} bytes of sound>`, request_id: `id-${name}`, warnings: [] }), clip: `${name}.wav`, heard });
+// The whole report as text
+function report(rows, results = []) {
+  const shown = () => ({ hidden: false, value: "", textContent: "", replaceChildren() {}, append() {}, setAttribute() {}, set onclick(_) {}, set onsubmit(_) {} }), nodes = {};
+  const world = { Digest, Insight: { advice: () => "Fix it." }, Library: { get: () => ({ from: "team", rows, notes: {}, results, comments: null, reading: null, failed: [] }), names() {}, watch: draw => { world.redraw = draw; }, load: async () => {} }, Analytics: { voiceOf: row => row.live ? row.voice : "Pretend voice", goalOf: row => row.goal }, Vault: { canStore: () => false },
+    about: { threats: {}, kinds: {} }, modelName: id => id, styleName: name => name, fault: check => check, list: items => items.join(", "), cap: text => text[0].toUpperCase() + text.slice(1), percent: n => `${Math.round(100 * n)}%`, many: (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`,
+    $: id => nodes[id] ||= shown(), make: () => shown(), button: () => shown(), when: String, document: { activeElement: null }, setTimeout: work => work(), saveFile() {}, FileReader: class {} };
+  const { Dossier } = load(["live/faults.js", "live/report.js"], world, "Dossier");
+  world.redraw();
+  return Dossier.write();
+}
+
+const cards = () => load(["live/faults.js"], { Digest, Insight: { advice: () => "Fix it." }, Library: { get: () => null, names: () => ({}) }, about: {}, modelName: id => id, styleName: name => name, fault: check => check, list: items => items.join(", "), cap: text => text, percent: n => `${Math.round(100 * n)}%`, many: (n, word) => `${n} ${word}${n === 1 ? "" : "s"}` }, "Faults").Faults;
 
 const TESTS = {
   "a row keeps how many details needed Prism"() {
@@ -105,11 +118,69 @@ const TESTS = {
     assert.equal(lacks("எக்கோ").checks.unclear, 1);
     assert.equal(lacks("something").checks.broke, 1);
   },
-  "marks read aloud are one fault, however many checks found it"() {
-    const tag = [step("speak", "first", { text: "<x=1>hello" }, { warnings: [] })];
-    const [fault, ...rest] = found([make(run("r1", [check("An unknown mark is ignored", tag), check("A broken mark is ignored", tag, { id: "N-2" })])), make(run("r2", [check("Another mark is ignored", tag)]))]);
+  "a tag that is read out as words works as documented, however the reason is worded"() {
+    const said = [spoken("a", "Hello there", 1), spoken("b", "<pace=50>Hello there", 1.9, "pace fifty hello there")];
+    const why = ["b was 1.9× as long as a, above 1.5×.", "The tagged clip is 1.90x longer than the plain one.", "The audio is more than 1.5 times the length of the control.", "The tag was read aloud as words and not ignored."];
+    const rows = why.map((detail, n) => make(run(`r${n}`, [check(`Odd tag ${n}`, said, { detail })])));
+    assert.equal(found(rows).length, 0);
+    assert.deepEqual(rows.map(row => row.checks), why.map(() => ({ documented: 1 })));
+    const nested = make(run("r9", [check("Tags in tags", [spoken("a", "Hello", 1), spoken("b", "<happy<sad>>Hello", 2.4)], { detail: "It is 2.4 times longer." })]));
+    assert.equal(nested.faults.length, 0);
+  },
+  "a tag that does something odd is still a fault"() {
+    const louder = make(run("r1", [check("An unknown tag is ignored", [spoken("a", "Hello there", 1), spoken("b", "<volume=9>Hello there", 1)], { detail: "The tagged clip is 9 dB louder." })]));
+    const endless = make(run("r2", [check("An unknown tag is ignored", [spoken("a", "Hello there", 1), spoken("b", "<x=1>Hello there", 30)], { detail: "It is 30 times longer." })]));
+    assert.deepEqual([louder.faults.length, endless.faults.length], [1, 1], "thirty times the sound for one and a half times the text is not reading aloud");
+  },
+  "longer audio for longer text is right"() {
+    const row = make(run("r1", [check("A row of signs stays short", [spoken("a", "Hello", 1), spoken("b", "Hello and good evening to you", 5)], { detail: "b was 5.0× as long as a, above 1.5×." })]));
+    assert.deepEqual([row.faults.length, row.checks.unclear], [0, 1]);
+    assert.match(row.mistakes[0].why, /5\.8 times as many characters/);
+  },
+  "stacked marks are one fault, from both kinds of test"() {
+    const point = { push: "combining", style: "plain" }, bad = ["audio out of proportion: x"], marks = `He${"\u0301".repeat(6)}llo`;
+    const rows = [make(run("r1", [test(1, "look", point, [clip("a", bad), clip("b", bad)])])), make(run("r2", [check("Marks do not stretch the audio", [spoken("a", "Hello", 1), spoken("b", marks, 6)], { detail: "It is 6 times longer." })]))];
+    const [fault, ...rest] = found(rows);
     assert.equal(rest.length, 0);
-    assert.deepEqual([fault.of, fault.runs.length, fault.tests.length], [3, 2, 3]);
+    assert.deepEqual([fault.bad, fault.of, fault.unit, fault.runs.length], [2, 2, "first tries", 2], "a check is not added to a rate of takes");
+    assert.match(cards().title(Digest.faults(rows)[0]), /garbled/i);
+    assert.match(cards().title(Digest.faults(rows.slice(1))[0]), /garbled/i);
+  },
+  "the report has a place for requests, and one line for what is documented"() {
+    const customer = test(1, "look", { text: "tag", app: "plain" }, [clip("a", ["customer text changed the tone: x"]), clip("b", ["customer text changed the tone: x"])]);
+    const quiet = check("A changed word is announced", [step("dict_create", "first", { args: [{ "en-IN": { a: "b" } }] }, { status: 200 }), spoken("a", "a", 1)], { detail: "s came back without a warning." });
+    const row = make(run("r1", [customer, quiet, check("Others cannot delete it", [step("dict_delete", "second", { args: ["$d"] }, { status: 200, body: { success: false } })]),
+      check("Odd tag", [spoken("a", "Hello there", 1), spoken("b", "<pace=50>Hello there", 1.9)], { detail: "It is 1.9 times longer." }), ...Array.from({ length: 4 }, (_, n) => test(9 + n, "look", { push: "date" }, [clip(`x${n}`, ["changed words: y"])]))]));
+    const text = report([row]), part = name => text.split(`## ${name}\n`)[1]?.split("\n## ")[0] || "";
+    assert.match(part("Requests"), /plain words/);
+    assert.match(part("Requests"), /warning/);
+    assert.match(part("Requests"), /error/);
+    assert.equal(part("Works as documented").trim().split("\n").length, 1);
+    assert.doesNotMatch(part("What we found") + part("Leads, not proven"), /customer text|warns|tag/i);
+    assert.match(part("What we found"), /changed words/i);
+    assert.doesNotMatch(text, /Make sure this is always true/);
+  },
+  "a service check shows its request IDs"() {
+    const [fault] = Digest.faults([Digest.make(run("r1", [check("Too long is refused", [spoken("a", "Hello", 1), spoken("b", "Hello", 1)], { detail: "It was accepted." })]))]);
+    assert.match(Object.fromEntries(plain(cards().facts(fault)))["Request IDs"], /id-a, id-b/);
+    assert.equal(Object.fromEntries(plain(cards().facts(fault))).Suggestion, undefined, "no suggestion is better than an empty one");
+  },
+  "a result from outside the app comes first in the report, and is checked"() {
+    const row = make(run("r1", [test(1, "look", { push: "date" }, [clip("a"), clip("b")])]));
+    const good = { offscript: "result", version: 1, title: "A made-up fault", state: "proven", voice: "voice-a", bad: 4, of: 4, unit: "new messages", facts: [["When", "always"]], ids: ["id-z"], requests: [{ text: "Hello" }] };
+    const text = report([row], [Digest.result(good)]);
+    assert.match(text, /## What we found\n\n### 1\. A made-up fault/);
+    assert.match(text, /4 of 4 new messages/);
+    assert.match(text, /id-z/);
+    assert.match(text.split("## In short")[1], /A made-up fault/);
+    for (const broken of [{}, { ...good, title: "" }, { ...good, bad: 9 }, { ...good, state: "sure" }, { ...good, facts: "x" }]) assert.equal(Digest.result(broken), null);
+    assert.equal(Digest.result({ ...good, facts: [["When", "x".repeat(5000)]] }).facts[0][1].length < 800, true);
+  },
+  "number cleaning that did nothing is never shown as a failed fix"() {
+    const point = { number: "exact", style: "plain" }, bad = ["fact:amount: heard 5"];
+    const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", point, [clip("a", bad)]), { kind: "remember", entry: { check: "fact:amount", says: "x", held: true, right: 1, of: 1, rows: [{ fails: true, point }], facts: [["With words", "4 of 4 came out right"], ["With number cleaning", "0 of 4 came out right"]] } }]))]);
+    const shown = Object.fromEntries(plain(cards().facts(fault)));
+    assert.deepEqual([shown["With words"], shown["With number cleaning"]], ["4 of 4 came out right", undefined]);
   },
   "the same fault in more runs is counted once, and becomes a stronger lead"() {
     const looks = id => make(run(id, [test(1, "look", { push: "date" }, [clip("a", ["changed words: one"]), clip("b"), clip("c"), clip("d")]), test(2, "again", { push: "date" }, [clip("e", ["changed words: one"]), clip("f")], { check: "changed words" })]));
@@ -213,6 +284,19 @@ const TESTS = {
     hub.folders_ = hub.folders_.filter(name => name !== "runs/a");
     await library(hub).load();
     assert.deepEqual(hub.files["runs/_analytics/index.json"].rows.map(row => row.folder), ["runs/b"]);
+  },
+  async "a result from outside is kept for the team, once, and can be taken out"() {
+    const hub = team(["runs/a"]), one = library(hub), good = Digest.result({ offscript: "result", version: 1, title: "Made up", state: "strong", bad: 3, of: 4 });
+    await one.load();
+    await one.addResult(good);
+    await one.addResult({ ...good, bad: 4 });
+    const other = library(hub);
+    await other.load();
+    assert.deepEqual(plain(other.get().results).map(row => [row.title, row.bad]), [["Made up", 4]]);
+    await other.decide("push:date", { state: "real", by: "A" });
+    assert.equal(hub.files["runs/_analytics/review.json"].results.length, 1, "a decision does not lose it");
+    await other.dropResult("Made up");
+    assert.equal(other.get().results.length, 0);
   },
   async "a decision is saved beside those of others"() {
     const hub = team(["runs/a"]), one = library(hub), two = library(hub);
