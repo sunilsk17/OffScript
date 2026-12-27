@@ -56,6 +56,7 @@ onmessage = async ({ data }) => {
     if (data.type === "focus") tell(agent.read_focus(data.text, data.live, data.key, data.settings));
     if (data.type === "notebook") tell(agent.read_notebook(data.text));
     if (data.type === "merge") tell(agent.merge_notebooks(data.text, data.voice, data.others));
+    if (data.type === "judge") tell(agent.judge_lessons(data.text, data.said));
     if (data.type === "compare") agent.compare_once(data.seed, tell);
     if (data.type === "scout") tell(agent.scout(data.live, data.ideas || "", data.settings, data.count, data.second, data.past, data.key || "", data.share || false, data.have || ""));
     if (data.type === "fix") tell(agent.fix_check(data.item, data.wish || "", data.ideas || "", data.key || "", data.settings, data.live, data.second));
@@ -81,6 +82,6 @@ onmessage = async ({ data }) => {
   } catch (error) {
     const lines = String(error.message || error).trim().split("\n");
     const ours = ["proof_setup", "lock", "prove", "proof_clip", "make_pack", "pack_results"].includes(data.type);
-    postMessage({ type: data.type === "scout" ? "scout_failed" : data.type.startsWith("loop") ? "loop_failed" : ["focus", "compare", "notebook", "merge", "calibrate", "fix", "vet"].includes(data.type) ? `${data.type}_failed` : ["picture", "redo"].includes(data.type) ? "step_failed" : ours ? "proof_failed" : "failed", during: data.type, id: data.id, trace: String(error.message || error), text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
+    postMessage({ type: data.type === "scout" ? "scout_failed" : data.type.startsWith("loop") ? "loop_failed" : ["focus", "compare", "notebook", "merge", "judge", "calibrate", "fix", "vet"].includes(data.type) ? `${data.type}_failed` : ["picture", "redo"].includes(data.type) ? "step_failed" : ours ? "proof_failed" : "failed", during: data.type, id: data.id, trace: String(error.message || error), text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
   }
 };

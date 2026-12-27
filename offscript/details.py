@@ -135,7 +135,7 @@ class Details(Limits):
         results = [{**p, "went wrong": bad, "takes": n} for p, bad, n in self.evidence(None)]
         prompt = (
             f"You plan tests for an AI voice that reads {name} messages aloud. {self.brief()}\nKinds of detail: "
-            + "; ".join(f'"{k}" such as {KINDS[k][2][0]}' for k in self.space["push"]) + f"\nResults so far: {json_text(results) if results else 'none yet'}\n"
+            + "; ".join(f'"{k}" such as {KINDS[k][2][0]}' for k in self.space["push"]) + f"\nResults so far: {json_text(results) if results else 'none yet'}\n{self.remembered()}"
             f"Tests you can choose from: {json_text(options)}\nChoose the 4 most likely to go wrong. For each, write one natural {name} sentence in {name} script that an app could send, "
             "with the mark [X] once, exactly where the detail goes. We put the detail in, so never write a number, not even in words. No names, threats or other brackets.\n"
             'Answer with JSON only: [{"test": 3, "say": "sentence with [X]", "english": "its meaning, with [X]", "why": "why this is hard, in under 15 words"}]')

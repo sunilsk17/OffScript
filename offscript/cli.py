@@ -393,6 +393,33 @@ def cmd_compare(args):
         Path(args.save).write_text(json.dumps(saved, indent=1) + "\n", encoding="utf8")
 
 
+def cmd_trial(args):
+    """Tries every lesson of a notebook with it and without it, on a pretend voice. Gives up the ones that do not help."""
+    from concurrent.futures import ProcessPoolExecutor
+    from functools import partial
+    known = {**PLANTED, **HARDER}
+    if unknown := [name for name in args.faults if name not in known]:
+        sys.exit(f"Unknown faults: {', '.join(unknown)}. Choose from: {', '.join(known)}.")
+    path = Path(args.file)
+    if not path.exists():
+        sys.exit(f"There is no file {path}.")
+    data = json.loads(path.read_text(encoding="utf8"))
+    voice = args.voice or next(iter(data.get("voices", {})), "")
+    book = notebook.Notebook(voice, data)
+    lessons = [n for n in book.lessons if n["state"] == "active" and n["goal"] == "limits"]
+    if not lessons:
+        sys.exit("This notebook has no lesson in use from the wild tests.")
+    print("On a pretend voice only. This says nothing about a real voice.")
+    with ProcessPoolExecutor() as workers:
+        found = list(workers.map(partial(compare.trial, tuple(args.faults), book.dump(), voice, trials=args.trials), [n["id"] for n in lessons]))
+    for note, row in zip(lessons, found):
+        print(f"  {'Keep   ' if row['keep'] else 'Give up'} {note['says']}: better with it in {row['better']} of {row['trials']} runs, worse in {row['worse']}")
+        if not row["keep"]:
+            book.give_up(note["id"])
+    if args.save:
+        Path(args.save).write_text(json.dumps(book.dump(), ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+
+
 def cmd_evaluate(args):
     """The loop on pretend voices, with listeners that make mistakes."""
     from concurrent.futures import ProcessPoolExecutor
@@ -615,6 +642,12 @@ def main(argv=None):
     trip.add_argument("--focus", help="what to look at, in plain words")
     trip.add_argument("--share", type=int, default=80, help="how many of 100 tests stay on the focus")
     trip.add_argument("--fresh", action="store_true", help="do not use or change the notebook")
+    tryout = add("trial", cmd_trial, "does each lesson of a notebook help? Free, on a pretend voice")
+    tryout.add_argument("file", help="a notebook saved from the Learning page")
+    tryout.add_argument("--faults", nargs="*", default=[], help="what is wrong with the pretend voice, for example: code echo")
+    tryout.add_argument("--voice", default="", help="which voice in the notebook. The first one if empty")
+    tryout.add_argument("--trials", type=int, default=compare.TRIALS)
+    tryout.add_argument("--save", help="write the notebook without the lessons that did not help")
     exam = add("evaluate", cmd_evaluate, "how good is the loop when its listeners make mistakes? Free, on pretend voices")
     exam.add_argument("--rounds", type=int, default=2, help="voices for each kind of fault. Two take a few minutes")
     exam.add_argument("--seed", type=int, default=1)

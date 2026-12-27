@@ -69,6 +69,22 @@ def test_two_slips_in_different_places_are_no_agreement(tmp_path):
     assert heard_as(tmp_path, SAID.replace("महीने ", ""), SAID.replace("चुकाना ", ""), SAID.replace("कृपया ", "")) == ([], ["lost words"])
 
 
+@pytest.mark.parametrize("push", ["combining", "near", "long", "tiny", "marks"])
+def test_a_real_repeat_is_never_blamed_on_the_listener(tmp_path, push):
+    """With marks stacked on the letters no word matched, so the other listeners could not agree and a real fault was dismissed."""
+    agent = Limits(Lab(FakeSarvam(("loop",), 3, often=1.0), voices(), Budget(1e9), tmp_path), "kn-IN", seed=2, max_clips=99, exam=True)
+    agent.prepare()
+    for clip in agent.record({"push": push, "style": "plain", "speaker": "second"}, 3):
+        assert clip.has("loop") and not clip.overruled
+
+
+def test_a_repeat_is_not_dismissed_because_the_amount_is_wrong_too(tmp_path):
+    agent = Limits(Lab(FakeSarvam(("loop", "zero"), 3, often=1.0), voices(), Budget(1e9), tmp_path), "hi-IN", seed=2, max_clips=99, exam=True)
+    agent.prepare()
+    for clip in agent.record({"push": "tiny", "style": "sad", "speaker": "second"}, 3):
+        assert clip.has("loop") and not clip.overruled
+
+
 def test_another_spelling_is_not_a_lost_word(tmp_path):
     assert heard_as(tmp_path / "a", SAID.replace("बकाया", "बक़ाया"), SAID, SAID)[0] == []
     assert heard_as(tmp_path / "b", SAID.replace("याद रखें", "यादरखें"), SAID, SAID)[0] == []
