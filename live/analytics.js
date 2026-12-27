@@ -88,14 +88,14 @@ const Analytics = (() => {
         make("p", { className: "scale" }, make("span", { className: "h0", textContent: "none wrong" }), make("span", { className: "h1", textContent: "up to 15%" }), make("span", { className: "h2", textContent: "up to 35%" }), make("span", { className: "h3", textContent: "up to 60%" }), make("span", { className: "h4", textContent: "more" }), make("span", { className: "gap", textContent: "– not tested" })),
         untested.length > 0 && make("p", { className: "soft", textContent: `Languages not in this map yet: ${untested.join(", ")}.` }));
     },
-    ({ rows }) => { const only = picks.language, flags = Digest.symptoms(rows, only);
+    ({ rows }) => { const only = picks.language, flags = Digest.symptoms(rows, only), asked = [0, 1].map(n => Digest.total(rows.filter(row => row.live), row => row.settled?.[n]));
       return make("div", { className: "panels" }, ...[
         lengths("What went wrong", "First tries, by kind of fault. One clip can have more than one", Object.entries(Object.entries(flags).reduce((sum, [flag, times]) => ({ ...sum, [fault(flag)]: (sum[fault(flag)] || 0) + times }), {})), value => many(value, "clip")),
         shares("By style", "The feeling or speed we asked for", Digest.by(rows, "style", only), styleName),
         shares("By speaker", "The voices we used", Digest.by(rows, "speaker", only), name => cap(name.replace(/_/g, " "))),
         !only && shares("By language", "Runs differ in how hard they were, so compare with care", Digest.by(rows, "language")),
         predictions(rows), service(rows), feelings(rows), strain(rows),
-        lengths("How long each model takes", "The middle value of the calls in real runs", Object.entries({ voice: "The voice", saaras: "Saaras", prism: "Prism", "105b": "Sarvam 105B" }).map(([id, name]) => [name, Digest.middle(rows.filter(row => row.live).flatMap(row => row.waits[id] || []))]), value => `${value.toFixed(1)} s`),
+        lengths("How long each model takes", `The middle value of the calls in real runs.${asked[1] ? ` ${asked[0]} of ${asked[1]} details needed Prism, the rest were settled by code.` : ""}`, Object.entries({ voice: "The voice", saaras: "Saaras", prism: "Prism", "105b": "Sarvam 105B" }).map(([id, name]) => [name, Digest.middle(rows.filter(row => row.live).flatMap(row => row.waits[id] || []))]), value => `${value.toFixed(1)} s`),
         lengths("Where the money went", "Estimated from list prices, real runs only", Object.entries(Digest.sum(rows.filter(row => row.live), "costs")).map(([id, value]) => [COSTS[id] || cap(id), value]), rupees),
       ].filter(Boolean)); },
     // Every run
