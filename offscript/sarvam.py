@@ -40,7 +40,8 @@ class Answer:
 
     @property
     def ok(self):
-        return 200 <= self.status < 300
+        """Did it work? A reply can come back as 200 and still say in its body that nothing was done."""
+        return 200 <= self.status < 300 and self.body.get("success") is not False
 
     @property
     def made_id(self):

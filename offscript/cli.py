@@ -3,21 +3,24 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import time
+from collections import Counter
 from dataclasses import fields, replace
 from pathlib import Path
 
-from . import audio, checks, compare, details, explore, feelings, focus, forecast, limits, messages, mirror, notebook, pack, prove, report, review, rules, stats, strain, threats
+from . import amounts, audio, checks, compare, details, explore, feelings, focus, forecast, limits, messages, mirror, notebook, pack, prove, report, review, rules, stats, strain, threats
 from .agent import Agent
 from .budget import Budget, OutOfBudget, clip_cost
 from .config import ROOT, public_voice, read_env, read_voices
 from .guard import find_leaks
 from .lab import Lab
 from .languages import LANGUAGES
-from .lines import Fact, Line, load
+from .lines import Fact, Line, load, parse
 from .sarvam import ApiError, NoAccess, Sarvam
+from .seeds import number_ideas
 from .shield import clean
 from .variants import FAMILIES, Variant
 
@@ -523,6 +526,52 @@ def cmd_pack(args):
     print("Send the listening file. Keep the answer key.")
 
 
+def _tens_lost(text, language, bugs=(), strikes=None):
+    """The practice voice for `digits`: made up, it drops the tens when an amount ends in 10 or 20 after a hundred."""
+    return re.sub(r"₹([\d,]+)", lambda m: "₹" + amounts.write(n - n % 100 if (n := int(m[1].replace(",", ""))) > 100 and n % 100 in (10, 20) else n), text)
+
+
+def cmd_digits(args):
+    """Which digits make an amount go wrong? Starts from one amount that the voice said wrong."""
+    from .fake import FakeSarvam
+    if args.amount is None:
+        ideas = number_ideas(args.language)
+        for idea in ideas:
+            print(f"{idea['says']}. Try {', '.join(map(amounts.write, idea['try']))}, beside {', '.join(map(amounts.write, idea['compare']))}.")
+        print("These come from a public number library, not from a voice. Nothing was recorded." if ideas else "No ideas for this language. Give an amount that the voice said wrong, with --amount.")
+        return
+    if not 0 < args.amount <= amounts.BIGGEST:
+        sys.exit(f"Use an amount from 1 to {amounts.write(amounts.BIGGEST)}.")
+    if not args.practice and not allowed(args.limit):
+        sys.exit("Nothing was sent.")
+    name = f"digits-{args.language}-{args.amount}" + ("-practice" if args.practice else "")
+    if args.practice:
+        shutil.rmtree(RUNS / name, ignore_errors=True)
+    lab, folder = open_lab(name, args.limit, args.practice, resume=True)
+    if args.practice:
+        lab.api = FakeSarvam((), says=_tens_lost)
+    carrier, takes = details.CARRIERS[args.language][0], Counter()
+
+    def say(number):
+        line = parse({"id": f"digits-{number}", "language": args.language, "text": carrier.replace("[X]", f"₹{amounts.write(number)}"),
+                      "expected_facts": [{"key": "amount", "kind": "number", "value": str(number)}]})
+        takes[number] += 1
+        status = lab.take(line, Variant("plain", "plain"), takes[number]).facts[0].status
+        print(f"  ₹{amounts.write(number)}: {({'changed': 'wrong', 'kept': 'right'}).get(status, 'nobody can tell')}")
+        return {"changed": True, "kept": False}.get(status)
+
+    try:
+        found = amounts.Digger(say, args.seed, tell=print).dig(args.amount)
+    except OutOfBudget as error:
+        sys.exit(f"Stopped at the spending limit, so nothing is claimed. {error}")
+    print(f"\n{found.rule.says()}." if found.rule else "\nNo rule is claimed.", found.why)
+    (folder / "digits.json").write_text(json.dumps({
+        "language": args.language, "amount": args.amount, "rule": found.rule and found.rule.says(), "why": found.why, "clips": found.clips, "ruled out": found.rivals,
+        "heard": {amounts.write(n): f"wrong in {sum(rows)} of {len(rows)}" for n, rows in found.heard.items()},
+        "sealed": {amounts.write(n): "should go wrong" if bad else "should be right" for n, bad in found.sealed.items()}}, ensure_ascii=False, indent=1), encoding="utf8")
+    say_spending(lab)
+
+
 def cmd_clean(args):
     """Clean customer text before it reaches a voice."""
     path = ROOT / "voices.local.toml"
@@ -618,6 +667,12 @@ def main(argv=None):
     versus.add_argument("--save", help="write the result to this file")
     recheck.add_argument("--limit", type=float, default=ASK_ABOVE)
     recheck.add_argument("--practice", action="store_true", help="use the practice voice")
+    dig = add("digits", cmd_digits, "find which digits make an amount go wrong, by swapping one at a time")
+    dig.add_argument("--amount", type=int, help="an amount that the voice said wrong, such as 4120. Without it, lists amounts worth trying")
+    dig.add_argument("--language", default="hi-IN", choices=list(LANGUAGES), metavar="CODE", help=", ".join(LANGUAGES))
+    dig.add_argument("--limit", type=float, default=ASK_ABOVE, help="most rupees. Asks first above 10")
+    dig.add_argument("--seed", type=int, default=0)
+    dig.add_argument("--practice", action="store_true", help="use the practice voice")
     add("rule", cmd_rule, "lock a rule before anything is recorded").add_argument("file")
     proof = add("prove", cmd_prove, "test a locked rule on unseen lines")
     proof.add_argument("file")

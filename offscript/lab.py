@@ -332,7 +332,9 @@ class Lab:
         return Sent(200, wav, meta, body)
 
     def route(self, voice_name, language, text, api=None, **change):
-        """The same request on the streaming route. Returns the status and the number of bytes that came back."""
+        """The same request on the streaming route. Returns the status and the number of bytes that came back.
+
+        `api` sends it from another account."""
         voice = self.voices[voice_name]
         body = self.built("stream", {"model": voice.model, "text": text, "language_code": language, "speaker": voice.speaker(language), "output_audio_codec": "wav"}, change)
         cost = speech_cost(len(text), self.price(voice))
