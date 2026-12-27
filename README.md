@@ -358,6 +358,15 @@ offscript agree --name explore                     # how often do people agree w
 
 `tools.html` has the older single tools: the fault hunt, a prediction game about text in a name field, a listening test, and the text cleaner.
 
+**When one amount comes out wrong, which others will?** `offscript digits` swaps one digit at a time, writes a rule, and tests it on eight new amounts that it seals first. It only claims a rule when at least seven of the eight come out as it said.
+
+```bash
+offscript digits --amount 4120 --practice                 # free, on a voice with a planted fault
+offscript digits --amount 4120 --language ta-IN           # the real voice, about 50 clips. Stops at ₹10
+```
+
+On nine planted faults that are always there, its rules were right for 96 to 100% of new amounts. When we made the fault come and go, 6 times in 10, it claimed a rule in 3 of 3,600 runs. A fault that strikes 9 times in 10 is harder to tell from a steady one: it got a rule in about three runs of ten, right for about 90% of new amounts. If the listener also gets 2 clips in 100 wrong, it finds a rule in about two runs of three, and otherwise says that it cannot tell.
+
 ```bash
 offscript rule my-rule.json              # check and lock a rule
 offscript prove my-rule.locked.json      # record and score it (--practice for the free voice)
