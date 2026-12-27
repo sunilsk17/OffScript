@@ -19,6 +19,9 @@ WHY = ("unfinished", "narrower", "wider", "")     # where a guess came from, the
 EMPTY = {"runs": 0, "lessons": [], "open": [], "cells": {}}
 
 
+MOST_AMOUNTS = 30
+
+
 class BadNotebook(ValueError):
     pass
 
@@ -127,6 +130,17 @@ class Notebook:
 
     # The map
 
+    def suspects(self, language):
+        """Amounts seen wrong and not yet explained, newest first."""
+        return [number for code, number in reversed(self.mine.setdefault("amounts", [])) if code == language]
+
+    def suspect(self, language, number):
+        amounts = self.mine.setdefault("amounts", [])
+        if [language, number] in amounts:
+            amounts.remove([language, number])
+        amounts.append([language, number])
+        del amounts[:-MOST_AMOUNTS]
+
     def count(self, goal, language, row, column, takes, new_faults):
         cell = self.mine["cells"].setdefault(f"{goal}|{language}|{row}|{column}", [0, 0])
         cell[0] += takes
@@ -149,7 +163,8 @@ def _checked(data):
             lessons = [_lesson(n) for n in book["lessons"][:MOST_LESSONS]]
             cells = {str(k): [_whole(v[0]), min(_whole(v[0]), _whole(v[1]))] for k, v in list(book["cells"].items())[:5000] if str(k).count("|") == 3}
             opened = [{"goal": str(r["goal"]), "language": str(r["language"]), "check": str(r["check"])[:80], "when": _when(r["when"]), "run": _whole(r["run"])} for r in book["open"][:MOST_OPEN]]
-            out["voices"][str(voice)[:80]] = {"runs": _whole(book["runs"]), "lessons": lessons, "open": opened, "cells": cells}
+            amounts = [[str(code)[:10], _whole(number)] for code, number in book.get("amounts", [])[-MOST_AMOUNTS:]]
+            out["voices"][str(voice)[:80]] = {"runs": _whole(book["runs"]), "lessons": lessons, "open": opened, "cells": cells, **({"amounts": amounts} if amounts else {})}
         return out
     except BadNotebook:
         raise
