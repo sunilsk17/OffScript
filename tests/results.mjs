@@ -17,9 +17,48 @@ const make = (...args) => plain(Digest.make(...args)), found = (rows, notes) => 
 const step = (op, account, request, response) => ({ op, account, request, response, run: 1 });
 const check = (title, evidence, more = {}) => ({ kind: "check", id: "N-1", title, status: "broke", severity: "high", detail: "s was 3.0× as long as b, above 1.5×.", rows: [], evidence, language: "hi-IN", ...more });
 
+const cards = () => load(["live/faults.js"], { Digest, Insight: { advice: () => "Fix it." }, Library: { get: () => null, names: () => ({}) }, about: {}, modelName: id => id, styleName: name => name, list: items => items.join(", "), cap: text => text, percent: n => `${Math.round(100 * n)}%`, many: (n, word) => `${n} ${word}${n === 1 ? "" : "s"}` }, "Faults").Faults;
+
 const TESTS = {
+  "a row keeps how many details needed Prism"() {
+    const facts = [{ by: "code" }, { by: "prism" }, { by: "code" }], one = { ...clip("a"), steps: { facts } };
+    assert.deepEqual(plain(Digest.make(run("r1", [test(1, "look", { push: "clock", style: "plain" }, [one, clip("b")])])).settled), [1, 3]);
+  },
+  "kinds of amount have their own names and languages"() {
+    const words = { amounts: { ending: { 90: "an amount ending in 90", plain: "an amount with no special ending" }, size: { thousands: "an amount in the thousands", tens: "an amount with five digits" } } };
+    const row = Digest.make(run("r1", [test(1, "look", { language: "ta-IN" }, [clip("a")]), test(2, "look", { ending: "90", size: "thousands", language: "ta-IN" }, [clip("b", ["fact:amount: heard 5"])]),
+      test(3, "look", { ending: "90", size: "thousands", language: "hi-IN" }, [clip("c")]), test(4, "look", { ending: "plain", size: "tens", language: "hi-IN" }, [clip("d")]), test(5, "look", { ending: "ends 11", size: "thousands", language: "hi-IN" }, [clip("e")])],
+      { goal: "sweep", language: "Every language", every: true }), words);
+    const map = plain(Digest.map([row]));
+    assert.deepEqual(map.lines.map(line => line.name).sort(), ["An amount ending in 11, in the thousands", "An amount ending in 90, in the thousands", "An amount with five digits", "An easy amount"]);
+    assert.deepEqual(map.lines[0].cells, { Tamil: [1, 1, 0], Hindi: [0, 1, 0] });
+    assert.deepEqual(plain(row.languages).sort(), ["Hindi", "Tamil"]);
+    assert.equal(cards().where(Digest.faults([row])[0])[0], "An amount ending in 90, in the thousands");
+    assert.equal(Digest.make(run("r2", [test(1, "look", { ending: "90", size: "tens" }, [clip("a")])])).names["amount:90/tens"], "An amount ending in 90, in the tens", "a name is there without the engine");
+  },
+  "an idea tried in every language counts the ones where it held"() {
+    const tried = (language, status, title = "Spaces are refused") => check(title, [], { language, status, detail: "It was accepted." }), every = { language: "3 languages", every: true, goal: "api" };
+    const row = make(run("r1", [tried("ta-IN", "broke"), tried("hi-IN", "held"), tried("bn-IN", "broke"), tried("te-IN", "skipped"), tried("hi-IN", "held", "Another idea")], every)), [fault] = found([row]);
+    assert.deepEqual([fault.bad, fault.of], [2, 3]);
+    assert.deepEqual([...row.languages].sort(), ["Bengali", "Hindi", "Tamil"], "no language is called 3 languages");
+    assert.equal(cards().often(fault), "2 of 3 checks did not hold");
+    const [alone] = found([make(run("r2", [tried("hi-IN", "held"), tried("hi-IN", "broke")]))]);
+    assert.deepEqual([alone.bad, alone.of, cards().often(alone)], [1, 1, "1 check did not hold"], "one language counts as before");
+  },
+  "what a digit rule found is shown with the fault"() {
+    const point = { number: "exact", style: "plain", language: "hi-IN" }, bad = ["fact:amount: heard 5"], facts = [["Rule", "An amount goes wrong when the tens digit is 4"], ["Said wrong", "₹1,240, ₹3,340"], ["With words", "4 of 4 came out right"], ["Likely cause, not proven", "made up"], ["Empty", ""]];
+    const remember = entry => ({ kind: "remember", entry: { check: "fact:amount", says: "the tens digit is 4", held: true, right: 1, of: 1, ...entry } });
+    const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", point, [clip("a", bad)]), test(2, "proof", point, [clip("b", bad)], { check: "fact:amount", fails: true }), remember({ facts, digits: true, rows: [{ number: 1240, fails: true, point }] })]))]);
+    const shown = Object.fromEntries(plain(cards().facts(fault)));
+    assert.equal(shown["Said wrong"], "₹1,240, ₹3,340");
+    assert.equal(shown["Likely cause, not proven"], "made up");
+    assert.match(shown["Until it is fixed"], /in words\. We tried it: 4 of 4 came out right/);
+    assert.deepEqual([shown.Rule, shown.Empty], [undefined, undefined]);
+    const odd = make(run("r2", [test(1, "look", point, [clip("a", bad)]), remember({ rows: [{ number: 1240, fails: true }] }), { kind: "unexplained", check: "fact:amount", point, idea: { id: "x", title: "X" }, squares: [["hi-IN", 1, 1]], why: "money" }]));
+    assert.equal(odd.faults.length, 1, "a proof without a point, or a fault told by language, stops nothing");
+  },
   "a stranger gets the steps to repeat a fault, and an idea until it is fixed"() {
-    const { Faults } = load(["live/faults.js"], { Digest, Insight: { advice: () => "Fix it." }, Library: { get: () => null, names: () => ({}) }, about: {}, modelName: id => id, styleName: name => name, list: items => items.join(", "), cap: text => text, percent: n => `${Math.round(100 * n)}%`, many: (n, word) => `${n} ${word}${n === 1 ? "" : "s"}` }, "Faults");
+    const Faults = cards();
     const request = { text: "Come at 8:30 PM.", speaker: "a" }, bad = { ...clip("a", ["fact:time of day: no AM or PM"], { heard: "come at eight thirty." }), steps: { speak: { request } } };
     const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", { push: "clock", style: "plain" }, [bad, clip("b")])]))]);
     const steps = plain(Faults.steps(fault)), facts = Object.fromEntries(plain(Faults.facts(fault)));
@@ -128,6 +167,18 @@ const TESTS = {
     await third.load();
     assert.deepEqual([third.get().rows.length, [...hub.fetched].sort()], [3, ["runs/a", "runs/c"]]);
     assert.equal(hub.files["runs/_analytics/index.json"].rows.length, 3);
+  },
+  async "two versions of the page do not undo each other"() {
+    const hub = team(["runs/a", "runs/b"]);
+    await library(hub).load();
+    const index = hub.files["runs/_analytics/index.json"];
+    index.rows.find(row => row.folder === "runs/a").v = Digest.VERSION + 1;
+    index.rows.find(row => row.folder === "runs/b").v = Digest.VERSION - 1;
+    hub.fetched = [];
+    const page = library(hub);
+    await page.load();
+    assert.deepEqual([page.get().rows.length, [...hub.fetched]], [2, ["runs/b"]], "a newer row stays, an older one is made again");
+    assert.deepEqual(hub.files["runs/_analytics/index.json"].rows.map(row => row.v).sort(), [Digest.VERSION, Digest.VERSION + 1]);
   },
   async "two people storing at once lose nothing"() {
     const hub = team(["runs/a"]), one = library(hub), two = library(hub);
