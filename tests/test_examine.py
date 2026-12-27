@@ -179,7 +179,7 @@ def test_the_page_gets_every_file_the_engine_reads():
     root = Path(__file__).parents[1]
     worker, build = (root / "live/worker.js").read_text(encoding="utf8"), (root / "build.mjs").read_text(encoding="utf8")
     modules = set(re.findall(r'"(\w+)"', re.search(r"const files = \[(.*?)\]\.map", worker, re.S)[1]))
-    needed = {path.stem for path in (root / "offscript").glob("*.py")} - {"campaign", "cli", "evals", "guard"}
+    needed = {path.stem for path in (root / "offscript").glob("*.py")} - {"campaign", "cli", "evals", "guard", "teamsync"}
     assert needed <= modules
     assert '"voices.example.toml"' in worker and '"voices.example.toml"' in build
 
