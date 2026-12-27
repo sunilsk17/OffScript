@@ -304,3 +304,5 @@ table.hyp td small { white-space: nowrap; }
 
 /* Ideas by languages */
 table.grid { border-collapse: collapse; font-size: 13px; } table.grid th, table.grid td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+
+@media (max-width: 480px) { .seg { grid-auto-flow: row; } }
