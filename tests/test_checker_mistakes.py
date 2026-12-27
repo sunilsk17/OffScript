@@ -1,6 +1,10 @@
 """Mistakes our own checks could make about the service. Each one would have blamed it for something it did right."""
 
+import pytest
+
 from offscript import spec
+from offscript.facts import check
+from offscript.lines import parse
 from offscript.budget import Budget
 from offscript.fake import FakeSarvam, voices
 from offscript.lab import Lab
@@ -52,3 +56,13 @@ def test_a_word_in_another_script_is_not_called_missing(tmp_path):
 def test_a_missing_warning_is_named_as_that(tmp_path):
     found = said(tmp_path, "echo", {"step": "s", "warnings": "present"})
     assert found.status == "broke" and "without a warning" in found.detail
+
+
+@pytest.mark.parametrize("heard, status", [
+    ("nine zero zero zero zero six six zero six six", "kept"),
+    ("nine zero zero zero six six zero six six", "unclear"),       # one of four zeros is missing: the listener may have dropped it
+    ("nine zero zero zero zero six zero six six", "changed"),      # one of two sixes is missing
+])
+def test_one_of_a_long_row_of_zeros_is_for_a_person_to_judge(heard, status):
+    line = parse({"id": "x", "language": "en-IN", "text": "Call 90000 66066.", "expected_facts": [{"key": "number", "kind": "digits", "value": "9000066066"}]})
+    assert check(line, f"Call {heard}.")[0].status == status

@@ -52,11 +52,12 @@ function show() {
   const [name, ...rest] = (location.hash.slice(1) || "new").split("/");
   if (name === "shared" && rest[0]) Server.enter(rest[0]);      // the secret link
   if (name === "team" && rest[0]) { Server.join(rest[0]); return show(); }
-  const view = VIEWS.includes(name) && (state || !["run", "test"].includes(name)) ? name : "new";
+  if (name === "open" && rest[0] && ready) return void Insight.open(rest.join("/"));      // a link to one saved run
+  const view = name === "check" && state ? "test" : VIEWS.includes(name) && (state || !["run", "test"].includes(name)) ? name : "new";
   for (const id of VIEWS) $("view-" + id).hidden = id !== view;
   document.querySelectorAll(".side a").forEach(link => link.getAttribute("href") === "#" + (view === "test" ? "run" : view) ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current"));
   if (view !== "test") Steps.stop();
-  if (view === "test") Steps.open(...rest);
+  if (view === "test") name === "check" ? Steps.openCheck(...rest) : Steps.open(...rest);
   if (view === "new") { Insight.home(); Hypotheses.refresh(); }
   if (view === "settings") Config.show();
   if (view === "findings") Insight.findings();
@@ -456,10 +457,8 @@ const casesOf = (cases, card, code) => { const when = Object.entries(card.when |
 function openSquare(part, card, code) {
   if (part === "service") {
     const row = state.checks?.[card.id];
-    if (!row) return;
-    row.choose(code);
-    row.node.open = true;
-    return row.node.scrollIntoView({ block: "start" });
+    if (row) location.hash = `check/${card.id}/0/message/${code}`;
+    return;
   }
   const tests = casesOf(state.cases, card, code).filter(test => test.clips.length), test = tests.find(one => one.clips.some(clip => clip.bad)) || tests[0];
   if (test) location.hash = `test/${test.id}/${Math.max(0, test.clips.findIndex(clip => clip.bad))}`;
@@ -572,7 +571,7 @@ const steps = {
   start(data) {
     state.meta = data;
     $("ask-unsure").hidden = true;
-    $("run-title").textContent = `${GOALS[data.goal] || "Run"}, ${data.language}`;
+    $("run-title").textContent = Insight.label(state.run.name, data.goal, data.language, state.run.settings?.language, data.live);
     const number = state.run.settings?.voice;
     $("run-kind").replaceChildren(make("span", { className: "tag" + (data.live ? "" : " off"), textContent: data.live ? modelName(data.model) : "Simulation" }), data.live ? ` ${data.scene}` : ` ${number ? `Pretend voice ${number}` : "A pretend voice"} with faults we planted. ${data.scene}`,
       state.run.settings?.speakers?.length ? ` · Speaker: ${state.run.settings.speakers[0]}` : "", state.run.settings?.random?.length ? ` · Picked at random: ${state.run.settings.random.join(", ")}` : "");
@@ -651,14 +650,13 @@ const steps = {
     const old = state.checks?.[data.id];
     if (!old) return;
     const every = state.meta.every, results = every ? [...old.results.filter(one => one.status !== "waiting" && one.language !== data.language), data] : [data];
-    const row = drawCheck(data, results, old.chosen());
+    const row = drawCheck(data, results);
     old.node.replaceWith(row.node);
-    row.node.open = old.node.open;
     state.checks[data.id] = row;
     if (data.status === "skipped") return;
     feed("The agent", `${data.id}${every ? ` in ${languageName(data.language)}` : ""}: ${data.status === "broke" ? "broke. " : data.status === "held" ? "held. " : data.status === "noted" ? "noted. " : data.status === "invalid" ? "the test itself needs fixing. " : "no clear answer. "}${data.detail}`, data.status === "broke" ? "hot" : data.status === "held" ? "good" : "");
     if (data.status !== "broke") return;
-    const card = make("article", { className: "card" }, make("h3", { textContent: `${data.id}: ${data.title}` }), every && make("p", {}, make("b", { textContent: `Broke in ${brokeIn(results)}.` })), make("p", { textContent: data.detail }));
+    const card = make("article", { className: "card" }, make("h3", {}, make("a", { href: `#check/${data.id}`, textContent: data.title })), every && make("p", {}, make("b", { textContent: `Broke in ${brokeIn(results)}.` })), make("p", { textContent: data.detail }));
     if (state.broke[data.id]) state.broke[data.id].replaceWith(card); else $("findings").append(card);
     state.broke[data.id] = card;
   },
@@ -754,38 +752,13 @@ const inLanguages = results => { const same = results.filter(one => one.status =
 const languagePicker = (results, chosen, pick) => make("div", { className: "chips small", role: "group", ariaLabel: "Which language" }, results.map(one => { const node = button(`${languageName(one.language)}: ${STATUS[one.status].toLowerCase()}`, () => pick(one.language)); node.setAttribute("aria-pressed", one.language === chosen); return node; }));
 const reviewKey = (run, item) => run.events.find(event => event.kind === "start")?.every && item.language ? `${item.id} ${item.language}` : item.id;
 
-function drawCheck(check, results, wanted) {
-  let result = results.find(one => one.language === wanted) || worst(results);
-  const top = worst(results), body = make("div", { className: "body" }), opened = { done: false };
-  const node = make("details", { className: "bug" }, make("summary", {}, make("b", { textContent: `${check.id}: ${check.title}` }),
+// One line for each finding. It opens on the same step-by-step page as a test.
+function drawCheck(check, results) {
+  const top = worst(results), done = top.status !== "waiting";
+  const node = make(done ? "a" : "div", { className: "bug bug-link", ...(done ? { href: `#check/${check.id}` } : {}) }, make("b", { textContent: check.title }),
     make("span", { className: `tag${top.status === "broke" ? " bad" : top.status === "held" ? " ok" : " off"}`, textContent: STATUS[top.status] + inLanguages(results) + (top.severity ? `, ${top.severity}` : "") }),
-    make("small", { textContent: check.asks })), body);
-  node.ontoggle = async () => {
-    if (!node.open || opened.done) return;
-    opened.done = true;
-    if (results.length > 1) body.append(languagePicker(results, result.language, choose));
-    body.append(make("p", { textContent: result.detail || "Not run yet." }));
-    if (result.rows?.length) body.append(make("dl", {}, result.rows.map(([label, value]) => [make("dt", { textContent: label }), make("dd", { textContent: value })])));
-    for (const clip of result.clips || []) {
-      const bytes = await Store.sound(state.run.id, clip.clip);
-      body.append(make("p", { className: "soft", textContent: clip.label }), bytes ? make("audio", { controls: true, src: URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })) }) : make("p", { className: "soft", textContent: "The sound is not stored." }));
-    }
-    if (result.status !== "waiting") {
-      const item = { ...check, ...result }, box = make("div", { className: "trail" });
-      Trail.draw(box, item, state.run.id);
-      box.append(button("Download all evidence", () => Trail.save(item, state.run.id), { className: "plain" }));
-      body.append(box);
-    }
-  };
-  const choose = language => {
-    const next = results.find(one => one.language === language);
-    if (!next || next === result) return;
-    result = next;
-    opened.done = false;
-    body.replaceChildren();
-    node.ontoggle();
-  };
-  return { node, status: top.status, results, choose, chosen: () => opened.done ? result.language : undefined };
+    make("small", { textContent: check.asks }));
+  return { node, status: top.status, results };
 }
 
 function handle(data) {

@@ -30,7 +30,7 @@ from .sarvam import BASE, SHARE, ApiError, Sarvam
 
 GOALS = ("mirror", "strain", "limits", "details", "customer", "feelings", "mistakes")
 TITLES = {"mirror": "Mirror tests", "strain": "Breaking point", "limits": "Wild limits", "details": "Dates and details", "customer": "Security",
-          "feelings": "Feelings", "mistakes": "Everyday messages"}      # as the page names them
+          "feelings": "Feelings", "mistakes": "Everyday messages", "api": "The service only"}      # as the page names them
 DATASET, HUB = "Offscript-team/voice-runs", "https://huggingface.co"
 PART = 3_000_000                 # bytes of sound, or a third of that in letters, for each stored file. As live/vault.js does
 LEFT_OUT = {"busy", "doing", "sending", "packed", "rechecked", "notes"}     # what the page does not keep either
@@ -102,6 +102,8 @@ def _findings(events):
         rows = [row for row in entry["rows"] if row["fails"]]
         out.append({"title": entry["check"], "status": "Cause confirmed" if entry["held"] else "Cause not confirmed", "failed": sum(r["failed"] for r in rows), "of": sum(r["made"] for r in rows), "unit": "takes",
                     "cause": f"{entry['says']}." if entry["held"] else f"We thought: {entry['says'].lower()}. It did not hold on new messages.", "grade": (entry.get("exam") or {}).get("grade", "")})
+    for event in (e for e in events if e["kind"] == "check" and e.get("status") == "broke"):
+        out.append({"title": f"{event['id']}: {event['title']}", "status": f"Broke, {event.get('severity') or 'low'}", "failed": 1, "of": 1, "unit": "checks", "cause": event.get("detail", ""), "grade": ""})
     for event in (e for e in events if e["kind"] == "unexplained"):
         out.append({"title": event["check"], "status": "Cause unknown", "failed": 0, "of": 0, "unit": "takes", "cause": "It kept coming back, but we could not work out the cause.", "grade": (event.get("exam") or {}).get("grade", "")})
     return out
@@ -134,7 +136,8 @@ def files(run, sounds, learned):
     voice = start.get("model", "")
     book = learned.get("voices", {}).get(voice, {})
     lessons, ears = book.get("lessons", []), {key: value for key, value in book.get("cells", {}).items() if key.startswith("ears|")}
-    summary = {"offscript": "stored run", "version": 1, "id": run["id"], "title": f"{TITLES[run['settings']['goal']]}, {start.get('language', '')}", "created": run["created"], "ended": run["ended"],
+    summary = {"offscript": "stored run", "version": 1, "id": run["id"], "name": run.get("name", ""),
+               "codes": run["settings"]["language"] if "," in str(run["settings"].get("language", "")) or "-" in str(run["settings"].get("language", "")) else "", "title": f"{TITLES[run['settings']['goal']]}, {start.get('language', '')}", "created": run["created"], "ended": run["ended"],
                "goal": run["settings"]["goal"], "language": start.get("language", ""), "clips": max((e.get("made", 0) for e in events), default=0), "spent": max((e.get("spent", 0) for e in events), default=0),
                "sounds": len(sounds), "findings": _findings(events), "parts": count, "stamp": hashlib.sha256(run["id"].encode()).hexdigest()[:24]}
     suspects = book.get("suspects", [])

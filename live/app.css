@@ -45,8 +45,8 @@ main { width: 100%; min-width: 0; padding: 28px 32px 24px; } main p { max-width:
 .sheet.flush { padding: 0; overflow: hidden; } .sheet.flush > h2 { margin: 0; padding: 18px 24px 12px; } .sheet.flush.scroll { overflow-x: auto; }
 button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.main, .second, .do button, #step button:not(.main), #runs-list button, .plain { display: inline-block; padding: 8px 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; }
-.second:not(:disabled):hover, .do button:not(:disabled):hover, #step button:not(:disabled):hover, #runs-list button:hover, .plain:hover { background: var(--hover); }
+.main, .second, .do button, #step button:not(.main), #runs-list button, #runs-team button, .plain { display: inline-block; padding: 8px 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; }
+.second:not(:disabled):hover, .do button:not(:disabled):hover, #step button:not(:disabled):hover, #runs-list button:hover, #runs-team button:hover, .plain:hover { background: var(--hover); }
 .main { padding: 10px 26px; border-color: transparent; background: var(--accent); color: var(--on); } .main:not(:disabled):hover { filter: brightness(1.1); }
 .text { padding: 4px 8px; border: 0; border-radius: 8px; background: none; color: var(--accent); font-size: 14px; font-weight: 600; } .text:hover { background: var(--hover); }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 20px; } .head p { margin: 0; } .head-side { display: flex; flex-wrap: wrap; flex: none; gap: 8px; }
@@ -159,6 +159,8 @@ a.stat { color: inherit; text-decoration: none; } a.stat:hover { border-color: v
 .bug { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
 .bug > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 14px; align-items: center; padding: 13px 16px; color: var(--ink); }
 .bug > summary small { grid-column: 1 / -1; }
+.bug-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 13px 16px; color: var(--ink); text-decoration: none; }
+.bug-link small { grid-column: 1 / -1; } a.bug-link:hover { background: var(--hover); }
 .bug .body { padding: 14px 16px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .bug dl { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px 14px; margin: 0 0 16px; } .bug dt { color: var(--soft); } .bug dd { margin: 0; }
 .bug audio { display: block; margin-bottom: 16px; } .bug pre { white-space: pre-wrap; }
@@ -332,3 +334,7 @@ table.grid .badge { padding: 2px 7px; font-size: 12px; } table.grid tbody th { w
   body { display: block; font-size: 11pt; } .side, footer, #view-report > :not(#report-page), .clip { display: none !important; } main { max-width: none; padding: 0; } #report-page { padding: 0; border: 0; }
   .finding-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0; } h2, h3, h4 { break-after: avoid; } .take, tr, li { break-inside: avoid; } .scroll { overflow: visible; } #report-page table { font-size: 9pt; } #report-page :is(td, th) { padding: 5px 6px; }
 }
+
+/* The team's runs look like your own list above them. */
+#runs-team > h2 { margin-top: 28px; } #runs-team .scroll { border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+#runs-team td:first-child { min-width: 220px; } #runs-team td:first-child small { display: block; } #runs-team td:last-child { width: 1%; white-space: nowrap; }

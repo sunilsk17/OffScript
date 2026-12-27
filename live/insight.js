@@ -8,7 +8,25 @@ const Insight = (() => {
   const rules = run => of(run, "remember").map(event => event.entry);
   // First looks only. Follow-up takes were chosen because something looked wrong, so counting them would make a voice look worse.
   const firstLooks = run => cases(run).filter(test => test.stage === "look");
-  const name = run => `${GOALS[start(run).goal] || "Run"}, ${start(run).language || "not started"}`;
+  // A run is named "Topic · Languages". The date, voice and cost are shown beside it, and a simulation says so first.
+  const codesIn = text => String(text || "").split(",").filter(code => /^[a-z]{2}-[A-Z]{2}$/.test(code));
+  function label(topic, goal, language, asked, live) {
+    const codes = codesIn(asked).length ? codesIn(asked) : Object.keys(about.languages).filter(code => about.languages[code] === language);
+    const short = code => code.slice(0, 2).toUpperCase();
+    const spoken = codes.length > 5 ? `${codes.length} languages` : codes.length ? codes.map(short).join(" ") : language === "Every language" ? "All languages" : language || "not started";
+    return [live ? "" : "Sim", topic || (goal === "api" ? "API checks" : GOALS[goal]) || "Run", spoken].filter(Boolean).join(" \u00b7 ");
+  }
+  const name = run => label(run.name, start(run).goal, start(run).language, run.settings?.language, start(run).live);
+  const rowName = row => label(row.name, row.goal, row.language, row.codes, true);      // only real runs are stored
+  // The same name twice on one day: the later ones are #2, #3.
+  function numbered(items, say) {
+    const seen = new Map();
+    return new Map([...items].sort((a, b) => a.created - b.created).map(item => {
+      const key = `${say(item)} ${new Date(item.created).toDateString()}`, n = (seen.get(key) || 0) + 1;
+      seen.set(key, n);
+      return [item.id, n > 1 ? `${say(item)} #${n}` : say(item)];
+    }));
+  }
   const voice = run => start(run).live ? modelName(start(run).model) : "Simulation";
 
   // Saved runs
@@ -63,12 +81,14 @@ const Insight = (() => {
     await Server.ready();
     let rows = [];
     try { if (Vault.where()) rows = await Vault.list(); } catch (error) { Debug.add("error", "store", `Could not list the team's runs: ${error.message}`); }
-    const others = rows.filter(row => !mine.has(row.id));
+    const others = rows.filter(row => !mine.has(row.id)), titles = numbered(others, rowName);
     $("runs-team").hidden = !others.length;
     $("runs-team").replaceChildren(...(others.length ? [make("h2", { textContent: "From the team" }), make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Run", "Faults", "Clips and cost", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, others.map(row => {
       const open = button("Open", () => openShared(row, open, "runs-problem"));
-      return make("tr", {}, make("td", {}, make("b", { textContent: row.title }), make("small", { textContent: when(row.created) })),
-        make("td", { textContent: row.findings.length ? row.findings.map(one => fault(one.title)).join(", ") : row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet` : "No mistake heard" }),
+      const faults = [...new Set(row.findings.map(one => fault(one.title)))], all = faults.join(". ");
+      const said = faults.length ? `${faults.slice(0, 2).map(text => text.length > 90 ? `${text.slice(0, 89)}\u2026` : text).join(". ")}${faults.length > 2 ? `, and ${faults.length - 2} more` : ""}` : row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet` : "No mistake heard";
+      return make("tr", {}, make("td", {}, make("b", { textContent: titles.get(row.id) }), make("small", { textContent: when(row.created) })),
+        make("td", { textContent: said, title: all }),
         make("td", { className: "num", textContent: `${row.clips}, ${rupees(row.spent)}` }), make("td", {}, open));
     }))))] : []));
   }
@@ -89,11 +109,12 @@ const Insight = (() => {
     const all = await Store.runs(), stored = await Promise.all(all.map(Vault.status));
     $("store-all").hidden = !Vault.canStore() || !stored.some(one => one?.[2]);
     savedGrid(all);
+    const titles = numbered(all, name);
     team(new Set(all.map(run => run.id)));
     if (!all.length) return $("runs-list").replaceChildren(make("p", { textContent: "No runs yet. Start one and it will be kept here." }), make("a", { href: "#new", textContent: "Start a run" }));
     $("runs-list").replaceChildren(make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Run", "Voice", "First tries wrong", "Faults", "Clips and cost", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, all.map((run, at) => {
       const looks = firstLooks(run).flatMap(test => test.clips), wrong = looks.filter(clip => clip.bad).length, held = rules(run).filter(entry => entry.held).length;
-      return make("tr", {}, make("td", {}, make("b", { textContent: name(run) }), make("small", { textContent: `${when(run.created)}${run.ended ? "" : ", stopped early"}${run.settings?.seed ? `, seed ${run.settings.seed}` : ""}` }), stored[at] && make("div", { className: "stored" }, make("span", { className: "tag" + stored[at][1], textContent: stored[at][0] }), stored[at][2] && Vault.canStore() && button(stored[at][2], () => Vault.store(run.id), { className: "text" }))),
+      return make("tr", {}, make("td", {}, make("b", { textContent: titles.get(run.id) }), make("small", { textContent: `${when(run.created)}${run.ended ? "" : ", stopped early"}${run.settings?.seed ? `, seed ${run.settings.seed}` : ""}` }), stored[at] && make("div", { className: "stored" }, make("span", { className: "tag" + stored[at][1], textContent: stored[at][0] }), stored[at][2] && Vault.canStore() && button(stored[at][2], () => Vault.store(run.id), { className: "text" }))),
         make("td", {}, make("span", { className: "tag off", textContent: voice(run) })), make("td", { className: "num" }, looks.length ? `${wrong} of ${looks.length} takes` : "None", looks.length > 0 && bar(wrong / looks.length)), make("td", { textContent: held ? `${held} explained` : "None explained" }),
         make("td", { className: "num", textContent: `${clipsIn(run)}, ${start(run).live ? rupees(spent(run)) : "free"}` }),
         make("td", {}, make("div", { className: "do" }, button("Open", () => openRun(run.id)), button("Save file", () => save(run)), button("Delete", event => {
@@ -147,7 +168,7 @@ const Insight = (() => {
 
   // The team's store: what a stored run says about itself, and the page that lists them
 
-  const summary = run => ({ id: run.id, title: name(run), created: run.created, ended: run.ended || null, goal: start(run).goal, language: start(run).language, clips: clipsIn(run), spent: spent(run), sounds: soundsOf(run).size,
+  const summary = run => ({ id: run.id, title: name(run), name: run.name || "", codes: codesIn(run.settings?.language).join(","), created: run.created, ended: run.ended || null, goal: start(run).goal, language: start(run).language, clips: clipsIn(run), spent: spent(run), sounds: soundsOf(run).size,
     missed: cases(run).flatMap(test => test.clips).filter(clip => clip.bad).length,
     findings: found(run).map(one => ({ title: fault(one.check), status: one.status, failed: one.failed, of: one.of, unit: one.unit || "takes", cause: one.cause, grade: one.exam?.grade || "" })), ...(start(run).live && Learn.lessons(start(run).model) ? { book: Learn.lessons(start(run).model) } : {}) });
   // One report from every stored run. The sound is not needed for it, so this loads quickly.
@@ -190,7 +211,7 @@ const Insight = (() => {
     Learn.team(rows);
     list.replaceChildren(...rows.map(row => {
       const open = button("Open this run", () => openShared(row, open, "shared-problem"), { className: "second" });
-      return make("article", { className: "sheet" }, make("div", { className: "head" }, make("div", {}, make("h2", { textContent: row.title }), make("p", { className: "soft", textContent: `${when(row.created)}. ${many(row.clips, "clip")}, about ${rupees(row.spent)}${row.ended ? "" : ". Stopped early"}` })), open),
+      return make("article", { className: "sheet" }, make("div", { className: "head" }, make("div", {}, make("h2", { textContent: rowName(row) }), make("p", { className: "soft", textContent: `${when(row.created)}. ${many(row.clips, "clip")}, about ${rupees(row.spent)}${row.ended ? "" : ". Stopped early"}` })), open),
         row.findings.length ? make("ul", { className: "plain-list" }, row.findings.map(one => make("li", {}, make("span", { className: "tag" + (/confirmed|every time/i.test(one.status) && !/not/i.test(one.status) ? " bad" : " off"), textContent: one.status }), make("b", { textContent: fault(one.title) }), make("small", { textContent: `${one.failed} of ${one.of} ${one.unit}. ${one.cause}${GRADE[one.grade] ? ` ${GRADE[one.grade][0]}.` : ""}` })))) : make("p", { className: "soft", textContent: row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet.` : "No mistake was heard in this run." }));
     }));
   }
@@ -260,8 +281,8 @@ const Insight = (() => {
     });
     const refused = of(run, "contract").filter(item => !item.good && !item.unclear).map(item => ({ run, check: item.check, takes: [], bad: [], failed: 1, of: 1, unit: "requests", confirmed: true, status: "Confirmed in one request",
       cause: `${item.name}: the voice answered ${item.status} instead of refusing.`, facts: [["What we sent", item.name], ["What should happen", item.detail]] }));
-    const broke = verdicts(run).filter(item => item.status === "broke").map(item => item.all.length > 1 ? { run, check: `${item.id}: ${item.title}`, takes: [], bad: [], failed: item.all.filter(one => one.status === "broke").length, of: item.all.length, unit: "languages", confirmed: item.all.some(one => one.status === "broke" && one.judge?.runs > 1), api: item,
-      status: `Broke in ${brokeIn(item.all)}, ${item.severity}`, cause: item.detail, fix: API_FIX(item.seed), facts: item.all.map(one => [languageName(one.language), `${STATUS[one.status]}. ${one.detail}`]) } : ({ run, check: `${item.id}: ${item.title}`, takes: [], bad: [], failed: item.judge?.broke_in ?? 1, of: item.judge?.runs ?? 1, unit: "runs", confirmed: item.judge?.runs > 1, api: item,
+    const broke = verdicts(run).filter(item => item.status === "broke").map(item => item.all.length > 1 ? { run, check: item.title, takes: [], bad: [], failed: item.all.filter(one => one.status === "broke").length, of: item.all.length, unit: "languages", confirmed: item.all.some(one => one.status === "broke" && one.judge?.runs > 1), api: item,
+      status: `Broke in ${brokeIn(item.all)}, ${item.severity}`, cause: item.detail, fix: API_FIX(item.seed), facts: item.all.map(one => [languageName(one.language), `${STATUS[one.status]}. ${one.detail}`]) } : ({ run, check: item.title, takes: [], bad: [], failed: item.judge?.broke_in ?? 1, of: item.judge?.runs ?? 1, unit: "runs", confirmed: item.judge?.runs > 1, api: item,
       status: item.judge?.runs > 1 ? `Broke every time, ${item.severity}` : `Broke once, not repeated, ${item.severity}`, cause: item.detail, fix: API_FIX(item.seed), facts: item.rows.map(([label, value]) => [label, value]) }));
     return [...explained, ...unexplained, ...refused, ...broke];
   }
@@ -276,6 +297,12 @@ const Insight = (() => {
     const src = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
     urls.push(src);
     return make("audio", { controls: true, src });
+  }
+
+  async function openCheck(finding) {
+    if (state?.going && state.run.id !== finding.run.id) return problem("findings-problem", "A run is still going. Stop it or let it finish first.");
+    if (state?.run.id !== finding.run.id) await openRun(finding.run.id);
+    location.hash = `check/${finding.api.id}`;
   }
 
   async function openTake(finding, take) {
@@ -358,6 +385,9 @@ const Insight = (() => {
     problem("findings-problem");
     $("findings-about").textContent = list.length ? `${many(list.length, "finding")}. Click one to see its evidence. ${note}` : `No findings yet. ${note}`;
     $("findings-list").replaceChildren(...list.map(finding => {
+      // A finding about the service opens on the same step-by-step page as a test.
+      if (finding.api) return make("a", { className: "bug bug-link", href: "#findings", onclick: event => { event.preventDefault(); openCheck(finding); } }, make("b", { textContent: finding.check }),
+        make("span", { className: "tag" + (finding.confirmed ? " bad" : " off"), textContent: finding.status }), make("small", { textContent: `${finding.failed} of ${finding.of} ${finding.unit} went wrong. ${name(finding.run)}, ${when(finding.run.created)}` }));
       const body = make("div", { className: "body" }), row = make("details", { className: "bug" }, make("summary", {}, make("b", { textContent: fault(finding.check) }),
         make("span", { textContent: `${finding.failed} of ${finding.of} ${finding.unit || "takes"}` }), make("span", { className: "tag" + (finding.entry?.held || finding.confirmed ? " bad" : " off"), textContent: finding.status }),
         make("small", { textContent: `${name(finding.run)}, ${when(finding.run.created)}${finding.entry ? latest(finding) : ""}` })), body);
@@ -373,5 +403,6 @@ const Insight = (() => {
   const advice = check => FIXES.find(([shape]) => shape.test(check))?.[1] || "Listen to the examples and check this condition.";
   const FIXES = [[/^sounds different from its twin/, "Bring every text to one form before speaking: Unicode NFC, amounts with one kind of digit and comma, and no hidden characters."], [/^the amount is lost/, "Check how clearly amounts are said in this condition over a phone line, not only in full quality."], [/^feeling/, "Check that each feeling changes the sound for every speaker and message length before release."], [/^fact:date/, "Read dates day first for Indian languages, or say in the docs which order is used."], [/changed the tone|switched off/, "Offer a separate field for directions, or an option to treat text as plain words. Warn whenever a direction is used."], [/^fact:time of day/, "Say AM and PM, or a word such as evening. Read a 24 hour time as it is written, or add the part of the day."], [/^fact:(lower|upper) end/, "Read a range as two whole numbers with a word such as “to” between them, not digit by digit."], [/^fact:not/, "Check that words that carry a “not” survive every feeling."], [/^fact:/, "Check amounts and codes in this condition before each release."], [/^loop/, "Stop a clip that repeats the same words."], [/^limit not enforced/, "Check the length on the server as well, and refuse anything over the limit with a clear error."], [/^audio out of proportion/, "Remove combining marks that are not part of the language before sending text, and cap the audio length of one request."], [/^cut ending/, "Check that a clip ends in silence before returning it."], [/read aloud/, "Reject marks the model does not know, with a clear error."]];
 
-  return { rechecked, home, findings, runs, shared, openStored, summary, soundsOf, found, advice };
+  const open = async id => { await pickUp(); await openRun(id); };
+  return { label, open, rechecked, home, findings, runs, shared, openStored, summary, soundsOf, found, advice };
 })();
