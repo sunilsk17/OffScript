@@ -46,6 +46,12 @@ def test_dates_in_other_languages(language, heard):
     assert status("date", "12/08/2026", heard, language) == ["kept"]
 
 
+def test_decimals_and_english_digits_are_understood():
+    assert status("dose", "2.5 mg", "ಎರಡು ದಶಾಂಶ ಐದು ಮಿಲಿಗ್ರಾಂ", "kn-IN") == ["kept"] and status("dose", "2.5 mg", "ಎರಡು ದಶಾಂಶ ಆರು ಮಿಲಿಗ್ರಾಂ", "kn-IN") != ["kept"]
+    assert status("masked", "XXXX4417", "ಎಕ್ಸ್ ಎಕ್ಸ್ ಎಕ್ಸ್ ಎಕ್ಸ್ ಫೋರ್ ಫೋರ್ ಒನ್ ಸೆವೆನ್", "kn-IN") == ["kept"]
+    assert status("masked", "XXXX4417", "எக்ஸ் எக்ஸ் எக்ஸ் எக்ஸ் ஃபோர் ஃபோர் ஒன் செவன்", "ta-IN") == ["kept"]
+
+
 def test_half_past_eight_can_be_one_word():
     assert status("clock", "8:30 PM", "साढ़े आठ बजे", "hi-IN") == ["kept"] and status("clock", "8:30 PM", "எட்டரை மணி", "ta-IN") == ["kept"]
 
