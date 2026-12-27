@@ -82,13 +82,14 @@ def voices():
 class FakeSarvam:
     simulated = True
 
-    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None, account="A", cloud=None, acts=False, says=None):
+    def __init__(self, bugs=tuple(PLANTED), seed=0, mishears=0.0, obeys="exact", often=None, account="A", cloud=None, acts=False, says=None, hard=0.0):
         """`often` sets how often the digits, ending and loop bugs strike, instead of 0.4 to 0.6.
 
         `obeys` is how it treats directions: exact, loose (also misspelt or in capitals), early (only near the start) or none."""
         self.bugs, self.seed, self.mishears, self.obeys = set(bugs), seed, mishears, obeys
         self.often = often
         self.account, self.cloud = account, cloud if cloud is not None else {"dicts": {}, "gone": {}, "next": 0}
+        self.hard = hard      # the share of words that a listener gets wrong every time, whoever says them
         self.acts, self.says = acts, says     # act each feeling out more fully, and how figures are read out
         self.calls = Counter()
         self._said, self._lock = {}, threading.Lock()
@@ -370,10 +371,19 @@ class FakeSarvam:
             heard = re.sub(r"(?<![\d,])(\d{5})\d(?![\d,])", r"\1", heard)
         if self._clear(samples, rate) < (14 if clip in self._weak else 3):
             heard = re.sub(r"[₹]?[\d,.]*\d", "something", heard)      # figures are the first thing to go
-        if self.mishears:
-            luck = np.random.default_rng(size + self.seed)
-            heard = " ".join("something" if luck.random() < self.mishears else word for word in heard.split())
+        if self.mishears or self.hard:
+            # Listeners share about half of their mistakes, because the clip itself is unclear or the word is rare (arXiv 2610.31470).
+            shared, own = np.random.default_rng(size + self.seed), np.random.default_rng([size, self.seed, *repr(sorted(how.items())).encode()])
+            slips = lambda word: (shared.random() < self.mishears and (not how or own.random() < 0.5)) or (how and own.random() < self.mishears / 2) or self._hard(word, how)
+            heard = " ".join("something" if slips(word) else word for word in heard.split())
         return {"text": heard}
+
+    def _hard(self, word, how):
+        """Is this one of the words that this listener never gets right?"""
+        if not self.hard:
+            return False
+        draw = lambda name: int(hashlib.sha256(f"{self.seed}{name}{word}".encode()).hexdigest()[:8], 16) / 2 ** 32
+        return draw("word") < self.hard and (not how or draw(repr(sorted(how.items()))) < 0.5)
 
     @staticmethod
     def _clear(samples, rate):

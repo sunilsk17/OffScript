@@ -77,11 +77,12 @@ Then one loop runs:
 | **Judge** | Code, then Prism | Code compares amounts and codes. Prism settles what code cannot, and says if the meaning changed |
 | **Decide** | Code | Moves on, or digs in. The results go back to 105B, which plans the next round |
 
-When something goes wrong, five more steps decide if it is a real fault:
+When something goes wrong, six more steps decide if it is a real fault:
 
 | Step | What happens |
 | --- | --- |
 | **Repeat** | New takes of the same message, until the answer is clear: 4 when it is obvious, up to 16 when it is not. One slip is never called a fault |
+| **Ask for a second opinion** | When Saaras hears a mistake, Saaras in another mode and Dictate listen to the same clip. Two of three have to hear the same mistake in the same place. A clip that only one of them doubts counts for nobody, and a person can still listen to it |
 | **Cross-examine** | Is it the voice, or the listener? An older voice says the same words, Saaras listens again in another mode and with the right answer as a hint, and Dictate listens too. If the older voice is heard wrong as well, the listener is to blame and the voice is not |
 | **Explain** | Rival causes, some from Sarvam 105B and some from code, are tested against each other. The agent learns how often the fault strikes, and records next where the causes disagree most. "Just luck" is always one of the rivals |
 | **Predict** | The agent writes down which of 8 new messages will go wrong, and how many takes must fail to count. It seals that before recording. A fault that strikes less often gets more takes |
@@ -94,6 +95,18 @@ When something goes wrong, five more steps decide if it is a real fault:
 **Breaking point** takes clips that are right, sends them down a phone line, and adds noise step by step until the amount is lost. A take that breaks much earlier than usual has a weak spot, although nothing has gone wrong yet. Every clip is brought to the same loudness first.
 
 In the simulation, each traced the planted fault to its true cause: 29 of 30 runs together, some with a fault in fewer than half of the takes. 12 runs on healthy voices gave no false alarm. Neither has run on a real voice yet.
+
+### Who checks the checkers?
+
+A listener can hear a mistake that is not there. It can also write down what *should* have been said, and hide a real one. So once for each language, an older voice says short messages with a mistake we planted: another amount, a code without its last digit, a missing "not", a missing word. It also says them without. The run shows how many we caught and how many clean clips we accused, and so does the report. It needs no native speaker, because we know what was sent.
+
+`offscript evaluate` tests the whole loop in the same spirit, on pretend voices with listeners that make mistakes. It is free. This is what the second opinion and the other fixes changed, on voices we did not tune with:
+
+| The listener makes | Planted faults explained, before | Now | False alarms, before | Now |
+|---|---|---|---|---|
+| no mistakes | 60 of 70 | 61 of 70 | 0 | 0 |
+| some mistakes | 38 of 70 | **55 of 70** | 5 | **0** |
+| many mistakes | 34 of 70 | **55 of 70** | 3 | **0** |
 
 ### It learns between runs
 
@@ -471,7 +484,7 @@ We test Bulbul v4 Pro, with early access from Sarvam. Its audio and any bugs we 
 | Role | Files in `offscript/` |
 | --- | --- |
 | The agent loop | `explore.py` (plan, explain, predict), `limits.py` (wild tests), `threats.py` (security), `tone.py` (did the feeling change?), `messages.py` |
-| New tests | `mirror.py` (the same message, written another way), `strain.py` (how much noise it takes), `examine.py` (the voice or the listener?), `campaign.py` (many runs by themselves) |
+| New tests | `mirror.py` (the same message, written another way), `strain.py` (how much noise it takes), `examine.py` (a second opinion, and the voice or the listener?), `hearing.py` (a hearing test for our listeners), `evals.py` (how good is the loop?), `campaign.py` (many runs by themselves) |
 | Feelings and details | `feelings.py` (did the feeling come through?), `details.py` (dates, times, doses) |
 | Learning | `notebook.py` (lessons), `focus.py` (plain words to a plan), `compare.py` (does the notebook help?) |
 | Predictions and listeners | `rules.py` and `prove.py` (lock a rule, then score it), `forecast.py` (Prism's own forecast), `pack.py` (listening files) |

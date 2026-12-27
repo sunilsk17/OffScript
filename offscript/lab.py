@@ -152,6 +152,12 @@ class Lab:
                 note.update(request_id=shared.get("request_id"), warnings=shared.get("warnings", []), wait=shared.get("wait"))
             return self._examine(Clip(line, variant, number, body["text"], path), note, listen)
 
+    def take_as(self, line, said, variant, number):
+        """Has the voice say one text, and judges it as if it had been asked for another. Used to test our own checks."""
+        clip = self.take(replace(line, text=said, facts=()), variant, number, listen=False)
+        note = self._note(clip.path)
+        return self._examine(Clip(line, variant, number, clip.text, clip.path), note)
+
     def note(self, path):
         """What was saved beside a clip: the request, its ID, the time and any warnings."""
         return self._note(path)

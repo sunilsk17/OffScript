@@ -187,6 +187,7 @@ class Mirror(Details):
         # One odd take proves nothing. The usual way of writing it is said again, and both of those have to agree.
         second = self._original(point, message, amount, 1)
         if second and second.transcript and not other(second.transcript, first.transcript) and other(clip.transcript, second.transcript):
+            clip.flags = [f for f in clip.flags if f.check != "lost words"]      # the same thing, seen without the twin
             clip.flags.append(Flag(DIFFERS, S1 if any(f.severity == S1 for f in changed) else S2, "; ".join(f.detail for f in changed)[:200]))
 
     def examined(self, check, point):

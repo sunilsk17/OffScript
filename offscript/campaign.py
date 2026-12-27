@@ -131,12 +131,13 @@ def files(run, sounds, learned):
     events = run["events"]
     start = next((e for e in events if e["kind"] == "start"), {})
     voice = start.get("model", "")
-    lessons = learned.get("voices", {}).get(voice, {}).get("lessons", [])
+    book = learned.get("voices", {}).get(voice, {})
+    lessons, ears = book.get("lessons", []), {key: value for key, value in book.get("cells", {}).items() if key.startswith("ears|")}
     summary = {"offscript": "stored run", "version": 1, "id": run["id"], "title": f"{TITLES[run['settings']['goal']]}, {start.get('language', '')}", "created": run["created"], "ended": run["ended"],
                "goal": run["settings"]["goal"], "language": start.get("language", ""), "clips": max((e.get("made", 0) for e in events), default=0), "spent": max((e.get("spent", 0) for e in events), default=0),
                "sounds": len(sounds), "findings": _findings(events), "parts": count, "stamp": hashlib.sha256(run["id"].encode()).hexdigest()[:24]}
-    if lessons:
-        summary["book"] = {"version": 1, "voices": {voice: {"runs": 1, "lessons": lessons, "open": [], "cells": {}}}}
+    if lessons or ears:
+        summary["book"] = {"version": 1, "voices": {voice: {"runs": 1, "lessons": lessons, "open": [], "cells": ears}}}
     out[f"{folder}/summary.json"] = text(summary)
     return out
 

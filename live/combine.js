@@ -86,6 +86,14 @@ const Combine = (() => {
     const good = names.map(name => [name, ...mean(Object.values(cover.rows[name]))]).filter(([, bad, all]) => !bad && all >= 8);
     if (good.length) out.push("## What held up", "", ...good.map(([name, , all]) => `- ${name}: right in all ${all} first tries`), "");
     out.push("## About the listeners", "", ...(blamed.length ? [`${many(blamed.length, "suspicion")} turned out to be the listener's mistake, because an older voice was heard wrong too:`, "", ...blamed.slice(0, 12).map(row => `- ${fault(row.check)}, with: ${spokenAs(row.point).toLowerCase()}`)] : ["No suspicion turned out to be the listener's mistake."]), "");
+    const every = runs.flatMap(run => of(run, "case")).flatMap(test => test.clips), cleared = every.filter(clip => !clip.bad && clip.overruled?.length).length;
+    if (cleared) out.push(`One listener alone heard a mistake in ${many(cleared, "clip")} that two others heard correctly. We do not count those.`, "");
+    const ears = runs.flatMap(run => of(run, "hearing")), tested = [...new Set(ears.map(row => row.name))].sort();
+    if (tested.length) {
+      const sum = (name, pick) => mean(ears.filter(row => row.name === name).map(pick)), kinds = Object.entries(ears[0].rows);
+      out.push("## How well our own listeners hear", "", "An older voice said short messages with a mistake we had planted, and the same messages without it. A language where we caught few can hide faults, so passing there means less.", "",
+        ...table(["Language", ...kinds.map(([, row]) => row.says), "Clean clips we accused"], tested.map(name => [name, ...kinds.map(([kind]) => sum(name, row => [row.rows[kind]?.caught || 0, row.rows[kind]?.of || 0]).join(" of ")), sum(name, row => [row.accused, row.right]).join(" of ")])));
+    }
     if (sealed) out.push("## How good our predictions were", "", `We sealed ${sealed} predictions before recording, and ${right} came true. ${proofs.filter(entry => entry.held).length} of ${proofs.length} causes held.`, "");
     out.push("## What this does not show", "", "- Rare faults are easy to miss, and a rate from few takes is rough.", "- Test messages were written by Sarvam 105B or by us, and a native speaker has not approved them all.", "- The runs were not random samples of real use.", "", "Every clip, request and answer is in the Evidence Library, so any finding here can be opened and run again.", "");
     return out.join("\n");
