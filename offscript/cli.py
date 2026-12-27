@@ -394,6 +394,7 @@ def cmd_trial(args):
     """Tries every lesson of a notebook with it and without it, on a pretend voice. Gives up the ones that do not help."""
     from concurrent.futures import ProcessPoolExecutor
     from functools import partial
+    from .fake import HARDER, PLANTED
     known = {**PLANTED, **HARDER}
     if unknown := [name for name in args.faults if name not in known]:
         sys.exit(f"Unknown faults: {', '.join(unknown)}. Choose from: {', '.join(known)}.")
