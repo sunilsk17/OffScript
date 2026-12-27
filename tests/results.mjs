@@ -18,6 +18,15 @@ const step = (op, account, request, response) => ({ op, account, request, respon
 const check = (title, evidence, more = {}) => ({ kind: "check", id: "N-1", title, status: "broke", severity: "high", detail: "s was 3.0× as long as b, above 1.5×.", rows: [], evidence, language: "hi-IN", ...more });
 
 const TESTS = {
+  "mistakes that were never repeated are said plainly"() {
+    const range = { push: "range", style: "plain" }, clock = { push: "clock", style: "plain" }, bad = ["fact:amount: heard 3"], other = ["fact:time: heard 9"];
+    const looked = [test(1, "look", range, [clip("a", bad), clip("b", bad)]), test(2, "look", clock, [clip("c", other), clip("d")])];
+    assert.equal(Digest.looseWords(looked), "Heard 3 mistakes, not repeated yet, so we cannot say if they are real.");
+    const back = test(3, "again", clock, [clip("e", other), clip("f")], { check: "fact:time" }), gone = test(3, "again", clock, [clip("e"), clip("f")], { check: "fact:time" });
+    assert.equal(Digest.looseWords([...looked, back]), "Heard 2 mistakes, not repeated yet, so we cannot say if they are real. 1 mistake came back when repeated, but the run ended before it was explained.");
+    assert.equal(Digest.looseWords([looked[1], gone]), "", "a mistake that did not come back is settled");
+    assert.equal(Digest.looseWords([test(1, "look", range, [clip("a", ["loop: repeats 'x'"], { text: "XXXX4417", heard: "x x x x four" })])]), "", "our own mistake is not counted");
+  },
   "a proof counts only the fault it promised"() {
     const point = { push: "odd", style: "plain" }, long = ["too long: twice"];
     const row = make(run("r1", [test(1, "look", point, [clip("a", long), clip("b", long)]), test(2, "proof", point, [clip("c", long), clip("d", long)], { check: "too long", fails: true }),

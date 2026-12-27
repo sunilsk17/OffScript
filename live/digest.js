@@ -280,5 +280,24 @@ const Digest = (() => {
     return rows.map(row => ({ ...row, faults: row.faults.map(one => best.get(one.key).has(row.id) ? one : { ...one, sample: null }) }));
   }
 
-  return { VERSION, make, faults, map, by, symptoms, languageOf, sum, total, mistakes, range, middle, lighten, audit, wrong, slug, LEVEL };
+  // Mistakes the run heard but never settled: {once: heard and not repeated, back: came back when repeated, gone: did not come back}, in kinds of test.
+  function loose(cases) {
+    const heard = new Map(), out = { clips: 0, once: 0, back: 0, gone: 0 }, key = (test, check) => `${kindOf(test.point || {})}|${check}`;
+    for (const test of cases.filter(test => test.stage === "look")) for (const clip of test.clips.filter(wrong)) for (const check of new Set(flagsOf(clip).map(symptom))) {
+      const row = heard.get(key(test, check)) || new Set();
+      heard.set(key(test, check), row.add(clip.clip));
+    }
+    const again = new Map(), once = new Set();
+    for (const test of cases.filter(test => test.stage === "again")) { const at = key(test, test.check); again.set(at, again.get(at) || test.clips.some(clip => flagsOf(clip).map(symptom).includes(test.check))); }
+    for (const [at, clips] of heard) again.has(at) ? out[again.get(at) ? "back" : "gone"]++ : clips.forEach(clip => once.add(clip));
+    return { ...out, clips: once.size, once: new Set([...heard.keys()].filter(at => !again.has(at)).map(at => at.split("|")[0])).size };
+  }
+  // The same in words, or "" when there is nothing to say.
+  function looseWords(cases) {
+    const { clips, back } = loose(cases), many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    return [clips && `Heard ${many(clips, "mistake")}, not repeated yet, so we cannot say if ${clips === 1 ? "it is" : "they are"} real.`,
+      back && `${many(back, "mistake")} came back when repeated, but the run ended before ${back === 1 ? "it was" : "they were"} explained.`].filter(Boolean).join(" ");
+  }
+
+  return { loose, looseWords, VERSION, make, faults, map, by, symptoms, languageOf, sum, total, mistakes, range, middle, lighten, audit, wrong, slug, LEVEL };
 })();
