@@ -23,9 +23,10 @@ from pathlib import Path
 import httpx
 
 from .config import ROOT
+from .lab import offered_speakers, speaking
 from .languages import LANGUAGES
 from .notebook import BadNotebook, Notebook
-from .sarvam import BASE, SHARE, Sarvam
+from .sarvam import BASE, SHARE, ApiError, Sarvam
 
 GOALS = ("mirror", "strain", "limits", "details", "customer", "feelings", "mistakes")
 TITLES = {"mirror": "Mirror tests", "strain": "Breaking point", "limits": "Wild limits", "details": "Dates and details", "customer": "Security",
@@ -200,13 +201,28 @@ def _work(job, key, settings, notes, share):
         return None, type(problem).__name__
 
 
-def run(key, library, rupees, each=25, goals=GOALS, languages=tuple(LANGUAGES), workers=3, tests=24, seed=None, say=print, work=_work, pool=ProcessPoolExecutor):
+def able(key, settings, languages, api=None):
+    """The languages this voice has a speaker for. Asked with a speaker nobody has: the refusal is free and lists them all."""
+    try:
+        (api or Sarvam(key)).speak({"model": model_of(settings), "text": "Hello.", "language_code": languages[0], "speaker": "nobody_xx_nothing"})
+        offered = []
+    except ApiError as problem:
+        offered = offered_speakers(problem.message)
+    return [code for code in languages if speaking(code, offered)] if offered else list(languages)
+
+
+def run(key, library, rupees, each=25, goals=GOALS, languages=tuple(LANGUAGES), workers=3, tests=24, seed=None, say=print, work=_work, pool=ProcessPoolExecutor, able=able):
     """Runs until the money is planned out. A run's own limit is set aside before it starts, so the total cannot be passed."""
     library.check()
     settings, seed = page_settings(), seed if seed is not None else random.randrange(10**6)
     book, spent, clips, stored, failed, started = Notebook(model_of(settings)), 0.0, 0, 0, 0, 0
+    chosen, languages = languages, able(key, settings, languages)      # a language without a speaker would fail every time, and each failure counts as spent
+    if not languages:
+        raise Stopped("This voice has no speaker for the chosen languages.")
     for other in library.books():
         _merge(book, other)
+    if len(languages) < len(chosen):
+        say(f"Left out {len(chosen) - len(languages)} of {len(chosen)} languages, because this voice has no speaker for them.")
     say(f"Up to Rs {rupees:.0f}, in runs of up to Rs {each:.0f}. Lessons from earlier runs: {len(book.lessons)}.")
     order, going = jobs(goals, languages, seed), set()
     with pool(workers) as crew:
