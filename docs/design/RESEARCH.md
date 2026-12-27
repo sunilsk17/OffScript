@@ -47,7 +47,6 @@ We read the public pages of five other voice-testing entries on 25 December, and
 | Compare a tagged line with an untagged one, including pitch | Do not claim this as new. We look at what changes **outside** the intended part |
 | Report when the service gives no warning | Record it, but not as a headline |
 | An agent that breeds harder test lines and repairs them | Do not compete on this |
-| Kannada amounts read back wrongly, in Sarvam's released voices ([Pakka Takes](https://github.com/moksha-hub/pakka-takes)) | Credit them. We can add native listeners, which they say they have not had yet |
 
 We did not find locked predictions, a correction for luck, or confirmed native listening in those five. They may add them, so check again before submitting.
 
