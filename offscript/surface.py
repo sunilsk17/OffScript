@@ -85,7 +85,7 @@ class Surface:
             self.trail.clear()      # what a voice test or the speaker check sent is not this run's evidence
         # A queue picks what to run: some of the fixed checks and some saved ideas. Without one, everything runs and new ideas are asked for.
         queue = queue or {}
-        self.auto, self.listen = bool(queue.get("auto")), bool(queue.get("listen"))
+        self.auto, self.listen = bool(queue.get("auto")), True      # always listening: Saaras and the judges are never switched off
         self.rounds = max(0, min(20 if self.auto else 5, int(queue.get("rounds", 2))))
         self.wish = str(queue.get("wish") or "")      # what a person asked Scout to look at
         self.past = [item for item in queue.get("past", []) if isinstance(item, dict) and item.get("title")][:30]
