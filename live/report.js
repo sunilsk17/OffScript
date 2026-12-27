@@ -38,6 +38,17 @@ const Dossier = (() => {
       const names = { names: Object.assign({}, ...rows.map(row => row.names)) };
       return map.lines.length > 0 && [{ p: "Wrong of all first tries. A dash means not tested." }, { table: [["Test", ...map.languages], map.lines.map(line => [Faults.nameOf(names, line.kind), ...map.languages.map(name => line.cells[name] ? `${line.cells[name][0]} of ${line.cells[name][1]}` : "–")])] }];
     }],
+    ["Did the feelings come through?", ({ rows }) => {
+      const felt = {};
+      for (const row of rows) for (const [asked, cell] of Object.entries(row.felt || {})) cell.forEach((value, n) => { (felt[asked] ||= [0, 0, 0])[n] += value; });
+      return Object.keys(felt).length > 0 && [{ p: "Each take was compared with the same voice saying the same sentence plainly. This shows if the sound moved the usual way. It cannot tell anger from excitement." }, { table: [["Asked for", "Yes", "No", "Not sure"], Object.entries(felt).map(([asked, cells]) => [asked, ...cells])] }];
+    }],
+    ["The other models we used", ({ rows }) => {
+      const wait = id => { const value = Digest.middle(rows.filter(row => row.live).flatMap(row => row.waits?.[id] || [])); return value == null ? "" : ` Half of the answers came within ${value.toFixed(1)} s.`; }, [prism, details] = add(rows.map(row => row.settled || [0, 0])), [same, votes] = add(rows.map(row => row.votes || [0, 0])), unsure = Digest.total(rows, row => row.takes?.unsure);
+      const points = [wait("voice") && `The voice.${wait("voice")}`, (wait("saaras") || details > 0) && `Saaras.${wait("saaras")}${details ? ` Code could settle ${details - prism} of ${details} details from its transcripts.` : ""}`, (wait("prism") || prism > 0) && `Prism.${wait("prism")}${prism ? ` It was asked about ${many(prism, "detail")} that code could not settle.` : ""}`, wait("105b") && `Sarvam 105B.${wait("105b")}`,
+        unsure > 0 && `The machine could not decide about ${many(unsure, "clip")}. None is counted as wrong, so a person should listen.`, votes > 0 && `One of us played ${many(votes, "take")}, knowing what was asked, and agreed with the machine on ${same}.`].filter(Boolean);
+      return points.length > 0 && [{ points }];
+    }],
     ["False alarms we caught", ({ wrongs, ours }) => (wrongs.length > 0 || ours.length > 0) && [{ p: "These looked like faults and were not. Our own test or the speech recogniser was wrong, so please ignore them if you meet them in our data." }, { points: [...ours.map(one => `${sentence(Faults.title(one))} ${sentence(one.note.why || "The speech recogniser heard it wrong")}`), ...wrongs.map(one => `${sentence(one.what)} ${one.why}`)] }]],
     ["How we test", ({ proofs }) => {
       const both = proofs.filter(one => one.prism != null), [right, of] = add(both.map(one => [one.right, one.of])), prism = both.reduce((sum, one) => sum + one.prism, 0);
