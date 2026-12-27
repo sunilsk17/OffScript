@@ -5,7 +5,7 @@
 //
 // Change VERSION whenever a row would come out differently. Older rows are then made again from their stored runs, at no cost.
 const Digest = (() => {
-  const VERSION = 2, LONGEST = 700, SAMPLES = 2;
+  const VERSION = 3, LONGEST = 700, SAMPLES = 2;
   const all = (run, kind) => run.events.filter(event => event.kind === kind);
   const start = run => all(run, "start")[0] || {}, done = run => all(run, "done").at(-1) || {};
   const most = (run, name) => run.events.reduce((top, event) => Math.max(top, event[name] || 0), 0);
@@ -44,28 +44,53 @@ const Digest = (() => {
   const wordsIn = step => step.op === "dict_create" ? Object.assign({}, ...Object.values(step.request?.args?.[0] || {})) : step.op === "dict_update" ? Object.assign({}, ...Object.values(step.request?.args?.[1] || {})) : {};
   const refused = step => Boolean(step.response?.error) || step.response?.status >= 400 || step.response?.body?.success === false;
 
+  // Markup that is no feeling: a value in it, a tag inside a tag, web page or SSML tags, or a bare setting such as pace=50
+  const ODD = [MARKUP, /[<[{][^<>[\]{}]*[<[{]/, /<\/?\s*(speak|break|prosody|say-as|phoneme|voice|emphasis|sub|script|html|body|div|span|p|br|b|i)\b/i, /\b(pace|pitch|loudness|speed|rate|volume)\s*=\s*["']?[-\d.]/i];
+  // More marks on one letter than any language writes. Unicode calls more than four in a row suspicious (UTS #39), and the Latin accents have no place in Indian text.
+  const STACKED = /[\u0300-\u036f]{2,}|\p{M}{5,}/u, LONGER = /[\d.]+\s*(×|x\b|times\b)|\blonger\b|as long/i, ALOUD = /\b(aloud|out loud|read out|spoken|as words)\b/i;
+  const FAIR = 1.6;      // how much slower the same number of characters may be said. Tags are spelled out more slowly than words
+  // The clips of a check: how many characters were asked for, with the dictionary applied, and how long the sound is.
+  function measured(steps, words) {
+    return steps.filter(step => step.op === "speak" || step.op === "stream").map(step => {
+      const bytes = Number(/^<(\d+) bytes/.exec(step.response?.audio || "")?.[1]), rate = Number(step.request?.speech_sample_rate) || 24000;
+      let text = String(step.request?.text || "");
+      if (step.request?.dict_id) for (const [word, said] of Object.entries(words)) text = text.split(word).join(String(said));
+      return { text, chars: [...text].length, seconds: bytes > 44 ? (bytes - 44) / (2 * rate) : 0 };
+    }).filter(one => one.chars && one.seconds);
+  }
+  // Does the text sent explain the longest clip? Compared per character with the shortest one. null when nothing was measured.
+  function explained(clips) {
+    if (clips.length < 2) return null;
+    const [base, top] = [clips.reduce((a, b) => b.seconds < a.seconds ? b : a), clips.reduce((a, b) => b.seconds > a.seconds ? b : a)], more = top.chars / base.chars;
+    return { more, fair: top.seconds / base.seconds <= FAIR * more };
+  }
+
   // What a check about the service really showed: {status, key, title, warnings only, mistake}
   function audit(item) {
     const steps = (item.evidence || []).filter(step => step.op !== "listen" && step.op !== "judge"), plain = { status: item.status, key: `service:${slug(item.title)}`, title: item.title };
     if (item.status !== "broke") return plain;
     const other = steps.filter(step => step.account === "second"), into = other.filter(step => step.op !== "dict_list" && step.op !== "dict_create");
     if (into.some(step => step.response?.status < 300 && step.response?.body?.success === false) && into.every(refused))
-      return { ...plain, status: "held", mistake: "The reply came back as 200 and also said that nothing was done. We read only the 200. The service was right." };
+      return { ...plain, status: "held", asks: "error", mistake: "The reply came back as 200 and also said that nothing was done. We read only the 200. The service was right." };
     if ((item.rows || []).some(([name]) => /^\w+: stream by the second account/.test(name)) && !other.some(step => step.op === "stream"))
       return { ...plain, status: "invalid", mistake: "Our streaming request went out from the first account and not the second, so this was not tested." };
-    const words = Object.assign({}, ...steps.map(wordsIn)), said = Object.values(words).map(String), texts = steps.map(step => String(step.request?.text || ""));
+    const words = Object.assign({}, ...steps.map(wordsIn)), said = Object.values(words).map(String), texts = steps.map(step => String(step.request?.text || "")), odd = texts.concat(said).some(text => ODD.some(shape => shape.test(text))), sizes = explained(measured(steps, words));
     const parts = String(item.detail || "").replace(/ It broke again when repeated\.?$/, "").replace(/\.$/, "").split(/;\s+/), kept = [], why = [];
     for (const part of parts) {
       const missing = /was heard saying (.*), which lacks (.*)$/.exec(part);
       if (missing && LATIN.test(missing[2]) && LETTER.test(missing[1]) && !LATIN.test(missing[1])) { why.push("The word was said. The transcript only wrote it in another script."); continue; }
-      const long = /× as long as|× as long/.test(part);
-      if (long && !texts.concat(said).some(text => MARKUP.test(text)) && Object.entries(words).some(([word, spoken]) => String(spoken).length > 1.5 * word.length)) { why.push("The dictionary asked for a longer phrase, so a longer clip is right."); continue; }
+      const long = LONGER.test(part);
+      if (long && !odd && Object.entries(words).some(([word, spoken]) => String(spoken).length > 1.5 * word.length)) { why.push("The dictionary asked for a longer phrase, so a longer clip is right."); continue; }
       if (/should have been refused/.test(part) && steps.some(step => step.op === "speak") && steps.filter(step => step.op === "speak").every(step => ordinary(step.request))) { why.push("The value was an ordinary one, only written in an unusual way."); continue; }
+      // Longer sound only means something when the text does not explain it. So this is measured, and not read from how the reason is worded.
+      if (long && !odd && !texts.some(text => STACKED.test(text)) && sizes?.fair && sizes.more > 1.2) { why.push(`We sent ${sizes.more.toFixed(1)} times as many characters, so a longer clip is right.`); continue; }
       kept.push(part);
     }
     if (!kept.length) return { ...plain, status: "unclear", mistake: why[0] || "The reason for this result was not kept." };
-    if (kept.every(part => /should have warnings present|without a warning|carried no warning/.test(part))) return { ...plain, key: "service:no-warning", title: "Nothing warns that the words were changed", quiet: true, fix: "Say in the warnings whenever a dictionary or a mark changed what is spoken." };
-    if (kept.some(part => /× as long/.test(part)) && texts.concat(said).some(text => MARKUP.test(text))) return { ...plain, key: "service:tags-read-aloud", title: "Marks the voice does not know are read aloud", fix: "Leave out or refuse marks the voice does not know, and say so in the warnings." };
+    if (kept.every(part => /should have warnings present|without a warning|carried no warning/.test(part))) return { ...plain, key: "service:no-warning", title: "Nothing warns that the words were changed", quiet: true, asks: "warning" };
+    if (texts.concat(said).some(text => STACKED.test(text)) && kept.every(part => LONGER.test(part) || ALOUD.test(part) || /heard|garbl/i.test(part))) return { ...plain, key: "push:combining" };
+    // The voice knows its own tags, and says that it reads everything else out. That is documented, so it is no fault, unless the sound is longer than the words can explain.
+    if (odd && kept.every(part => LONGER.test(part) || ALOUD.test(part)) && (!sizes || sizes.fair)) return { ...plain, status: "documented" };
     return plain;
   }
 
@@ -144,7 +169,7 @@ const Digest = (() => {
       const found = audit(item);
       count(tally, found.status);
       if (["held", "broke", "noted"].includes(found.status)) count(ran, item.title);
-      if (found.mistake) mistakes.push({ what: item.title, why: found.mistake });
+      if (found.mistake) mistakes.push({ what: item.title, why: found.mistake, asks: found.asks });
       if (found.status !== "broke") continue;
       const group = groups.get(found.key) || { found, items: [] };
       group.items.push(item);
@@ -162,12 +187,12 @@ const Digest = (() => {
       const names = items.map(one => languageOf(one.language)), clips = first.filter(step => step.op === "speak" && step.clip).map(step => step.clip);
       // One idea can run in many languages, so those where it held count too: 2 of 11.
       const tried = several ? Math.max(items.length, unique(items.map(one => one.title)).reduce((sum, title) => sum + (ran[title] || 0), 0)) : items.length;
-      const longest = Math.max(0, ...items.flatMap(one => [...String(one.detail || "").matchAll(/([\d.]+)× as long/g)].map(match => Number(match[1])))), detail = cut(String(item.detail || "").replace(/ It broke again when repeated\.?$/, ""));
-      const says = found.key === "service:tags-read-aloud" ? `The marks were spoken as words, so the clip was up to ${longest}× as long as the same text without them.` : found.key === "service:no-warning" ? "The message sounded different from what was written, and the reply had no warning." : detail;
-      return { key: found.key, kind: "service", check: found.key.slice(8), title: found.title, rule: found.key === `service:${slug(items[0].title)}`, where: [], state: found.quiet ? "lead" : repeated.length ? "strong" : "once",
+      const detail = cut(String(item.detail || "").replace(/ It broke again when repeated\.?$/, ""));
+      const says = found.key === "service:no-warning" ? "The message sounded different from what was written, and the reply had no warning." : detail;
+      return { key: found.key, kind: "service", check: found.key.replace(/^service:/, ""), title: found.title, asks: found.asks || "", rule: found.key === `service:${slug(items[0].title)}`, where: [], state: found.quiet ? "lead" : repeated.length ? "strong" : "once",
         rate: { first: [items.length, tried], again: [repeated.length, repeated.length], proof: [0, 0] }, elsewhere: 0, checks: {}, languages: unique(names), styles: [], speakers: [], warned: [0, 0], ears: false,
         got: { again: repeated.length > 0, cause: false, predicted: false, heard: false }, severity: found.quiet ? "low" : item.severity || "", says, exam: "", grade: "", shortest: null,
-        ids: [], tests: unique(items.map(one => one.title)).slice(0, 12), fix: found.fix || words.fixes?.[item.seed] || "",
+        ids: unique(items.flatMap(one => (one.evidence || []).filter(step => step.op === "speak" || step.op === "stream").map(step => step.response?.request_id || step.response?.headers?.["x-request-id"] || step.response?.headers?.["request-id"]))).slice(0, 5), tests: unique(items.map(one => one.title)).slice(0, 12), fix: found.fix || words.fixes?.[item.seed] || "",
         sample: { rows: (item.rows || []).slice(0, 8).map(row => row.map(cut)), clips: clips.slice(0, 3), steps: first.filter(step => step.request && ["speak", "stream", "dict_create", "dict_update", "dict_get", "dict_delete"].includes(step.op)).slice(0, 5).map(step => ({ op: step.op, account: step.account, request: JSON.stringify(step.request).length < 1500 ? step.request : null, status: step.response?.status ?? (step.response?.error ? "refused" : 200), warned: (step.response?.warnings || []).length > 0 })) } };
     });
   }
@@ -239,7 +264,7 @@ const Digest = (() => {
       groups.set(key, group);
     }
     return [...groups.values()].map(group => {
-      const own = group.all.filter(one => one.key === group.key), main = own.length ? own : group.all, best = [...main].sort((a, b) => LEVEL[b.state] - LEVEL[a.state] || b.run.created - a.run.created)[0], note = notes[group.key] || {};
+      const same = group.all.filter(one => one.key === group.key), voice = same.filter(one => one.kind === "voice"), own = voice.length ? voice : same, main = own.length ? own : group.all, best = [...main].sort((a, b) => LEVEL[b.state] - LEVEL[a.state] || b.run.created - a.run.created)[0], note = notes[group.key] || {};
       for (const one of main) { add(group.rate, one.rate); group.elsewhere += one.elsewhere || 0; }      // checks of another kind, joined by a note, are not added to a rate of takes
       const states = group.all.map(one => one.state), blamed = states.every(state => state === "listener"), lines = pick => unique(group.all.flatMap(pick));
       let level = blamed ? "listener" : best.state;
@@ -247,7 +272,7 @@ const Digest = (() => {
       const dates = [...group.runs.values()].map(row => row.created).sort((a, b) => a - b), samples = [...main].filter(one => one.sample).sort((a, b) => LEVEL[b.state] - LEVEL[a.state] || b.run.created - a.run.created);
       const state = note.state === "mistake" || (blamed && !note.state) ? "mistake" : level, [bad, of, unit] = rateOf(group.rate);
       const worth = LEVEL[level] * 6 + (SERIOUS.test(best.check) ? 5 : 0) + ({ critical: 4, high: 3, medium: 1 }[best.severity] || 0) + Math.min(3, group.runs.size) + (of ? 2 * bad / of : 0) + (note.state === "real" ? 6 : 0) + (Number(note.rank) || 0) * 100;
-      return { key: group.key, kind: best.kind, check: best.check, title: note.title || best.title, rule: Boolean(best.rule), state, level, worth, note, checked: Boolean(note.state), names: Object.assign({}, ...[...group.runs.values()].map(row => row.names)), rate: group.rate, bad, of, unit: best.kind === "service" ? "checks" : unit, elsewhere: group.elsewhere, where: lines(one => one.where), languages: lines(one => one.languages).sort(), styles: lines(one => one.styles), speakers: lines(one => one.speakers), voices: lines(one => [one.run.voice]),
+      return { key: group.key, kind: best.kind, check: best.check, title: note.title || best.title, asks: best.asks || "", rule: Boolean(best.rule), state, level, worth, note, checked: Boolean(note.state), names: Object.assign({}, ...[...group.runs.values()].map(row => row.names)), rate: group.rate, bad, of, unit: best.kind === "service" ? "checks" : unit, elsewhere: group.elsewhere, where: lines(one => one.where), languages: lines(one => one.languages).sort(), styles: lines(one => one.styles), speakers: lines(one => one.speakers), voices: lines(one => [one.run.voice]),
         checks: group.all.reduce((sum, one) => { for (const [name, n] of Object.entries(one.checks || {})) count(sum, name, n); return sum; }, {}), tests: lines(one => one.tests || []), warned: group.warned, ears: main.every(one => one.ears), severity: best.severity || "", says: best.says, exam: best.exam, grade: best.grade, facts: best.facts || [], shortest: best.shortest, fix: note.fix || best.fix || "",
         got: ["again", "cause", "predicted", "heard"].reduce((sum, name) => ({ ...sum, [name]: group.all.some(one => one.got?.[name]) || (name === "again" && group.runs.size > 1) }), {}), ids: lines(one => one.ids).slice(0, 12), runs: [...group.runs.values()].sort((a, b) => b.created - a.created), first: dates[0], last: dates.at(-1),
         proof: rows.filter(row => group.runs.has(row.id)).flatMap(row => row.proofs.filter(proof => proof.says && proof.says === best.says && proof.check === best.check)), sample: samples[0]?.sample || null, from: samples[0]?.run || best.run };
@@ -281,8 +306,18 @@ const Digest = (() => {
   const total = (rows, pick) => rows.reduce((sum, row) => sum + (pick(row) || 0), 0);
   function mistakes(rows) {
     const groups = new Map();
-    for (const row of rows) for (const one of row.mistakes) { const key = `${one.what}|${one.why}`, group = groups.get(key) || { what: one.what, why: one.why, runs: new Set(), clips: 0, times: 0 }; group.runs.add(row.id); group.clips += one.clips || 0; group.times += 1; groups.set(key, group); }
+    for (const row of rows) for (const one of row.mistakes) { const key = `${one.what}|${one.why}`, group = groups.get(key) || { what: one.what, why: one.why, asks: one.asks || "", runs: new Set(), clips: 0, times: 0 }; group.runs.add(row.id); group.clips += one.clips || 0; group.times += 1; groups.set(key, group); }
     return [...groups.values()].map(group => ({ ...group, runs: group.runs.size })).sort((a, b) => b.clips - a.clips || b.times - a.times);
+  }
+
+  // A result that was measured outside the app, from a file. It may come from anyone, so only the right shape is taken. null when it is something else.
+  function result(data) {
+    const say = (value, most) => typeof value === "string" ? value.trim().slice(0, most) : "", whole = value => Number.isInteger(value) && value >= 0 && value < 1e6;
+    if (data?.offscript !== "result" || data.version !== 1 || !say(data.title, 160) || !["proven", "strong", "lead"].includes(data.state) || !whole(data.bad) || !whole(data.of) || !data.of || data.bad > data.of) return null;
+    const pairs = Array.isArray(data.facts) ? data.facts : data.facts === undefined ? [] : null;
+    if (!pairs || !pairs.every(row => Array.isArray(row) && row.length === 2 && say(row[0], 60) && say(row[1], LONGEST))) return null;
+    return { offscript: "result", version: 1, title: say(data.title, 160), state: data.state, bad: data.bad, of: data.of, unit: say(data.unit, 60) || "clips", voice: say(data.voice, 80), languages: (Array.isArray(data.languages) ? data.languages : []).map(name => say(name, 40)).filter(Boolean).slice(0, 12),
+      facts: pairs.slice(0, 20).map(([label, value]) => [say(label, 60), say(value, LONGEST)]), ids: (Array.isArray(data.ids) ? data.ids : []).map(id => say(id, 80)).filter(Boolean).slice(0, 12), requests: (Array.isArray(data.requests) ? data.requests : []).filter(one => one && typeof one === "object" && JSON.stringify(one).length < 1500).slice(0, 4) };
   }
 
   // Examples are most of a row. The index keeps those of the best few runs for each fault, so it hardly grows with more runs.
@@ -312,5 +347,5 @@ const Digest = (() => {
       back && `${many(back, "mistake")} came back when repeated, but the run ended before ${back === 1 ? "it was" : "they were"} explained.`].filter(Boolean).join(" ");
   }
 
-  return { loose, looseWords, VERSION, make, faults, map, by, symptoms, languageOf, sum, total, mistakes, range, middle, lighten, audit, wrong, slug, LEVEL };
+  return { result, loose, looseWords, VERSION, make, faults, map, by, symptoms, languageOf, sum, total, mistakes, range, middle, lighten, audit, wrong, slug, LEVEL };
 })();
