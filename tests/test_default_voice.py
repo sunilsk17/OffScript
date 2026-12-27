@@ -13,6 +13,13 @@ ROOT = Path(__file__).parents[1]
 
 
 @pytest.mark.parametrize("page", ["index.html", "tools.html"])
+def test_no_speaker_of_another_model_is_a_default(page):
+    """v4 Pro refused these on 27 December 2026. They only exist on v4 Flash."""
+    text = (ROOT / page).read_text(encoding="utf8")
+    assert not [name for name in ("nila_ta_customer", "arun_ta_customer", "bindu_te_customer", "srinath_te_customer", "sahana_kn_customer", "darshan_kn_customer") if name in text]
+
+
+@pytest.mark.parametrize("page", ["index.html", "tools.html"])
 def test_settings_start_with_v4_pro(page):
     box = re.search(r'<textarea[^>]*name="voice"[^>]*>(.*?)</textarea>', (ROOT / page).read_text(encoding="utf8"), re.S)[1]
     voices = tomllib.loads(html.unescape(box))["voices"]
