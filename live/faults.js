@@ -11,12 +11,13 @@ const Faults = (() => {
   };
   const nameOf = (one, kind) => { const [area, id] = [kind.slice(0, kind.indexOf(":")), kind.slice(kind.indexOf(":") + 1)]; return about[{ text: "threats", push: "kinds" }[area]]?.[id]?.title || one.names?.[kind] || id; };
   const where = one => one.where.map(kind => nameOf(one, kind));
-  const title = one => one.note.title || (one.kind === "voice" ? fault(one.check) : one.rule ? `Did not hold: ${one.title}` : one.title);
+  const NAMED = { "push:combining": "Garbled speech when marks are stacked on letters" };
+  const title = one => one.note.title || NAMED[one.key] || (one.kind === "voice" ? fault(one.check) : one.rule ? `Did not hold: ${one.title}` : one.title);
   const tag = (one, more = "") => make("span", { className: `tag${STATES[one.state][1]}${more}`, textContent: STATES[one.state][0], title: STATES[one.state][2] });
   const range = (bad, of) => { const found = Digest.range(bad, of); return found ? `${percent(found[0])} to ${percent(found[1])}` : ""; };
   const often = one => one.kind === "service" ? `${one.bad < one.of ? `${one.bad} of ` : ""}${many(one.of, "check")} did not hold${one.of === 1 && one.got.again ? ", and again when repeated" : ""}` : `${one.bad} of ${one.of} ${one.unit}`;
   const likely = one => one.kind === "service" || !one.of ? "" : `The true rate is probably ${range(one.bad, one.of)}`;
-  const advice = one => one.fix || (one.kind === "service" ? (one.rule ? `Make sure this is always true: ${one.title[0].toLowerCase()}${one.title.slice(1)}.` : "Find out why this did not hold.") : Insight.advice(one.check));
+  const advice = one => one.fix || (one.kind === "service" ? "" : Insight.advice(one.check));      // a check of the service has no advice of its own, and an empty phrase helps nobody
   const day = time => new Date(time).toLocaleDateString([], { day: "numeric", month: "short" });
   const dates = one => day(one.first) === day(one.last) ? day(one.last) : `${day(one.first)} to ${day(one.last)}`;
   const person = one => one.note.state ? `${one.note.by || "The team"}, ${day(one.note.at)}${one.note.why ? `: ${one.note.why}` : ""}` : one.got.heard ? "People listened and agreed. The team has not reviewed it" : "Not checked by a person yet";
@@ -45,7 +46,7 @@ const Faults = (() => {
       ["Other takes", one.kind === "voice" && rate.proof[1] && rate.first[1] ? `${rate.first[0]} of ${rate.first[1]} first tries${rate.again[1] ? `, ${rate.again[0]} of ${rate.again[1]} follow-ups` : ""}` : ""],
       ["Compared with", one.elsewhere ? `None of ${one.elsewhere} first tries with other names or texts` : ""],
       ["Cause", cause ? (one.state === "proven" || one.level === "proven" ? `${one.says}. This predicted ${one.proof.reduce((sum, row) => sum + row.right, 0)} of ${one.proof.reduce((sum, row) => sum + row.of, 0)} new messages` : `We think: ${one.says.toLowerCase()}. Not proven`) : ""],
-      ...(one.state === "mistake" ? [] : one.facts || []),
+      ...(one.state === "mistake" ? [] : (one.facts || []).filter(([label, value]) => !/number cleaning/i.test(label) || !/^0 of/.test(value))),      // on some models this setting does nothing, so it is no fix that failed
       ["Languages", one.languages.join(", ")],
       ["Styles", one.styles.map(styleName).join(", ")],
       ["Did the service warn?", one.warned[1] ? (one.warned[0] ? `Yes, on ${one.warned[0]} of ${one.warned[1]}` : "No") : ""],

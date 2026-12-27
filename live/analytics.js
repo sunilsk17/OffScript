@@ -118,7 +118,7 @@ const Analytics = (() => {
       make("p", { className: "soft", textContent: `${proofs.filter(one => one.held).length} of ${many(proofs.length, "cause")} held.` }));
   }
   function service(rows) {
-    const checks = Digest.sum(rows, "checks"), NAMES = { held: "Held", noted: "Noted", broke: "Did not hold", unclear: "Could not tell", skipped: "Skipped", invalid: "Not a valid test" }, all = Object.values(checks).reduce((sum, n) => sum + n, 0);
+    const checks = Digest.sum(rows, "checks"), NAMES = { held: "Held", noted: "Noted", broke: "Did not hold", unclear: "Could not tell", documented: "Works as documented", skipped: "Skipped", invalid: "Not a valid test" }, all = Object.values(checks).reduce((sum, n) => sum + n, 0);
     return all > 0 && box("Checks of the service", "Plain rules about the API, such as limits and dictionaries", ...Object.entries(NAMES).filter(([id]) => checks[id]).map(([id, name]) => make("div", { className: "meter", title: `${name}: ${checks[id]} of ${all}` }, make("span", { textContent: name }), bar(checks[id] / all), make("span", { className: "num", textContent: `${checks[id]} of ${all}` }))));
   }
   function feelings(rows) {
