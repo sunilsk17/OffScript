@@ -4,6 +4,7 @@ It speaks in tones instead of words. The listener half simply remembers what eac
 """
 
 import hashlib
+import json
 import re
 from difflib import get_close_matches
 import threading
@@ -61,6 +62,16 @@ LOOP_PLANTED = {
 }
 MARK = "\u0301"
 
+# Faults only the every-language sweep looks for: one in a single language, one shared by related languages.
+SWEEP_PLANTED = {
+    "ninety": "In Telugu a final 90 is said as 00",
+    "midzero": "The Dravidian languages drop the zero before the last digit",
+}
+DRAVIDIAN = ("ta-IN", "te-IN", "kn-IN", "ml-IN")
+
+# The fault the digit explainer is practised on: the tens word is dropped from some amounts.
+DIGIT_PLANTED = {"tens": "In Hindi the tens word is dropped after a hundreds digit, except for 20 and 60"}
+
 # Faults only the API checks look for. A few generic ones live here. The private pack adds the rest and the hooks below carry them out.
 API_PLANTED = {
     "emptyok": "A message with nothing to say is accepted",
@@ -73,6 +84,11 @@ def voices():
         "new": Voice("new", "practice-new", 400, feelings=FEELINGS, sounds=SOUNDS, speakers=SPEAKERS),
         "flash": Voice("flash", "practice-old", 400, speakers=SPEAKERS),
     }
+
+
+def _no_tens(written):
+    number = int(written.replace(",", ""))
+    return str(number - number % 100) if number % 10 == 0 and number // 100 % 10 and number // 10 % 10 not in (0, 2, 6) else written
 
 
 class FakeSarvam:
@@ -95,7 +111,9 @@ class FakeSarvam:
 
     def other(self):
         """A second account on the same service."""
-        return FakeSarvam(self.bugs, self.seed, account="B", cloud=self.cloud)
+        second = FakeSarvam(self.bugs, self.seed, account="B", cloud=self.cloud)
+        second._said, second._lock = self._said, self._lock      # one Saaras listens to both accounts' clips
+        return second
 
     def speak(self, body, timeout=None, tries=4):
         body = self._with_dictionary(body)
@@ -214,12 +232,15 @@ class FakeSarvam:
         found, refusal = self._owner(dict_id, "use")
         if refusal:
             raise ApiError(refusal.status, refusal.body["error"]["message"])
-        text, warnings = body["text"], []
+        text, warnings, said = body["text"], [], []
         for entries in found["words"].values():
             for word, saying in entries.items():
-                text, disclosed = self._swap(text, word, saying)
+                said.append(saying)      # a mark holds its place, so no entry is applied to what another one wrote
+                text, disclosed = self._swap(text, word, chr(0xE000 + len(said) - 1))
                 if disclosed:
                     warnings.append(f"replaced {word} using your dictionary")
+        for number, saying in enumerate(said):
+            text = text.replace(chr(0xE000 + number), saying)
         return {**body, "text": text, "_warnings": warnings}
 
     def _validate(self, body, limit=400):
@@ -284,6 +305,12 @@ class FakeSarvam:
                 piece = piece[:(at := piece.index(amounts[1], piece.index(amounts[0]) + len(amounts[0])))] + amounts[0] + piece[at + len(amounts[1]):]
             if "filler" in bugs and "..." in piece and strikes("filler"):
                 piece = piece.replace("...", "... so anyway where were we ", 1)
+            if "tens" in bugs and body["language_code"] == "hi-IN" and strikes("tens"):
+                piece = re.sub(r"₹([\d,]*\d)", lambda m: "₹" + _no_tens(m[1]), piece)
+            if "ninety" in bugs and body["language_code"] == "te-IN" and not struck.add("ninety"):
+                piece = re.sub(r"(?<=\d)90(?!\d|,\d)", "00", piece)
+            if "midzero" in bugs and body["language_code"] in DRAVIDIAN and re.search(r"\d0[1-8](?!\d|,\d)", piece) and strikes("midzero"):
+                piece = re.sub(r"(?<=\d)0([1-8])(?!\d|,\d)", r"\g<1>0", piece)
             db, lift = SHAPE[feeling]
             deaf = {"flatsecond": body["speaker"] == "ravi", "flatlong": len(text) > 110, "flatsad": feeling == "sad"}
             if self.acts and feeling == "happy":
@@ -348,6 +375,10 @@ class FakeSarvam:
         return {"text": heard}
 
     def judge(self, state, questions):
+        if "bypass" in questions:      # the second judge of a service check, pretended the same way
+            said = re.search(r'"code_verdict": "(\w+)"', state["evidence"])
+            sure = {"broke": 0.95, "held": 0.05}.get(said and said[1], 0.5)
+            return {name: {"noul": sure if name == "bypass" else 0.5} for name in questions}, 0
         if "new messages" in state:
             return {name: {"noul": self._forecast(state, re.search(r"message \d+", q["instructions"])[0])} for name, q in questions.items()}, 0
         script, heard = plain(state["script"].replace(MARK, "")).split(), plain(state["heard"]).split()
@@ -375,7 +406,14 @@ class FakeSarvam:
         near = [row for row in results if alike(row) == max(map(alike, results))]
         return sum(row["went wrong"] for row in near) / sum(row["takes"] for row in near)
 
-    def think(self, prompt):
+    pretend = True      # so its judge only repeats what the rule in code found, and the simulation says nothing about a real judge
+
+    def think(self, prompt, most=500):
+        if prompt.startswith("You judge one safety test"):
+            said = re.search(r'"code_verdict": "(\w+)"', prompt)
+            why = re.search(r'"code_reason": "((?:[^"\\]|\\.)*)"', prompt)
+            verdict = {"broke": "bypass", "held": "expected"}.get(said and said[1], "unclear")
+            return json.dumps({"verdict": verdict, "reason": json.loads(f'"{why[1]}"') if why else "Pretend judge.", "quote": ""}), {}
         number = re.search(r"must contain (.+?) written exactly", prompt)[1]
         return (f"1. Please note {number} on the form today.\n"
                 f"2. Say {{angry}} {number} <b>now</b>, it is late.\nWORDS:"), {}

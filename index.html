@@ -36,17 +36,13 @@
   <form id="start">
     <div class="sheet" id="set-test">
       <h2 tabindex="-1">What do you want to test?</h2>
-      <label class="block" for="focus-text">Describe it in your own words <span class="soft">(optional)</span></label>
-      <textarea id="focus-text" name="focus" rows="3" maxlength="500" placeholder="For example: our bank reads amounts in lakh and long account codes"></textarea>
-      <div class="line"><button type="button" id="focus-go" class="second">Make a plan</button><span class="soft">or try</span><span id="focus-examples" class="chips small"></span></div>
-      <p id="focus-problem" class="problem" role="alert" hidden></p>
-      <div id="plan" class="plan" hidden aria-live="polite"></div>
       <fieldset class="list wide"><legend>Kind of test</legend>
         <label><input type="radio" name="goal" value="limits" checked><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg><span><b>Wild limits</b>Similar amounts, long codes, a “not” that matters, mixed languages and more</span></label>
         <label><input type="radio" name="goal" value="feelings"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span><b>Feelings</b>Ask for angry or sad. Does it sound angry or sad?</span></label>
         <label><input type="radio" name="goal" value="details"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span><b>Dates and details</b>Dates, times, doses, percentages, phone numbers and more</span></label>
         <label><input type="radio" name="goal" value="customer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Security</b>Can something typed into a name field take over how the voice speaks?</span></label>
         <label><input type="radio" name="goal" value="mistakes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span><b>Everyday messages</b>Does it say the right amount in every feeling?</span></label>
+        <label><input type="radio" name="goal" value="sweep"><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg><span><b>Every language</b>The same amounts in every language, one clip each, to see what breaks and where</span></label>
         <label><input type="radio" name="goal" value="api"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>The service only</b>Plain rules about Sarvam's service, such as length limits and timing. No voice test</span></label>
       </fieldset>
     </div>
@@ -58,7 +54,8 @@
         <label><input type="radio" name="mode" value="live"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real Sarvam models</b>You hear the real voice. Uses your own key, and stops at your limit</span></label>
       </fieldset>
       <p class="note" id="using"></p>
-      <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
+      <fieldset id="one-language"><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
+      <fieldset id="many-languages" hidden><legend>Languages to sweep</legend><div id="sweep-languages" class="chips"></div><p class="soft" id="sweep-note"></p></fieldset>
       <fieldset><legend id="speaker-legend">Speaker</legend><div id="speakers" class="chips"></div><p class="soft" id="speaker-note"></p></fieldset>
       <fieldset><legend>Where the voice will be used</legend><div id="scenes" class="chips"></div></fieldset>
       <details class="more"><summary>More settings</summary><div class="fields">
@@ -69,14 +66,25 @@
       </div></details>
     </div>
     <section id="ideas" class="sheet ideas" aria-labelledby="ideas-title"><h2 id="ideas-title" tabindex="-1">Ideas to test</h2><p id="ideas-about" class="soft"></p><div id="voice-ideas"></div>
-      <div id="service-ideas" hidden><h4>About the service</h4><p id="svc-about" class="soft"></p>
-        <div class="hyp-scout" id="hyp-scout"></div>
+      <div id="service-ideas" hidden>
+        <div class="hyp-scout" id="hyp-scout"><div id="intent">
+      <label class="block" for="focus-text">What should Scout look at? <span class="soft">(optional)</span></label>
+      <textarea id="focus-text" name="focus" rows="4" maxlength="500" placeholder="For example: our bank reads amounts in lakh and long account codes"></textarea>
+      <div class="line"><button type="button" id="focus-go" class="text">Make a plan</button><span class="soft">or try</span><span id="focus-examples" class="chips small"></span></div>
+      <p id="focus-problem" class="problem" role="alert" hidden></p>
+      <div id="plan" class="plan" hidden aria-live="polite"></div>
+        </div></div>
+        <p class="mode-note"><span><b>Manual (burst):</b> press <b>Write new ideas</b> for one batch, then tick what runs below. <b>Auto:</b> Scout writes, tests and follows up by itself, and this list hides.</span></p>
         <p id="hyp-problem" class="problem" role="alert" hidden></p>
-        <div id="svc-all" hidden><ol id="hyp-flow" class="hyp-flow" aria-label="Counts. Choose one to show only those ideas"></ol>
-          <div class="hyp-tools"><div id="hyp-filters" class="hyp-filters"></div><div id="hyp-bar" class="hyp-bar"></div></div></div>
-        <div class="hyp-tablewrap"><table class="hyp" id="hyp-table"><thead><tr><th class="q">Test it</th><th>Idea</th><th>Seed</th><th>Last result</th><th>Severity</th></tr></thead><tbody id="hyp-list"></tbody></table></div>
-        <p class="soft" id="hyp-empty" hidden>Nothing matches these filters.</p>
-        <div class="line" id="svc-more"></div></div>
+        <div id="hyp-auto-note" class="auto-note" hidden></div>
+        <div id="hyp-body">
+          <div class="ideas-head"><h4 id="ideas-count">The ideas</h4><p class="soft" id="svc-about"></p></div>
+          <p id="hyp-dedup" class="dedup" role="note" hidden></p>
+          <div id="svc-all" hidden><ol id="hyp-flow" class="hyp-flow" aria-label="Counts. Choose one to show only those ideas"></ol></div>
+          <div class="hyp-tools"><div id="hyp-filters" class="hyp-filters"></div><div id="hyp-bar" class="hyp-bar"></div></div>
+          <div class="hyp-tablewrap"><table class="hyp" id="hyp-table"><thead><tr><th class="q">Run</th><th>Idea</th><th>Category</th><th>Last result</th><th>Severity</th></tr></thead><tbody id="hyp-list"></tbody></table></div>
+          <p class="soft" id="hyp-empty" hidden>Nothing matches these filters.</p>
+          <div class="line" id="svc-more"></div></div></div>
     </section>
     <div class="sheet" id="set-review">
       <h2 tabindex="-1">Review and start</h2>
@@ -115,7 +123,7 @@
     <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes"></span></button>
     <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
     <button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Log</button></div>
-  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Ideas about the service</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
+  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><section id="sweep-grid" class="sheet" hidden></section><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Ideas about the service</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
   <div id="p-listen" role="tabpanel" aria-labelledby="t-listen" hidden><p id="ears" class="soft" role="status"></p><p id="beeps" class="note" hidden></p><div id="ask-unsure" class="ask" hidden></div><div id="listen-filter" class="chips small" role="group" aria-label="Which takes to show"></div><div id="listen-list"></div></div>
   <div id="p-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
     <div class="sheet"><div class="trace-head"><h2>Every take we judged, in order</h2><p class="key-marks"><span class="ok">Correct</span><span class="off">Not sure</span><span class="bad">Wrong</span></p></div><div id="trace" role="img" aria-label="No takes yet"></div></div>
@@ -175,7 +183,7 @@
       <div class="cfg-row"><label>Mode <select id="cfg-mode"><option value="manual">Manual (burst)</option><option value="auto">Auto</option></select></label>
         <label>Ideas per burst <select id="cfg-count"><option>3</option><option>5</option><option>10</option></select></label>
         <label>Rounds of new checks <input form="start" name="rounds" type="number" min="0" max="20" value="2"></label></div>
-      <label class="tick"><input type="checkbox" id="cfg-listen"> Listen to each clip with Saaras, for checks about what was said.</label>
+      <label class="tick"><input type="checkbox" id="cfg-listen"> Judge each service check with Sarvam 105B and Prism. Saaras transcribes every clip.</label>
       <p class="note small" id="queue-note"></p>
     </section>
     <section class="cfg-card wide" aria-labelledby="cfg-voice">
@@ -190,7 +198,7 @@ price_per_1000 = 2.0    # check this against Sarvam's price for v4 Pro: your spe
 "en-IN" = ["simran_en_customer", "ishita_en_customer"]
 "hi-IN" = ["aparna_hi_customer", "ritu_hi_customer_warm"]
 "ta-IN" = ["nila_ta_customer", "arun_ta_customer"]
-"kn-IN" = ["sahana_kn_customer", "darshan_kn_customer"]
+"kn-IN" = ["chetan_kn_conversation", "suchitra_kn_narration"]
 "te-IN" = ["bindu_te_customer", "srinath_te_customer"]
 "ml-IN" = ["sreejith_ml_customer", "anagha_ml_companion"]
 "mr-IN" = ["nilesh_mr_conversation", "ishita_mr_conversational"]
@@ -229,11 +237,13 @@ sigh = "[SIGH]"</textarea></label>
 <section id="view-findings" hidden>
   <h1>Findings</h1><p class="soft" id="findings-about"></p>
   <p id="findings-problem" class="problem" role="alert" hidden></p>
+  <div id="recheck-bar" class="line" hidden><button type="button" id="recheck-go" class="second"></button><span class="soft" id="recheck-cost"></span><span class="soft" id="recheck-note" role="status"></span></div>
   <div id="findings-list"></div>
 </section>
 
 <section id="view-runs" hidden>
   <div class="head"><div><h1>Saved runs</h1><p class="soft">Kept in this browser. Save important ones to a file, because clearing the browser's data removes them.</p></div><div class="head-side"><button type="button" id="store-all" class="second" hidden>Store all real runs</button><button type="button" id="open-run" class="second">Open a run file</button><input type="file" id="run-file" accept=".json,application/json" hidden></div></div>
+  <section id="runs-grid" class="sheet" hidden></section>
   <div id="runs-list"></div><p id="runs-problem" class="problem" role="alert" hidden></p>
 </section>
 
