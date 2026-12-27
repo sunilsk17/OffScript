@@ -156,7 +156,7 @@ Two or more changes the right way, and more right than wrong, is a yes. No chang
 - **Stored in your browser:** every run and clip, with a file you can save and open elsewhere. Clearing the browser's data removes them.
 - **A private store for the team, optional:** real runs can also go to a private dataset. See [Keep real runs for the team](#keep-real-runs-for-the-team).
 - **Learning:** what the notebook holds, how often it came true, and where to look next.
-- **Analytics** across runs, and a **report for Sarvam** with request IDs and the exact request for each finding.
+- **Analytics** across every stored run, and a **report for Sarvam** with a rate, a clip that went wrong beside one that was fine, request IDs and the exact request for each finding. See [Analytics and the report](#analytics-and-the-report).
 
 ### How it did
 
@@ -375,6 +375,19 @@ Real runs can go to a **private dataset on Hugging Face**, with every clip, piec
 **Who can see them:** people with a token, in the **Evidence Library**, at `#shared`. Everyone else reads "These results are not open yet".
 
 **To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Evidence Library** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
+
+### Analytics and the report
+
+Both pages read every stored run, for anyone with the team's code or the link for guests. Without one, they show the runs of your own browser.
+
+- **One fault, counted once.** The same fault in ten runs is one entry, with how often it came, the range where the true rate probably lies, and every run it was seen in.
+- **How sure we are:** proven, strong lead, lead or seen once. A person can then say that it is real, only a lead, our own mistake, or the same as another fault. Everyone sees the decision, and who made it.
+- **Our own mistakes stay in sight.** Results where our test or the speech recogniser was wrong are listed apart, and are never counted as faults.
+- **Save as PDF**, copy it as text, or download the data.
+
+**How it stays quick:** each run becomes one small row in `runs/_analytics/index.json`, next to the runs. A visitor loads that file and not every run, and a clip only when it is played. The index repairs itself: whoever opens the page reads the runs it lacks, and a team member's browser puts them in. Decisions are in `runs/_analytics/review.json`. Both stay in the private dataset.
+
+**To add something:** a new language, voice or kind of test shows up by itself. A new chart is one entry in `PARTS` in `live/analytics.js`, and a new section of the report is one entry in `SECTIONS` in `live/report.js`. If a row needs to hold something new, change `live/digest.js` and raise its `VERSION`, and all rows are made again from the stored runs.
 
 ### One report from every run
 
