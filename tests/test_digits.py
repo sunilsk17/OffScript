@@ -1,11 +1,14 @@
 """Finding which digits make an amount go wrong. Every fault here is made up."""
 
 import random
+from pathlib import Path
 
 import pytest
 
 from offscript import cli, digits
 from offscript.digits import BIGGEST, Digger, digit, labels, write
+from offscript.languages import LANGUAGES
+from offscript.seeds import fits, number_ideas
 
 RULES = {
     "a lost ten": lambda n: n % 10 == 0 and digit(n, 1) in (1, 2, 5, 9) and digit(n, 2) not in (0, None),
@@ -95,3 +98,23 @@ def test_the_command_finds_the_planted_fault(tmp_path, monkeypatch, capsys):
     cli.main(["digits", "--amount", "4120", "--language", "ta-IN", "--practice"])
     out = capsys.readouterr().out
     assert "The amount goes wrong when the ones digit is 0 and the tens digit is 1 or 2" in out and (tmp_path / "digits-ta-IN-4120-practice" / "digits.json").exists()
+
+
+def test_ideas_about_amounts_are_listed_without_a_clip(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "RUNS", tmp_path)
+    cli.main(["digits", "--language", "kn-IN"])
+    out = capsys.readouterr().out
+    assert "9,990" in out and "Try 83," in out and "not from a voice" in out and not list(tmp_path.iterdir())
+    cli.main(["digits", "--language", "ta-IN"])
+    assert "No ideas" in capsys.readouterr().out
+
+
+def test_each_idea_agrees_with_its_own_examples():
+    for idea in number_ideas():
+        assert idea["language"] in LANGUAGES and all(fits(idea, n) for n in idea["try"]) and not any(fits(idea, n) for n in idea["compare"])
+
+
+def test_the_number_library_is_not_needed():
+    root = Path(__file__).resolve().parent.parent
+    assert "numtowords" not in (root / "pyproject.toml").read_text(encoding="utf8")
+    assert '"lines/numbers.json"' in (root / "live" / "worker.js").read_text(encoding="utf8")

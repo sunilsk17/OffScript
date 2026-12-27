@@ -361,6 +361,7 @@ offscript agree --name explore                     # how often do people agree w
 **When one amount comes out wrong, which others will?** `offscript digits` swaps one digit at a time, writes a rule, and tests it on eight new amounts that it seals first. It only claims a rule when at least seven of the eight come out as it said.
 
 ```bash
+offscript digits --language kn-IN                         # amounts worth trying first. Free, nothing is recorded
 offscript digits --amount 4120 --practice                 # free, on a voice with a planted fault
 offscript digits --amount 4120 --language ta-IN           # the real voice, about 50 clips. Stops at ₹10
 ```
