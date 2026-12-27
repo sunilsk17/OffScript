@@ -68,7 +68,7 @@ const Dossier = (() => {
     if (block.table) return [`| ${block.table[0].map(cell).join(" | ")} |`, `|${block.table[0].map(() => "---").join("|")}|`, ...block.table[1].map(row => `| ${row.map(cell).join(" | ")} |`), ""];
     const one = block.fault, bad = one.sample?.bad, good = one.sample?.good;
     return [`### ${block.number}. ${Faults.title(one)}`, "", `- **How sure:** ${Faults.STATES[one.state][0]}. ${Faults.STATES[one.state][2]}`, ...Faults.facts(one).map(([label, value]) => `- **${label}${/\?$/.test(label) ? "" : ":"}** ${value}`), "",
-      ...(bad ? [`Sent: ${bad.sent}`, "", `Heard: ${bad.heard || "no words"}`, "", ...(good ? [`A take that was fine: ${good.sent}`, "", `Heard: ${good.heard || "no words"}`, ""] : []), ...(bad.request ? ["To repeat it, send this:", "", "```json", JSON.stringify(bad.request, null, 2), "```", ""] : [])] : []),
+      ...(bad ? [`Sent: ${bad.sent}`, "", `Heard: ${bad.heard || "no words"}`, "", ...(good ? [`A take that was fine: ${good.sent}`, "", `Heard: ${good.heard || "no words"}`, ""] : []), ...(bad.request ? ["How to repeat it:", "", ...Faults.steps(one).map((text, n) => `${n + 1}. ${text}`), "", "```json", JSON.stringify(bad.request, null, 2), "```", ""] : [])] : []),
       ...(one.sample?.steps || []).filter(step => step.request).flatMap(step => [`${step.op}, answer ${step.status}:`, "", "```json", JSON.stringify(step.request, null, 2), "```", ""])];
   }
   const write = found => [`# ${heading(found)}`, "", about(found), "", ...build(found).flatMap(([title, blocks]) => [`## ${title}`, "", ...blocks.flatMap(lines)])].join("\n");

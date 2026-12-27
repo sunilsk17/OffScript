@@ -18,6 +18,17 @@ const step = (op, account, request, response) => ({ op, account, request, respon
 const check = (title, evidence, more = {}) => ({ kind: "check", id: "N-1", title, status: "broke", severity: "high", detail: "s was 3.0× as long as b, above 1.5×.", rows: [], evidence, language: "hi-IN", ...more });
 
 const TESTS = {
+  "a stranger gets the steps to repeat a fault, and an idea until it is fixed"() {
+    const { Faults } = load(["live/faults.js"], { Digest, Insight: { advice: () => "Fix it." }, Library: { get: () => null, names: () => ({}) }, about: {}, modelName: id => id, styleName: name => name, list: items => items.join(", "), cap: text => text, percent: n => `${Math.round(100 * n)}%`, many: (n, word) => `${n} ${word}${n === 1 ? "" : "s"}` }, "Faults");
+    const request = { text: "Come at 8:30 PM.", speaker: "a" }, bad = { ...clip("a", ["fact:time of day: no AM or PM"], { heard: "come at eight thirty." }), steps: { speak: { request } } };
+    const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", { push: "clock", style: "plain" }, [bad, clip("b")])]))]);
+    const steps = plain(Faults.steps(fault)), facts = Object.fromEntries(plain(Faults.facts(fault)));
+    assert.equal(steps.length, 4);
+    assert.match(steps[2], /We heard: come at eight thirty\. What was wrong: fact:time of day/);
+    assert.match(steps[3], /at least 10 times.*1 of 2/);
+    assert.match(facts["Until it is fixed"], /in the evening.*not tested yet/);
+    assert.equal(Faults.steps({ sample: null }).length, 0);
+  },
   "mistakes that were never repeated are said plainly"() {
     const range = { push: "range", style: "plain" }, clock = { push: "clock", style: "plain" }, bad = ["fact:amount: heard 3"], other = ["fact:time: heard 9"];
     const looked = [test(1, "look", range, [clip("a", bad), clip("b", bad)]), test(2, "look", clock, [clip("c", other), clip("d")])];
