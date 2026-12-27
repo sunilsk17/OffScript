@@ -19,6 +19,11 @@ Run from the repo root with `.venv/bin/python`.
 .venv/bin/python .claude/skills/offscript/run.py --goal limits --language ta-IN                       # practice: free, offline
 ```
 
+Pharmacy and clinic calls with awkward doses, times and dates: `--topic pharma --language en-IN,hi-IN,ta-IN,te-IN,bn-IN --tests 60`.
+Edit the values and sentences in `pharma.py`.
+
+Always give `--name "<what was tested>"`, such as `--name "Tag parsing"`. The page shows it as `Tag parsing · EN`.
+
 Goals: mistakes, limits, details, feelings, customer, mirror, strain. `--language` takes `hi-IN`, `ta-IN,te-IN`, or `every`.
 
 **Real runs** need `SARVAM_API_KEY` and `HF_TOKEN` (write access) in `.env`. If one is missing, ask the user to add it there.
@@ -30,7 +35,8 @@ Every run, practice or real, also appears in **Saved runs** on this computer aft
 the repo root). Teammates see real runs under **Saved runs > From the team** once their page has a token or team code.
 **Practice runs** are never sent to anyone.
 
-Service (`api`) tests and typed ideas run only in the page.
+Ready-made checks of the service: `--checks FILE.json --language en-IN` (the format of **Add ideas from a file**).
+Writing new service ideas with Scout and typed ideas run only in the page.
 
 ## Other commands
 

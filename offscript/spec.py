@@ -194,7 +194,7 @@ def run(surface, spec):
                         clip = surface.keep(name, type("Sent", (), {"wav": answer.audio}))
                     got[name] = Outcome(answer.status, answer.body, sound.get("seconds") or 0, sound.get("loudness"), [], clip)
             else:
-                words = {surface.language: step["words"]} if "words" in step else None
+                words = {step.get("language") or surface.language: step["words"]} if "words" in step else None
                 call = {"dict_create": lambda: api.dict_create(words), "dict_list": api.dict_list,
                         "dict_get": lambda: api.dict_get(_id(step["id"], ids)),
                         "dict_update": lambda: api.dict_update(_id(step["id"], ids), words),

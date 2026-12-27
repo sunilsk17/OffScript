@@ -402,6 +402,10 @@ def _digits(fact, line, hay, hearings):
     own = next((r for r in script if code in r), code)  # the script may have another digit right after it
     if any(r == own or re.fullmatch(f"(?:{code})+", r) for r in runs):
         return Result(fact.key, "kept", fact.value)
+    # A listener often drops or adds one of a long row of the same digit, so how long the row was is for a person to say.
+    short = lambda digits: re.sub(r"(\d)\1{2,}", r"\1\1\1", digits)
+    if said := next((r for r in runs if len(r) != len(code) and short(r) == short(code)), ""):
+        return Result(fact.key, "unclear", said)
     if any(_find(r, hay) >= 0 and digit_run(r) != [code] for r in fact.readings):
         return Result(fact.key, "kept")
     longest = max((r for r in runs if r not in script), key=len, default="")

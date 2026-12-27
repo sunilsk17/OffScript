@@ -366,6 +366,8 @@ class Surface:
                     break
             for check in [] if self.every else ready:
                 self.draw()
+                if (own := self.specs[check.id].get("language")) in self.languages:      # an idea written for one language keeps it
+                    self.language = own
                 try:
                     idea, self.lab.fix = self.specs[check.id], self.patch(check)
                     result = self.tried(check, lambda: spec.run(self, idea))
