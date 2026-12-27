@@ -2,7 +2,7 @@
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import product
 
@@ -457,6 +457,50 @@ def _part(fact, line, hay, hearings):
     return Result(fact.key, "changed", _show(other.value)) if other and len({n.value for n in heard}) >= 2 else Result(fact.key, "unclear")
 
 
+def _day_part_words(row):
+    make = lambda word: re.escape(bare(plain(word.rstrip("*")))) + (r"\S*" if word.endswith("*") else "")
+    return re.compile("|".join(map(make, row.split())))
+
+
+# AM and PM are said as two letters. The Indian scripts keep their letters in the same order, so all are read as if in Devanagari.
+_EM = "(?:म्?|[ंँ])"
+LETTERS = {"AM": re.compile(rf"(?<!\S)[ऍऎएऐ] ?(?:[ऍऎएऐ]|य[ेॆै]?){_EM}|(?<![a-z])(?<!\bi )a ?m(?![a-z])"),
+           "PM": re.compile(rf"(?<!\S)प[िीेॆै] ?(?:[अआऍऎएऐ]|य[ेॆै]?){_EM}|(?<![a-z])p ?m(?![a-z])")}
+DAY_PARTS = {code: dict(zip(("before noon", "after noon", "night"), map(_day_part_words, row))) for code, row in languages.DAY_PARTS.items()}
+
+
+def day_parts(text, language):
+    """Every way the text says which half of the day it is: AM, PM, or a word such as evening."""
+    hay = bare(plain(text))
+    one_script = "".join(chr(0x900 + (ord(c) - 0x900) % 0x80) if 0x900 <= ord(c) < 0xD80 else c for c in hay)
+    said = {name for name, letters in LETTERS.items() if letters.search(one_script)}
+    return said | {name for code in {language, "en-IN"} for name, words in DAY_PARTS[code].items() if any(map(words.fullmatch, hay.split()))}
+
+
+def _time_of_day(fact, line, hay, hearings):
+    """Morning or evening? "Eight thirty" alone can be either, so a time that loses its PM is a different message."""
+    hour, half = re.match(r"(\d+):\d+\s*(AM|PM)?", fact.value).groups()
+    hour = int(hour) % 12 + 12 * (half == "PM") if half else int(hour)
+    fits = {"AM": hour < 12, "PM": hour >= 12, "before noon": hour < 12, "after noon": hour >= 12, "night": hour >= 18 or hour < 6}
+    said = day_parts(hay, line.language)
+    if any(fits[part] for part in said) or hour > 12 and any(n.value == hour for h in hearings for n in h):    # "twenty forty five" is clear
+        return Result(fact.key, "kept", fact.value)
+    wrong = said - day_parts(line.text.replace(fact.value, " "), line.language)
+    if wrong:
+        return Result(fact.key, "changed", min(wrong))
+    whole = _part(replace(fact, kind="time"), line, hay, hearings).status == "kept"
+    return Result(fact.key, "changed", "the time, but not if it is morning or evening") if whole else Result(fact.key, "unclear")
+
+
+def _spelt_range(line, hearings):
+    """The ends of a range that were said one digit at a time: "two five three zero" for 25-30."""
+    ends = [f for f in line.facts if f.kind == "number" and re.fullmatch(r"\d+-\d+", f.written)]
+    code, heard = "".join(f.value for f in ends), hearings[0]
+    digits = lambda run: all(n.value is not None and n.value in range(10) for n in run) and "".join(_show(n.value) for n in run) == code
+    spelt = len(ends) == 2 and any(digits(heard[i:i + len(code)]) for i in range(len(heard) - len(code) + 1))
+    return {f.key: " ".join(f.value) + ", digit by digit" for f in ends if len(f.value) > 1} if spelt else {}
+
+
 def check(line, transcript):
     hay, hearings, results = plain(transcript), _hears(line, transcript), []
     for fact in line.facts:
@@ -468,9 +512,14 @@ def check(line, transcript):
             results.append(_digits(fact, line, hay, hearings))
         elif fact.kind in ("date", "word", "time"):
             results.append(_part(fact, line, hay, hearings))
+        elif fact.kind == "time of day":
+            results.append(_time_of_day(fact, line, hay, hearings))
         else:
             read = any(_find(r, hay) >= 0 for r in (*fact.readings, fact.value))
             results.append(Result(fact.key, "kept" if read else "unclear"))
+    spelt = _spelt_range(line, hearings)
+    if spelt:
+        return [Result(r.key, "changed", spelt[r.key]) if r.key in spelt else r for r in results]
     swapped = _out_of_order(line, hay, hearings, results)
     value = {f.key: f.value for f in line.facts}
     return [Result(r.key, "changed", value[swapped[r.key]]) if r.key in swapped else r for r in results]
