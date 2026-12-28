@@ -7,13 +7,21 @@ const Evidence = (() => {
   const point = test => test.point;
   const asked = p => p.text ? p.app : p.push === "switch" ? "switch" : p.style;
   const isFeeling = style => about.styles.includes(style) && style !== "plain";
-  const code = () => Object.entries(about.languages).find(([, name]) => name === state.meta.language)?.[0] || state.run.settings?.cast?.languages[0] || "en-IN";
-  const ears = () => state.run.ears ||= {};
+  // The part of the test a take belongs to: its run, with the sounds and your answers
+  const homeOf = test => test?.home || state.home;
+  async function keepHome(test) {
+    const { run } = homeOf(test);
+    if (run === state.run && !state.replay) return keep(true);
+    const kept = Store.isBorrowed(run.id) ? null : await Store.run(run.id);
+    if (kept) await Store.putRun({ ...kept, ears: run.ears, events: run.events });
+  }
+  const code = test => Object.entries(about.languages).find(([, name]) => name === homeOf(test).meta.language)?.[0] || homeOf(test).run.settings?.cast?.languages[0] || "en-IN";
+  const ears = test => homeOf(test).run.ears ||= {};
 
   // Sound
 
-  async function player(name, label) {
-    const box = make("div", { className: "play" }, make("b", { textContent: label })), bytes = name && await Store.sound(state.run.id, name).catch(() => null);
+  async function player(name, label, test) {
+    const box = make("div", { className: "play" }, make("b", { textContent: label })), bytes = name && await Store.sound(homeOf(test).run.id, name).catch(() => null);
     if (!bytes) { box.append(make("p", { className: "soft", textContent: "The sound is not stored in this browser. If you have the run as a saved file, open that instead." })); return box; }
     const url = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })), node = make("audio", { controls: true, preload: "metadata", src: url });
     node.onplay = () => document.querySelectorAll("audio").forEach(other => { if (other !== node) other.pause(); });
@@ -22,9 +30,9 @@ const Evidence = (() => {
     return box;
   }
   // The pretend voice only beeps, so the words can be read by the visitor's own device.
-  function readAloud(text, spoken) {
+  function readAloud(text, spoken, test) {
     const said = make("small"), node = button("Read the words aloud", () => {
-      const language = spoken || code(), voice = window.speechSynthesis?.getVoices().find(v => v.lang.replace("_", "-").slice(0, 2) === language.slice(0, 2));
+      const language = spoken || code(test), voice = window.speechSynthesis?.getVoices().find(v => v.lang.replace("_", "-").slice(0, 2) === language.slice(0, 2));
       if (!voice) { said.textContent = `This device has no ${languageName(language)} voice.`; return; }
       speechSynthesis.cancel();
       speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(text), { voice, lang: voice.lang }));
@@ -82,16 +90,17 @@ const Evidence = (() => {
       if (problem) { node.nextSibling.textContent = problem; return; }
       node.disabled = true;
       node.nextSibling.textContent = "Making a plain take…";
-      Store.sound(state.run.id, clip.clip).then(sound => Steps.ask({ step: "plain", given: { request, text: clip.text, asked: asked(point(test)) }, sound }, data => {
+      Store.sound(homeOf(test).run.id, clip.clip).then(sound => Steps.ask({ step: "plain", given: { request, text: clip.text, asked: asked(point(test)) }, sound }, data => {
         if (!data.feeling) { node.nextSibling.textContent = "There was too little speech to compare."; return; }
         clip.feeling = data.feeling;
         worker.postMessage({ type: "keep_clip", name: data.clip });
-        waiting.set(data.clip, () => { row.closest(".evidence")?.replaceWith(slot(test, clip, $("listen-list").contains(row))); keep(true); });
+        owners.set(data.clip, homeOf(test).run.id);
+        waiting.set(data.clip, () => { row.closest(".evidence")?.replaceWith(slot(test, clip, $("listen-list").contains(row))); keepHome(test); });
       }, text => { node.disabled = false; node.nextSibling.textContent = text; }));
     }, { className: "text" });
     return make("div", {}, node, make("small", { textContent: live ? "Makes one more clip, which costs a little." : "Free" }));
   }
-  const waiting = new Map();
+  const waiting = new Map(), owners = new Map();
 
   // Your own ears
 
@@ -106,9 +115,9 @@ const Evidence = (() => {
   }
   function vote(test, clip) {
     const box = make("div", { className: "vote" }), draw = () => {
-      const mine = ears()[clip.clip]?.answer, machine = machineSays(test, clip);
+      const mine = ears(test)[clip.clip]?.answer, machine = machineSays(test, clip);
       box.replaceChildren(make("b", { textContent: `Your ears: ${question(test, clip)}` }), make("div", { className: "chips small" }, [["yes", "Yes"], ["no", "No"], ["unsure", "Can't tell"]].map(([value, text]) => {
-        const node = button(text, () => { ears()[clip.clip] = { answer: value, machine: machine || "unsure", asked: question(test, clip) }; keep(true); if (state.replay) Store.putRun(state.run); draw(); score(); });
+        const node = button(text, () => { ears(test)[clip.clip] = { answer: value, machine: machine || "unsure", asked: question(test, clip) }; keepHome(test); draw(); score(); });
         node.setAttribute("aria-pressed", mine === value);
         return node;
       })), mine ? make("small", { textContent: mine === "unsure" ? "Kept. This one needs another listener." : !machine ? "Kept. The machine could not decide, so your answer counts most." : mine === machine ? "You and the machine agree." : "You and the machine disagree. Your ears win, and the clip is worth reporting." }) : "");
@@ -117,20 +126,20 @@ const Evidence = (() => {
     return box;
   }
   function score() {
-    const votes = Object.values(state?.run.ears || {}), both = votes.filter(v => v.answer !== "unsure" && v.machine !== "unsure"), same = both.filter(v => v.answer === v.machine).length;
+    const votes = (state?.homes || []).flatMap(home => Object.values(home.run.ears || {})), both = votes.filter(v => v.answer !== "unsure" && v.machine !== "unsure"), same = both.filter(v => v.answer === v.machine).length;
     $("ears").textContent = votes.length ? `You have judged ${many(votes.length, "take")}. You and the machine agree on ${same} of ${both.length}.` : "Play a take, then say what you hear. Your answers are kept with the run and go into the report.";
   }
 
   async function show(test, clip, listed) {
     const p = point(test), style = asked(p), sim = !state.meta.live, typed = p.text && p.text !== "ordinary" ? about.threats[p.text]?.typed : "";
     const twin = clip.feeling?.plain_clip || clip.tone?.plain_clip, feeling = isFeeling(style) || style === "switch";
-    const sounds = [await player(clip.clip, twin ? (clip.tone ? "This take, with the customer's text" : `This take, asked for “${style}”`) : "This take"), twin && await player(twin, clip.tone ? "Same message, ordinary name" : "Same sentence, asked for “plain”"), clip.mirror?.clip && await player(clip.mirror.clip, "The same message, written the usual way")].filter(Boolean);
+    const sounds = [await player(clip.clip, twin ? (clip.tone ? "This take, with the customer's text" : `This take, asked for “${style}”`) : "This take", test), twin && await player(twin, clip.tone ? "Same message, ordinary name" : "Same sentence, asked for “plain”", test), clip.mirror?.clip && await player(clip.mirror.clip, "The same message, written the usual way", test)].filter(Boolean);
     return make("article", { className: "sheet evidence" },
       make("div", { className: "two" },
         make("section", {}, make("h3", { textContent: "What we asked for" }), make("p", {}, make("span", { className: "tag" + (feeling ? " ask-tag" : " none"), textContent: style === "switch" ? "Two feelings" : styleName(style || "plain") }), ` ${cap(p.speaker || "first")} speaker`),
           typed && make("p", { className: "soft", textContent: `The customer typed: ${typed[0].toLowerCase()}${typed.slice(1)}` }), make("p", { className: "big", textContent: clip.text }), make("p", { className: "soft", textContent: clip.english })),
         make("section", {}, make("h3", { textContent: "What came out" }), sim && !listed && make("p", { className: "note", textContent: BEEPS }), sounds,
-          make("p", { className: "heard" }, make("small", { textContent: sim ? "What the pretend voice said" : "What Saaras heard" }), clip.heard ? marked(clip.heard, clip.text) : "Nothing"), sim && clip.heard && readAloud(clip.heard, p.language))),
+          make("p", { className: "heard" }, make("small", { textContent: sim ? "What the pretend voice said" : "What Saaras heard" }), clip.heard ? marked(clip.heard, clip.text) : "Nothing"), sim && clip.heard && readAloud(clip.heard, p.language, test))),
       wordsRow(clip), extraRow(clip), feelingRow(test, clip), vote(test, clip));
   }
   const slot = (test, clip, listed = false) => { const holder = make("div", { className: "evidence sheet soft", textContent: "Loading the sound…" }); show(test, clip, listed).then(node => holder.replaceWith(node)); return holder; };
@@ -143,11 +152,11 @@ const Evidence = (() => {
     if (!state) return;
     const rows = state.cases.flatMap(test => test.clips.map(clip => [test, clip])).filter(([, clip]) => filter === "all" || (filter === "wrong" ? clip.bad : filter === "unsure" ? !clip.bad && clip.doubt : !clip.bad && !clip.doubt));
     $("listen-filter").replaceChildren(...Object.entries(SHOW).map(([id, text]) => { const node = button(text, () => { filter = id; upTo = 6; list(); }); node.setAttribute("aria-pressed", id === filter); return node; }));
-    const seen = new Set(), unique = rows.filter(([, clip]) => !seen.has(clip.clip) && seen.add(clip.clip));
+    const seen = new Set(), unique = rows.filter(([test, clip]) => { const name = `${homeOf(test).run.id}/${clip.clip}`; return !seen.has(name) && seen.add(name); });
     $("listen-list").replaceChildren(...unique.slice(0, upTo).map(([test, clip]) => slot(test, clip, true)), ...(unique.length > upTo ? [button(`Show more (${unique.length - upTo} left)`, () => { upTo += 6; list(); }, { className: "second" })] : unique.length ? [] : [make("p", { className: "empty", textContent: state.going ? "Takes appear here as they are made." : "No takes like that in this run." })]));
     $("beeps").textContent = BEEPS;
     $("beeps").hidden = state.meta.live !== false;
     score();
   }
-  return { list, slot, reset() { filter = "all"; upTo = 6; }, kept(name) { waiting.get(name)?.(); waiting.delete(name); } };
+  return { list, slot, ownerOf: name => owners.get(name), reset() { filter = "all"; upTo = 6; }, kept(name) { waiting.get(name)?.(); waiting.delete(name); owners.delete(name); } };
 })();

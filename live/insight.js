@@ -64,7 +64,7 @@ const Insight = (() => {
   const pickUp = () => looking ||= (async () => {
     if (!local) return;
     const get = path => fetch(path, { cache: "no-store" }).then(reply => reply.ok ? reply.json() : null).catch(() => null);
-    let seen;
+    let seen, added = false;
     try { seen = JSON.parse(localStorage.getItem(SEEN)) || []; } catch { seen = []; }
     for (const row of await get("out/skill-runs/index.json") || []) {
       if (seen.includes(row.id)) continue;
@@ -72,16 +72,28 @@ const Insight = (() => {
       if (data?.offscript !== "run" || !Array.isArray(data.events)) continue;
       await keepRun(data);
       seen.push(row.id);
+      added = true;
+      try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* storage may be off */ }
     }
-    try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* storage may be off */ }
+    return added;
   })().finally(() => { looking = null; });
 
+  // The stored parts of one test, as one row
+  function wholes(rows) {
+    const out = new Map();
+    for (const row of rows) { const key = row.suite?.id || row.id; out.set(key, [...(out.get(key) || []), row]); }
+    return [...out.values()].map(list => {
+      if (!list[0].suite) return list[0];
+      const parts = list.sort((a, b) => a.suite.part - b.suite.part), sum = name => parts.reduce((total, row) => total + (row[name] || 0), 0);
+      return { ...parts[0], name: Suite.title(parts[0].suite.goals), clips: sum("clips"), spent: sum("spent"), missed: sum("missed"), findings: parts.flatMap(row => row.findings) };
+    });
+  }
   // The team's stored runs that are not in this browser.
   async function team(mine) {
     await Server.ready();
     let rows = [];
     try { if (Vault.where()) rows = await Vault.list(); } catch (error) { Debug.add("error", "store", `Could not list the team's runs: ${error.message}`); }
-    const others = rows.filter(row => !mine.has(row.id)), titles = numbered(others, rowName);
+    const others = wholes(rows.filter(row => !mine.has(row.id))), titles = numbered(others, rowName);
     $("runs-team").hidden = !others.length;
     $("runs-team").replaceChildren(...(others.length ? [make("h2", { textContent: "From the team" }), make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Run", "Faults", "Clips and cost", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, others.map(row => {
       const open = button("Open", () => openShared(row, open, "runs-problem"));
@@ -104,23 +116,38 @@ const Insight = (() => {
     open.textContent = label;
   }
 
+  // The parts of a whole test are one row
+  function grouped(all) {
+    const out = new Map();
+    for (const run of all) { const key = run.settings?.suite?.id || run.id; out.set(key, [...(out.get(key) || []), run]); }
+    return [...out.values()].map(list => {
+      if (!list[0].settings?.suite) return list[0];
+      const parts = list.sort((a, b) => a.settings.suite.part - b.settings.suite.part), last = parts.at(-1), whole = last.settings.suite.part === last.settings.suite.of;
+      return { ...parts[0], id: parts[0].settings.suite.id, name: Suite.title(parts[0].settings.suite.goals), parts, ended: whole ? last.ended : null, events: parts.flatMap(part => part.events) };
+    });
+  }
+  // What is here already is shown at once. Runs made on this computer outside the page can take a while to copy in.
   async function runs() {
-    await pickUp();
+    await drawRuns();
+    if (await pickUp() && location.hash === "#runs") await drawRuns();
+  }
+  async function drawRuns() {
     const all = await Store.runs(), stored = await Promise.all(all.map(Vault.status));
     $("store-all").hidden = !Vault.canStore() || !stored.some(one => one?.[2]);
     savedGrid(all);
-    const titles = numbered(all, name);
+    const groups = grouped(all), titles = numbered(groups, name);
     team(new Set(all.map(run => run.id)));
     if (!all.length) return $("runs-list").replaceChildren(make("p", { textContent: "No runs yet. Start one and it will be kept here." }), make("a", { href: "#new", textContent: "Start a run" }));
-    $("runs-list").replaceChildren(make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Run", "Voice", "First tries wrong", "Faults", "Clips and cost", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, all.map((run, at) => {
+    $("runs-list").replaceChildren(make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Run", "Voice", "First tries wrong", "Faults", "Clips and cost", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, groups.map(run => {
+      const mine = run.parts || [run], says = mine.map(one => stored[all.indexOf(one)]).filter(Boolean), sent = says.find(one => one[2]) || says.find(one => one[1] === " none") || says[0];
       const looks = firstLooks(run).flatMap(test => test.clips), wrong = looks.filter(clip => clip.bad).length, held = rules(run).filter(entry => entry.held).length;
-      return make("tr", {}, make("td", {}, make("b", { textContent: titles.get(run.id) }), make("small", { textContent: `${when(run.created)}${run.ended ? "" : ", stopped early"}${run.settings?.seed ? `, seed ${run.settings.seed}` : ""}` }), stored[at] && make("div", { className: "stored" }, make("span", { className: "tag" + stored[at][1], textContent: stored[at][0] }), stored[at][2] && Vault.canStore() && button(stored[at][2], () => Vault.store(run.id), { className: "text" }))),
+      return make("tr", {}, make("td", {}, make("b", { textContent: titles.get(run.id) }), make("small", { textContent: `${when(run.created)}${run.ended ? "" : ", stopped early"}${run.settings?.seed ? `, seed ${run.settings.seed}` : ""}` }), sent && make("div", { className: "stored" }, make("span", { className: "tag" + sent[1], textContent: sent[0] }), sent[2] && Vault.canStore() && button(sent[2], () => mine.forEach(one => { if (stored[all.indexOf(one)]?.[2]) Vault.store(one.id); }), { className: "text" }))),
         make("td", {}, make("span", { className: "tag off", textContent: voice(run) })), make("td", { className: "num" }, looks.length ? `${wrong} of ${looks.length} takes` : "None", looks.length > 0 && bar(wrong / looks.length)), make("td", { textContent: held ? `${held} explained` : "None explained" }),
-        make("td", { className: "num", textContent: `${clipsIn(run)}, ${start(run).live ? rupees(spent(run)) : "free"}` }),
-        make("td", {}, make("div", { className: "do" }, button("Open", () => openRun(run.id)), button("Save file", () => save(run)), button("Delete", event => {
+        make("td", { className: "num", textContent: `${mine.reduce((sum, one) => sum + clipsIn(one), 0)}, ${start(run).live ? rupees(mine.reduce((sum, one) => sum + spent(one), 0)) : "free"}` }),
+        make("td", {}, make("div", { className: "do" }, button("Open", () => openRun(mine[0].id)), button("Save file", () => save(run)), button("Delete", event => {
           const node = event.target;
           if (node.textContent === "Delete") { node.textContent = "Delete for good?"; return; }
-          Store.drop(run.id).then(runs);
+          Promise.all(mine.map(one => Store.drop(one.id))).then(runs);
         }))));
     })))));
   }
@@ -136,7 +163,11 @@ const Insight = (() => {
     const { stored, ...rest } = run;
     return JSON.stringify({ offscript: "run", version: 2, ...rest, sounds });
   }
-  async function save(run) { saveFile(await bundle(run), `offscript-${name(run).toLowerCase().replace(/[^a-z]+/g, "-")}-${new Date(run.created).toISOString().slice(0, 16).replace(/[:T]/g, "-")}.json`); }
+  async function save(run) {
+    const bundles = [];
+    for (const part of run.parts || []) bundles.push(await bundle(part));
+    saveFile(run.parts ? `{"offscript":"test","version":1,"runs":[${bundles.join(",")}]}` : await bundle(run), `offscript-${name(run).toLowerCase().replace(/[^a-z]+/g, "-")}-${new Date(run.created).toISOString().slice(0, 16).replace(/[:T]/g, "-")}.json`);
+  }
 
   $("store-all").onclick = async () => { for (const run of await Store.runs()) if ((await Vault.status(run))?.[2]) Vault.store(run.id); };
   $("open-run").onclick = () => $("run-file").click();
@@ -147,6 +178,11 @@ const Insight = (() => {
     problem("runs-problem");
     let data;
     try { data = JSON.parse(await file.text()); } catch { data = null; }
+    if (data?.offscript === "test" && Array.isArray(data.runs) && data.runs.length && data.runs.every(run => Array.isArray(run.events))) {      // a whole test, with all its parts
+      let id;
+      for (const run of data.runs) id = await keepRun(run, file.lastModified);
+      return openRun(id);
+    }
     if (data?.offscript !== "run" || !Array.isArray(data.events)) return problem("runs-problem", "That file is not a saved run.");
     openRun(await keepRun(data, file.lastModified));
   };
@@ -170,7 +206,7 @@ const Insight = (() => {
 
   // Clips picked by hand to show faults that were measured elsewhere, with one line for each fault
   const picked = run => [...new Set(cases(run).map(test => test.check))].map(check => { const takes = cases(run).filter(test => test.check === check).flatMap(test => test.clips); return { title: fault(check), status: "Picked by hand", failed: takes.filter(clip => clip.bad).length, of: takes.length, unit: "clips", cause: "Chosen to show the fault. The report has the real counts.", grade: "" }; });
-  const summary = run => ({ id: run.id, title: name(run), name: run.name || "", codes: codesIn(run.settings?.language).join(","), created: run.created, ended: run.ended || null, goal: start(run).goal, language: start(run).language, clips: clipsIn(run), spent: spent(run), sounds: soundsOf(run).size,
+  const summary = run => ({ id: run.id, ...(run.settings?.suite && { suite: { id: run.settings.suite.id, part: run.settings.suite.part, goals: run.settings.suite.goals } }), title: name(run), name: run.name || "", codes: codesIn(run.settings?.language).join(","), created: run.created, ended: run.ended || null, goal: start(run).goal, language: start(run).language, clips: clipsIn(run), spent: spent(run), sounds: soundsOf(run).size,
     missed: cases(run).flatMap(test => test.clips).filter(clip => clip.bad).length,
     findings: start(run).picked ? picked(run) : found(run).map(one => ({ title: fault(one.check), status: one.status, failed: one.failed, of: one.of, unit: one.unit || "takes", cause: one.cause, grade: one.exam?.grade || "" })), ...(start(run).live && Learn.lessons(start(run).model) ? { book: Learn.lessons(start(run).model) } : {}) });
   // One report from every stored run. The sound is not needed for it, so this loads quickly.
@@ -196,6 +232,9 @@ const Insight = (() => {
     const { run, sounds } = await Vault.fetchRun(row, say);
     tidy(run).id = `shared:${row.id}`;
     Store.borrow(run, sounds);
+    // The other parts of the same test
+    const others = run.settings?.suite ? (await Vault.list()).filter(one => one.suite?.id === run.settings.suite.id && one.id !== row.id && !Store.isBorrowed(`shared:${one.id}`)) : [];
+    for (const other of others) { const part = await Vault.fetchRun(other, say); tidy(part.run).id = `shared:${other.id}`; Store.borrow(part.run, part.sounds); }
     await openRun(run.id);
   }
   async function shared() {
@@ -211,7 +250,7 @@ const Insight = (() => {
     $("shared-tools").hidden = !rows.length;
     $("shared-write").onclick = () => combined(rows);
     Learn.team(rows);
-    list.replaceChildren(...rows.map(row => {
+    list.replaceChildren(...wholes(rows).map(row => {
       const open = button("Open this run", () => openShared(row, open, "shared-problem"), { className: "second" });
       return make("article", { className: "sheet" }, make("div", { className: "head" }, make("div", {}, make("h2", { textContent: rowName(row) }), make("p", { className: "soft", textContent: `${when(row.created)}. ${many(row.clips, "clip")}, about ${rupees(row.spent)}${row.ended ? "" : ". Stopped early"}` })), open),
         row.findings.length ? make("ul", { className: "plain-list" }, row.findings.map(one => make("li", {}, make("span", { className: "tag" + (/confirmed|every time/i.test(one.status) && !/not/i.test(one.status) ? " bad" : " off"), textContent: one.status }), make("b", { textContent: fault(one.title) }), make("small", { textContent: `${one.failed} of ${one.of} ${one.unit}. ${one.cause}${GRADE[one.grade] ? ` ${GRADE[one.grade][0]}.` : ""}` })))) : make("p", { className: "soft", textContent: row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet.` : "No mistake was heard in this run." }));
@@ -301,16 +340,17 @@ const Insight = (() => {
     return make("audio", { controls: true, src });
   }
 
+  const isOpen = run => Boolean(state?.homes.some(home => home.run.id === run.id));      // a part of a whole test counts too
   async function openCheck(finding) {
-    if (state?.going && state.run.id !== finding.run.id) return problem("findings-problem", "A run is still going. Stop it or let it finish first.");
-    if (state?.run.id !== finding.run.id) await openRun(finding.run.id);
+    if (state?.going && !isOpen(finding.run)) return problem("findings-problem", "A run is still going. Stop it or let it finish first.");
+    if (!isOpen(finding.run)) await openRun(finding.run.id);
     location.hash = `check/${finding.api.id}`;
   }
 
   async function openTake(finding, take) {
-    if (state?.going && state.run.id !== finding.run.id) return problem("findings-problem", "A run is still going. Stop it or let it finish first.");
-    if (state?.run.id !== finding.run.id) await openRun(finding.run.id);
-    location.hash = `test/${take.test.id}/${take.at}`;
+    if (state?.going && !isOpen(finding.run)) return problem("findings-problem", "A run is still going. Stop it or let it finish first.");
+    if (!isOpen(finding.run)) await openRun(finding.run.id);
+    location.hash = `test/${caseId(finding.run, take.test.id)}/${take.at}`;
   }
 
   async function evidence(finding, where) {

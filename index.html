@@ -31,10 +31,19 @@
 <main>
 <section id="view-new">
   <h1>Test a voice</h1>
-  <p class="lead">Find the times a voice says something wrong, before your customers hear it. Every test goes through all the checks, on the real model unless you pick the simulation.</p>
+  <p class="lead">Find the times a voice says something wrong, before your customers hear it. A test runs on the real model unless you pick the simulation.</p>
   <section aria-labelledby="kpi-title"><h2 id="kpi-title">Results so far</h2><div id="kpis" class="stats"></div><p id="kpi-about" class="soft"></p></section>
   <form id="start">
     <input type="hidden" name="goal" value="all">
+    <div class="sheet" id="set-test">
+      <h2 tabindex="-1">What do you want to test?</h2>
+      <fieldset class="list wide"><legend>Parts of the test</legend>
+        <label><input type="radio" name="pick" value="auto" checked><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg><span><b>Choose for me</b>Runs only the parts that your ticked ideas and your plan need</span></label>
+        <label><input type="radio" name="pick" value="own"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg><span><b>I choose the parts</b>Tick one part, several, or all of them</span></label>
+      </fieldset>
+      <fieldset class="list wide" id="parts" hidden><legend>Tick the parts to run</legend></fieldset>
+      <p class="note" id="parts-note" role="status"></p>
+    </div>
     <div class="sheet" id="set-voice">
       <h2 tabindex="-1">Voice and language</h2>
       <fieldset class="list wide"><legend>Voice</legend>
@@ -97,7 +106,7 @@
 <section id="view-run" hidden>
   <div class="head"><div><h1 id="run-title"></h1><p id="run-kind" class="soft"></p></div>
     <div class="head-side"><a href="#debug">Debug log</a><button type="button" id="stop" class="second">Stop</button><button type="button" id="same-again" class="second" hidden>Run again with the same settings</button></div></div>
-  <nav id="suite" class="suite" aria-label="The parts of this test" hidden></nav>
+  <div id="suite" class="suite" role="status" hidden></div>
   <p id="run-note" class="note" role="status" hidden></p>
   <div class="sheet progress">
     <ol id="loop" aria-label="Where the agent is"></ol>
@@ -121,7 +130,7 @@
     <label class="only"><input type="checkbox" id="only-wrong"> Only tests that went wrong</label>
     <div class="sheet flush"><table id="tests"><thead><tr><th>Message</th><th>Test</th><th>Result</th></tr></thead></table></div></div>
   <div id="p-causes" role="tabpanel" aria-labelledby="t-causes" hidden></div>
-  <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><section id="covers" class="sheet flush" hidden aria-labelledby="covers-title"><h2 id="covers-title"></h2><ul id="cover-list"></ul></section><div class="sheet flush scroll"><table id="map"></table></div></div>
+  <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><section id="covers" class="sheet flush" hidden aria-labelledby="covers-title"><h2 id="covers-title"></h2><ul id="cover-list"></ul></section><div class="sheet flush scroll"><table id="map"></table></div><div id="covered"></div></div>
   <div id="p-log" role="tabpanel" aria-labelledby="t-log" hidden><dl id="models" class="gauges"></dl><div class="sheet"><h2>What the agent decided</h2><ol id="feed"></ol></div></div>
 </section>
 
@@ -168,7 +177,7 @@
     <section class="cfg-card" aria-labelledby="cfg-limits">
       <h2 id="cfg-limits">Spending and permission</h2>
       <label>Spend at most per test (₹) <input form="start" name="limit" type="number" min="1" max="50" step="1" value="20"></label>
-      <p class="soft small">All parts of a test share this. It stops when the next request would pass it. Simulations are free.</p>
+      <p class="soft small">The parts of a test share this. It stops when the next request would pass it. Simulations are free.</p>
       <label class="tick"><input form="start" type="checkbox" name="owner"> The model's owner has agreed to the tests that need their permission. Until this is ticked, those tests are held back.</label>
       <h2 class="later">Scout</h2>
       <div class="cfg-row"><label>Mode <select id="cfg-mode"><option value="manual">Manual (burst)</option><option value="auto">Auto</option></select></label>

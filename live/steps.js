@@ -17,7 +17,7 @@ const Steps = (() => {
   // The steps. Each has a name, a state, and a page.
   const STEPS = {
     plan: { name: "Plan", who: () => test.by === "code" ? "Code" : "Sarvam 105B", body() {
-      const asked = test.by !== "code" && state.asked.slice(0, test.plan + 1).reverse().find(call => call.purpose === "plan");
+      const asked = test.by !== "code" && (test.home || state).asked.slice(0, test.plan + 1).reverse().find(call => call.purpose === "plan");
       return { does: test.by === "code" ? "Code chose this test." : "Sarvam 105B chose this test and wrote the message. Code checked it first.", parts: [make("p", { className: "big", textContent: test.why || "One of the planned tests." }),
         make("p", { textContent: `${spokenAs(test.point)}. ${cap(alsoAs(test.point))}.` }), asked && [make("h3", { textContent: "What we asked 105B" }), pre(asked.prompt), make("h3", { textContent: "What it answered" }), pre(asked.reply)]],
         again: asked && { step: "write", given: { prompt: asked.prompt, most: asked.most }, say: data => [make("p", { textContent: data.reply === asked.reply ? "Exactly the same answer." : "A different answer. Language models vary, which is why code checks every plan." }), pre(data.reply)] } };
@@ -86,7 +86,7 @@ const Steps = (() => {
     } },
     verdict: { name: "Decide", who: () => "The agent", bad: () => check.item.status === "broke", unsure: () => ["unclear", "invalid"].includes(check.item.status), body() {
       const item = check.item, box = make("div", { className: "trail" }), proof = make("details", {}, make("summary", { textContent: "Proof for engineers" }), box);
-      proof.ontoggle = () => { if (!proof.open || box.childElementCount) return; Trail.draw(box, item, state.run.id); box.append(button("Download all evidence", () => Trail.save(item, state.run.id), { className: "plain" })); };
+      proof.ontoggle = () => { if (!proof.open || box.childElementCount) return; Trail.draw(box, item, state.checkHome.run.id); box.append(button("Download all evidence", () => Trail.save(item, state.checkHome.run.id), { className: "plain" })); };
       return { does: "What the agent made of it.", parts: [make("p", { className: "big", textContent: { broke: "This is a fault.", held: "No fault. It held.", unclear: "Not sure. A person should listen.", invalid: "The test itself needs fixing.", skipped: "Not run.", noted: "Noted." }[item.status] || item.status }),
         make("p", { textContent: item.detail || "" }), item.rows?.length ? make("div", { className: "scroll" }, make("table", {}, make("tbody", {}, item.rows.map(([a, b]) => make("tr", {}, make("td", { textContent: a }), make("td", { textContent: b })))))) : null, proof].filter(Boolean) };
     } },
@@ -102,7 +102,7 @@ const Steps = (() => {
     const here = check = { id, item, runs, run: Math.min(Number(which) || 0, runs.length - 1), clips: {} };
     test = take = null;
     now = CHECK_STEPS[step] ? step : "message";
-    for (const entry of item.evidence || []) if (entry.clip) here.clips[entry.clip] = await Store.sound(state.run.id, entry.clip).catch(() => null);
+    for (const entry of item.evidence || []) if (entry.clip) here.clips[entry.clip] = await Store.sound(state.checkHome.run.id, entry.clip).catch(() => null);
     if (here !== check) return;
     const link = (run, code) => { location.hash = `check/${id}/${run}/${now}/${code || ""}`; };
     $("evidence").replaceChildren(found.results.length > 1 ? languagePicker(found.results, item.language, code => link(0, code)) : "");
@@ -127,11 +127,12 @@ const Steps = (() => {
     if (!take) { location.hash = "run"; return; }
     now = STEPS[step] ? step : "voice";
     const here = take;
-    sounds = { clip: await Store.sound(state.run.id, take.clip).catch(() => null), plain: take.tone?.plain_clip ? await Store.sound(state.run.id, take.tone.plain_clip).catch(() => null) : null };
+    const from = test.home.run.id;
+    sounds = { clip: await Store.sound(from, take.clip).catch(() => null), plain: take.tone?.plain_clip ? await Store.sound(from, take.tone.plain_clip).catch(() => null) : null };
     if (here !== take) return;
     $("evidence").replaceChildren(Evidence.slot(test, take));
     $("test-title").textContent = spokenAs(test.point);
-    $("test-sub").textContent = `${cap(alsoAs(test.point))}. ${GOALS[state.meta.goal]}${test.point.language ? "" : `, ${state.meta.language}`}.`;
+    $("test-sub").textContent = `${cap(alsoAs(test.point))}. ${GOALS[test.home.meta.goal]}${test.point.language ? "" : `, ${test.home.meta.language}`}.`;
     $("takes").replaceChildren(...test.clips.map((clip, n) => { const node = button(`Take ${n + 1}: ${clip.bad ? "wrong" : clip.doubt ? "not sure" : "correct"}`, () => { location.hash = `test/${test.id}/${n}/${now}`; }); node.setAttribute("aria-pressed", clip === take); return node; }));
     draw();
   }

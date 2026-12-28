@@ -340,7 +340,8 @@ table.grid .badge { padding: 2px 7px; font-size: 12px; } table.grid tbody th { w
 #runs-team > h2 { margin-top: 28px; } #runs-team .scroll { border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 #runs-team td:first-child { min-width: 220px; } #runs-team td:first-child small { display: block; } #runs-team td:last-child { width: 1%; white-space: nowrap; }
 
-/* The parts of one test, above the run */
-.suite { display: grid; gap: 8px; margin: 0 0 18px; } .suite[hidden] { display: none; } .suite ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.suite li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--soft); font-size: 14px; } .suite li.done { color: var(--ink); } .suite li[aria-current] { border-color: var(--ink); color: var(--ink); font-weight: 600; } .suite li button { padding: 0; min-height: 0; font-size: 14px; }
-.suite li.waiting { border-style: dashed; opacity: .75; }
+/* How far the whole test is */
+.suite { display: grid; gap: 8px; margin: 0 0 18px; } .suite[hidden] { display: none; } .suite small, .part-of { color: var(--soft); } .part-of { display: block; margin: 4px 0; }
+
+/* The part of the test an idea runs in, and the parts to tick */
+#parts-note { margin-top: 16px; } .runs-in { display: block; margin-top: 4px; color: var(--soft); } #parts label:has(:disabled) { opacity: .5; cursor: default; }

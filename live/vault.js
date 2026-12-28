@@ -190,10 +190,12 @@ const Vault = (() => {
   }
   async function show(id) {
     if (location.hash === "#runs") Insight.runs();
-    if (state?.run.id !== id || state.replay) return;
-    const says = await status(state.run), box = $("run-store");
+    if (!state || state.replay || !state.homes.some(home => home.run.id === id)) return;
+    // The parts of a test are stored one by one, and shown as one: whatever still needs something comes first.
+    const mine = state.homes.map(home => home.run.id), all = (await Promise.all(mine.map(async one => { const run = await current(one), words = run && await status(run); return words && { one, words }; }))).filter(Boolean), box = $("run-store");
+    const says = (all.find(row => row.words[1] === " bad") || all.find(row => row.words[1] === " none") || all.find(row => row.words[2]) || all.at(-1))?.words;
     box.hidden = !says;
-    if (says) box.replaceChildren(make("span", { className: "tag" + says[1], textContent: says[0] }), ...(says[2] && !state.going ? [button(says[2], () => store(id), { className: "text" })] : []));
+    if (says) box.replaceChildren(make("span", { className: "tag" + says[1], textContent: says[0] }), ...(says[2] && !state.going ? [button(says[2], () => { for (const row of all) if (row.words[2]) store(row.one); }, { className: "text" })] : []));
   }
 
   // Reading

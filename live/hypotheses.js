@@ -99,7 +99,7 @@ const Hypotheses = (() => {
   function describe() {
     const o = options();
     $("queue-note").textContent = o.mode === "auto" ? "Auto mode: the first part of a test keeps writing, testing and following up until its share of the spending limit is used."
-      : count() ? `${count()} checks are ticked under New test. Of the listed checks only those run.` : "With nothing ticked, every listed check runs.";
+      : count() ? `${count()} checks are ticked under New test. Of the listed checks only those run.` : "With nothing ticked, the part Listed checks runs every check.";
   }
   function toggle(row, on) {
     if (row.pair) { const ids = kept().ticked ?? []; return tickPairs(on ? [...ids, row.pair.id] : ids.filter(id => id !== row.pair.id)); }
@@ -297,7 +297,12 @@ const Hypotheses = (() => {
         ...(past && { last: { status: past.bad ? "broke" : "held", detail: `${past.by === "you" ? "" : "In a run of the team: "}${past.bad ? `went wrong in ${past.bad} of ${many(past.all, "language")}${past.where?.length ? ` (${past.where.join(", ")})` : ""}` : `sounded the same in ${many(past.all, "language")}`}.`, sim: past.by === "you" && !isReal(), rows: [], evidence: [], clips: [] } }) };
     });
   }
-  const sayTicked = () => { const picked = count(), twins = tickedPairs().length, auto = options().mode === "auto"; return `${auto ? "Scout writes checks while the test runs" : picked ? `Only the ${many(picked, "ticked check")}` : `All ${running()} checks`}, and ${twins ? `the ${many(twins, "ticked two-way idea")}` : `all ${pairs().length} two-way ideas`}`; };
+  const ticked = () => ({ checks: count(), twins: tickedPairs().length });
+  // What of the list runs, in words, for the parts that are going to run
+  const sayTicked = parts => {
+    const { checks, twins } = ticked(), auto = options().mode === "auto";
+    return [parts.includes("api") && (auto ? "Scout writes checks while the test runs" : checks ? many(checks, "ticked check") : `all ${running()} checks`), parts.includes("pairs") && (twins ? many(twins, "ticked two-way idea") : `all ${pairs().length} two-way ideas`)].filter(Boolean).join(", and ");
+  };
   // The newest result of each idea, from the runs in this browser. A simulation says nothing about the real voice.
   async function pairPast() {
     const live = isReal(), seen = new Map();
@@ -316,7 +321,7 @@ const Hypotheses = (() => {
 
   const clear = () => { save(QUEUE, { keys: [], specs: {} }); tickPairs([]); };
   function draw() {
-    $("ideas-about").textContent = "Every test runs the ideas below and all our built-in voice tests. Tick ideas to run only those from this list. With nothing ticked, all of them run.";
+    $("ideas-about").textContent = "Tick the ideas to run. Each one belongs to a part of the test: a check with steps runs in Listed checks, and one thing written two ways runs in Same thing, two ways.";
     areas();
     Board.render();
     describe();
@@ -367,5 +372,5 @@ const Hypotheses = (() => {
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
   async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); cache.pairs = await pairPast(); untick(); draw(); }
-  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, sayTicked, fresh, queueText, options, setOption, keepCount, wanted, stopWriting, voicePanel, paperLink, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
+  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, ticked, running, sayTicked, fresh, queueText, options, setOption, keepCount, wanted, stopWriting, voicePanel, paperLink, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
 })();
