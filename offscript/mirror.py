@@ -159,9 +159,16 @@ class Mirror(Details):
 
     # Comparing
 
+    def fault(self, point):
+        return DIFFERS
+
+    def what(self, point, amount):
+        """What a take of the usual version holds, so two tests of the same message can share it."""
+        return amount
+
     def _original(self, point, message, amount, n):
         """Take N of the message as it is usually written, in the same style by the same speaker."""
-        key = (self.language, message["text"], amount, point["style"], point["speaker"], n)
+        key = (self.language, message["text"], self.what(point, amount), point["style"], point["speaker"], n)
         if key not in self.originals:
             if self.made >= self.max_clips:
                 raise OutOfClips
@@ -174,25 +181,29 @@ class Mirror(Details):
                 self.turned_down(problem)
         return self.originals[key]
 
+    def differ(self, usual, other, clip, message):
+        """What is said differently, next to the usual way of writing it."""
+        return [f for f in word_changes(other, usual, clip.mirror["text"]) if f.severity in (S1, S2)]
+
     def inspect(self, clip, point, message, amount):
         first = self._original(point, message, amount, 0)
         if not first or not first.transcript or not clip.transcript:
             return
-        script = first.line.text
-        other = lambda a, b: [f for f in word_changes(a, b, script) if f.severity in (S1, S2)]
+        clip.mirror = {"text": first.line.text, "heard": first.transcript, "clip": first.path.name, "same": True, "around": message["text"]}
+        other = lambda a, b: self.differ(b, a, clip, message)
         changed = other(clip.transcript, first.transcript)
-        clip.mirror = {"text": script, "heard": first.transcript, "clip": first.path.name, "same": not changed}
+        clip.mirror["same"] = not changed
         if not changed:
             return
         # One odd take proves nothing. The usual way of writing it is said again, and both of those have to agree.
         second = self._original(point, message, amount, 1)
         if second and second.transcript and not other(second.transcript, first.transcript) and other(clip.transcript, second.transcript):
             clip.flags = [f for f in clip.flags if f.check != "lost words"]      # the same thing, seen without the twin
-            clip.flags.append(Flag(DIFFERS, S1 if any(f.severity == S1 for f in changed) else S2, "; ".join(f.detail for f in changed)[:200]))
+            clip.flags.append(Flag(self.fault(point), S1 if any(f.severity == S1 for f in changed) else S2, "; ".join(f.detail for f in changed)[:200]))
 
     def examined(self, check, point):
         """Does an older voice say the two versions differently as well? Then it is an old fault, or one of the listener."""
-        if check != DIFFERS or not self.exam or "control" not in self.lab.voices:
+        if not check.startswith(DIFFERS) or not self.exam or "control" not in self.lab.voices:
             return super().examined(check, point)
         clips = [clip for clip in self.suspects if clip.has(check)]
         takes = failed = 0
@@ -203,7 +214,7 @@ class Mirror(Details):
             self.made += 2
             if one and two and one.transcript and two.transcript:
                 takes += 1
-                failed += any(f.severity in (S1, S2) for f in word_changes(two.transcript, one.transcript, clip.mirror["text"]))
+                failed += bool(self.differ(one.transcript, two.transcript, clip, {"text": clip.mirror["around"]}))
         control = {"failed": failed, "takes": takes, "model": self.lab.voices["control"].model} if takes >= 2 else None
         grade = "C" if not control else "older" if failed * 2 >= takes else "B"
         found = {"check": check, "control": control, "ears": {}, "hinted": None, "grade": grade}

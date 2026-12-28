@@ -12,7 +12,7 @@ const Hypotheses = (() => {
   const GOOD = ["held", "noted", "survived"];
   const NEEDS = { "second key": "A second key", feelings: "Feelings in the voice settings", flash: "A Flash voice", owner: "The owner's OK", websocket: "The command line" };
   const REQUIRES = { two_keys: "second key", one_key: "" };
-  let cache = { rows: [], past: [] }, note = "", busy = false;
+  let cache = { rows: [], past: [], pairs: [] }, note = "", busy = false;
 
   // One row per built-in check, scouted idea, imported idea and agent cause. The newest result wins.
   async function rows() {
@@ -173,6 +173,7 @@ const Hypotheses = (() => {
   function voiceIdeas() {
     const goal = setup().goal.value, feelings = goal === "feelings", where = $("voice-ideas");
     if (goal === "api") return where.replaceChildren();
+    if (goal === "pairs") return pairIdeas(where);
     const every = isEvery(), rows = aims(goal) ? voiceRows(goal) : [];
     const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = isReal() ? modelId() : pretendName(setup());
     const shown = allVoice ? rows : [...rows.filter(([id]) => picked.includes(id)), ...rows.filter(([id]) => !picked.includes(id))].slice(0, Math.max(FEW, picked.length));
@@ -183,6 +184,64 @@ const Hypotheses = (() => {
         const [takes, bad] = Learn.tally(every && goal === "mistakes" ? "sweep" : goal, voice, id);
         return idea({ on: picked.includes(id), title, asks, mark: badge(!takes ? "Not tested yet" : bad ? `${bad} of ${takes} unexplained` : `Fine in ${takes} takes`, !takes ? " none" : bad ? " bad" : ""), flip: on => { pickIdea(name, id, on); } });
       })) : "", rows.length > FEW ? button(allVoice ? "Show fewer" : `Show all ${rows.length}`, () => { allVoice = !allVoice; voiceIdeas(); }, { className: "text" }) : "");
+  }
+
+  // New ideas about the voice: one thing written two ways. DeepSeek writes them, the engine checks them, and they are kept in this browser.
+  const PAIRS = "offscript-pairs";
+  let writing = false, pairNote = "";
+  const kept = () => get(PAIRS, { ideas: [], off: [] });
+  const pairs = () => { const mine = kept().ideas, own = new Set(mine.map(idea => idea.id)); return [...mine, ...(about.starters || []).filter(idea => !own.has(idea.id))]; };
+  const chosenPairs = () => { const off = new Set(kept().off), on = pairs().filter(idea => !off.has(idea.id)); return on.length ? on : pairs(); };
+  function tickPairs(ids) { save(PAIRS, { ...kept(), off: pairs().map(idea => idea.id).filter(id => !ids.includes(id)) }); }
+  // What earlier runs of these ideas showed, in one line for each. It is sent only if the person allows sharing.
+  function pairResults() {
+    return cache.pairs.filter(row => row.bad).map(row => `${row.title}: went wrong in ${row.bad} of ${row.all} languages (${row.where.join(", ")})`);
+  }
+  function writePairs(wish, count) {
+    if (!ready) return;
+    writing = true; pairNote = "";
+    draw();
+    const f = setup();
+    worker.postMessage({ type: "pair", ideas: f.ideas.value.trim(), key: ideaKey(), count, have: JSON.stringify(pairs().map(idea => idea.title)), wish, share: f.share.checked, results: JSON.stringify(pairResults()) });
+  }
+  function paired(data) {
+    writing = false;
+    const old = kept(), fresh = data.ideas.map(idea => ({ ...idea, by: "DeepSeek", at: Date.now() }));
+    if (fresh.length) { save(PAIRS, { ideas: [...fresh, ...old.ideas].slice(0, 60), off: [] }); tickPairs(fresh.map(idea => idea.id)); }      // a new batch is what runs next
+    const why = [...new Set(data.dropped.map(one => one.why))].slice(0, 3).join("; ");
+    pairNote = `${fresh.length ? `${many(fresh.length, "new idea")} from DeepSeek, already ticked.` : "DeepSeek wrote nothing we could use. Try again."}${data.dropped.length ? ` ${data.dropped.length} left out, because ${why}.` : ""}`;
+    draw();
+    setupReady();
+  }
+  function pairFailed(text) { writing = false; pairNote = text; draw(); }
+  let pairWish = "", pairCount = 5;
+  function pairIdeas(where) {
+    const on = new Set(chosenPairs().map(idea => idea.id)), hasKey = Boolean(ideaKey() || setup().ideas.value.trim()), rows = pairs();
+    const wish = make("input", { type: "text", maxLength: 300, value: pairWish, placeholder: "For example: medicine labels and clinic messages", oninput: () => { pairWish = wish.value; } });
+    const count = make("select", { onchange: () => { pairCount = Number(count.value); } }, [3, 5, 8].map(n => make("option", { value: n, textContent: `${n} ideas`, selected: n === pairCount })));
+    where.replaceChildren(make("h4", { textContent: "About the voice" }), make("p", { className: "soft", textContent: "Each idea is one thing written two ways that mean the same, so both should sound the same. DeepSeek writes the ideas. Our own rules check each one before anything is paid for, and drop those they cannot confirm." }),
+      make("label", { className: "pair-wish" }, "What should the ideas be about? ", make("span", { className: "soft", textContent: "(optional)" }), wish),
+      make("div", { className: "line pair-line" }, make("button", { className: "main", type: "button", id: "pair-go", textContent: writing ? "Writing…" : "Write voice ideas", disabled: writing || !hasKey, onclick: () => writePairs(wish.value.trim(), pairCount) }), count, make("span", { className: "soft", textContent: hasKey ? "Written by DeepSeek on Sarvam's Token Factory" : "Writing needs a Sarvam key in Settings, or the team code. The ideas below work without one." })),
+      make("p", { className: "scouted", role: "status", id: "pair-note", textContent: pairNote, hidden: !pairNote }),
+      make("ul", {}, rows.map(idea_ => {
+        const past = cache.pairs.find(row => row.id === idea_.id), [one, two] = idea_.pairs[0], only = idea_.languages?.map(languageName).join(", ");
+        return idea({ on: on.has(idea_.id), title: idea_.title, asks: `${one} should sound like ${two}. ${idea_.asks}${only ? ` Only in ${only}.` : ""}${idea_.by ? ` By ${idea_.by}.` : ""}`, mark: badge(!past ? "Not tested yet" : past.bad ? `Wrong in ${past.bad} of ${many(past.all, "language")}` : `Fine in ${many(past.all, "language")}`, !past ? " none" : past.bad ? " bad" : ""),
+          flip: yes => { tickPairs(rows.map(row => row.id).filter(id => id === idea_.id ? yes : on.has(id))); draw(); setupReady(); } });
+      })), kept().ideas.length ? button("Remove the ideas DeepSeek wrote", () => { save(PAIRS, { ideas: [], off: [] }); pairNote = ""; draw(); setupReady(); }, { className: "text" }) : "");
+  }
+  // The newest result of each idea, from the runs in this browser. A simulation says nothing about the real voice.
+  async function pairPast() {
+    const live = isReal(), seen = new Map();
+    for (const run of (await Store.runs()).sort((a, b) => b.created - a.created)) {
+      const start = run.events.find(event => event.kind === "start");
+      if (start?.goal !== "pairs" || Boolean(start.live) !== live) continue;
+      const grid = run.events.filter(event => event.kind === "grid" && event.part === "voice").at(-1);
+      for (const card of grid?.cards || []) {
+        const cells = grid.cells.filter(([id, , takes]) => id === card.id && takes), wrong = cells.filter(cell => cell[4] === "failed");
+        if (cells.length && !seen.has(card.id)) seen.set(card.id, { id: card.id, title: card.title, all: cells.length, bad: wrong.length, where: wrong.map(cell => languageName(cell[1])) });
+      }
+    }
+    return [...seen.values()];
   }
 
   const clear = () => save(QUEUE, { keys: [], specs: {} });
@@ -237,6 +296,6 @@ const Hypotheses = (() => {
   // A request in plain words can point at checks of the service too.
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
-  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); untick(); draw(); }
-  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, fresh, queueText, options, setOption, note: draw, scouted, scoutFailed, fixes, specOf, saveFix, dropFix };
+  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); cache.pairs = await pairPast(); untick(); draw(); }
+  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, fresh, queueText, options, setOption, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
 })();

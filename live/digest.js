@@ -207,7 +207,9 @@ const Digest = (() => {
   // One run as a row
   // First tries are counted by test, language, style and speaker together, so any of them can be filtered later. `at` says where the run is stored.
   function make(run, words = {}, at = {}) {
-    const meta = start(run), end = done(run), tests = all(run, "case"), clips = tests.flatMap(test => test.clips), mistakes = [], checks = {}, cells = new Map(), names = {}, flags = new Map();
+    const meta = start(run);
+    if (meta.pairs) words = { ...words, kinds: { ...words.kinds, ...Object.fromEntries(meta.pairs.map(idea => [idea.id, { title: idea.title, asks: idea.asks }])) } };      // only the run knows the names of its ideas
+    const end = done(run), tests = all(run, "case"), clips = tests.flatMap(test => test.clips), mistakes = [], checks = {}, cells = new Map(), names = {}, flags = new Map();
     for (const test of tests) {
       const kind = kindOf(test.point), language = languageOf(test.point.language || meta.language) || "Not known";
       names[kind] = nameOf(kind, words);

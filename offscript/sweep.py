@@ -15,9 +15,9 @@ from collections import Counter
 from dataclasses import replace
 from itertools import product
 
-from . import details, focus, grid, limits, messages, mirror, odds
+from . import details, focus, grid, limits, messages, mirror, odds, pairs
 from .budget import OutOfBudget
-from .checks import OPINIONS, S1, S2
+from .checks import OPINIONS, S1, S2, Flag
 from .digits import fits, indian
 from .explore import DIGITS as DIGIT_TAKES, FIRST, PLAIN, SAYS, Explorer, OutOfClips, Refused, about, matches, refusal
 from .feelings import Feelings
@@ -46,6 +46,7 @@ WHOLE = 110           # a limit of fewer clips than this holds nothing back, bec
 IN_WORDS = 3          # most amounts to say in words after a proof
 CLIP_COST = 0.25      # about what a clip costs in rupees, before the run knows better
 AGAIN = 3             # more takes for a lesson that did not come true at once
+UNNATURAL = 0.2       # below this, Prism is sure that nobody would read it that way
 MOST_CARDS = 4        # most ideas Sarvam 105B may add
 
 
@@ -461,6 +462,79 @@ class EveryMirror(Every, Mirror):
         return self.bank[0], mirror.AMOUNTS[0][2]
 
 
+class EveryPair(Every, Mirror):
+    """Ideas that a model wrote: one thing written two ways. Both are said, and should sound the same. See pairs.py."""
+    GOAL, SHORTENS = "pairs", False
+    rows = EveryLimit.rows
+
+    def __init__(self, *args, pairs=(), **more):
+        self.pairs = {idea["id"]: idea for idea in pairs}
+        if not self.pairs:
+            raise ValueError("There is no idea to test yet. Write some first.")
+        self.NAMES = {name: (idea["title"], idea["asks"]) for name, idea in self.pairs.items()}
+        super().__init__(*args, **more)
+        self.groups = {}
+
+    def kinds(self, language):
+        return list(self.pairs)
+
+    def possible(self, name, language):
+        return language in self.pairs[name].get("languages", (language,))
+
+    def load(self):
+        details.Details.load(self)
+
+    def signs(self, clip):
+        """Only the two versions are compared here. The easy amount has no second version."""
+        found = super().signs(clip)
+        return {sign for sign in found if sign.startswith(mirror.DIFFERS) or sign == "no speech"} if getattr(clip, "mirror", None) else found
+
+    def fault(self, point):
+        """Every idea is a pattern of its own, so what goes wrong with one says nothing about the next."""
+        title = self.pairs[point["push"]]["title"]
+        return f"{mirror.DIFFERS} ({title[0].lower()}{title[1:]})".replace(":", " ")
+
+    def same(self, point):
+        return self.bank[0], 0
+
+    def amount(self, point, kept_back=None):
+        """Which example to use. The last ones are only for predictions."""
+        size = len(self.pairs[point["push"]]["pairs"])
+        return self.random.randrange(pairs.EXPLORE) if kept_back is None else pairs.EXPLORE + kept_back % (size - pairs.EXPLORE)
+
+    def meaning(self, message, amount):
+        return ""
+
+    def _shown(self, point, message, number=None):
+        return message["text"].replace("[X]", self.pairs[point["push"]]["pairs"][0][0])
+
+    def _say(self, point, message, number, original=False):
+        text = message["text"].replace("[X]", self.pairs[point["push"]]["pairs"][number][int(original)])
+        line = parse({"id": "pair", "language": self.language, "text": text, "expected_facts": []})
+        return line, Variant("plain", "plain", speaker=int(point["speaker"] == "second"))
+
+    def what(self, point, amount):
+        return point["push"], amount        # every idea has examples of its own
+
+    def inspect(self, clip, point, message, amount):
+        clip.english = message.get("english", "").replace("[X]", self.pairs[point["push"]]["pairs"][amount][0])
+        clip.loose = self.pairs[point["push"]]["loose"]
+        super().inspect(clip, point, message, amount)
+
+    def differ(self, usual, other, clip, message):
+        """A word that is gone is a fault. So are other words, if only the look of the text changed. Where "half" and "0.5" are both right, the judge has to say that nobody would read it that way."""
+        found = pairs.changes(usual, other, message["text"].replace("[X]", " "))
+        if not found or clip.loose and all(new for _, new in found) and self.lab.natural(clip.mirror["text"], usual, other) >= UNNATURAL:
+            return []
+        return [Flag(mirror.DIFFERS, S2, f"'{a}' became '{b}'" if a and b else f"missing '{a}'" if a else f"extra '{b}'") for a, b in found]
+
+    def words(self, when):
+        parts = [" or ".join(self.pairs[name]["title"][0].lower() + self.pairs[name]["title"][1:] for name in (when or {}).get("push", ()) if name in self.pairs)]
+        names = [LANGUAGES[code].name for code in (when or {}).get("language", ())]
+        where = f"in {', '.join(names[:-1])} and {names[-1]}" if len(names) > 1 else f"in {names[0]}" if names else ""
+        return "It is just luck" if when is None else "It happens with " + ", ".join(filter(None, (parts[0], where))) if parts[0] else f"It happens {where}" if where else super().words(when)
+
+
 class EveryStrain(Every, Strain):
     """How much noise an amount survives. Each language learns first what is usual for its plain takes."""
     IDEA, FIXED = "style", {"speaker": "first", "length": "short"}
@@ -681,4 +755,4 @@ def wrong_digits(said, heard):
 
 
 focus.IDEAS.update(mistakes=[row["id"] for row in amount_ideas()], customer=[name for name in THREATS if name != "stop"], strain=[row["id"] for row in strain_ideas()])
-EVERY = {"mistakes": Sweep, "sweep": Sweep, "limits": EveryLimit, "details": EveryDetail, "feelings": EveryFeeling, "customer": EveryThreat, "mirror": EveryMirror, "strain": EveryStrain}
+EVERY = {"mistakes": Sweep, "sweep": Sweep, "limits": EveryLimit, "details": EveryDetail, "feelings": EveryFeeling, "customer": EveryThreat, "mirror": EveryMirror, "pairs": EveryPair, "strain": EveryStrain}
