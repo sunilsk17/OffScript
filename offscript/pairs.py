@@ -22,12 +22,12 @@ EXPLORE, EXAMPLES, LONGEST, MOST, SPARE = 2, 4, 40, 10, 4      # examples to exp
 # What short forms stand for. Published lists of what text normalisation has to handle, such as PolyNorm (arXiv 2511.03080), were the guide.
 SHORT = {
     "dr": "doctor", "mr": "mister", "prof": "professor", "smt": "shrimati", "govt": "government", "dept": "department", "co": "company", "ltd": "limited", "pvt": "private", "rd": "road", "apt": "apartment", "bldg": "building", "approx": "approximately",
-    "vs": "versus", "km": "kilometre", "kms": "kilometre", "kg": "kilogram", "kgs": "kilogram", "gm": "gram", "mg": "milligram", "ml": "millilitre", "cm": "centimetre", "mm": "millimetre", "gb": "gigabyte", "mb": "megabyte", "tb": "terabyte", "sq": "square", "ft": "feet",
-    "hr": "hour", "hrs": "hour", "min": "minute", "mins": "minute", "sec": "second", "secs": "second", "kmph": "kilometre per hour", "ac": "air conditioner", "tv": "television",
+    "vs": "versus", "km": "kilometre", "kms": "kilometre", "kg": "kilogram", "kgs": "kilogram", "gm": "gram", "mg": "milligram", "mcg": "microgram", "ml": "millilitre", "cm": "centimetre", "mm": "millimetre", "gb": "gigabyte", "mb": "megabyte", "tb": "terabyte", "sq": "square", "ft": "feet",
+    "hr": "hour", "hrs": "hour", "yr": "year", "yrs": "year", "mth": "month", "mths": "month", "wk": "week", "wks": "week", "ltr": "litre", "sqft": "square feet", "flr": "floor", "ext": "extension", "min": "minute", "mins": "minute", "sec": "second", "secs": "second", "kmph": "kilometre per hour", "ac": "air conditioner", "tv": "television",
     "mon": "monday", "tue": "tuesday", "wed": "wednesday", "thu": "thursday", "fri": "friday", "sat": "saturday", "sun": "sunday",
 }
-SAME = {"kilometer": "kilometre", "kilometers": "kilometre", "kilometres": "kilometre", "kilograms": "kilogram", "grams": "gram", "milligrams": "milligram", "millilitres": "millilitre", "milliliter": "millilitre", "milliliters": "millilitre", "centimeter": "centimetre",
-        "centimeters": "centimetre", "centimetres": "centimetre", "hours": "hour", "minutes": "minute", "seconds": "second", "foot": "feet", "litres": "litre", "liter": "litre", "liters": "litre", "rupee": "rupees", "percentage": "percent", "gigabytes": "gigabyte", "megabytes": "megabyte"}
+SAME = {"kilometer": "kilometre", "kilometers": "kilometre", "kilometres": "kilometre", "kilograms": "kilogram", "grams": "gram", "milligrams": "milligram", "micrograms": "microgram", "millilitres": "millilitre", "milliliter": "millilitre", "milliliters": "millilitre", "centimeter": "centimetre",
+        "centimeters": "centimetre", "centimetres": "centimetre", "hours": "hour", "years": "year", "months": "month", "weeks": "week", "minutes": "minute", "seconds": "second", "foot": "feet", "litres": "litre", "liter": "litre", "liters": "litre", "rupee": "rupees", "percentage": "percent", "gigabytes": "gigabyte", "megabytes": "megabyte"}
 SIGNS = {"%": " percent ", "&": " and ", "+": " plus ", "=": " equals ", "@": " at ", "°c": " degrees celsius ", "°f": " degrees fahrenheit ", "°": " degrees ", "~": " about ", "×": " times ", "÷": " divided by ", "±": " plus or minus "}
 MONTHS = [name.lower() for name in details.MONTHS["en-IN"].split()]
 MONTH = "|".join(f"{name[:3]}(?:{name[3:]})?" for name in MONTHS) + "|sept"
@@ -94,10 +94,44 @@ def _clock(m):
     return _token("clock", hour % 12 + 12 * (half == "p") if half else hour, minute)
 
 
+PER = {"mo": "month", "month": "month", "yr": "year", "year": "year", "wk": "week", "week": "week", "day": "day", "night": "night", "hr": "hour", "hour": "hour", "kg": "kg", "ltr": "litre", "person": "person"}
+FORMS = {r"\ba/c(?= no\b)": "account", r"\bs/o\b": "son of", r"\bd/o\b": "daughter of", r"\bc/o\b": "care of", r"\bw\.e\.f\.?(?!\w)": "with effect from", r"\bh\. ?no\b": "house no", r"\bopp\.": "opposite", r"\bnr\.": "near"}      # what forms and addresses write short
+
+
+def _joined(text):
+    """Dates, ranges, rates and sizes that are written with a sign or no space between their parts, in full."""
+    text = re.sub(rf"\b(\d\d?)-?({MONTH})-?(\d\d)\b", r"\1 \2 20\3", text)                    # 07mar25
+    text = re.sub(rf"\b({MONTH})\s?['’](\d\d)\b", r"\1 20\2", text)                         # mar'25
+    text = re.sub(r"\b([01]\d|2[0-3])([0-5]\d) ?hrs\b", r"\1:\2", text)
+    text = re.sub(r"(\b\d\d?:\d\d(?: ?[ap]m)?) ?- ?(?=\d\d?:\d\d)", r"\1 to ", text)
+    text = re.sub(r"\b(inr|usd|rs)(?=\d)", r"\1 ", text)
+    text = re.sub(r"\busd (?=\d)", "$", text)
+    text = re.sub(r"((?:₹|\brs\b\.?|\binr\b) ?\d[\d,]*(?:\.\d+)?) ?- ?(?=(?:₹|rs\b\.?|inr\b)? ?\d)", r"\1 to ", text)
+    text = re.sub(rf"(?<=\d) ?/ ?({'|'.join(PER)})\b", lambda m: f" per {PER[m[1]]}", text)
+    text = re.sub(r"\b(\d) ?(?:'|’|ft\b) ?(\d\d?) ?(?:\"|”|''|in\b)", r"\1 feet \2 inches", text)
+    text = re.sub(r"\bbp:? (\d{2,3})/(\d{2,3})\b", r"bp \1 over \2", text)
+    text = re.sub(r"(?<![\d/])(\d{3})/(\d)(?![\d/])", r"\1 for \2", text)                      # a cricket score
+    for short, full in FORMS.items():
+        text = re.sub(short, full, text)
+    return text
+
+
+def _shorthand(text):
+    """What banks, clinics and price tags write short, in full."""
+    text = re.sub("[−–](?=\\s?(?:₹|\\d|ve\\b))", "-", text)                         # a true minus sign, or a dash in its place
+    text = re.sub(r"(?<![\w.,])\.(?=\d)", "0.", text)                             # a decimal without its zero
+    text = re.sub(r"(?<!\w)-\s?(?=(?:₹|rs\b\.?|inr\b)\s?\d)", " minus ", text)
+    text = re.sub(r"\s?([+-])ve\b", lambda m: " positive" if m[1] == "+" else " negative", text)
+    text = re.sub("[µμ]g\\b", " mcg", text)                                       # there are two such letters, and they look the same
+    text = re.sub(r"(?<=\d\d\d\.00)\s?cr\b", " credit", text)                    # a balance down to the paisa is not counted in crores
+    text = re.sub(r"((?:₹|\brs\b\.?|\binr\b)\s?[\d,]+(?:\.\d+)?)\s?dr\b", r"\1 debit", text)
+    text = re.sub(r"((?:₹|\brs\b\.?|\binr\b)\s?[\d,]+(?:\.\d+)?)\s?l\b", r"\1 lakh", text)
+    return re.sub(r"(?<![\d/.,])(\d+) ([1-9])/([2-9])(?![\d/])", lambda m: f"{int(m[1]) + int(m[2]) / int(m[3]):.4g}" if int(m[2]) < int(m[3]) else m[0], text)
+
+
 def meaning(text):
     """What the text says, in one fixed form. Two ways of writing the same thing come out the same."""
-    text = re.sub(r"(\d+)?\s?([¼½¾⅓⅔⅛])", _fraction, str(text)).lower()
-    text = re.sub(r"(?<![\d.])\.(?=\d)", "0.", text)
+    text = _joined(_shorthand(re.sub(r"(\d+)?\s?([¼½¾⅓⅔⅛])", _fraction, str(text)).lower()))
     text = re.sub(r"\bhalf\b", "0.5", _in_words(re.sub(r"(\d+) and a half\b", r"\1.5", text)))
     text = re.sub(r"(?<![\d/])([1-9])/([2-9]|10)(?![\d/])", lambda m: f" {int(m[1]) / int(m[2]):.4g} " if int(m[1]) < int(m[2]) else m[0], text)
     text = re.sub(r"\b(\d\d?)\.(\d\d)(?= ?[ap]\.?m\b)", r"\1:\2", text)
@@ -172,7 +206,7 @@ def _known(have):
 
 def _fits(text, languages):
     """Only Latin letters, digits and signs work in every sentence. Other letters need their own language."""
-    return all(c.isascii() or not c.isalpha() or any(re.match(f"[{LANGUAGES[code].letters}]", c) for code in languages) for c in unicodedata.normalize("NFC", text))
+    return all(c.isascii() or not c.isalpha() or c in "µμ" or any(re.match(f"[{LANGUAGES[code].letters}]", c) for code in languages) for c in unicodedata.normalize("NFC", text))
 
 
 def check(row, have=(), patterns=(), papers=()):
@@ -225,11 +259,12 @@ Write {count} different ideas. Each idea is ONE pattern of writing that real app
 
 Rules:
 - Each text is a short piece of a sentence, such as an amount, a date, a time, a dose or a short form. Under {longest} characters. We put it into a sentence ourselves.
-- Both texts of a pair must mean exactly the same. Change only the way of writing, never the value.
+- The two texts of a pair must LOOK different and mean exactly the same, such as ["14 kg", "14 kilograms"] or ["Rs 90", "₹90"]. The second one spells it out in the plainest way. Never write the same text twice, and never change the value.
 - The {examples} pairs of an idea share the pattern and differ in their values.
 - Leave out patterns so common that every voice surely handles them. Think of what people in India really type, and of what a program that turns text into words could easily miss.
 - Use everyday values. No names of real people or companies, no web or email addresses, no brackets of any kind.
 - Use English letters, digits and signs, so the idea works in every language. If an idea needs the letters or the endings of one language, name that language in "languages".
+The shorthand of banks, clinics and price tags counts too.
 {areas}
 Language codes: {languages}.
 {context}Answer with JSON only: [{{"title": "a short name of the pattern, in plain English", "why": "what could go wrong, in under 20 words", "pairs": [["…", "…"], ["…", "…"], ["…", "…"], ["…", "…"]], "languages": [], "area": "the id of its area"{paper}}}]"""

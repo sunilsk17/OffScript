@@ -88,13 +88,14 @@ const Faults = (() => {
     const rows = [["Sent", one.sent], ["Meaning", one.english], ["Heard", one.heard || "No words"], ["Flags", one.flags.map(flag => { const [check, ...rest] = flag.split(": "); return `${fault(check)}${rest.length ? `: ${rest.join(": ")}` : ""}`; }).join("; ")], ["Request ID", one.id]].filter(([, value]) => value);
     return make("div", { className: "take" }, make("h4", { textContent: label }), list(rows), one.clip && player(row, one.clip, `Play ${label.toLowerCase()}`));
   }
+  const besideOf = good => good.twin ? "The same, written the usual way" : "A take that was fine";
   // The example: a take that went wrong beside one that was fine, or what a check sent and got back
   function example(one) {
     const { sample, from } = one;
     if (!sample) return [make("p", { className: "soft", textContent: "The example is in the run itself. Open the run to see it." })];
     if (sample.steps) return [sample.rows.length > 0 && list(sample.rows), ...sample.clips.map((name, n) => player(from, name, `Play clip ${n + 1}`)),
       sample.steps.length > 0 && make("details", {}, make("summary", { textContent: "What was sent" }), sample.steps.map(step => [make("p", { className: "soft", textContent: `${cap(step.op.replace(/_/g, " "))}, ${step.account === "second" ? "second account" : "our account"}. Answer: ${step.status}${step.warned ? ", with a warning" : ""}` }), step.request && code(step.request)]))].filter(Boolean);
-    return [make("div", { className: "takes" }, sample.bad && take(from, sample.bad, "A take that went wrong"), sample.good && take(from, sample.good, "A take that was fine")), sample.bad?.request && make("details", {}, make("summary", { textContent: "How to repeat it" }), make("ol", {}, steps(one).map(text => make("li", { textContent: text }))), code(sample.bad.request))].filter(Boolean);
+    return [make("div", { className: "takes" }, sample.bad && take(from, sample.bad, "A take that went wrong"), sample.good && take(from, sample.good, besideOf(sample.good))), sample.bad?.request && make("details", {}, make("summary", { textContent: "How to repeat it" }), make("ol", {}, steps(one).map(text => make("li", { textContent: text }))), code(sample.bad.request))].filter(Boolean);
   }
 
   // For the team: say what this fault really is. Everyone who opens the page sees it.
@@ -142,5 +143,5 @@ const Faults = (() => {
     row.ontoggle = () => { if (row.open && !body.childNodes.length) body.append(list(facts(one)), ...example(one), make("div", { className: "do" }, one.runs.slice(0, 3).map(run => openRunButton(run, one.runs.length > 1 ? `Open the run of ${when(run.created)}` : "Open the run"))), ...[review(one, others)].filter(Boolean)); };
     return row;
   }
-  return { steps, STATES, title, where, nameOf, tag, often, likely, range, advice, facts, list, example, item, openRunButton, quiet, dates, day, person };
+  return { steps, STATES, title, where, nameOf, tag, often, likely, range, advice, facts, list, example, besideOf, item, openRunButton, quiet, dates, day, person };
 })();
