@@ -53,6 +53,7 @@ Say what you want to test in your own words, such as "our bank reads long accoun
 | **Feelings** | Ask for angry, sad or a whisper. Does it sound that way? |
 | **Dates and details** | Is 12/08 read as 12 August? Times, doses, percentages, lakh amounts, phone numbers, ranges and minus signs too |
 | **Mirror tests** | The same message, written two ways that look alike. Does it sound the same? |
+| **New ideas** | DeepSeek writes tests nobody thought of: one thing, written two ways. Do both sound the same? |
 | **Breaking point** | How much noise on a phone line until the amount is lost? |
 | **Security** | Can something a customer types into a name field take over how the voice speaks, or change the amount? |
 | **Everyday messages** | Does it say the right amount in every feeling? |
@@ -63,7 +64,7 @@ Say what you want to test in your own words, such as "our bank reads long accoun
 - **About the voice:** "a long code is said in full". A fault has to come back in fresh takes, and its cause has to predict new messages.
 - **About the service:** "text over the limit is refused". A fixed rule decides. It has to break twice, in fresh requests, because no two takes of a voice are alike.
 
-One run tests everything you tick, inside one spending limit. DeepSeek can write new ideas about the service if you add a key. It never sees what real runs found, unless you switch that on. The one exception is **Fix with AI**: it sends that one test, its requests and Sarvam's answers.
+One run tests everything you tick, inside one spending limit. DeepSeek can write new ideas about the voice and the service if you add a key. It never sees what real runs found, unless you switch that on. The one exception is **Fix with AI**: it sends that one test, its requests and Sarvam's answers.
 
 Sometimes a test fails because its own request was wrong, for example an audio format or speaker the model does not take. Such a test is marked "Test needs fixing" and never counted as a pass or a finding. Open its details to see what Sarvam answered, get a fix (from a rule or from DeepSeek), check it, and run the test again. A fix can only change how the request is built, and it stays visible in the evidence.
 
@@ -89,6 +90,10 @@ When something goes wrong, six more steps decide if it is a real fault:
 | **Ask people** | A blind test for people who speak the language, in one file you can send. For a wrong amount, they type what they hear **before** they see the message, so a mistake of speech recognition cannot pass as a fault. Some questions have an answer we already know, and careless listeners do not count |
 
 ### Two tests that need no answer key
+
+**New ideas** come from DeepSeek, on Sarvam's Token Factory. It is asked for patterns of writing that real bills, forms and apps in India use, each with four pairs of examples, such as "5 km" and "5 kilometres". It only proposes. [`pairs.py`](offscript/pairs.py) brings both versions to one form by fixed rules, and an idea that does not come out the same is dropped before it costs anything. That loses some good ideas, and it means no fault rests on a model's word. The first two examples are for exploring. The others are kept back, so a cause has to predict text the voice was not tested with. If the two versions could rightly be read in other words, such as "half" for 0.5, Prism has to be sure that nobody would read it that way. The planner sees what earlier ideas found only if you switch on sharing.
+
+What to write about comes from [`areas.py`](offscript/areas.py), 24 kinds of text that three published papers name as hard. New ideas go to the areas with the fewest so far, and a table on the page shows which are tested. An idea is dropped if you or the team tested the same pattern before. With the team code you can also switch on **Also look at new papers**. Our server then searches arXiv, and DeepSeek reads the summaries. It has to copy the words that support an idea, and code checks that they really are in the summary. Those ideas are never ticked for you.
 
 **Mirror tests** say the same message twice, written differently. A person sees no difference, so the voice should make none. Many Indian letters can be stored in two ways that look identical: बड़ा, বড়, கொ and ಕೋ are examples. They are not rare. Of the 28 ready messages we have for each language, 22 in Kannada, Malayalam and Bengali contain one. The test also tries local digits, amounts without commas, Rs. for ₹ and a hidden character. One kind changes nothing at all, which shows how much two takes differ by themselves.
 
@@ -509,7 +514,7 @@ We test Bulbul v4 Pro, with early access from Sarvam. Its audio and any bugs we 
 | Role | Files in `offscript/` |
 | --- | --- |
 | The agent loop | `explore.py` (plan, explain, predict), `limits.py` (wild tests), `threats.py` (security), `tone.py` (did the feeling change?), `messages.py` |
-| New tests | `mirror.py` (the same message, written another way), `strain.py` (how much noise it takes), `examine.py` (a second opinion, and the voice or the listener?), `hearing.py` (a hearing test for our listeners), `evals.py` (how good is the loop?), `campaign.py` (many runs by themselves) |
+| New tests | `pairs.py` (tests that DeepSeek writes), `areas.py` (what research lists as hard), `mirror.py` (the same message, written another way), `strain.py` (how much noise it takes), `examine.py` (a second opinion, and the voice or the listener?), `hearing.py` (a hearing test for our listeners), `evals.py` (how good is the loop?), `campaign.py` (many runs by themselves) |
 | Feelings and details | `feelings.py` (did the feeling come through?), `details.py` (dates, times, doses) |
 | Learning | `notebook.py` (lessons), `focus.py` (plain words to a plan), `compare.py` (does the notebook help?) |
 | Predictions and listeners | `rules.py` and `prove.py` (lock a rule, then score it), `forecast.py` (Prism's own forecast), `pack.py` (listening files) |

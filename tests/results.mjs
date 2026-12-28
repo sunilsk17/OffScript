@@ -182,6 +182,20 @@ const TESTS = {
     for (const broken of [{}, { ...good, title: "" }, { ...good, bad: 9 }, { ...good, state: "sure" }, { ...good, facts: "x" }]) assert.equal(Digest.result(broken), null);
     assert.equal(Digest.result({ ...good, facts: [["When", "x".repeat(5000)]] }).facts[0][1].length < 800, true);
   },
+  "a take with a twin is shown beside its twin, and never beside a take of something else"() {
+    const twin = { text: "hello, in full", heard: "hello in full", clip: "twin.wav", same: false }, bad = clip("a", ["sounds different from its twin (x): y"], { mirror: twin });
+    const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", { push: "p1" }, [bad]), test(2, "look", { push: "p2" }, [clip("b")])]))]);
+    assert.deepEqual([fault.sample.good.clip, fault.sample.good.sent, fault.sample.good.twin], ["twin.wav", "hello, in full", true]);
+    const [other] = Digest.faults([Digest.make(run("r2", [test(1, "look", { push: "p1" }, [clip("a", ["changed words: x"])]), test(2, "look", { push: "p2" }, [clip("b")])]))]);
+    assert.deepEqual([other.sample.good.clip, Boolean(other.sample.good.twin)], ["b.wav", false]);
+  },
+  "of two faults that are equally sure, the one in more languages comes first"() {
+    const languages = ["Hindi", "Tamil", "Telugu", "Bengali", "Marathi"], flag = check => [`${check}: x`];
+    const wide = languages.map((language, n) => ({ ...test(n + 1, "look", { push: "wide", language }, [clip(`w${n}`, flag("changed words"))]) }));
+    const narrow = test(9, "look", { push: "narrow", language: "Hindi" }, languages.map((_, n) => clip(`n${n}`, flag("lost words"))));
+    const order = tests => plain(Digest.faults([Digest.make(run("r1", tests))])).map(one => [one.state, one.languages.length]);
+    for (const tests of [[...wide, narrow], [narrow, ...wide]]) { const [first, second] = order(tests); assert.equal(first[0], second[0]); assert.deepEqual([first[1], second[1]], [5, 1]); }
+  },
   "number cleaning that did nothing is never shown as a failed fix"() {
     const point = { number: "exact", style: "plain" }, bad = ["fact:amount: heard 5"];
     const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", point, [clip("a", bad)]), { kind: "remember", entry: { check: "fact:amount", says: "x", held: true, right: 1, of: 1, rows: [{ fails: true, point }], facts: [["With words", "4 of 4 came out right"], ["With number cleaning", "0 of 4 came out right"]] } }]))]);
@@ -330,6 +344,23 @@ const TESTS = {
   },
 
   // The server
+  async "only the team can search for papers, and gets clean text"() {
+    const { default: server } = await import(`data:text/javascript,${encodeURIComponent(read("server/worker.js").replace(/^import .*cloudflare:workers.*$/m, "class DurableObject {}"))}`), asked = [], real = globalThis.fetch;
+    globalThis.fetch = async url => { asked.push(new URL(url)); if (asked.length === 1) return new Response("busy", { status: 503 }); return new Response('<feed><entry><id>http://arxiv.org/abs/2511.03080v2</id><published>2025-11-05T00:00:00Z</published><title>Dates &amp;\n  times</title><summary> A <b>short</b> one </summary></entry><entry><id>http://arxiv.org/abs/bad id</id><title>x</title></entry></feed>'); };
+    try {
+      const ask = (code, q) => server.fetch(new Request(`https://x.dev/papers?q=${encodeURIComponent(q)}`, { headers: { origin: "https://sunilsk17.github.io", "x-offscript-code": code } }), { TEAM_CODE: "t".repeat(16), GUEST_CODE: "g".repeat(16) });
+      assert.equal((await ask("g".repeat(16), "dates")).status, 403);
+      assert.equal(asked.length, 0);
+      assert.deepEqual(await (await ask("t".repeat(16), 'medicine labels") OR all:cats')).json(), { papers: [{ id: "2511.03080", title: "Dates & times", summary: "A short one", published: "2025-11-05" }] });
+      const query = asked[0].searchParams.get("search_query");
+      assert.ok(query.includes("abs:medicine OR abs:labels") && !query.includes('labels"') && !query.includes("all:cats") && asked.length === 3);
+    } finally { globalThis.fetch = real; }
+  },
+  "a row keeps which voice ideas were tried and where they went wrong"() {
+    const ideas = [{ id: "p-1", title: "Units", area: "unit", asks: "", pairs: [["5 km", "5 kilometres"]] }, { id: "p-2", title: "Not reached", asks: "", pairs: [["a", "b"]] }];
+    const row = make(run("r1", [{ kind: "grid", part: "voice", cards: [], languages: [], cells: [["p-1", "hi-IN", 3, 3, "failed"], ["p-1", "ta-IN", 1, 0, "passed once"], ["p-2", "hi-IN", 0, 0, "to test"]] }], { goal: "pairs", pairs: ideas }));
+    assert.deepEqual(row.ideas, [{ id: "p-1", title: "Units", area: "unit", pair: ["5 km", "5 kilometres"], all: 2, bad: 1, where: ["Hindi"] }]);
+  },
   async "the server lets a guest read the index, and only the team change it"() {
     const { default: server } = await import(`data:text/javascript,${encodeURIComponent(read("server/worker.js").replace(/^import .*cloudflare:workers.*$/m, "class DurableObject {}"))}`);
     const env = { TEAM_CODE: "made-up-team-code-1", GUEST_CODE: "made-up-guest-code-1", HF_TOKEN: "made-up", DATASET: "a/b" }, real = globalThis.fetch;

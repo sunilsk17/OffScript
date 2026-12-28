@@ -5,8 +5,8 @@ async function start(base, pyodideBase, privateFiles) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
-  const files = ["__init__", "agent", "amounts", "audio", "budget", "checks", "compare", "config", "deepseek", "details", "digits", "explore", "facts", "fake", "feelings", "focus", "forecast", "grid", "ideas", "judge", "lab", "languages", "limits", "lines", "mirror", "strain", "examine", "hearing",
-    "messages", "notebook", "odds", "pack", "prove", "repair", "report", "review", "rules", "sarvam", "seeds", "selftest", "shield", "spec", "stats", "surface", "sweep", "trail", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
+  const files = ["__init__", "agent", "amounts", "areas", "audio", "budget", "checks", "compare", "config", "deepseek", "details", "digits", "explore", "facts", "fake", "feelings", "focus", "forecast", "grid", "ideas", "judge", "lab", "languages", "limits", "lines", "mirror", "strain", "examine", "hearing",
+    "messages", "notebook", "odds", "pack", "pairs", "prove", "repair", "report", "review", "rules", "sarvam", "seeds", "selftest", "shield", "spec", "stats", "surface", "sweep", "trail", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
   files.push("live/bridge.py", "voices.example.toml", "lines/proof.json", "lines/messages.json", "lines/limits.json", "lines/numbers.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
   await Promise.all(files.map(async file => {
@@ -61,7 +61,7 @@ onmessage = async ({ data }) => {
     if (data.type === "proof_setup") tell(agent.proof_setup(data.settings, data.language, data.practice));
     if (data.type === "lock") tell(agent.lock_rule(data.practice, data.key, data.settings, data.language, data.feeling, data.changes, data.stays, data.lines, data.approved_by, data.limit));
     if (data.type === "prove") agent.run_proof(tell);
-    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.goal, data.hidden, data.limit, data.tests, data.seed, tell, data.notes || "", data.wanted || "", data.voice || 0, data.key2 || "", data.owner || false, data.ideas || "", data.queue || "", data.share || false, data.shuffle || false, data.suspects !== false, data.every || false);
+    if (data.type === "loop") agent.run_loop(data.live, data.key, data.settings, data.language, data.scene, data.goal, data.hidden, data.limit, data.tests, data.seed, tell, data.notes || "", data.wanted || "", data.voice || 0, data.key2 || "", data.owner || false, data.ideas || "", data.queue || "", data.share || false, data.shuffle || false, data.suspects !== false, data.every || false, data.pairs || "");
     if (data.type === "focus") tell(agent.read_focus(data.text, data.live, data.key, data.settings));
     if (data.type === "recheck_all") agent.recheck_all(data.items, data.key, data.settings, data.limit, tell);
     if (data.type === "notebook") tell(agent.read_notebook(data.text));
@@ -69,6 +69,7 @@ onmessage = async ({ data }) => {
     if (data.type === "judge") tell(agent.judge_lessons(data.text, data.said));
     if (data.type === "compare") agent.compare_once(data.seed, tell);
     if (data.type === "scout") tell(agent.scout(data.live, data.ideas || "", data.settings, data.count, data.second, data.past, data.key || "", data.share || false, data.have || "", data.wish || ""));
+    if (data.type === "pair") tell(agent.voice_ideas(data.ideas || "", data.key || "", data.count, data.have, data.wish || "", data.results || "", data.share || false, data.covered || "", data.area || "", data.papers || ""));
     if (data.type === "fix") tell(agent.fix_check(data.item, data.wish || "", data.ideas || "", data.key || "", data.settings, data.live, data.second));
     if (data.type === "vet") tell(agent.vet_fix(data.id, data.patch, data.spec || "", data.settings, data.live, data.second));
     if (data.type === "calibrate") tell(agent.calibrate(data.id, data.spec || "", data.language));
@@ -92,6 +93,6 @@ onmessage = async ({ data }) => {
   } catch (error) {
     const lines = String(error.message || error).trim().split("\n");
     const ours = ["proof_setup", "lock", "prove", "proof_clip", "make_pack", "pack_results"].includes(data.type);
-    postMessage({ type: data.type === "scout" ? "scout_failed" : data.type.startsWith("loop") ? "loop_failed" : ["focus", "compare", "notebook", "merge", "judge", "calibrate", "fix", "vet"].includes(data.type) ? `${data.type}_failed` : ["picture", "redo"].includes(data.type) ? "step_failed" : ours ? "proof_failed" : "failed", during: data.type, id: data.id, trace: String(error.message || error), text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
+    postMessage({ type: data.type === "scout" ? "scout_failed" : data.type.startsWith("loop") ? "loop_failed" : ["focus", "compare", "notebook", "merge", "judge", "calibrate", "fix", "vet", "pair"].includes(data.type) ? `${data.type}_failed` : ["picture", "redo"].includes(data.type) ? "step_failed" : ours ? "proof_failed" : "failed", during: data.type, id: data.id, trace: String(error.message || error), text: lines[lines.length - 1].replace(/^[\w.]+: /, "") }); // without the error's class name
   }
 };
