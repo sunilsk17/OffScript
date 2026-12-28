@@ -343,3 +343,4 @@ table.grid .badge { padding: 2px 7px; font-size: 12px; } table.grid tbody th { w
 /* The parts of one test, above the run */
 .suite { display: grid; gap: 8px; margin: 0 0 18px; } .suite[hidden] { display: none; } .suite ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .suite li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--soft); font-size: 14px; } .suite li.done { color: var(--ink); } .suite li[aria-current] { border-color: var(--ink); color: var(--ink); font-weight: 600; } .suite li button { padding: 0; min-height: 0; font-size: 14px; }
+.suite li.waiting { border-style: dashed; opacity: .75; }

@@ -114,7 +114,7 @@
     <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes"></span></button>
     <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
     <button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Log</button></div>
-  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="sweep-grid" hidden></div><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Ideas about the service</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
+  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="sweep-grid" hidden></div><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Listed checks</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
   <div id="p-listen" role="tabpanel" aria-labelledby="t-listen" hidden><p id="ears" class="soft" role="status"></p><p id="beeps" class="note" hidden></p><div id="ask-unsure" class="ask" hidden></div><div id="listen-filter" class="chips small" role="group" aria-label="Which takes to show"></div><div id="listen-list"></div></div>
   <div id="p-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
     <div class="sheet"><div class="trace-head"><h2>Every take we judged, in order</h2><p class="key-marks"><span class="ok">Correct</span><span class="off">Not sure</span><span class="bad">Wrong</span></p></div><div id="trace" role="img" aria-label="No takes yet"></div></div>
@@ -167,7 +167,7 @@
     </section>
     <section class="cfg-card" aria-labelledby="cfg-limits">
       <h2 id="cfg-limits">Spending and permission</h2>
-      <label>Spend at most per test (₹) <input form="start" name="limit" type="number" min="1" max="50" step="1" value="10"></label>
+      <label>Spend at most per test (₹) <input form="start" name="limit" type="number" min="1" max="50" step="1" value="20"></label>
       <p class="soft small">All parts of a test share this. It stops when the next request would pass it. Simulations are free.</p>
       <label class="tick"><input form="start" type="checkbox" name="owner"> The model's owner has agreed to the tests that need their permission. Until this is ticked, those tests are held back.</label>
       <h2 class="later">Scout</h2>

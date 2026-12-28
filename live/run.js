@@ -272,9 +272,9 @@ function drawTicket() {
     full ? null : services ? ["Service ideas", [form.goal.value === "api" ? `Only the ${many(services, "ticked idea")}` : `${many(services, "idea")}, before the voice test`, change("ideas")]] : !repeat && form.goal.value !== "api" && ["Service ideas", guest ? ["Need your own Sarvam key, so they will not run", change("set-voice")] : ["None ticked, so the security checks of the service will not run", change("ideas")]],
     ["Voice", [live ? modelName(modelId()) : lots ? "A random pretend voice, picked when you press Start" : `Pretend voice ${repeat?.voice || form.pretend.value}`, change("set-voice")]], live && ["Speaker", [repeat ? repeat.speakers?.[0] || "As in Settings" : lots ? "Random, picked when you press Start" : speaker || "Loading", change("set-voice")]],
     ["Language", [every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}, every idea in each` : form.language?.value === RANDOM ? (form.goal.value === "customer" ? "One random language for the voice test, a different one for each service idea" : "A mix. Every test gets a random language") : chosen("language") || "Loading", change("set-voice")]], ["Used for", [form.scene?.value === RANDOM ? "Random, picked when you press Start" : chosen("scene") || "Loading", change("set-voice")]],
-    ["Size", [repeat && every ? "The same as last time" : every ? `${many(firstPass().squares, "square")}, then repeats of what looks wrong` : `Up to ${many(Number(form.tests.value) || 0, "different test")}${full ? " in each part" : ""}, then repeats of what looks wrong`, change("set-voice")]], ["Cost", !live ? "Free" : full ? `Stops at ${rupees(form.limit.value)}, shared by the ${parts} parts: about ${rupees(form.limit.value / parts)} each.${form.limit.value / parts < PROOF_CLIPS * CLIP_COST ? ` Proving a cause takes about ${rupees(PROOF_CLIPS * CLIP_COST)}, so expect faults to be found, but few to be explained.` : ""}` : `Stops at ${rupees(form.limit.value)}`]]));
+    ["Size", [repeat && every ? "The same as last time" : every ? `${many(firstPass().squares, "square")}, then repeats of what looks wrong` : `Up to ${many(Number(form.tests.value) || 0, "different test")}${full ? " in each part" : ""}, then repeats of what looks wrong`, change("set-voice")]], ["Cost", !live ? "Free" : full ? `Stops at ${rupees(mostSpent())}, shared by the ${parts} parts: about ${rupees(mostSpent() / parts)} each.${mostSpent() / parts < PROOF_CLIPS * CLIP_COST ? ` Proving a cause takes about ${rupees(PROOF_CLIPS * CLIP_COST)}, so expect faults to be found, but few to be explained.` : ""}` : `Stops at ${rupees(mostSpent())}`]]));
   $("learn-note").textContent = repeat ? "Repeats an old run, with the notebook as it was then. Today's notebook is not changed." : lots && !live ? "Starts with the lessons learned about the pretend voice that is picked, if there are any." : full ? "Each part starts from what earlier runs learned about this voice, then looks for something new." : lessons ? `Starts by testing ${many(lessons, "lesson")} from earlier runs, then looks for something new.` : "Nothing learned about this voice yet. This run will start the notebook.";
-  $("start-line").textContent = [GOALS[form.goal.value], live ? modelName(modelId()) : "Simulation", every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}` : form.language?.value === RANDOM ? "mixed languages" : chosen("language"), full && many(parts, "part"), live ? `stops at ${rupees(form.limit.value)}` : "free"].filter(Boolean).join(" · ");
+  $("start-line").textContent = [GOALS[form.goal.value], live ? modelName(modelId()) : "Simulation", every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}` : form.language?.value === RANDOM ? "mixed languages" : chosen("language"), full && many(parts, "part"), live ? `stops at ${rupees(mostSpent())}` : "free"].filter(Boolean).join(" · ");
   $("ticket-note").textContent = live ? isHouse() ? Server.may().team ? "Paid from the team's Sarvam account." : `We pay for this, up to about ${rupees(Server.may().limit)} a day for each visitor.` : "Real models are paid from your own Sarvam account." : "You will hear beeps, not speech. The pretend voice has faults we hide in it, so the result says nothing about a real voice.";
 }
 const modelId = () => voiceSettings().match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1];
@@ -321,7 +321,7 @@ $("start").onsubmit = event => {
 function launch(part = {}) {
   const form = setup(), live = isReal(), house = isHouse(), own = !house || Server.may().team;
   const exact = repeat || Hypotheses.exact(), lots = { ...drawLots(), ...(exact && { language: exact.cast?.languages.join(",") || exact.language || form.language.value, scene: form.scene.value, speakers: exact.speakers || [], shuffle: false, random: [] }) };
-  const settings = { live, house, language: lots.language, speakers: lots.speakers, random: lots.random, scene: lots.scene, goal: form.goal.value, hidden: Number(form.hidden.value), limit: part.limit || Number(form.limit.value), ...(part.suite && { suite: part.suite }), tests: Number(form.tests.value), seed: Number(form.seed.value) || newSeed(),
+  const settings = { live, house, language: lots.language, speakers: lots.speakers, random: lots.random, scene: lots.scene, goal: form.goal.value, hidden: Number(form.hidden.value), limit: part.limit || mostSpent(), ...(part.suite && { suite: part.suite }), tests: Number(form.tests.value), seed: Number(form.seed.value) || newSeed(),
     voice: live ? 0 : exact?.voice != null ? exact.voice : lots.voice, every: repeat ? Boolean(repeat.every) : isEvery(), wanted: aim(), ...(form.goal.value === "pairs" && { pairs: repeat?.pairs || JSON.stringify(Hypotheses.chosenPairs()) }), suspects: Hypotheses.tryWeak(), notes: repeat ? repeat.notes || "" : form.learn.checked ? Learn.text() : "", repeated: Boolean(repeat) };
   // Ideas about the service run on their own, or before the voice test.
   const service = own && (form.goal.value === "api" || Boolean(repeat?.queue));
@@ -337,7 +337,7 @@ function launch(part = {}) {
 
 // The run
 
-const PHASES = [["service", "Service", "Test the rules"], ["recall", "Recall", "Test old lessons"], ["search", "Search", "Look for faults"], ["repeat", "Repeat", "Is it real?"], ["explain", "Explain", "Find the cause"], ["predict", "Predict", "Test the cause"], ["people", "Ask people", "Do they hear it?"]];
+const PHASES = [["service", "Checks", "Test the listed ideas"], ["recall", "Recall", "Test old lessons"], ["search", "Search", "Look for faults"], ["repeat", "Repeat", "Is it real?"], ["explain", "Explain", "Find the cause"], ["predict", "Predict", "Test the cause"], ["people", "Ask people", "Do they hear it?"]];
 const SERVICES = { speak: "The voice", hear: "Saaras", judge: "Prism", write: "Sarvam 105B" };
 const MODELS = [["write", "Sarvam 105B", "plans"], ["speak", "The voice", "speaks"], ["hear", "Saaras v4", "listens"], ["judge", "Prism", "judges"]];
 
@@ -395,18 +395,18 @@ function ended(why = "") { const run = state.run; Suite.over(run, why); keep(tru
 function draw() {
   const first = state.cases.filter(test => test.stage === "look").flatMap(test => test.clips), wrong = first.filter(clip => clip.bad).length, held = state.memory.filter(box => box?.entry.held).length, limit = state.run.settings?.limit;
   const at = PHASES.findIndex(([id]) => id === state.phase), learns = state.meta.book != null || state.dig.recall;
-  const only = state.meta.goal === "api", rules = Object.values(state.checks || {}), judged = rules.filter(row => row.status !== "waiting").length;
+  const suite = state.run.settings?.suite, only = state.meta.goal === "api" && !suite, rules = Object.values(state.checks || {}), judged = rules.filter(row => row.status !== "waiting").length;
   if (state.grids.voice) state.dig.search = `${state.grids.voice.cells.filter(cell => cell[4] !== "to test").length} of ${state.grids.voice.cells.length} squares`;
   const squares = state.grids.service?.cells || [], tried = squares.filter(cell => cell[4] !== "to test").length;
   if (rules.length) state.dig.service = squares.length ? `${tried} of ${squares.length} squares` : `${judged} of ${rules.length} done`;
-  const over = state.going ? "" : state.meta.goal && state.cut ? "Not reached" : state.meta.goal ? "Not needed" : "";
-  $("loop").replaceChildren(...PHASES.filter(([id]) => only ? id === "service" : id === "recall" ? learns : id !== "service" || rules.length || state.run.settings?.queue).map(([id, name, what]) => {
+  const over = state.going ? "" : suite && !Suite.going() && (state.cut || !state.run.ended) ? "Not reached" : suite ? "In another part" : state.meta.goal && state.cut ? "Not reached" : state.meta.goal ? "Not needed" : "";
+  $("loop").replaceChildren(...PHASES.filter(([id]) => suite ? true : only ? id === "service" : id === "recall" ? learns : id !== "service" || rules.length || state.run.settings?.queue).map(([id, name, what]) => {
     const on = state.going && id === state.phase, done = state.dig[id] || (id === "search" && state.round && `${many(state.round, "round")}`);
     const node = make("li", { className: on ? "on" : done ? "past" : "" }, make("i", {}, icon({ search: "limits", recall: "learn", service: "chart" }[id] || id)), make("b", { textContent: name }), make("span", { textContent: done || (id === "recall" && state.round ? "No lessons yet" : over || what) }));
     if (on) node.setAttribute("aria-current", "step");
     return node;
   }));
-  $("gauges").replaceChildren(...facts([["Clips made", String(state.made || 0)], ["First tries wrong", first.length ? `${wrong} of ${first.length}` : "None yet"], ["Faults explained", String(held)], ["Spent", state.meta.live ? `${rupees(state.spent)}${limit ? ` of ₹${limit}` : ""}` : "Free"]]));
+  $("gauges").replaceChildren(...facts([["Clips made", String((state.made || 0) + (state.others?.made || 0))], ["First tries wrong", first.length ? `${wrong} of ${first.length}` : "None yet"], ["Faults explained", String(held)], ["Spent", state.meta.live ?? state.run.settings?.live ? `${rupees((state.spent || 0) + (state.others?.spent || 0))}${limit ? ` of ₹${suite?.limit || limit}` : ""}` : "Free"]]));
   $("models").replaceChildren(...facts(MODELS.map(([id, name, does]) => [state.meta.live === false ? `Stand-in for ${id === "speak" ? "the voice" : name}, ${does}` : `${id === "speak" && state.meta.model ? modelName(state.meta.model) : name} ${does}`, many(state.calls[id] || 0, "call")])));
   drawDoing();
   const found = $("findings").querySelectorAll(".finding").length;
@@ -589,7 +589,7 @@ const steps = {
     state.meta = data;
     for (const idea of data.pairs || []) about.kinds[idea.id] ||= { title: idea.title, asks: idea.asks, goal: "pairs" };      // names for ideas that only this run knows
     $("ask-unsure").hidden = true;
-    $("run-title").textContent = Insight.label(state.run.name, data.goal, data.language, state.run.settings?.language, data.live);
+    $("run-title").textContent = Insight.label(state.run.settings?.suite ? "Full test" : state.run.name, data.goal, data.language, state.run.settings?.language, data.live);
     const number = state.run.settings?.voice;
     $("run-kind").replaceChildren(make("span", { className: "tag" + (data.live ? "" : " off"), textContent: data.live ? modelName(data.model) : "Simulation" }), data.live ? ` ${data.scene}` : ` ${number ? `Pretend voice ${number}` : "A pretend voice"} with faults we planted. ${data.scene}`,
       state.run.settings?.speakers?.length ? ` · Speaker: ${state.run.settings.speakers[0]}` : "", state.run.settings?.random?.length ? ` · Picked at random: ${state.run.settings.random.join(", ")}` : "");
@@ -621,7 +621,7 @@ const steps = {
   },
   grid(data) {
     state.grids[data.part || "voice"] = data;
-    const names = { service: "Ideas about the service, in every language", voice: "Ideas about the voice, in every language" };
+    const names = { service: "Listed checks, in every language", voice: "Ideas about the voice, in every language" };
     $("sweep-grid").hidden = false;
     $("sweep-grid").replaceChildren(...["service", "voice"].filter(part => state.grids[part]).map(part => make("section", { className: "sheet" }, make("h2", { textContent: names[part] }), gridTable(state.grids[part], (card, code) => openSquare(part, card, code)), make("p", { className: "soft", textContent: GRID_KEY + " Click a square for its evidence." }))));
   },
@@ -662,7 +662,7 @@ const steps = {
     if (data.more) { if (data.checks.length) feed("The agent", `Round ${data.round}: ${data.checks.length} new checks queued, written by ${data.checks[0].needs}.${data.round > 1 ? " They follow up on what the last round found." : ""}`); $("api-checks").append(...Object.values(added).map(row => row.node)); }
     else $("api-checks").replaceChildren(...Object.values(state.checks).map(row => row.node));
     state.phase = "service";
-    say("Testing the ideas about the service…");
+    say("Testing the listed ideas…");
   },
   check(data) {
     const old = state.checks?.[data.id];
@@ -738,7 +738,7 @@ const steps = {
     const clips = state.cases.reduce((sum, test) => sum + test.clips.length, 0), rulesBroke = Object.values(state.checks || {}).filter(row => row.status === "broke").length, rulesRan = Object.values(state.checks || {}).filter(row => !["skipped", "waiting", "invalid"].includes(row.status)).length;
     const loose = held || open ? "" : Digest.looseWords(state.cases);
     const missed = state.cases.flatMap(test => test.clips).filter(clip => clip.bad).length;
-    if (data.why !== "refused") say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : loose ? `Finished. ${loose}` : missed ? "Finished. Nothing went wrong twice, so there was nothing to explain." : clips ? "Finished. No mistake was heard." : rulesRan && data.why === "spending limit" ? "Finished. The service ideas went first and used the money, so the voice test did not get its turn." : "Finished, but no clip could be judged. The log has the reasons.", rulesRan && `Service: ${rulesBroke} of ${many(rulesRan, "idea")} broke.`, unsure && `The machine could not decide about ${many(unsure, "clip")}, so a person has to listen.`, early].filter(Boolean).join(" "));
+    if (data.why !== "refused") say([held || open ? `Finished. ${held ? `${many(held, "fault")} explained` : ""}${held && open ? ", " : ""}${open ? `${many(open, "fault")} not explained` : ""}.` : loose ? `Finished. ${loose}` : missed ? "Finished. Nothing went wrong twice, so there was nothing to explain." : clips ? "Finished. No mistake was heard." : rulesRan && data.why === "spending limit" ? "Finished. The service ideas went first and used the money, so the voice test did not get its turn." : "Finished, but no clip could be judged. The log has the reasons.", rulesRan && `Checks: ${rulesBroke} of ${many(rulesRan, "idea")} broke.`, unsure && `The machine could not decide about ${many(unsure, "clip")}, so a person has to listen.`, early].filter(Boolean).join(" "));
     if (held) state.dig.people = "Your turn";
     if (!$("p-listen").hidden) Evidence.list();
     offerUnsure();
@@ -905,13 +905,14 @@ $("same-again").onclick = () => {
   if (every) tickLanguages(old.language.split(","));
   form.language.value = every ? EVERY : /^random$|,/.test(old.language) ? RANDOM : old.language;
   form.mode.value = !old.live ? "sim" : old.house && Server.may().tests ? "house" : "live";
-  for (const name of ["hidden", "limit", "tests", "seed"]) form[name].value = old[name];
+  for (const name of ["hidden", ...(old.suite ? [] : ["limit"]), "tests", "seed"]) form[name].value = old[name];
   if (old.voice) form.pretend.value = old.voice;
   plan = null;
   drawPlan();
   drawSpeakers();
   form.speaker.value = speakersOf(old.language).includes(old.speakers?.[0]) && old.live ? old.speakers[0] : "";
   repeat = { notes: old.notes, wanted: old.wanted, voice: old.voice, speakers: old.speakers, cast: old.cast, language: old.language, queue: old.queue, pairs: old.pairs, every };
+  if (old.suite) { repeat = null; form.goal.value = Suite.ALL; form.limit.value = old.suite.limit || form.limit.value; setupReady(); }      // the whole test again, not only this part
   location.hash = "new";
   goTo("set-review");
 };
