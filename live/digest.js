@@ -5,7 +5,7 @@
 //
 // Change VERSION whenever a row would come out differently. Older rows are then made again from their stored runs, at no cost.
 const Digest = (() => {
-  const VERSION = 3, LONGEST = 700, SAMPLES = 2;
+  const VERSION = 4, LONGEST = 700, SAMPLES = 2;
   const all = (run, kind) => run.events.filter(event => event.kind === kind);
   const start = run => all(run, "start")[0] || {}, done = run => all(run, "done").at(-1) || {};
   const most = (run, name) => run.events.reduce((top, event) => Math.max(top, event[name] || 0), 0);
@@ -110,6 +110,9 @@ const Digest = (() => {
     return { clip: clip.clip, sent: cut(clip.sent), text: cut(clip.text), english: cut(clip.english || ""), heard: cut(clip.heard || ""), flags: flagsOf(clip).slice(0, 4).map(cut), warned: (clip.warnings || []).length > 0, id: clip.request_id || "", seconds: clip.seconds, request: request && JSON.stringify(request).length < 4000 ? request : null };
   }
 
+  // The same words in the same voice, written the usual way, was recorded beside this take. Nothing compares better, so it is shown even if it was not perfect.
+  const twinOf = ({ clip: { mirror } }) => mirror?.clip && mirror.text ? { clip: mirror.clip, sent: cut(mirror.text), text: cut(mirror.text), english: "", heard: cut(mirror.heard || ""), flags: [], warned: false, id: mirror.request_id || "", request: null, twin: true } : null;
+
   // The rate from first tries is fair. Follow-ups were chosen because something looked wrong, and proof takes were promised before recording.
   const PART = { look: "first", proof: "proof" };
 
@@ -141,7 +144,7 @@ const Digest = (() => {
         warned: [group.bad.filter(take => (take.clip.warnings || []).length).length, group.bad.length], ears: !Object.keys(group.checks).some(name => MEASURED.test(name)),
         got: { again: group.bad.length > 1, cause: ours.length > 0, predicted: Boolean(rule?.held), heard: heardBy(run, rules.indexOf(rule), group.bad) }, says: rule?.says || "", exam: rule?.exam?.says || "", grade: rule?.exam?.grade || "", facts: (rule?.facts || []).filter(([label, value]) => label !== "Rule" && value).slice(0, 12).map(row => row.map(cut)),
         shortest: rule?.shortest?.text ? { text: cut(rule.shortest.text), failed: rule.shortest.failed, takes: rule.shortest.takes } : null,
-        ids: unique(group.bad.map(take => take.clip.request_id)).slice(0, 5), sample: { bad: sampleOf(bad), good: sampleOf(like.map(test => fine.find(test)).find(Boolean)) } };
+        ids: unique(group.bad.map(take => take.clip.request_id)).slice(0, 5), sample: { bad: sampleOf(bad), good: twinOf(bad) || sampleOf(like.map(test => fine.find(test)).find(Boolean)) } };
     });
   }
   // Did a person agree? Votes of our own, or a listening test.
@@ -273,7 +276,8 @@ const Digest = (() => {
       if (["lead", "once"].includes(level) && group.runs.size > 1 && best.severity !== "low") level = group.runs.size > 2 || level === "lead" ? "strong" : "lead";      // it came back in another run
       const dates = [...group.runs.values()].map(row => row.created).sort((a, b) => a - b), samples = [...main].filter(one => one.sample).sort((a, b) => LEVEL[b.state] - LEVEL[a.state] || b.run.created - a.run.created);
       const state = note.state === "mistake" || (blamed && !note.state) ? "mistake" : level, [bad, of, unit] = rateOf(group.rate);
-      const worth = LEVEL[level] * 6 + (SERIOUS.test(best.check) ? 5 : 0) + ({ critical: 4, high: 3, medium: 1 }[best.severity] || 0) + Math.min(3, group.runs.size) + (of ? 2 * bad / of : 0) + (note.state === "real" ? 6 : 0) + (Number(note.rank) || 0) * 100;
+      // What puts a fault first: how sure we are, how much harm it does, and how many runs and languages it came up in
+      const worth = LEVEL[level] * 6 + (SERIOUS.test(best.check) ? 5 : 0) + ({ critical: 4, high: 3, medium: 1 }[best.severity] || 0) + Math.min(3, group.runs.size) + Math.min(4, (lines(one => one.languages).length - 1) / 2 || 0) + (of ? 2 * bad / of : 0) + (note.state === "real" ? 6 : 0) + (Number(note.rank) || 0) * 100;
       return { key: group.key, kind: best.kind, check: best.check, title: note.title || best.title, asks: best.asks || "", rule: Boolean(best.rule), state, level, worth, note, checked: Boolean(note.state), names: Object.assign({}, ...[...group.runs.values()].map(row => row.names)), rate: group.rate, bad, of, unit: best.kind === "service" ? "checks" : unit, elsewhere: group.elsewhere, where: lines(one => one.where), languages: lines(one => one.languages).sort(), styles: lines(one => one.styles), speakers: lines(one => one.speakers), voices: lines(one => [one.run.voice]),
         checks: group.all.reduce((sum, one) => { for (const [name, n] of Object.entries(one.checks || {})) count(sum, name, n); return sum; }, {}), tests: lines(one => one.tests || []), warned: group.warned, ears: main.every(one => one.ears), severity: best.severity || "", says: best.says, exam: best.exam, grade: best.grade, facts: best.facts || [], shortest: best.shortest, fix: note.fix || best.fix || "",
         got: ["again", "cause", "predicted", "heard"].reduce((sum, name) => ({ ...sum, [name]: group.all.some(one => one.got?.[name]) || (name === "again" && group.runs.size > 1) }), {}), ids: lines(one => one.ids).slice(0, 12), runs: [...group.runs.values()].sort((a, b) => b.created - a.created), first: dates[0], last: dates.at(-1),
