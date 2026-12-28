@@ -26,13 +26,13 @@ def run(folder, bugs=(), only=None, languages=FEW, seed=1, ideas=STARTERS, often
 
 
 @pytest.mark.parametrize("one, two", [("5 km", "5 kilometres"), ("₹1,240", "INR 1240"), ("8:30 p.m.", "20:30"), ("12/08/2026", "12 August 2026"), ("Class IX", "Class 9"), ("PAID", "paid"), ("₹2 lakh", "₹2,00,000"),
-                                      ("10-15", "10 to 15"), ("two hundred", "200"), ("५०", "50"), ("₹300 तक", "₹300तक"), ("Mon", "Monday"), ("25 °C", "25 degrees celsius"), ("2 and a half", "2.5")])
+                                      ("10-15", "10 to 15"), ("10–15", "10 to 15"), ("G.S.T.", "GST"), (".5 ml", "0.5 ml"), ("two hundred", "200"), ("५०", "50"), ("₹300 तक", "₹300तक"), ("Mon", "Monday"), ("25 °C", "25 degrees celsius"), ("2 and a half", "2.5")])
 def test_two_ways_of_writing_one_thing(one, two):
     assert same(one, two) and same(two, one)
 
 
 @pytest.mark.parametrize("one, two", [("5 km", "5 kilograms"), ("₹500", "₹5,000"), ("8:30 AM", "8:30 PM"), ("9:05 AM", "9:05"), ("12/08/2026", "8 December 2026"), ("Dr. Rao", "Drive Rao"), ("1 23", "12 3"), ("₹500", "$500"), ("2.5", "25"),
-                                      ("007", "7"), ("-5", "5"), ("not paid", "paid"), ("3/4", "3.4"), ("1:2", "12"), ("5 lakh", "5"), ("पहला", "दूसरा"), ("राम", "रम"), ("ఐదు", "ఆరు")])
+                                      ("007", "7"), ("PIN", "P I N"), ("-5", "5"), ("not paid", "paid"), ("3/4", "3.4"), ("1:2", "12"), ("5 lakh", "5"), ("पहला", "दूसरा"), ("राम", "रम"), ("ఐదు", "ఆరు")])
 def test_texts_that_do_not_mean_the_same_are_never_paired(one, two):
     assert not same(one, two)
 
