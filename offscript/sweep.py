@@ -154,7 +154,8 @@ class Every:
         if True in back:
             names = Counter(s for c in [*clips, *fresh] for s in self.signs(c) if family(s) == order[back.index(True)])
             check = min(names, key=lambda name: (-names[name], name))
-        self.case("again", point, fresh, check, failed=sum(c.has(check) if check else bool(self.signs(c)) for c in fresh), back=bool(check),
+        name = check or min((s for c in clips for s in self.signs(c)), key=lambda name: (family(name) != order[0], name))      # the page shows what was heard, also when it did not come back
+        self.case("again", point, fresh, name, failed=sum(c.has(check) if check else bool(self.signs(c)) for c in fresh), back=bool(check),
                   why="Is it real, or was that take just unlucky?", by="code", round=1)
         return fresh, check
 
