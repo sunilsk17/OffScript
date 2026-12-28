@@ -12,7 +12,7 @@ const Hypotheses = (() => {
   const GOOD = ["held", "noted", "survived"];
   const NEEDS = { "second key": "A second key", feelings: "Feelings in the voice settings", flash: "A Flash voice", owner: "The owner's OK", websocket: "The command line" };
   const REQUIRES = { two_keys: "second key", one_key: "" };
-  let cache = { rows: [], past: [] }, note = "", busy = false;
+  let cache = { rows: [], past: [], pairs: [] }, note = "", busy = false;
 
   // One row per built-in check, scouted idea, imported idea and agent cause. The newest result wins.
   async function rows() {
@@ -173,6 +173,7 @@ const Hypotheses = (() => {
   function voiceIdeas() {
     const goal = setup().goal.value, feelings = goal === "feelings", where = $("voice-ideas");
     if (goal === "api") return where.replaceChildren();
+    if (goal === "pairs") return pairIdeas(where);
     const every = isEvery(), rows = aims(goal) ? voiceRows(goal) : [];
     const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = isReal() ? modelId() : pretendName(setup());
     const shown = allVoice ? rows : [...rows.filter(([id]) => picked.includes(id)), ...rows.filter(([id]) => !picked.includes(id))].slice(0, Math.max(FEW, picked.length));
@@ -183,6 +184,104 @@ const Hypotheses = (() => {
         const [takes, bad] = Learn.tally(every && goal === "mistakes" ? "sweep" : goal, voice, id);
         return idea({ on: picked.includes(id), title, asks, mark: badge(!takes ? "Not tested yet" : bad ? `${bad} of ${takes} unexplained` : `Fine in ${takes} takes`, !takes ? " none" : bad ? " bad" : ""), flip: on => { pickIdea(name, id, on); } });
       })) : "", rows.length > FEW ? button(allVoice ? "Show fewer" : `Show all ${rows.length}`, () => { allVoice = !allVoice; voiceIdeas(); }, { className: "text" }) : "");
+  }
+
+  // New ideas about the voice: one thing written two ways. DeepSeek writes them, the engine checks them, and they are kept in this browser.
+  const PAIRS = "offscript-pairs";
+  let writing = false, pairNote = "", pairWish = "", pairCount = 5, papers = false, showAreas = false;
+  const kept = () => get(PAIRS, { ideas: [], off: [] });
+  const pairs = () => { const mine = kept().ideas, own = new Set(mine.map(idea => idea.id)); return [...mine, ...(about.starters || []).filter(idea => !own.has(idea.id))]; };
+  const chosenPairs = () => { const off = new Set(kept().off); return pairs().filter(idea => !off.has(idea.id)); };
+  function tickPairs(ids) { save(PAIRS, { ...kept(), off: pairs().map(idea => idea.id).filter(id => !ids.includes(id)) }); }
+  // What was tried so far: in this browser, and by the whole team if this page may read the stored runs. The newest result of an idea counts.
+  function triedPairs() {
+    const data = Library.get(), live = isReal(), out = new Map(cache.pairs.map(row => [row.id, { ...row, by: "you" }]));
+    if (data?.from === "team" && live) for (const row of [...data.rows].sort((a, b) => b.created - a.created)) for (const idea of row.ideas || []) if (!out.has(idea.id)) out.set(idea.id, { ...idea, by: "the team" });
+    return out;
+  }
+  let asked = false;
+  function askTeam() {
+    if (asked || !Vault.canStore()) return;
+    asked = true;
+    let known = "";
+    Library.watch(data => { const now = data?.rows.map(row => row.id).join(); if (now !== known && !writing && setup().goal.value === "pairs" && !$("view-new").hidden && !$("voice-ideas").contains(document.activeElement)) { known = now; draw(); } });
+    if (!Library.get()) Library.load().catch(() => {});
+  }
+  // How many ideas there are for each area that research lists, and what they showed
+  const GUESS = [[/time|hour/i, "time"], [/date|month/i, "date"], [/dose|unit|weight/i, "unit"], [/digit|number/i, "number"], [/rupee|money|amount/i, "money"], [/range/i, "range"]];      // for ideas from before each one named its area
+  const areaOf = idea => idea?.area || GUESS.find(([shape]) => shape.test(idea?.title || ""))?.[1] || "";
+  function coverage(tried) {
+    const mine = pairs(), all = new Map([...mine.map(idea => [idea.id, areaOf(idea)]), ...[...tried.values()].map(row => [row.id, areaOf(row)])]);
+    return (about.areas || []).map(area => {
+      const ids = [...all].filter(([, where]) => where === area.id).map(([id]) => id), done = ids.map(id => tried.get(id)).filter(Boolean);
+      return { ...area, ideas: ids.length, tested: done.length, bad: done.filter(row => row.bad).length };
+    });
+  }
+  async function writePairs(area = "") {
+    if (!ready || writing) return;
+    writing = true; pairNote = "";
+    draw();
+    const f = setup(), tried = triedPairs(), have = new Map([...pairs().map(idea => [idea.id, { title: idea.title, pair: idea.pairs[0] }]), ...[...tried.values()].map(row => [row.id, { title: row.title, pair: row.pair }])]);
+    let found = [], sorry = "";
+    if (papers) { try { found = await Server.papers(pairWish); if (!found.length) sorry = " No new paper matched, so the ideas come from the areas alone."; } catch (error) { sorry = ` The paper search did not work (${error.message}), so the ideas come from the areas alone.`; } }
+    paperNote = sorry;
+    worker.postMessage({ type: "pair", ideas: f.ideas.value.trim(), key: ideaKey(), count: pairCount, have: JSON.stringify([...have.values()]), wish: pairWish.trim(), share: f.share.checked, area, papers: JSON.stringify(found),
+      covered: JSON.stringify(Object.fromEntries(coverage(tried).map(row => [row.id, row.ideas]))),
+      results: JSON.stringify([...tried.values()].filter(row => row.bad).map(row => `${row.title}: went wrong in ${row.bad} of ${row.all} languages (${row.where.join(", ")})`)) });
+  }
+  let paperNote = "";
+  function paired(data) {
+    writing = false;
+    const old = kept(), fresh = data.ideas.map(idea => ({ ...idea, by: "DeepSeek", at: Date.now() })), ours = fresh.filter(idea => !idea.paper);
+    if (fresh.length) { save(PAIRS, { ideas: [...fresh, ...old.ideas].slice(0, 80), off: [] }); tickPairs(ours.map(idea => idea.id)); }      // a new batch is what runs next. An idea from a paper waits for a person to tick it
+    const why = [...new Set(data.dropped.map(one => one.why))].slice(0, 3).join("; "), waits = fresh.length - ours.length;
+    pairNote = `${fresh.length ? `${many(fresh.length, "new idea")} from DeepSeek.${ours.length ? ` ${ours.length} ticked already.` : ""}${waits ? ` ${waits} from new papers: read and tick the ones you want.` : ""}` : "DeepSeek wrote nothing we could use. Try again."}${data.dropped.length ? ` ${data.dropped.length} left out, because ${why}.` : ""}${paperNote}`;
+    draw();
+    setupReady();
+  }
+  function pairFailed(text) { writing = false; pairNote = text; draw(); }
+  const paperLink = paper => make("a", { href: `https://arxiv.org/abs/${encodeURI(paper.id)}`, target: "_blank", rel: "noopener", textContent: paper.title || paper.id });
+  function areaTable(rows, hasKey) {
+    const done = rows.filter(row => row.tested).length, box = make("details", { className: "more", open: showAreas, ontoggle: () => { showAreas = box.open; } }, make("summary", { textContent: `What research lists: ${done} of ${rows.length} areas tested` }),
+      make("p", { className: "soft", textContent: "Published papers name these kinds of text as hard. New ideas go to the areas with the fewest ideas so far. An area without a fault is not proven safe." }),
+      make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Area", "Named in", "Ideas", "Result", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, rows.map(row => make("tr", {},
+        make("td", {}, make("b", { textContent: row.title }), make("small", { textContent: ` ${row.risk}` })), make("td", {}, paperLink({ ...row.paper, title: row.paper.title.split(":")[0].slice(0, 40) })), make("td", { className: "num", textContent: row.ideas }),
+        make("td", {}, badge(!row.tested ? "Not tested yet" : row.bad ? `${row.bad} of ${row.tested} went wrong` : `${row.tested} tested, all fine`, !row.tested ? " none" : row.bad ? " bad" : "")), make("td", {}, hasKey ? button("Write for this", () => writePairs(row.id), { className: "text" }) : "")))))));
+    return box;
+  }
+  function pairIdeas(where) {
+    askTeam();
+    const on = new Set(chosenPairs().map(idea => idea.id)), hasKey = Boolean(ideaKey() || setup().ideas.value.trim()), rows = pairs(), tried = triedPairs(), team = Vault.canStore();
+    const wish = make("input", { type: "text", maxLength: 300, value: pairWish, placeholder: "For example: medicine labels and clinic messages", oninput: () => { pairWish = wish.value; } });
+    const count = make("select", { onchange: () => { pairCount = Number(count.value); } }, [3, 5, 8].map(n => make("option", { value: n, textContent: `${n} ideas`, selected: n === pairCount })));
+    const search = make("input", { type: "checkbox", checked: papers && team, disabled: !team, onchange: () => { papers = search.checked; } });
+    where.replaceChildren(make("h4", { textContent: "About the voice" }), make("p", { className: "soft", textContent: "Each idea is one thing written two ways that mean the same, so both should sound the same. DeepSeek writes the ideas for areas that published research lists. Our own rules check each one before anything is paid for, and drop those they cannot confirm, or that you or the team tested already." }),
+      make("label", { className: "pair-wish" }, "What should the ideas be about? ", make("span", { className: "soft", textContent: "(optional)" }), wish),
+      make("label", { className: "switch" }, search, make("span", {}, make("b", { textContent: "Also look at new papers" }), make("span", { textContent: team ? "Searches arXiv for recent papers and shows DeepSeek their summaries. Your words above are sent to arXiv, so leave out anything private. Nobody has checked what these papers say, so you tick these ideas yourself." : "Needs the team code." }))),
+      make("div", { className: "line pair-line" }, make("button", { className: "main", type: "button", id: "pair-go", textContent: writing ? "Writing…" : "Write voice ideas", disabled: writing || !hasKey, onclick: () => writePairs() }), count, make("span", { className: "soft", textContent: hasKey ? "Written by DeepSeek on Sarvam's Token Factory" : "Writing needs a Sarvam key in Settings, or the team code. The ideas below work without one." })),
+      make("p", { className: "scouted", role: "status", id: "pair-note", textContent: pairNote, hidden: !pairNote }),
+      areaTable(coverage(tried), hasKey),
+      make("ul", {}, rows.map(idea_ => {
+        const past = tried.get(idea_.id), [one, two] = idea_.pairs[0], only = idea_.languages?.map(languageName).join(", "), area = (about.areas || []).find(row => row.id === areaOf(idea_));
+        const says = make("span", {}, `${one} should sound like ${two}. ${idea_.asks}${only ? ` Only in ${only}.` : ""}${area ? ` Area: ${area.title.toLowerCase()}.` : ""}${idea_.by ? ` By ${idea_.by}.` : ""}`, idea_.paper ? " From a new paper, not checked by us: " : "", idea_.paper ? paperLink(idea_.paper) : "", idea_.paper ? `, which says “${idea_.paper.quote}”` : "");
+        return idea({ on: on.has(idea_.id), title: idea_.title, asks: says, mark: badge(!past ? "Not tested yet" : `${past.by === "you" ? "" : "Team: "}${past.bad ? `wrong in ${past.bad} of ${many(past.all, "language")}` : `fine in ${many(past.all, "language")}`}`, !past ? " none" : past.bad ? " bad" : ""),
+          flip: yes => { tickPairs(rows.map(row => row.id).filter(id => id === idea_.id ? yes : on.has(id))); draw(); setupReady(); } });
+      })), kept().ideas.length ? button("Remove the ideas DeepSeek wrote", () => { save(PAIRS, { ideas: [], off: [] }); pairNote = ""; draw(); setupReady(); }, { className: "text" }) : "");
+  }
+  // The newest result of each idea, from the runs in this browser. A simulation says nothing about the real voice.
+  async function pairPast() {
+    const live = isReal(), seen = new Map();
+    for (const run of (await Store.runs()).sort((a, b) => b.created - a.created)) {
+      const start = run.events.find(event => event.kind === "start");
+      if (start?.goal !== "pairs" || Boolean(start.live) !== live) continue;
+      const grid = run.events.filter(event => event.kind === "grid" && event.part === "voice").at(-1);
+      for (const card of grid?.cards || []) {
+        const cells = grid.cells.filter(([id, , takes]) => id === card.id && takes), wrong = cells.filter(cell => cell[4] === "failed");
+        const idea = start.pairs?.find(idea => idea.id === card.id);
+        if (cells.length && !seen.has(card.id)) seen.set(card.id, { id: card.id, title: card.title, pair: idea?.pairs[0] || null, area: idea?.area || "", all: cells.length, bad: wrong.length, where: wrong.map(cell => languageName(cell[1])) });
+      }
+    }
+    return [...seen.values()];
   }
 
   const clear = () => save(QUEUE, { keys: [], specs: {} });
@@ -237,6 +336,6 @@ const Hypotheses = (() => {
   // A request in plain words can point at checks of the service too.
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
-  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); untick(); draw(); }
-  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, fresh, queueText, options, setOption, note: draw, scouted, scoutFailed, fixes, specOf, saveFix, dropFix };
+  async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); cache.pairs = await pairPast(); untick(); draw(); }
+  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, fresh, queueText, options, setOption, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
 })();

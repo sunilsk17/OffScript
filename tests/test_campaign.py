@@ -162,6 +162,13 @@ def test_big_sounds_are_split_and_the_summary_goes_last(monkeypatch):
     assert json.loads("".join(json.loads(out[name]) for name in out if "/run-" in name))["id"] == "night-1"
 
 
+@pytest.mark.parametrize("goal", [*campaign.GOALS, "pairs"])
+def test_every_kind_of_run_can_be_stored(goal):
+    made = {"id": "day-1", "created": 1_700_000_000_000, "ended": 1, "debug": [], "settings": {"goal": goal}, "events": [{"kind": "start", "language": "Hindi", "model": "v"}]}
+    summary = json.loads(list(files(made, {"a.wav": b"xy"}, {}).values())[-1])
+    assert summary["goal"] == goal and summary["title"].endswith(", Hindi") and len(summary["title"]) > len(", Hindi")
+
+
 def test_the_command_checks_what_it_is_given(monkeypatch):
     for words, why in ((["--rupees", "20", "--goals", "nonsense"], "nonsense"), (["--rupees", "5"], "at least as much"), (["--rupees", "900", "--each", "60"], "50")):
         with pytest.raises(SystemExit, match=why):
