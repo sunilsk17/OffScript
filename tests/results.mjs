@@ -182,6 +182,13 @@ const TESTS = {
     for (const broken of [{}, { ...good, title: "" }, { ...good, bad: 9 }, { ...good, state: "sure" }, { ...good, facts: "x" }]) assert.equal(Digest.result(broken), null);
     assert.equal(Digest.result({ ...good, facts: [["When", "x".repeat(5000)]] }).facts[0][1].length < 800, true);
   },
+  "a take with a twin is shown beside its twin, and never beside a take of something else"() {
+    const twin = { text: "hello, in full", heard: "hello in full", clip: "twin.wav", same: false }, bad = clip("a", ["sounds different from its twin (x): y"], { mirror: twin });
+    const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", { push: "p1" }, [bad]), test(2, "look", { push: "p2" }, [clip("b")])]))]);
+    assert.deepEqual([fault.sample.good.clip, fault.sample.good.sent, fault.sample.good.twin], ["twin.wav", "hello, in full", true]);
+    const [other] = Digest.faults([Digest.make(run("r2", [test(1, "look", { push: "p1" }, [clip("a", ["changed words: x"])]), test(2, "look", { push: "p2" }, [clip("b")])]))]);
+    assert.deepEqual([other.sample.good.clip, Boolean(other.sample.good.twin)], ["b.wav", false]);
+  },
   "number cleaning that did nothing is never shown as a failed fix"() {
     const point = { number: "exact", style: "plain" }, bad = ["fact:amount: heard 5"];
     const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", point, [clip("a", bad)]), { kind: "remember", entry: { check: "fact:amount", says: "x", held: true, right: 1, of: 1, rows: [{ fails: true, point }], facts: [["With words", "4 of 4 came out right"], ["With number cleaning", "0 of 4 came out right"]] } }]))]);
