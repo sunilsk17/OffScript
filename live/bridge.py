@@ -11,7 +11,7 @@ import tomllib
 from dataclasses import replace
 from pathlib import Path
 
-from offscript import compare, details, digits, facts, feelings, focus, hearing, mirror, pack, pairs, prove, repair, report, rules, strain, tone
+from offscript import areas, compare, details, digits, facts, feelings, focus, hearing, mirror, pack, pairs, prove, repair, report, rules, strain, tone
 from offscript.agent import Agent
 from offscript.budget import Budget, OutOfBudget
 from offscript.config import public_voice, read_voices
@@ -393,7 +393,7 @@ def about():
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
                   "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
                   "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS), ("mirror", mirror.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES), "planted": hearing.PLANTED, "cards": {row["id"]: {"title": row["title"], "asks": row["asks"]} for row in amount_ideas()},
-                  "strains": strain_ideas(), "starters": pairs.STARTERS,
+                  "strains": strain_ideas(), "starters": pairs.STARTERS, "areas": list(areas.AREAS.values()),
                   "amounts": {"ending": SAYS["ending"], "size": SAYS["size"]},
                   "hypotheses": [c._asdict() for c in CHECKS], "seeds": SEEDS, "categories": CATEGORIES, "fixes": FIXES, "suspects": digits.SUSPECTS})
 
@@ -657,7 +657,7 @@ def scout(live, ideas_key, settings, count, second, past, sarvam_key="", share=F
     return dumps({"type": "scouted", "ideas": ready, "dropped": dropped, "mended": mended, "by": "DeepSeek" if think else "code"})
 
 
-def voice_ideas(ideas_key, sarvam_key, count, have, wish="", results="", share=False):
+def voice_ideas(ideas_key, sarvam_key, count, have, wish="", results="", share=False, covered="", area="", papers=""):
     """New voice tests from DeepSeek: one thing written two ways. Code checks each idea, and nothing is said aloud here."""
     if ideas_key.strip():
         good_key(ideas_key.strip())
@@ -665,7 +665,7 @@ def voice_ideas(ideas_key, sarvam_key, count, have, wish="", results="", share=F
     if not think:
         raise ValueError("DeepSeek needs a key to write ideas. Add your Sarvam key in Settings, or use the ideas below.")
     try:
-        found, dropped = pairs.write(think, count, json.loads(have or "[]"), wish, json.loads(results or "[]") if share else ())      # results leave only with the person's OK
+        found, dropped = pairs.write(think, count, json.loads(have or "[]"), wish, json.loads(results or "[]") if share else (), json.loads(covered or "{}"), area, json.loads(papers or "[]"))      # results leave only with the person's OK
     except (ApiError, NoAccess, pairs.NoIdeas, OSError) as problem:
         raise ValueError(f"DeepSeek wrote no ideas. {problem}") from None
     return dumps({"type": "paired", "ideas": found, "dropped": dropped})

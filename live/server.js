@@ -18,6 +18,12 @@ const Server = (() => {
       .then(found => { if (mine === turn) { may = found; draw(); } });
     return asked;
   }
+  // Recent papers about a subject, found on arXiv by our server. Only the team may ask.
+  async function papers(about) {
+    const reply = await fetch(`${URL_}/papers?q=${encodeURIComponent(about.slice(0, 200))}`, { cache: "no-store", credentials: "omit", headers: { "x-offscript-code": code() } }), data = await reply.json().catch(() => ({}));
+    if (!reply.ok || !Array.isArray(data.papers)) throw new Error(reply.status === 404 ? "the server does not have it yet" : "no answer");
+    return data.papers;
+  }
   function draw() {
     const f = setup();
     $("team-box").hidden = !URL_;
@@ -55,6 +61,7 @@ const Server = (() => {
     try { localStorage.removeItem(TEAM); sessionStorage.removeItem(LINK); } catch { /* ignore */ }
   }
   return {
+    papers,
     check, enter, join, leave, code, url: URL_, may: () => may, ready: () => asked,
     show(open) { opened = open; draw(); },
     // Stands in for a Sarvam key. live/bridge.py sends requests with one of these to our server.

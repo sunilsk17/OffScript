@@ -5,7 +5,7 @@ async function start(base, pyodideBase, privateFiles) {
   importScripts(pyodideBase + "pyodide.js");
   const python = await loadPyodide({ indexURL: pyodideBase });
   await python.loadPackage("numpy", { messageCallback: () => {} });
-  const files = ["__init__", "agent", "amounts", "audio", "budget", "checks", "compare", "config", "deepseek", "details", "digits", "explore", "facts", "fake", "feelings", "focus", "forecast", "grid", "ideas", "judge", "lab", "languages", "limits", "lines", "mirror", "strain", "examine", "hearing",
+  const files = ["__init__", "agent", "amounts", "areas", "audio", "budget", "checks", "compare", "config", "deepseek", "details", "digits", "explore", "facts", "fake", "feelings", "focus", "forecast", "grid", "ideas", "judge", "lab", "languages", "limits", "lines", "mirror", "strain", "examine", "hearing",
     "messages", "notebook", "odds", "pack", "pairs", "prove", "repair", "report", "review", "rules", "sarvam", "seeds", "selftest", "shield", "spec", "stats", "surface", "sweep", "trail", "threats", "tone", "variants"].map(name => `offscript/${name}.py`);
   files.push("live/bridge.py", "voices.example.toml", "lines/proof.json", "lines/messages.json", "lines/limits.json", "lines/numbers.json", ...["bengali", "english", "gujarati", "hindi", "kannada", "malayalam", "marathi", "odia", "punjabi", "short", "tamil", "telugu"].map(name => `lines/${name}.jsonl`));
   for (const folder of ["offscript", "live", "lines"]) python.FS.mkdirTree("/app/" + folder);
@@ -69,7 +69,7 @@ onmessage = async ({ data }) => {
     if (data.type === "judge") tell(agent.judge_lessons(data.text, data.said));
     if (data.type === "compare") agent.compare_once(data.seed, tell);
     if (data.type === "scout") tell(agent.scout(data.live, data.ideas || "", data.settings, data.count, data.second, data.past, data.key || "", data.share || false, data.have || "", data.wish || ""));
-    if (data.type === "pair") tell(agent.voice_ideas(data.ideas || "", data.key || "", data.count, data.have, data.wish || "", data.results || "", data.share || false));
+    if (data.type === "pair") tell(agent.voice_ideas(data.ideas || "", data.key || "", data.count, data.have, data.wish || "", data.results || "", data.share || false, data.covered || "", data.area || "", data.papers || ""));
     if (data.type === "fix") tell(agent.fix_check(data.item, data.wish || "", data.ideas || "", data.key || "", data.settings, data.live, data.second));
     if (data.type === "vet") tell(agent.vet_fix(data.id, data.patch, data.spec || "", data.settings, data.live, data.second));
     if (data.type === "calibrate") tell(agent.calibrate(data.id, data.spec || "", data.language));
