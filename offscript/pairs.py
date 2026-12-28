@@ -22,11 +22,11 @@ EXPLORE, EXAMPLES, LONGEST, MOST = 2, 4, 40, 10      # examples to explore with,
 SHORT = {
     "dr": "doctor", "mr": "mister", "prof": "professor", "smt": "shrimati", "govt": "government", "dept": "department", "co": "company", "ltd": "limited", "pvt": "private", "rd": "road", "apt": "apartment", "bldg": "building", "approx": "approximately",
     "vs": "versus", "km": "kilometre", "kms": "kilometre", "kg": "kilogram", "kgs": "kilogram", "gm": "gram", "mg": "milligram", "mcg": "microgram", "ml": "millilitre", "cm": "centimetre", "mm": "millimetre", "gb": "gigabyte", "mb": "megabyte", "tb": "terabyte", "sq": "square", "ft": "feet",
-    "hr": "hour", "hrs": "hour", "min": "minute", "mins": "minute", "sec": "second", "secs": "second", "kmph": "kilometre per hour", "ac": "air conditioner", "tv": "television",
+    "hr": "hour", "hrs": "hour", "yr": "year", "yrs": "year", "mth": "month", "mths": "month", "wk": "week", "wks": "week", "ltr": "litre", "sqft": "square feet", "flr": "floor", "ext": "extension", "min": "minute", "mins": "minute", "sec": "second", "secs": "second", "kmph": "kilometre per hour", "ac": "air conditioner", "tv": "television",
     "mon": "monday", "tue": "tuesday", "wed": "wednesday", "thu": "thursday", "fri": "friday", "sat": "saturday", "sun": "sunday",
 }
 SAME = {"kilometer": "kilometre", "kilometers": "kilometre", "kilometres": "kilometre", "kilograms": "kilogram", "grams": "gram", "milligrams": "milligram", "micrograms": "microgram", "millilitres": "millilitre", "milliliter": "millilitre", "milliliters": "millilitre", "centimeter": "centimetre",
-        "centimeters": "centimetre", "centimetres": "centimetre", "hours": "hour", "minutes": "minute", "seconds": "second", "foot": "feet", "litres": "litre", "liter": "litre", "liters": "litre", "rupee": "rupees", "percentage": "percent", "gigabytes": "gigabyte", "megabytes": "megabyte"}
+        "centimeters": "centimetre", "centimetres": "centimetre", "hours": "hour", "years": "year", "months": "month", "weeks": "week", "minutes": "minute", "seconds": "second", "foot": "feet", "litres": "litre", "liter": "litre", "liters": "litre", "rupee": "rupees", "percentage": "percent", "gigabytes": "gigabyte", "megabytes": "megabyte"}
 SIGNS = {"%": " percent ", "&": " and ", "+": " plus ", "=": " equals ", "@": " at ", "°c": " degrees celsius ", "°f": " degrees fahrenheit ", "°": " degrees ", "~": " about ", "×": " times ", "÷": " divided by ", "±": " plus or minus "}
 MONTHS = [name.lower() for name in details.MONTHS["en-IN"].split()]
 MONTH = "|".join(f"{name[:3]}(?:{name[3:]})?" for name in MONTHS) + "|sept"
@@ -93,6 +93,28 @@ def _clock(m):
     return _token("clock", hour % 12 + 12 * (half == "p") if half else hour, minute)
 
 
+PER = {"mo": "month", "month": "month", "yr": "year", "year": "year", "wk": "week", "week": "week", "day": "day", "night": "night", "hr": "hour", "hour": "hour", "kg": "kg", "ltr": "litre", "person": "person"}
+FORMS = {r"\ba/c(?= no\b)": "account", r"\bs/o\b": "son of", r"\bd/o\b": "daughter of", r"\bc/o\b": "care of", r"\bw\.e\.f\.?(?!\w)": "with effect from", r"\bh\. ?no\b": "house no", r"\bopp\.": "opposite", r"\bnr\.": "near"}      # what forms and addresses write short
+
+
+def _joined(text):
+    """Dates, ranges, rates and sizes that are written with a sign or no space between their parts, in full."""
+    text = re.sub(rf"\b(\d\d?)-?({MONTH})-?(\d\d)\b", r"\1 \2 20\3", text)                    # 07mar25
+    text = re.sub(rf"\b({MONTH})\s?['’](\d\d)\b", r"\1 20\2", text)                         # mar'25
+    text = re.sub(r"\b([01]\d|2[0-3])([0-5]\d) ?hrs\b", r"\1:\2", text)
+    text = re.sub(r"(\b\d\d?:\d\d(?: ?[ap]m)?) ?- ?(?=\d\d?:\d\d)", r"\1 to ", text)
+    text = re.sub(r"\b(inr|usd|rs)(?=\d)", r"\1 ", text)
+    text = re.sub(r"\busd (?=\d)", "$", text)
+    text = re.sub(r"((?:₹|\brs\b\.?|\binr\b) ?\d[\d,]*(?:\.\d+)?) ?- ?(?=(?:₹|rs\b\.?|inr\b)? ?\d)", r"\1 to ", text)
+    text = re.sub(rf"(?<=\d) ?/ ?({'|'.join(PER)})\b", lambda m: f" per {PER[m[1]]}", text)
+    text = re.sub(r"\b(\d) ?(?:'|’|ft\b) ?(\d\d?) ?(?:\"|”|''|in\b)", r"\1 feet \2 inches", text)
+    text = re.sub(r"\bbp:? (\d{2,3})/(\d{2,3})\b", r"bp \1 over \2", text)
+    text = re.sub(r"(?<![\d/])(\d{3})/(\d)(?![\d/])", r"\1 for \2", text)                      # a cricket score
+    for short, full in FORMS.items():
+        text = re.sub(short, full, text)
+    return text
+
+
 def _shorthand(text):
     """What banks, clinics and price tags write short, in full."""
     text = re.sub("[−–](?=\\s?(?:₹|\\d|ve\\b))", "-", text)                         # a true minus sign, or a dash in its place
@@ -108,7 +130,7 @@ def _shorthand(text):
 
 def meaning(text):
     """What the text says, in one fixed form. Two ways of writing the same thing come out the same."""
-    text = _shorthand(re.sub(r"(\d+)?\s?([¼½¾⅓⅔⅛])", _fraction, str(text)).lower())
+    text = _joined(_shorthand(re.sub(r"(\d+)?\s?([¼½¾⅓⅔⅛])", _fraction, str(text)).lower()))
     text = re.sub(r"\bhalf\b", "0.5", _in_words(re.sub(r"(\d+) and a half\b", r"\1.5", text)))
     text = re.sub(r"(?<![\d/])([1-9])/([2-9]|10)(?![\d/])", lambda m: f" {int(m[1]) / int(m[2]):.4g} " if int(m[1]) < int(m[2]) else m[0], text)
     text = re.sub(r"\b(\d\d?)\.(\d\d)(?= ?[ap]\.?m\b)", r"\1:\2", text)
