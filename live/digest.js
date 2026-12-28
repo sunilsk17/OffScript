@@ -5,7 +5,7 @@
 //
 // Change VERSION whenever a row would come out differently. Older rows are then made again from their stored runs, at no cost.
 const Digest = (() => {
-  const VERSION = 3, LONGEST = 700, SAMPLES = 2;
+  const VERSION = 4, LONGEST = 700, SAMPLES = 2;
   const all = (run, kind) => run.events.filter(event => event.kind === kind);
   const start = run => all(run, "start")[0] || {}, done = run => all(run, "done").at(-1) || {};
   const most = (run, name) => run.events.reduce((top, event) => Math.max(top, event[name] || 0), 0);
@@ -206,6 +206,14 @@ const Digest = (() => {
 
   // One run as a row
   // First tries are counted by test, language, style and speaker together, so any of them can be filtered later. `at` says where the run is stored.
+  // The voice ideas that a run tried, so the team does not test the same thing twice: what each is, and in how many languages it went wrong
+  function tried(run, meta) {
+    const grid = run.events.filter(event => event.kind === "grid" && event.part === "voice").at(-1);
+    return (meta.pairs || []).map(idea => {
+      const cells = (grid?.cells || []).filter(([id, , takes]) => id === idea.id && takes), bad = cells.filter(cell => cell[4] === "failed");
+      return { id: idea.id, title: cut(idea.title), area: idea.area || "", pair: idea.pairs?.[0] || null, all: cells.length, bad: bad.length, where: bad.map(cell => languageOf(cell[1])) };
+    }).filter(idea => idea.all);
+  }
   function make(run, words = {}, at = {}) {
     const meta = start(run);
     if (meta.pairs) words = { ...words, kinds: { ...words.kinds, ...Object.fromEntries(meta.pairs.map(idea => [idea.id, { title: idea.title, asks: idea.asks }])) } };      // only the run knows the names of its ideas
@@ -231,7 +239,7 @@ const Digest = (() => {
     for (const { feeling } of clips) if (feeling?.asked) { const cell = felt[feeling.asked] ||= [0, 0, 0]; cell[{ yes: 0, unsure: 2 }[feeling.verdict] ?? 1] += 1; }
     const checked = unique(all(run, "check").filter(item => !["skipped", "invalid"].includes(item.status)).map(item => languageOf(item.language)));
     const strain = run.events.filter(event => event.strain).at(-1)?.strain, calls = end.calls || run.calls || {}, votes = Object.values(run.ears || {}).filter(vote => vote.answer !== "unsure" && vote.machine !== "unsure" && vote.answer);
-    return { v: VERSION, id: run.id, folder: at.folder || "", seal: at.seal || "", parts: at.parts || null, created: run.created, ended: run.ended || null, live: Boolean(meta.live), picked: Boolean(meta.picked), voice: meta.model || "", goal: meta.goal || "", language: languageOf(meta.language),
+    return { v: VERSION, id: run.id, folder: at.folder || "", seal: at.seal || "", parts: at.parts || null, created: run.created, ended: run.ended || null, live: Boolean(meta.live), picked: Boolean(meta.picked), ideas: tried(run, meta), voice: meta.model || "", goal: meta.goal || "", language: languageOf(meta.language),
       languages: unique([...cells.values()].map(cell => cell[1]).concat(faults.flatMap(one => one.languages)).concat(checked).concat(cells.size || checked.length || /^(mixed|every|\d+) languages?$/i.test(meta.language || "") ? [] : languageOf(meta.language))), clips: most(run, "made"), tests: tests.length, spent: most(run, "spent"), costs: end.costs || {}, calls: Object.fromEntries(Object.entries(calls).filter(([, value]) => typeof value === "number")), why: end.why || (run.ended ? "" : "stopped early"),
       takes: { all: clips.length, bad: clips.filter(wrong).length, unsure: clips.filter(clip => clip.doubt && !wrong(clip)).length, warned: clips.filter(clip => (clip.warnings || []).length).length }, cells: [...cells.values()], names, flags: [...flags.values()],
       proofs: all(run, "remember").map(({ entry }) => ({ check: entry.check, says: entry.says, held: Boolean(entry.held), right: entry.right || 0, of: entry.of || 0, by: entry.by || "", prism: entry.forecast?.prism ?? null, simple: entry.forecast?.simple ?? null })),

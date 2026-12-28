@@ -330,6 +330,23 @@ const TESTS = {
   },
 
   // The server
+  async "only the team can search for papers, and gets clean text"() {
+    const { default: server } = await import(`data:text/javascript,${encodeURIComponent(read("server/worker.js").replace(/^import .*cloudflare:workers.*$/m, "class DurableObject {}"))}`), asked = [], real = globalThis.fetch;
+    globalThis.fetch = async url => { asked.push(new URL(url)); return new Response('<feed><entry><id>http://arxiv.org/abs/2511.03080v2</id><published>2025-11-05T00:00:00Z</published><title>Dates &amp;\n  times</title><summary> A <b>short</b> one </summary></entry><entry><id>http://arxiv.org/abs/bad id</id><title>x</title></entry></feed>'); };
+    try {
+      const ask = (code, q) => server.fetch(new Request(`https://x.dev/papers?q=${encodeURIComponent(q)}`, { headers: { origin: "https://sunilsk17.github.io", "x-offscript-code": code } }), { TEAM_CODE: "t".repeat(16), GUEST_CODE: "g".repeat(16) });
+      assert.equal((await ask("g".repeat(16), "dates")).status, 403);
+      assert.equal(asked.length, 0);
+      assert.deepEqual(await (await ask("t".repeat(16), 'medicine labels") OR all:cats')).json(), { papers: [{ id: "2511.03080", title: "Dates & times", summary: "A short one", published: "2025-11-05" }] });
+      const query = asked[0].searchParams.get("search_query");
+      assert.ok(query.includes("abs:medicine OR abs:labels") && !query.includes('labels"') && !query.includes("all:cats") && asked.length === 2);
+    } finally { globalThis.fetch = real; }
+  },
+  "a row keeps which voice ideas were tried and where they went wrong"() {
+    const ideas = [{ id: "p-1", title: "Units", area: "unit", asks: "", pairs: [["5 km", "5 kilometres"]] }, { id: "p-2", title: "Not reached", asks: "", pairs: [["a", "b"]] }];
+    const row = make(run("r1", [{ kind: "grid", part: "voice", cards: [], languages: [], cells: [["p-1", "hi-IN", 3, 3, "failed"], ["p-1", "ta-IN", 1, 0, "passed once"], ["p-2", "hi-IN", 0, 0, "to test"]] }], { goal: "pairs", pairs: ideas }));
+    assert.deepEqual(row.ideas, [{ id: "p-1", title: "Units", area: "unit", pair: ["5 km", "5 kilometres"], all: 2, bad: 1, where: ["Hindi"] }]);
+  },
   async "the server lets a guest read the index, and only the team change it"() {
     const { default: server } = await import(`data:text/javascript,${encodeURIComponent(read("server/worker.js").replace(/^import .*cloudflare:workers.*$/m, "class DurableObject {}"))}`);
     const env = { TEAM_CODE: "made-up-team-code-1", GUEST_CODE: "made-up-guest-code-1", HF_TOKEN: "made-up", DATASET: "a/b" }, real = globalThis.fetch;

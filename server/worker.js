@@ -108,6 +108,25 @@ async function hub(request, env, may, path, search) {
   return new Response(reply.body, { status: reply.status, headers: { "Content-Type": reply.headers.get("content-type") || "application/json" } });
 }
 
+// Recent papers on what voices read wrongly, from arXiv's free search. Only titles and summaries. The page cannot ask arXiv itself.
+const SPEECH = '(ti:"text-to-speech" OR ti:TTS OR ti:"speech synthesis" OR abs:"text-to-speech")', READING = '(abs:pronunciation OR abs:normalization OR abs:numbers OR abs:"named entities" OR abs:mispronunciation)';
+const NEWEST = `${SPEECH} AND (abs:"text normalization" OR abs:mispronunciation OR abs:"pronunciation errors" OR ((ti:benchmark OR ti:evaluating OR ti:evaluation) AND ${READING}))`;
+async function papers(env, may, words) {
+  if (!may.team) return refuse(403, "Only the team can search for papers.");
+  const asked = [...new Set(words.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(word => word.length > 2 && !COMMON.has(word)))].slice(0, 6);
+  const plain = text => (text || "").replace(/<[^>]*>/g, " ").replace(/&(lt|gt|amp|quot|#39|apos);/g, (_, name) => ({ lt: "<", gt: ">", amp: "&", quot: '"' })[name] || "'").replace(/\s+/g, " ").trim();
+  const part = (entry, name) => plain(entry.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1]);
+  const search = async (query, most) => {
+    const reply = await fetch(`${env.PAPERS_URL || "https://export.arxiv.org"}/api/query?${new URLSearchParams({ search_query: query, max_results: String(most), sortBy: "submittedDate" })}`, { cf: { cacheTtl: 86400, cacheEverything: true } });
+    if (!reply.ok) throw new Error("no answer");
+    return [...(await reply.text()).matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) => ({ id: part(entry, "id").replace(/^.*\/abs\//, "").replace(/v\d+$/, ""), title: part(entry, "title").slice(0, 160), summary: part(entry, "summary").slice(0, 1200), published: part(entry, "published").slice(0, 10) }));
+  };
+  let found;
+  try { found = [...(asked.length ? await search(`${SPEECH} AND ${READING} AND (${asked.map(word => `abs:${word}`).join(" OR ")})`, 3) : []), ...await search(NEWEST, 6)]; } catch { return refuse(502, "arXiv did not answer."); }
+  return answer(200, { papers: [...new Map(found.filter(one => /^[\w.-]+(\/\d+)?$/.test(one.id) && one.title).map(one => [one.id, one])).values()] });
+}
+const COMMON = new Set("the and for with from that this what are how our about into like text texts voice voices speech message messages test tests words word india indian".split(" "));
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), origin = request.headers.get("origin") || "";
@@ -120,6 +139,7 @@ export default {
       if (LOCAL.test(origin) && !request.headers.get("x-offscript-code")) reply = refuse(403, "Add a code to use this from your own computer.");
       else if (url.pathname === "/may" && request.method === "GET") reply = answer(200, { ...may, tests: may.tests && keysOf(env).length > 0, results: may.results && there(env.HF_TOKEN), store: may.store && there(env.HF_TOKEN), limit: may.team ? null : limitsOf(env).visitor });
       else if (url.pathname.startsWith("/sarvam/")) reply = await sarvam(request, env, may, url.pathname.slice(7), url.search);
+      else if (url.pathname === "/papers" && request.method === "GET") reply = await papers(env, may, (url.searchParams.get("q") || "").slice(0, 200));
       else if (url.pathname.startsWith("/hub/")) reply = await hub(request, env, may, url.pathname.slice(4), url.search);
       else reply = refuse(404, "Not found.");
     } catch { reply = refuse(500, "The server had a problem."); }      // the reason could hold something private
