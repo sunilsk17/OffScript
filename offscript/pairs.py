@@ -101,7 +101,7 @@ def meaning(text):
     text = re.sub(r"\bhalf\b", "0.5", _in_words(re.sub(r"(\d+) and a half\b", r"\1.5", text)))
     text = re.sub(r"(?<![\d/])([1-9])/([2-9]|10)(?![\d/])", lambda m: f" {int(m[1]) / int(m[2]):.4g} " if int(m[1]) < int(m[2]) else m[0], text)
     text = re.sub(r"\b(\d\d?)\.(\d\d)(?= ?[ap]\.?m\b)", r"\1:\2", text)
-    text = "".join(str(unicodedata.digit(c)) if c.isdecimal() else c for c in text if unicodedata.category(c) != "Cf")
+    text = "".join(str(unicodedata.digit(c)) if c.isdecimal() else "-" if c == "\u2212" or unicodedata.category(c) == "Pd" else c for c in text if unicodedata.category(c) != "Cf")
     date = lambda d, m, y="": _token("date", int(d), int(m), _year(y) if y else "")
     month = lambda name: next(n for n, full in enumerate(MONTHS, 1) if full.startswith(name[:3]))
     text = re.sub(r"\b(\d{4})-(\d\d?)-(\d\d?)\b", lambda m: date(m[3], m[2], m[1]) if 1 <= int(m[2]) <= 12 else m[0], text)
@@ -128,9 +128,15 @@ def meaning(text):
 _join = lambda text: re.sub(r"(?<!\d) | (?!\d)", "", re.sub(r"\s+", " ", _letters(text, ".")).strip())      # a space matters only between two numbers
 
 
+def _spelled(one, two):
+    """Is one of them a word such as PIN, and the other its letters, P I N? Most people say the word, so both readings are right and nothing can be compared."""
+    letters = lambda text: re.search(r"(?<!\w)(?:[A-Za-z][ .]+){2,}[A-Za-z]\b", text)
+    return any(letters(a) and any(w.isalpha() and re.search(r"[aeiou]", w, re.I) and w.lower() == re.sub(r"\W", "", letters(a)[0]).lower() for w in b.split()) for a, b in ((one, two), (two, one)))
+
+
 def same(one, two):
     """Do two texts say the same thing, by our rules?"""
-    return _join(meaning(one)) == _join(meaning(two))
+    return not _spelled(one, two) and _join(meaning(one)) == _join(meaning(two))
 
 
 def loose(one, two):

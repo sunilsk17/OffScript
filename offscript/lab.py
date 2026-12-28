@@ -358,9 +358,9 @@ class Lab:
     def natural(self, script, usual, heard):
         """How sure Prism is that this is a correct way to read a text aloud, from 0 to 1, next to a reading known to be right.
 
-        Asked only if two readings mean the same, it let some clear mistakes pass. Asked this way, they got 0.1 or less and natural readings 0.25 or more, in 18 examples."""
+        Asked only if two readings mean the same, it let some clear mistakes pass. Asked this way, clear mistakes got 0.1 or less, and 11 of 12 natural readings 0.3 or more."""
         ask = {"meaning": {"type": "noul", "instructions": "A voice read 'script' aloud. 'usual' is a correct reading. 'heard' is what was said another time. Would people who speak this language say 'heard' as a natural and "
-                           "correct way to read 'script'? Answer no if a time, date or amount is read digit by digit or with the word point where nobody would do that, if something is missing, or if a word makes no sense."}}
+                           "correct way to read 'script'? Answer no if a time, date or amount is read digit by digit or with the word point where nobody would do that, if something is missing, or if a word makes no sense. A reading that is common in India is correct, such as one by two for 1/2."}}
         def judge():
             answers, tokens = self.api.judge({"script": script, "usual": usual, "heard": heard}, ask)
             return answers, tokens * PRISM_PER_MILLION / 1e6
