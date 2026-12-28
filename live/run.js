@@ -160,7 +160,7 @@ const voiceRows = goal => goal === "feelings" ? about.styles.filter(id => id !==
 // How big a first pass over all the squares is.
 function firstPass() {
   const goal = setup().goal.value;
-  return goal !== Suite.ALL ? sizeOf(goal) : Suite.parts().map(sizeOf).reduce((sum, one) => ({ ...sum, ...Object.fromEntries(["ideas", "services", "squares", "clips", "cost", "time"].map(name => [name, sum[name] + one[name]])) }));
+  return goal !== Suite.ALL ? sizeOf(goal) : Suite.parts().map(sizeOf).reduce((sum, one) => ({ ...sum, ...Object.fromEntries(["ideas", "services", "squares", "clips", "cost", "time"].map(name => [name, sum[name] + one[name]])) }), { ...sizeOf("api"), ideas: 0, services: 0, squares: 0, clips: 0, cost: 0, time: 0 });
 }
 function sizeOf(goal) {
   const languages = swept().length, voice = goal !== "api", picked = goal === "pairs" ? Hypotheses.chosenPairs().length : voice && plan?.goal === goal ? plan[goal === "feelings" ? "styles" : "kinds"].length : 0, ideas = voice ? picked || voiceRows(goal).length : 0;
@@ -217,7 +217,7 @@ function planned(card) {
   plan = card;
   repeat = null;
   const form = setup(), named = card.languages.map(code => about.languages[code]);
-  form.goal.value = Suite.ALL;      // the plan steers its own part, and the others run as well
+  form.goal.value = Suite.ALL;
   if (card.languages.length === 1) form.language.value = card.languages[0];
   if (card.languages.length > 1) { form.language.value = EVERY; tickLanguages(card.languages); }
   if (card.scene) form.scene.value = card.scene;
@@ -242,7 +242,7 @@ function drawPlan() {
     return node;
   }));
   const none = aims(goal) && !aimed;
-  $("plan").replaceChildren(make("h3", { textContent: "Your plan" }), make("p", { className: "soft", textContent: `${plan.note || ""} ${none || !aimed ? "" : `Most of the part “${GOALS[goal]}” goes to: ${picked(goal).map(id => voiceRows(goal).find(([name]) => name === id)?.[1] || styleName(id)).join(", ")}.`} All the other parts run too. ${plan.by === "code" ? "" : `Read by ${plan.by}.`}`.replace(/\s+/g, " ").trim() }),
+  $("plan").replaceChildren(make("h3", { textContent: "Your plan" }), make("p", { className: "soft", textContent: `${plan.note || ""} ${none || !aimed ? "" : `Most of the part “${GOALS[goal]}” goes to: ${picked(goal).map(id => voiceRows(goal).find(([name]) => name === id)?.[1] || styleName(id)).join(", ")}.`} ${plan.by === "code" ? "" : `Read by ${plan.by}.`}`.replace(/\s+/g, " ").trim() }),
     ...(["limits", "details", "mirror"].includes(goal) && !isEvery() ? [make("b", { textContent: "Said in this style" }), said] : []),
     ...(aimed && !isEvery() ? [make("label", { className: "slider", htmlFor: "share" }, make("span", {}, "Voice tests that stay on the ticked ideas ", says), share, make("small", { textContent: "The rest look elsewhere, for faults you did not think of." }))] : []),
     button("Clear the plan", () => { plan = null; $("focus-text").value = ""; Hypotheses.clear(); drawPlan(); setupReady(); }, { className: "text" }));
@@ -268,13 +268,13 @@ function drawTicket() {
   const guest = isHouse() && !Server.may().team, services = repeat || guest ? 0 : Hypotheses.count();
   const full = form.goal.value === Suite.ALL, parts = Suite.parts().length;
   const every = repeat ? repeat.every : isEvery(), lessons = lots && !live ? 0 : Learn.count(every && form.goal.value === "mistakes" ? "sweep" : form.goal.value, live ? modelId() : pretendName(form));
-  $("ticket").replaceChildren(...facts([["Test", full ? `Everything, in ${many(parts, "part")}: ${Suite.parts().map(goal => GOALS[goal].toLowerCase()).join(", ")}` : `Again: ${GOALS[form.goal.value]}`], full && ["Listed ideas", [Hypotheses.sayTicked(), change("ideas")]], form.goal.value === "pairs" && !repeat && ["Voice ideas", [Hypotheses.chosenPairs().length ? `${cap(Hypotheses.chosenPairs().map(idea => idea.title.toLowerCase()).join(", "))}. Only these run` : "None ticked yet", change("ideas")]], wanted && ["Voice ideas", [`${cap([...wanted.kinds.map(id => voiceRows(wanted.goal).find(([name]) => name === id)?.[1] || id), ...(every && wanted.goal !== "feelings" ? [] : wanted.styles.map(styleName))].map(text => text[0].toLowerCase() + text.slice(1)).join(", "))}. ${every ? "Only these run" : `${wanted.share}% of tests stay on it`}`, change("ideas")]],
+  $("ticket").replaceChildren(...facts([["Test", full ? [parts ? `${many(parts, "part")}: ${Suite.parts().map(goal => GOALS[goal].toLowerCase()).join(", ")}` : "No part is ticked", change("set-test")] : `Again: ${GOALS[form.goal.value]}`], full && Hypotheses.sayTicked(Suite.parts()) && ["Ideas from the list", [Hypotheses.sayTicked(Suite.parts()), change("ideas")]], form.goal.value === "pairs" && !repeat && ["Voice ideas", [Hypotheses.chosenPairs().length ? `${cap(Hypotheses.chosenPairs().map(idea => idea.title.toLowerCase()).join(", "))}. Only these run` : "None ticked yet", change("ideas")]], wanted && ["Voice ideas", [`${cap([...wanted.kinds.map(id => voiceRows(wanted.goal).find(([name]) => name === id)?.[1] || id), ...(every && wanted.goal !== "feelings" ? [] : wanted.styles.map(styleName))].map(text => text[0].toLowerCase() + text.slice(1)).join(", "))}. ${every ? "Only these run" : `${wanted.share}% of tests stay on it`}`, change("ideas")]],
     full ? null : services ? ["Service ideas", [form.goal.value === "api" ? `Only the ${many(services, "ticked idea")}` : `${many(services, "idea")}, before the voice test`, change("ideas")]] : !repeat && form.goal.value !== "api" && ["Service ideas", guest ? ["Need your own Sarvam key, so they will not run", change("set-voice")] : ["None ticked, so the security checks of the service will not run", change("ideas")]],
     ["Voice", [live ? modelName(modelId()) : lots ? "A random pretend voice, picked when you press Start" : `Pretend voice ${repeat?.voice || form.pretend.value}`, change("set-voice")]], live && ["Speaker", [repeat ? repeat.speakers?.[0] || "As in Settings" : lots ? "Random, picked when you press Start" : speaker || "Loading", change("set-voice")]],
     ["Language", [every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}, every idea in each` : form.language?.value === RANDOM ? (form.goal.value === "customer" ? "One random language for the voice test, a different one for each service idea" : "A mix. Every test gets a random language") : chosen("language") || "Loading", change("set-voice")]], ["Used for", [form.scene?.value === RANDOM ? "Random, picked when you press Start" : chosen("scene") || "Loading", change("set-voice")]],
-    ["Size", [repeat && every ? "The same as last time" : every ? `${many(firstPass().squares, "square")}, then repeats of what looks wrong` : `Up to ${many(Number(form.tests.value) || 0, "different test")}${full ? " in each part" : ""}, then repeats of what looks wrong`, change("set-voice")]], ["Cost", !live ? "Free" : full ? `Stops at ${rupees(mostSpent())}, shared by the ${parts} parts: about ${rupees(mostSpent() / parts)} each.${mostSpent() / parts < PROOF_CLIPS * CLIP_COST ? ` Proving a cause takes about ${rupees(PROOF_CLIPS * CLIP_COST)}, so expect faults to be found, but few to be explained.` : ""}` : `Stops at ${rupees(mostSpent())}`]]));
+    ["Size", [repeat && every ? "The same as last time" : every ? `${many(firstPass().squares, "square")}, then repeats of what looks wrong` : `Up to ${many(Number(form.tests.value) || 0, "different test")}${full && parts > 1 ? " in each part" : ""}, then repeats of what looks wrong`, change("set-voice")]], ["Cost", !live ? "Free" : full && parts > 1 ? `Stops at ${rupees(mostSpent())}, shared by the ${parts} parts: about ${rupees(mostSpent() / parts)} each.${mostSpent() / parts < PROOF_CLIPS * CLIP_COST ? ` Proving a cause takes about ${rupees(PROOF_CLIPS * CLIP_COST)}, so expect faults to be found, but few to be explained.` : ""}` : `Stops at ${rupees(mostSpent())}`]]));
   $("learn-note").textContent = repeat ? "Repeats an old run, with the notebook as it was then. Today's notebook is not changed." : lots && !live ? "Starts with the lessons learned about the pretend voice that is picked, if there are any." : full ? "Each part starts from what earlier runs learned about this voice, then looks for something new." : lessons ? `Starts by testing ${many(lessons, "lesson")} from earlier runs, then looks for something new.` : "Nothing learned about this voice yet. This run will start the notebook.";
-  $("start-line").textContent = [GOALS[form.goal.value], live ? modelName(modelId()) : "Simulation", every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}` : form.language?.value === RANDOM ? "mixed languages" : chosen("language"), full && many(parts, "part"), live ? `stops at ${rupees(mostSpent())}` : "free"].filter(Boolean).join(" · ");
+  $("start-line").textContent = [full ? parts ? Suite.title(Suite.parts()) : "No part is ticked" : GOALS[form.goal.value], live ? modelName(modelId()) : "Simulation", every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}` : form.language?.value === RANDOM ? "mixed languages" : chosen("language"), full && parts > 1 && many(parts, "part"), live ? `stops at ${rupees(mostSpent())}` : "free"].filter(Boolean).join(" · ");
   $("ticket-note").textContent = live ? isHouse() ? Server.may().team ? "Paid from the team's Sarvam account." : `We pay for this, up to about ${rupees(Server.may().limit)} a day for each visitor.` : "Real models are paid from your own Sarvam account." : "You will hear beeps, not speech. The pretend voice has faults we hide in it, so the result says nothing about a real voice.";
 }
 const modelId = () => voiceSettings().match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1];
@@ -287,6 +287,7 @@ function engineState() {
 }
 
 function setupReady() {
+  if (about.hypotheses) { Suite.choose(); Board.sayRuns(); }
   const live = isReal();
   drawSpeakers();
   drawTicket();
@@ -301,7 +302,7 @@ function setupReady() {
   $("compare-go").disabled = !ready || Boolean(state?.going) || comparing;
   $("go").textContent = !ready ? "Loading, this can take a moment…" : state?.going || Suite.going() ? "A test is going on" : live ? "Start testing" : "Start the simulation";
 }
-$("start").onchange = $("start").oninput = event => { if (event.target.id === "focus-text" || event.target.id === "share") return; repeat = null; setup().goal.value = Suite.ALL; if (event.target.name === "language") drawPlan(); if (event.target.name === "mode" || event.target.name === "language") Hypotheses.refresh(); setupReady(); };
+$("start").onchange = $("start").oninput = event => { if (event.target.id === "focus-text" || event.target.id === "share") return; repeat = null; Suite.redo(null); setup().goal.value = Suite.ALL; if (event.target.name === "language") drawPlan(); if (event.target.name === "mode" || event.target.name === "language") Hypotheses.refresh(); setupReady(); };
 setup().voice.addEventListener("input", describeVoice);
 setup().seed.value = newSeed();
 if (!CSS.supports("-webkit-text-security", "disc")) setup().key.type = "password";
@@ -314,6 +315,7 @@ $("start").onsubmit = event => {
   if (!own && form.goal.value === "api") return problem("setup-problem", "Tests of the service need your own Sarvam key. Choose another test, or add a key in Settings.");
   if (live && !house && !form.key.value.trim()) return problem("setup-problem", Server.may().tests ? "Real Sarvam models needs your own key, in Settings. To test without one, choose Real voice, on us." : "This browser has no Sarvam key yet. Paste it in Settings, and tick Remember to use it in other tabs too. Or choose the simulation.");
   if (isEvery() && !repeat && !swept().length) return problem("setup-problem", "Tick at least one language.");
+  if (form.goal.value === Suite.ALL && !Suite.parts().length) return problem("setup-problem", "Tick at least one part.");
   problem("setup-problem");
   if (form.goal.value === Suite.ALL) Suite.start(); else { launch(); form.goal.value = Suite.ALL; setupReady(); }
 };
@@ -341,9 +343,35 @@ const PHASES = [["service", "Checks", "Test the listed ideas"], ["recall", "Reca
 const SERVICES = { speak: "The voice", hear: "Saaras", judge: "Prism", write: "Sarvam 105B" };
 const MODELS = [["write", "Sarvam 105B", "plans"], ["speak", "The voice", "speaks"], ["hear", "Saaras v4", "listens"], ["judge", "Prism", "judges"]];
 
+// The next part of the same test. What the parts before it found stays on the page.
+function carryOn(run, replay) {
+  const before = state.before, covers = $("covers"), map = $("map");
+  if (!covers.hidden || map.children.length) {
+    const kept = make("section", {}, make("h2", { textContent: GOALS[state.run.settings.goal] }), covers.hidden ? "" : covers.cloneNode(true), map.children.length ? make("div", { className: "sheet flush scroll" }, map.cloneNode(true)) : "");
+    kept.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+    $("covered").append(kept);
+  }
+  covers.hidden = true;
+  map.replaceChildren();
+  $("findings").querySelectorAll(".engine-only").forEach(node => node.remove());      // the engine only remembers the part it is on
+  for (const [role, count] of Object.entries(state.calls)) before.calls[role] = (before.calls[role] || 0) + count;
+  before.made += state.made || 0;
+  before.spent += state.spent || 0;
+  before.held += state.memory.filter(box => box?.entry.held).length;
+  const home = { run, meta: {}, asked: [] };
+  Object.assign(state, { run, replay, going: !replay, home, homes: [...state.homes, home], asked: home.asked, grids: {}, gridBox: null, calls: {}, memory: [], made: 0, spent: 0, cut: false, phase: "", meta: {}, group: "", doing: null, sending: null, busy: null, round: 0, waiting: false });
+  $("stop").hidden = replay;
+  $("same-again").hidden = !replay;
+  feed("The agent", `Next step: ${GOALS[run.settings.goal].toLowerCase()}.`);
+  draw();
+  setupReady();
+  Suite.draw();
+}
 function begin(run, replay) {
-  state = { run, replay, going: !replay, grids: {}, broke: {}, calls: {}, cases: [], memory: [], cut: false, phase: "", dig: {}, meta: {}, group: "", causes: 0, asked: [], refused: 0 };
-  for (const id of ["findings", "recalled", "feed", "map", "cover-list", "trace", "api-checks", "sweep-grid"]) $(id).replaceChildren();
+  if (state && Suite.same(run, state.run) && run.settings.suite.part > state.run.settings.suite.part) return carryOn(run, replay);
+  const home = { run, meta: {}, asked: [] };
+  state = { home, homes: [home], before: { made: 0, spent: 0, held: 0, calls: {} }, run, replay, going: !replay, grids: {}, broke: {}, calls: {}, cases: [], memory: [], cut: false, phase: "", dig: {}, meta: {}, group: "", causes: 0, asked: home.asked, refused: 0 };
+  for (const id of ["findings", "recalled", "feed", "map", "cover-list", "trace", "api-checks", "sweep-grid", "covered"]) $(id).replaceChildren();
   $("sweep-grid").hidden = true;
   $("api-panel").hidden = $("run-note").hidden = $("run-store").hidden = true;
   $("p-causes").replaceChildren(make("p", { className: "empty", textContent: "When a fault keeps coming back, the rival causes appear here." }));
@@ -371,10 +399,12 @@ async function openRun(id) {
   const run = await Store.run(id);
   if (!run) return problem("runs-problem", "That run is no longer stored.");
   problem("runs-problem");
-  begin(run, true);
-  run.events.forEach(handle);
+  const parts = await Suite.family(run);
+  state = null;      // opened from the start, also when a part of the same test is open
+  for (const part of parts) { begin(part, true); part.events.forEach(handle); }
   const picked = run.events.some(event => event.kind === "start" && event.picked);
   if (picked) say("These clips were picked by hand to show faults. The report has the real counts.");
+  else if (run.settings?.suite) Suite.wrap();
   else if (!run.ended) say("This run was stopped before the end.");
   draw();
   location.hash = "run";
@@ -393,23 +423,23 @@ function keep(now) {   // stored often, but not on every event
 function ended(why = "") { const run = state.run; Suite.over(run, why); keep(true).then(() => { Vault.auto(run); Vault.show(run.id); }); }
 
 function draw() {
-  const first = state.cases.filter(test => test.stage === "look").flatMap(test => test.clips), wrong = first.filter(clip => clip.bad).length, held = state.memory.filter(box => box?.entry.held).length, limit = state.run.settings?.limit;
+  const first = state.cases.filter(test => test.stage === "look").flatMap(test => test.clips), wrong = first.filter(clip => clip.bad).length, held = state.before.held + state.memory.filter(box => box?.entry.held).length, limit = state.run.settings?.limit;
   const at = PHASES.findIndex(([id]) => id === state.phase), learns = state.meta.book != null || state.dig.recall;
-  const suite = state.run.settings?.suite, only = state.meta.goal === "api" && !suite, rules = Object.values(state.checks || {}), judged = rules.filter(row => row.status !== "waiting").length;
+  const suite = state.run.settings?.suite, only = state.meta.goal === "api" && !suite, rules = Object.values(state.checks || {}), judged = rules.filter(row => !["waiting", "skipped"].includes(row.status)).length;
   if (state.grids.voice) state.dig.search = `${state.grids.voice.cells.filter(cell => cell[4] !== "to test").length} of ${state.grids.voice.cells.length} squares`;
   const squares = state.grids.service?.cells || [], tried = squares.filter(cell => cell[4] !== "to test").length;
   if (rules.length) state.dig.service = squares.length ? `${tried} of ${squares.length} squares` : `${judged} of ${rules.length} done`;
-  const over = state.going ? "" : suite && !Suite.going() && (state.cut || !state.run.ended) ? "Not reached" : suite ? "In another part" : state.meta.goal && state.cut ? "Not reached" : state.meta.goal ? "Not needed" : "";
+  const over = state.going ? "" : suite && Suite.going() ? "" : state.meta.goal && (state.cut || !state.run.ended || state.homes.some(home => home.cut)) ? "Not reached" : state.meta.goal ? "Not needed" : "";
   $("loop").replaceChildren(...PHASES.filter(([id]) => suite ? true : only ? id === "service" : id === "recall" ? learns : id !== "service" || rules.length || state.run.settings?.queue).map(([id, name, what]) => {
     const on = state.going && id === state.phase, done = state.dig[id] || (id === "search" && state.round && `${many(state.round, "round")}`);
     const node = make("li", { className: on ? "on" : done ? "past" : "" }, make("i", {}, icon({ search: "limits", recall: "learn", service: "chart" }[id] || id)), make("b", { textContent: name }), make("span", { textContent: done || (id === "recall" && state.round ? "No lessons yet" : over || what) }));
     if (on) node.setAttribute("aria-current", "step");
     return node;
   }));
-  $("gauges").replaceChildren(...facts([["Clips made", String((state.made || 0) + (state.others?.made || 0))], ["First tries wrong", first.length ? `${wrong} of ${first.length}` : "None yet"], ["Faults explained", String(held)], ["Spent", state.meta.live ?? state.run.settings?.live ? `${rupees((state.spent || 0) + (state.others?.spent || 0))}${limit ? ` of ₹${suite?.limit || limit}` : ""}` : "Free"]]));
-  $("models").replaceChildren(...facts(MODELS.map(([id, name, does]) => [state.meta.live === false ? `Stand-in for ${id === "speak" ? "the voice" : name}, ${does}` : `${id === "speak" && state.meta.model ? modelName(state.meta.model) : name} ${does}`, many(state.calls[id] || 0, "call")])));
+  $("gauges").replaceChildren(...facts([["Clips made", String((state.made || 0) + state.before.made)], ["First tries wrong", first.length ? `${wrong} of ${first.length}` : "None yet"], ["Faults explained", String(held)], ["Spent", state.meta.live ?? state.run.settings?.live ? `${rupees((state.spent || 0) + state.before.spent)}${(suite ? suite.limit : limit) ? ` of ₹${suite ? suite.limit : limit}` : ""}` : "Free"]]));
+  $("models").replaceChildren(...facts(MODELS.map(([id, name, does]) => [state.meta.live === false ? `Stand-in for ${id === "speak" ? "the voice" : name}, ${does}` : `${id === "speak" && state.meta.model ? modelName(state.meta.model) : name} ${does}`, many((state.calls[id] || 0) + (state.before.calls[id] || 0), "call")])));
   drawDoing();
-  const found = $("findings").querySelectorAll(".finding").length;
+  const found = $("findings").querySelectorAll(".finding, .broke").length;
   $("n-findings").textContent = found || "";
   $("no-findings").hidden = found > 0 || !state.going;
   $("no-findings").textContent = "Nothing proven yet. A fault appears here once it keeps coming back.";
@@ -471,19 +501,19 @@ function feed(who, text, mood = "") {
 const STAGE = { recall: () => "Lessons from earlier runs", look: data => `Round ${data.round}`, again: () => "Again, with fresh takes", test: () => "Telling the causes apart", proof: () => "Testing the prediction on new messages" };
 // The evidence behind one square: a failing take if there is one, else the first look.
 const casesOf = (cases, card, code) => { const when = Object.entries(card.when || {}); return cases.filter(test => test.point.language === code && (when.length ? when.every(([name, value]) => test.point[name] === value) : onlyLanguage(test.point))); };
-function openSquare(part, card, code) {
+function openSquare(part, card, code, home) {
   if (part === "service") {
     const row = state.checks?.[card.id];
     if (row) location.hash = `check/${card.id}/0/message/${code}`;
     return;
   }
-  const tests = casesOf(state.cases, card, code).filter(test => test.clips.length), test = tests.find(one => one.clips.some(clip => clip.bad)) || tests[0];
+  const tests = casesOf(state.cases, card, code).filter(test => test.home === home && test.clips.length), test = tests.find(one => one.clips.some(clip => clip.bad)) || tests[0];
   if (test) location.hash = `test/${test.id}/${Math.max(0, test.clips.findIndex(clip => clip.bad))}`;
 }
 const wrongIn = data => data.clips.filter(clip => clip.bad).length;
 
 function addCase(data) {
-  const title = STAGE[data.stage](data), group = title + (data.check || "");
+  const title = `${state.run.settings?.suite ? `${GOALS[state.run.settings.goal]}: ` : ""}${STAGE[data.stage](data)}`, group = title + (data.check || "");
   if (state.group !== group) {
     state.group = group;
     state.body = make("tbody", {}, make("tr", { className: "group" }, make("td", { colSpan: 3 }, title, make("small", { textContent: data.stage === "look" ? (data.by === "code" ? "planned by code" : "planned by Sarvam 105B") : data.check ? fault(data.check) : "" }))));
@@ -540,16 +570,16 @@ function finding(entry, index) {
   const heard = state.run.heard?.[index];
   const sure = make("ul", { className: "levels", ariaLabel: "How sure we are" }, level("Keeps coming back", "yes"), level(entry.held ? "Predicted correctly" : "Prediction failed", entry.held ? "yes" : "no"), graded(entry.exam) || "", heard ? level(heard.text, heard.good ? "yes" : "no") : level("Not heard by people yet", ""));
   const more = make("div", { className: "ask", hidden: true }), short = make("div", { className: "short" }), box = { entry, levels: sure, more, short };
-  const example = state.cases.find(test => test.stage === "proof" && test.check === entry.check && test.fails && wrongIn(test)) || state.cases.find(test => test.check === entry.check && wrongIn(test));
+  const mine = state.cases.filter(test => test.home === state.home), example = mine.find(test => test.stage === "proof" && test.check === entry.check && test.fails && wrongIn(test)) || mine.find(test => test.check === entry.check && wrongIn(test));
   const actions = make("div", { className: "do" }, example && button("See the evidence", () => { location.hash = `test/${example.id}/${example.clips.findIndex(clip => clip.bad)}`; }));
-  if (!state.replay && entry.held && entry.digits) actions.append(button("Check it again", () => busyOn(box, "loop_again", { index, repaired: false })));
+  if (!state.replay && entry.held && entry.digits) actions.append(button("Check it again", () => busyOn(box, "loop_again", { index, repaired: false }), { className: "engine-only" }));
   if (!state.replay && entry.held && !entry.digits) {
-    actions.append(button("Ask people to listen", () => busyOn(box, "loop_pack", { index })), button("Check it again", () => busyOn(box, "loop_again", { index, repaired: false })));
-    if (state.meta.goal === "customer") actions.append(button("Try it with the text cleaned", () => busyOn(box, "loop_again", { index, repaired: true })));
-    else if (!state.meta.live) actions.append(button("Check a repaired voice", () => busyOn(box, "loop_again", { index, repaired: true })));
+    actions.append(button("Ask people to listen", () => busyOn(box, "loop_pack", { index }), { className: "engine-only" }), button("Check it again", () => busyOn(box, "loop_again", { index, repaired: false }), { className: "engine-only" }));
+    if (state.meta.goal === "customer") actions.append(button("Try it with the text cleaned", () => busyOn(box, "loop_again", { index, repaired: true }), { className: "engine-only" }));
+    else if (!state.meta.live) actions.append(button("Check a repaired voice", () => busyOn(box, "loop_again", { index, repaired: true }), { className: "engine-only" }));
   }
   const risky = entry.rows.filter(row => row.fails), bad = risky.reduce((sum, row) => sum + row.failed, 0), all = risky.reduce((sum, row) => sum + row.made, 0);
-  $("findings").append(make("article", { className: "sheet finding" + (entry.held ? "" : " open") }, make("p", { className: "tag" + (entry.held ? " bad" : " off"), textContent: entry.held ? "Fault explained" : "Cause still unknown" }), make("h2", { textContent: fault(entry.check) }),
+  $("findings").append(make("article", { className: "sheet finding" + (entry.held ? "" : " open") }, make("p", { className: "tag" + (entry.held ? " bad" : " off"), textContent: entry.held ? "Fault explained" : "Cause still unknown" }), Suite.partOf(state.home), make("h2", { textContent: fault(entry.check) }),
     make("p", { textContent: entry.held ? `${entry.says}. ${bad} of ${all} takes went wrong there, on messages the agent had not used before.` : `We thought: ${entry.says.toLowerCase()}. It did not hold on new messages.${state.meta.book != null ? " The notebook keeps the question open for later runs." : ""}` }), short, sure, actions, more,
     make("details", {}, make("summary", { textContent: "How we know" }), entry.exam && make("p", { textContent: `Cross-examined. ${entry.exam.says || ""}`.trim() }), entry.ears && make("p", { textContent: "Only the speech recogniser and Prism say so, and one misheard word is enough for that. Ask people to listen before you report it." }), make("p", { textContent: `Before recording new messages, the agent wrote down which would go wrong, and sealed it as ${entry.rule.fingerprint.slice(0, 16)}…. ${entry.rule.least ? ` "Goes wrong" meant at least ${entry.rule.least} of ${entry.rule.takes} takes.` : ""} It was right about ${entry.right} of ${entry.of}. Cause suggested by ${entry.by}.` }), entry.forecast && make("p", { textContent: rivals(entry.forecast) }))));
   if (entry.shortest) drawShort(box, entry.shortest);
@@ -568,7 +598,7 @@ function free() { state.waiting = false; $("findings").querySelectorAll(".do but
 
 // Clips the machine could not decide about can go to people who are somewhere else.
 function offerUnsure() {
-  const count = new Set(state.cases.flatMap(test => test.clips).filter(clip => clip.doubt).map(clip => clip.clip)).size, box = $("ask-unsure");
+  const count = new Set(state.cases.filter(test => test.home === state.home).flatMap(test => test.clips).filter(clip => clip.doubt).map(clip => clip.clip)).size, box = $("ask-unsure");
   box.hidden = !count || state.replay || state.cut;
   if (box.hidden) return;
   box.replaceChildren(make("p", { textContent: `The machine could not decide about ${many(count, "clip")}. People can, in a blind test that mixes them with clips it was sure of.` }),
@@ -586,10 +616,10 @@ function askPeople(box, data) {
 
 const steps = {
   start(data) {
-    state.meta = data;
+    state.meta = state.home.meta = data;
     for (const idea of data.pairs || []) about.kinds[idea.id] ||= { title: idea.title, asks: idea.asks, goal: "pairs" };      // names for ideas that only this run knows
     $("ask-unsure").hidden = true;
-    $("run-title").textContent = Insight.label(state.run.settings?.suite ? "Full test" : state.run.name, data.goal, data.language, state.run.settings?.language, data.live);
+    $("run-title").textContent = Insight.label(state.run.settings?.suite ? Suite.title(state.run.settings.suite.goals) : state.run.name, data.goal, data.language, state.run.settings?.language, data.live);
     const number = state.run.settings?.voice;
     $("run-kind").replaceChildren(make("span", { className: "tag" + (data.live ? "" : " off"), textContent: data.live ? modelName(data.model) : "Simulation" }), data.live ? ` ${data.scene}` : ` ${number ? `Pretend voice ${number}` : "A pretend voice"} with faults we planted. ${data.scene}`,
       state.run.settings?.speakers?.length ? ` · Speaker: ${state.run.settings.speakers[0]}` : "", state.run.settings?.random?.length ? ` · Picked at random: ${state.run.settings.random.join(", ")}` : "");
@@ -621,9 +651,12 @@ const steps = {
   },
   grid(data) {
     state.grids[data.part || "voice"] = data;
-    const names = { service: "Listed checks, in every language", voice: "Ideas about the voice, in every language" };
+    const names = { service: "Listed checks, in every language", voice: state.run.settings?.suite ? GOALS[state.run.settings.goal] : "Ideas about the voice, in every language" };
+    const home = state.home;
     $("sweep-grid").hidden = false;
-    $("sweep-grid").replaceChildren(...["service", "voice"].filter(part => state.grids[part]).map(part => make("section", { className: "sheet" }, make("h2", { textContent: names[part] }), gridTable(state.grids[part], (card, code) => openSquare(part, card, code)), make("p", { className: "soft", textContent: GRID_KEY + " Click a square for its evidence." }))));
+    if (state.run.settings?.suite) $("no-findings").after($("sweep-grid")); else $("p-findings").prepend($("sweep-grid"));      // in a whole test what was found comes first
+    if (!state.gridBox) $("sweep-grid").append(state.gridBox = make("div"));
+    state.gridBox.replaceChildren(...["service", "voice"].filter(part => state.grids[part]).map(part => make("section", { className: "sheet" }, make("h2", { textContent: names[part] }), gridTable(state.grids[part], (card, code) => openSquare(part, card, code, home)), make("p", { className: "soft", textContent: GRID_KEY + " Click a square for its evidence." }))));
   },
   plan(data) {
     state.round = data.round;
@@ -657,6 +690,7 @@ const steps = {
   settled(data) { drawCauses(data); const best = data.ideas.find(idea => idea.state === "survived"); feed("The agent", best ? `Only one cause fits every result: ${best.says.replace("It happens with ", "")}.` : data.ideas.some(idea => idea.when && idea.state === "open") ? "Not settled yet. More rival causes to test." : "None of those causes fits. Trying new ones.", best ? "good" : ""); },
   checks(data) {
     $("api-panel").hidden = false;
+    state.checkHome = state.home;
     const added = Object.fromEntries(data.checks.map(check => [check.id, drawCheck(check, [{ status: "waiting" }])]));
     state.checks = { ...(data.more ? state.checks : {}), ...added };
     if (data.more) { if (data.checks.length) feed("The agent", `Round ${data.round}: ${data.checks.length} new checks queued, written by ${data.checks[0].needs}.${data.round > 1 ? " They follow up on what the last round found." : ""}`); $("api-checks").append(...Object.values(added).map(row => row.node)); }
@@ -674,7 +708,7 @@ const steps = {
     if (data.status === "skipped") return;
     feed("The agent", `${data.id}${every ? ` in ${languageName(data.language)}` : ""}: ${data.status === "broke" ? "broke. " : data.status === "held" ? "held. " : data.status === "noted" ? "noted. " : data.status === "invalid" ? "the test itself needs fixing. " : "no clear answer. "}${data.detail}`, data.status === "broke" ? "hot" : data.status === "held" ? "good" : "");
     if (data.status !== "broke") return;
-    const card = make("article", { className: "card" }, make("h3", {}, make("a", { href: `#check/${data.id}`, textContent: data.title })), every && make("p", {}, make("b", { textContent: `Broke in ${brokeIn(results)}.` })), make("p", { textContent: data.detail }));
+    const card = make("article", { className: "sheet finding broke" }, make("p", { className: "tag bad", textContent: "Listed check broke" }), make("h2", {}, make("a", { href: `#check/${data.id}`, textContent: data.title })), every && make("p", {}, make("b", { textContent: `Broke in ${brokeIn(results)}.` })), make("p", { textContent: data.detail }));
     if (state.broke[data.id]) state.broke[data.id].replaceWith(card); else $("findings").append(card);
     state.broke[data.id] = card;
   },
@@ -688,7 +722,7 @@ const steps = {
     const often = data.everywhere && `It happens in about ${percent(data.everywhere)} of takes, whatever the setting${data.ears ? ". One misheard word is enough for this, so people should listen first" : ""}`;
     const squares = (data.squares || []).map(([code, bad, takes]) => `${languageName(code)} ${bad} of ${takes}`).join(", ");
     feed("The agent", `${fault(data.check)}: ${often ? `${often[0].toLowerCase()}${often.slice(1)}` : "no cause explains it"}.`);
-    $("findings").append(make("article", { className: "sheet finding open" }, make("p", { className: "tag off", textContent: often ? "Happens everywhere" : "Cause still unknown" }), make("h2", { textContent: fault(data.check) }), graded(data.exam) && make("ul", { className: "levels" }, graded(data.exam)), make("p", { textContent: often ? `${often}.` : data.idea ? `${data.idea.title}. Takes that went wrong: ${squares}. ${data.why === "money" ? "The limit was reached before we could look for the cause." : "We could not work out the cause."}` : `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` }), often && squares ? make("p", { textContent: `${data.idea?.title || "Seen"}: ${squares}.` }) : ""));
+    $("findings").append(make("article", { className: "sheet finding open" }, make("p", { className: "tag off", textContent: often ? "Happens everywhere" : "Cause still unknown" }), Suite.partOf(state.home), make("h2", { textContent: fault(data.check) }), graded(data.exam) && make("ul", { className: "levels" }, graded(data.exam)), make("p", { textContent: often ? `${often}.` : data.idea ? `${data.idea.title}. Takes that went wrong: ${squares}. ${data.why === "money" ? "The limit was reached before we could look for the cause." : "We could not work out the cause."}` : `It kept coming back with: ${spokenAs(data.point).toLowerCase()}, ${alsoAs(data.point).toLowerCase()}. We could not work out the cause.` }), often && squares ? make("p", { textContent: `${data.idea?.title || "Seen"}: ${squares}.` }) : ""));
   },
   locked(data) { state.dig.predict = "Sealed"; say("Checking the prediction on new messages…"); feed("The agent", `Wrote down what will happen to ${data.rule.tests.length} new messages, and sealed it before recording.${data.rule.least ? ` "Goes wrong" means at least ${data.rule.least} of ${data.rule.takes} takes, because this fault strikes in about ${percent(data.rule.rate)} of them.` : ""}`); },
   forecast(data) { if (data.forecast) feed(data.forecast.by === "Prism" ? "Prism" : "Stand-in for Prism", "Made its own forecast for the same messages, sealed before recording. It saw our results, and not our rule."); },
@@ -713,13 +747,14 @@ const steps = {
     state.going = false;
     state.phase = "";
     state.calls = data.calls || state.calls;
-    state.cut = ["refused", "clip limit", "spending limit", "key refused"].includes(data.why);
+    state.cut = state.home.cut = ["refused", "clip limit", "spending limit", "key refused"].includes(data.why);
+    const suite = state.run.settings?.suite;      // a whole test sums up once, at its end
     if (state.meta.goal === "api") {
       const counts = {}, results = Object.values(state.checks || {}).map(row => row.status);
       results.forEach(status => counts[status] = (counts[status] || 0) + 1);
       if (!results.length) say("Finished, but nothing ran. Every new idea was a repeat of an earlier check or was dropped. The log has the reasons.");
       else say(`Finished. ${counts.broke || 0} broke, ${counts.held || 0} held, ${(counts.noted || 0) + (counts.unclear || 0)} not clear-cut, ${counts.skipped || 0} not run.${counts.invalid ? ` ${many(counts.invalid, "test")} sent a wrong request and can be fixed: open ${counts.invalid === 1 ? "it" : "them"} below.` : ""}${data.why === "spending limit" ? " It reached your spending limit before trying everything." : ""}`);
-      if (!data.live) $("findings").prepend(make("article", { className: "card calm" }, make("p", { textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." })));
+      if (!data.live && !suite) $("findings").prepend(make("article", { className: "card calm" }, make("p", { textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." })));
       $("stop").hidden = true;
       $("same-again").hidden = false;
       if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; ended({ refused: "Request after request was refused", "key refused": "The key was refused" }[data.why]); setupReady(); Hypotheses.refresh(); }
@@ -742,8 +777,8 @@ const steps = {
     if (held) state.dig.people = "Your turn";
     if (!$("p-listen").hidden) Evidence.list();
     offerUnsure();
-    if (!held && !open && clips && data.why !== "refused") $("findings").prepend(make("article", { className: "sheet" }, make("h2", { textContent: loose ? "Not settled yet" : "Nothing new kept coming back" }), make("p", { textContent: `${loose ? `${loose} ` : ""}${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")}. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
-    if (!data.live) $("findings").append(make("p", { className: "note", textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." }));
+    if (!suite && !held && !open && clips && data.why !== "refused") $("findings").prepend(make("article", { className: "sheet" }, make("h2", { textContent: loose ? "Not settled yet" : "Nothing new kept coming back" }), make("p", { textContent: `${loose ? `${loose} ` : ""}${many(state.made || 0, "clip")} across ${many(state.cases.length, "test")}. This does not prove the voice is safe: faults that happen rarely are easy to miss.` })));
+    if (!data.live && !suite) $("findings").append(make("p", { className: "note", textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." }));
     $("stop").hidden = true;
     $("same-again").hidden = false;
     if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; ended({ refused: "Request after request was refused", "key refused": "The key was refused" }[data.why]); setupReady(); }
@@ -779,12 +814,15 @@ function drawCheck(check, results) {
   return { node, status: top.status, results };
 }
 
+// Every part counts its tests from the start, so in a whole test the number of the part goes in front.
+const caseId = (run, id) => run.settings?.suite ? `${run.settings.suite.part}-${id}` : id;
 function handle(data) {
   if (!state) return;
   if (data.made != null) Object.assign(state, { made: data.made, spent: data.spent });
   if (!state.replay && !["busy", "doing", "sending", "packed", "rechecked", "notes"].includes(data.kind)) {
     if (data.kind === "grid") state.run.events = state.run.events.filter(event => event.kind !== "grid" || (event.part || "voice") !== (data.part || "voice"));      // each one replaces the last
     state.run.events.push(data); if (["case", "check"].includes(data.kind)) keep(); }
+  if (data.kind === "case") data = { ...data, home: state.home, id: caseId(state.run, data.id) };
   if (data.map && Object.keys(data.map).length) drawMap(data.map);
   if (data.threats && !Array.isArray(data.threats)) drawThreats(data.threats);
   if (data.kinds && !Array.isArray(data.kinds)) drawKinds(data.kinds);
@@ -833,7 +871,7 @@ const replies = {
   compare(data) { Learn.compared(data); },
   compared(data) { comparing = false; setupReady(); Learn.finished(data); },
   compare_failed(data) { comparing = false; setupReady(); $("compare-out").replaceChildren(make("p", { className: "problem", textContent: data.text })); },
-  sound(data) { if (state) Store.putSound(state.run.id, data.name, data.bytes).then(() => Evidence.kept(data.name)).catch(() => problem("run-problem", "A clip could not be stored. This browser may be out of space.")); },
+  sound(data) { if (state) Store.putSound(Evidence.ownerOf(data.name) || state.run.id, data.name, data.bytes).then(() => Evidence.kept(data.name)).catch(() => problem("run-problem", "A clip could not be stored. This browser may be out of space.")); },
   proof_clip(data) { Steps.clip(data.bytes); },
   picture(data) { Steps.picture(data); },
   redone(data) { Steps.redone(data); },
@@ -890,7 +928,7 @@ $("stop").onclick = () => {
   say("You stopped this run. What it did so far is kept.");
   worker.terminate();
   ready = false;
-  $("findings").querySelectorAll(".do button:not(:first-child)").forEach(node => node.remove());
+  $("findings").querySelectorAll(".engine-only").forEach(node => node.remove());
   ended("You stopped the test");
   draw();
   setupReady();
@@ -911,8 +949,9 @@ $("same-again").onclick = () => {
   drawPlan();
   drawSpeakers();
   form.speaker.value = speakersOf(old.language).includes(old.speakers?.[0]) && old.live ? old.speakers[0] : "";
-  repeat = { notes: old.notes, wanted: old.wanted, voice: old.voice, speakers: old.speakers, cast: old.cast, language: old.language, queue: old.queue, pairs: old.pairs, every };
-  if (old.suite) { repeat = null; form.goal.value = Suite.ALL; form.limit.value = old.suite.limit || form.limit.value; setupReady(); }      // the whole test again, not only this part
+  const asIt = old => ({ notes: old.notes, wanted: old.wanted, voice: old.voice, speakers: old.speakers, cast: old.cast, language: old.language, queue: old.queue, pairs: old.pairs, every: old.every || old.goal === "sweep", seed: old.seed });
+  repeat = asIt(old);
+  if (old.suite) { repeat = null; form.goal.value = Suite.ALL; Suite.redo(Object.fromEntries(state.homes.map(home => [home.run.settings.goal, asIt(home.run.settings)]))); form.limit.value = old.suite.limit || form.limit.value; setupReady(); }      // the whole test again, part by part, as each one was
   location.hash = "new";
   goTo("set-review");
 };

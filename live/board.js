@@ -70,6 +70,7 @@ const Board = (() => {
   }
 
   // The plain-language category and the raw internal code, so a reader is not left decoding "C1-x1".
+  function sayRuns() { const says = Hypotheses.sayTicked(Suite.parts()); $("svc-about").textContent = says ? `Will run: ${says}.` : "None of these will run."; }
   const catOf = row => about.categories?.[row.seed] || (row.seed === "new" ? "New idea" : row.seed);
   const codeOf = row => row.id && !["New", "Cause"].includes(row.id) ? row.id : row.seed;
   // One short verdict line for a tested idea, so the result reads as a sentence, not a status word.
@@ -103,7 +104,7 @@ const Board = (() => {
     const main = make("tr", { className: "row", tabIndex: 0, ariaExpanded: String(Boolean(open[row.key])) },
       make("td", { className: "q" }, queueable(row) ? make("input", { type: "checkbox", checked: queued.has(row.key), ariaLabel: `Test: ${row.title}`, onclick: event => event.stopPropagation(), onchange: event => { toggle(row, event.target.checked); change(); } }) : ""),
       make("td", { className: "name" }, make("b", {}, row.title), make("span", { textContent: row.asks }), make("small", { className: isNew(row) ? "from new" : "from", textContent: fromOf(row) }), verdict ? make("small", { className: "verdict", textContent: verdict }) : ""),
-      make("td", { className: "cat" }, make("span", { className: "badge", textContent: catOf(row) }), make("small", { className: "code", title: idHint(row) }, make("span", { className: "info", textContent: "\u24D8 " }), code)),
+      make("td", { className: "cat" }, make("span", { className: "badge", textContent: catOf(row) }), Hypotheses.queueable(row) && make("small", { className: "runs-in", textContent: `Part: ${GOALS[row.pair ? "pairs" : "api"]}` }), make("small", { className: "code", title: idHint(row) }, make("span", { className: "info", textContent: "\u24D8 " }), code)),
       make("td", {}, make("span", { className: `badge ${result.mood}`, textContent: result.text + (row.last?.sim ? ", simulated" : "") }), waits ? make("small", { textContent: "Fixed, not run again yet" }) : "", row.last?.judge?.runs > 1 ? make("small", { textContent: `${row.last.judge.runs} fresh runs` }) : "", row.last?.all?.length > 1 ? make("small", { textContent: row.last.status === "broke" ? brokeIn(row.last.all) : many(row.last.all.length, "language") }) : "", row.last?.review ? make("small", { textContent: `You: ${row.last.review.verdict}` }) : ""),
       make("td", {}, row.severity ? make("span", { className: `sev ${row.severity}`, textContent: row.severity }) : ""));
     const detail = () => {
@@ -221,7 +222,7 @@ const Board = (() => {
     const auto = options().mode === "auto";
     $("service-ideas").hidden = false;
     $("ideas-count").textContent = `The ideas · ${many(rows.length, "idea")}${ticked ? `, ${ticked} ticked` : ""}`;
-    $("svc-about").textContent = `${Hypotheses.sayTicked()} will run.`;
+    sayRuns();
     // (b) In Auto, Scout writes and tests by itself, so the whole list collapses to one note.
     $("hyp-body").hidden = auto;
     $("hyp-auto-note").hidden = !auto;
@@ -246,5 +247,5 @@ const Board = (() => {
 
   // Enter in a box of this list must not send the form it sits in.
   document.getElementById("ideas").addEventListener("keydown", event => { if (event.key === "Enter" && event.target.matches("input:not([type=checkbox])")) event.preventDefault(); });
-  return { render };
+  return { sayRuns, render };
 })();
