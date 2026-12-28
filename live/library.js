@@ -82,7 +82,8 @@ const Library = (() => {
   }
 
   // Only the latest load may draw. An earlier one can still be reading when someone changes what to look at.
-  function show(now, mine = turn) { if (mine !== turn) return; now.rows = [...now.rows].sort((a, b) => b.created - a.created); state_ = now; tell(); }
+  // Clips that were picked by hand to show a fault say nothing about how often it happens, so no page counts them.
+  function show(now, mine = turn) { if (mine !== turn) return; now.rows = now.rows.filter(row => !row.picked).sort((a, b) => b.created - a.created); state_ = now; tell(); }
 
   // `from` is "team" or "here". Several calls at once are one load.
   let chosen = null;
