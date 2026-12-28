@@ -117,8 +117,10 @@ async function papers(env, may, words) {
   const plain = text => (text || "").replace(/<[^>]*>/g, " ").replace(/&(lt|gt|amp|quot|#39|apos);/g, (_, name) => ({ lt: "<", gt: ">", amp: "&", quot: '"' })[name] || "'").replace(/\s+/g, " ").trim();
   const part = (entry, name) => plain(entry.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1]);
   const search = async (query, most) => {
-    const reply = await fetch(`${env.PAPERS_URL || "https://export.arxiv.org"}/api/query?${new URLSearchParams({ search_query: query, max_results: String(most), sortBy: "submittedDate" })}`, { cf: { cacheTtl: 86400, cacheEverything: true } });
-    if (!reply.ok) throw new Error("no answer");
+    const ask = () => fetch(`${env.PAPERS_URL || "https://export.arxiv.org"}/api/query?${new URLSearchParams({ search_query: query, max_results: String(most), sortBy: "submittedDate" })}`, { cf: { cacheTtl: 86400, cacheEverything: true } }).catch(() => null);
+    let reply = await ask();
+    if (!reply?.ok) { await new Promise(done => setTimeout(done, 3000)); reply = await ask(); }      // arXiv asks for three seconds between requests, and sometimes refuses one
+    if (!reply?.ok) throw new Error("no answer");
     return [...(await reply.text()).matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) => ({ id: part(entry, "id").replace(/^.*\/abs\//, "").replace(/v\d+$/, ""), title: part(entry, "title").slice(0, 160), summary: part(entry, "summary").slice(0, 1200), published: part(entry, "published").slice(0, 10) }));
   };
   let found;
