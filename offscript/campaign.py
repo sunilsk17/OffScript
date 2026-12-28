@@ -30,7 +30,7 @@ from .sarvam import BASE, SHARE, ApiError, Sarvam
 
 GOALS = ("mirror", "strain", "limits", "details", "customer", "feelings", "mistakes")
 TITLES = {"mirror": "Mirror tests", "strain": "Breaking point", "limits": "Wild limits", "details": "Dates and details", "customer": "Security",
-          "feelings": "Feelings", "mistakes": "Everyday messages"}      # as the page names them
+          "feelings": "Feelings", "mistakes": "Everyday messages", "pairs": "New ideas"}      # as the page names them
 DATASET, HUB = "Offscript-team/voice-runs", "https://huggingface.co"
 PART = 3_000_000                 # bytes of sound, or a third of that in letters, for each stored file. As live/vault.js does
 LEFT_OUT = {"busy", "doing", "sending", "packed", "rechecked", "notes"}     # what the page does not keep either
