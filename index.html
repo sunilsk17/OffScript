@@ -67,8 +67,7 @@
         <label>Seed. The same seed repeats a simulation exactly <input name="seed" type="number" min="1" max="999999"></label>
       </div></details>
     </div>
-    <section id="ideas" class="sheet ideas" aria-labelledby="ideas-title"><h2 id="ideas-title" tabindex="-1">Ideas to test</h2><p id="ideas-about" class="soft"></p><div id="voice-ideas"></div>
-      <div id="service-ideas" hidden>
+    <section id="ideas" class="sheet ideas" aria-labelledby="ideas-title"><h2 id="ideas-title" tabindex="-1">Ideas to test</h2><p id="ideas-about" class="soft"></p>
         <div class="hyp-scout" id="hyp-scout"><div id="intent">
       <label class="block" for="focus-text">What should Scout look at? <span class="soft">(optional)</span></label>
       <textarea id="focus-text" name="focus" rows="4" maxlength="500" placeholder="For example: our bank reads amounts in lakh and long account codes"></textarea>
@@ -76,8 +75,10 @@
       <p id="focus-problem" class="problem" role="alert" hidden></p>
       <div id="plan" class="plan" hidden aria-live="polite"></div>
         </div></div>
-        <p class="mode-note"><span><b>Manual (burst):</b> press <b>Write new ideas</b> for one batch, then tick what runs below. <b>Auto:</b> Scout writes, tests and follows up by itself, and this list hides.</span></p>
+        <p class="mode-note" id="mode-note"><span><b>Manual (burst):</b> press <b>Write new ideas</b> for one batch, then tick what runs below. <b>Auto:</b> Scout writes, tests and follows up by itself, and this list hides.</span></p>
         <p id="hyp-problem" class="problem" role="alert" hidden></p>
+        <div id="voice-ideas"></div>
+      <div id="service-ideas" hidden>
         <div id="hyp-auto-note" class="auto-note" hidden></div>
         <div id="hyp-body">
           <div class="ideas-head"><h4 id="ideas-count">The ideas</h4><p class="soft" id="svc-about"></p></div>
@@ -183,7 +184,7 @@
       <label class="tick"><input form="start" type="checkbox" name="owner"> The model's owner has agreed to the tests that need their permission. Until this is ticked, those tests are held back.</label>
       <h2 class="later">Scout</h2>
       <div class="cfg-row"><label>Mode <select id="cfg-mode"><option value="manual">Manual (burst)</option><option value="auto">Auto</option></select></label>
-        <label>Ideas per burst <select id="cfg-count"><option>3</option><option>5</option><option>10</option></select></label>
+        <label title="More than 10 needs the team code">Ideas to write at a time <input type="number" id="cfg-count" min="1" value="5"></label>
         <label>Rounds of new checks <input form="start" name="rounds" type="number" min="0" max="20" value="2"></label></div>
       <label class="tick"><input type="checkbox" id="cfg-listen"> Judge each service check with Sarvam 105B and Prism. Saaras transcribes every clip.</label>
       <p class="note small" id="queue-note"></p>

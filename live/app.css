@@ -334,8 +334,7 @@ table.grid .badge { padding: 2px 7px; font-size: 12px; } table.grid tbody th { w
   body { display: block; font-size: 11pt; } .side, footer, #view-report > :not(#report-page), .clip { display: none !important; } main { max-width: none; padding: 0; } #report-page { padding: 0; border: 0; }
   .finding-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0; } h2, h3, h4 { break-after: avoid; } .take, tr, li { break-inside: avoid; } .scroll { overflow: visible; } #report-page table { font-size: 9pt; } #report-page :is(td, th) { padding: 5px 6px; }
 }
-#voice-ideas .pair-line select { width: auto; }
-#voice-ideas .pair-wish { display: block; } #voice-ideas .pair-wish input { display: block; width: 100%; margin-top: 6px; }
+.how-many { display: inline-flex; align-items: center; gap: 8px; } .how-many input { width: 88px; } .hyp-scout .switch { margin-top: 12px; }
 
 /* The team's runs look like your own list above them. */
 #runs-team > h2 { margin-top: 28px; } #runs-team .scroll { border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
