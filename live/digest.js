@@ -5,7 +5,7 @@
 //
 // Change VERSION whenever a row would come out differently. Older rows are then made again from their stored runs, at no cost.
 const Digest = (() => {
-  const VERSION = 3, LONGEST = 700, SAMPLES = 2;
+  const VERSION = 4, LONGEST = 700, SAMPLES = 2;
   const all = (run, kind) => run.events.filter(event => event.kind === kind);
   const start = run => all(run, "start")[0] || {}, done = run => all(run, "done").at(-1) || {};
   const most = (run, name) => run.events.reduce((top, event) => Math.max(top, event[name] || 0), 0);
@@ -110,6 +110,9 @@ const Digest = (() => {
     return { clip: clip.clip, sent: cut(clip.sent), text: cut(clip.text), english: cut(clip.english || ""), heard: cut(clip.heard || ""), flags: flagsOf(clip).slice(0, 4).map(cut), warned: (clip.warnings || []).length > 0, id: clip.request_id || "", seconds: clip.seconds, request: request && JSON.stringify(request).length < 4000 ? request : null };
   }
 
+  // The same words in the same voice, written the usual way, was recorded beside this take. Nothing compares better, so it is shown even if it was not perfect.
+  const twinOf = ({ clip: { mirror } }) => mirror?.clip && mirror.text ? { clip: mirror.clip, sent: cut(mirror.text), text: cut(mirror.text), english: "", heard: cut(mirror.heard || ""), flags: [], warned: false, id: mirror.request_id || "", request: null, twin: true } : null;
+
   // The rate from first tries is fair. Follow-ups were chosen because something looked wrong, and proof takes were promised before recording.
   const PART = { look: "first", proof: "proof" };
 
@@ -141,7 +144,7 @@ const Digest = (() => {
         warned: [group.bad.filter(take => (take.clip.warnings || []).length).length, group.bad.length], ears: !Object.keys(group.checks).some(name => MEASURED.test(name)),
         got: { again: group.bad.length > 1, cause: ours.length > 0, predicted: Boolean(rule?.held), heard: heardBy(run, rules.indexOf(rule), group.bad) }, says: rule?.says || "", exam: rule?.exam?.says || "", grade: rule?.exam?.grade || "", facts: (rule?.facts || []).filter(([label, value]) => label !== "Rule" && value).slice(0, 12).map(row => row.map(cut)),
         shortest: rule?.shortest?.text ? { text: cut(rule.shortest.text), failed: rule.shortest.failed, takes: rule.shortest.takes } : null,
-        ids: unique(group.bad.map(take => take.clip.request_id)).slice(0, 5), sample: { bad: sampleOf(bad), good: sampleOf(like.map(test => fine.find(test)).find(Boolean)) } };
+        ids: unique(group.bad.map(take => take.clip.request_id)).slice(0, 5), sample: { bad: sampleOf(bad), good: twinOf(bad) || sampleOf(like.map(test => fine.find(test)).find(Boolean)) } };
     });
   }
   // Did a person agree? Votes of our own, or a listening test.
