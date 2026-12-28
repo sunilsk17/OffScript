@@ -78,11 +78,15 @@ def info(c, repo):
 
 
 def remote_files(c, repo):
-    r = c.get(f"/api/datasets/{repo}/tree/main/{PREFIX}", params={"recursive": "true", "limit": 10000})
-    if r.status_code == 404:
-        return set()
-    r.raise_for_status()
-    return {row["path"] for row in r.json() if row.get("type") == "file"}
+    found, url, params = set(), f"/api/datasets/{repo}/tree/main/{PREFIX}", {"recursive": "true"}
+    while url:      # the hub hands out the list a page at a time, and refuses a page that is asked to be too long
+        r = c.get(url, params=params)
+        if r.status_code == 404:
+            return found
+        r.raise_for_status()
+        found |= {row["path"] for row in r.json() if row.get("type") == "file"}
+        url, params = r.links.get("next", {}).get("url"), None
+    return found
 
 
 def download(c, repo, path) -> bytes:
