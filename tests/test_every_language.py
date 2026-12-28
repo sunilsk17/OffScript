@@ -194,3 +194,17 @@ def test_first_looks_made_side_by_side_give_the_same_run_in_the_same_order(tmp_p
     assert alone[0] == 1 and together[0] > 1
     assert together[1:3] == alone[1:3] and together[4] == alone[4]
     assert not together[3]
+
+
+def test_a_mistake_that_does_not_come_back_still_has_a_name(tmp_path):
+    """The page needs the name to show the run. Without it, a saved run could not be opened again."""
+    from types import SimpleNamespace
+
+    from offscript.checks import S2, Flag
+    seen = []
+    agent = EVERY["mirror"](Lab(FakeSarvam((), 1), voices(), Budget(1e9), tmp_path), "hi-IN", "payment", 1, tell=lambda kind, **data: seen.append((kind, data)))
+    clip = lambda *flags: SimpleNamespace(flags=list(flags), has=lambda check: any(f.check == check for f in flags))
+    told = []
+    agent.case = lambda stage, point, clips, check=None, **more: told.append((stage, check, more["back"]))
+    fresh, check = agent.come_back({"language": "hi-IN"}, [clip(Flag("lost words", S2, "missing 'x'"))], lambda n: [clip() for _ in range(n)])
+    assert fresh and check is None and told == [("again", "lost words", False)]
