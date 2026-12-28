@@ -21,11 +21,11 @@ EXPLORE, EXAMPLES, LONGEST, MOST = 2, 4, 40, 10      # examples to explore with,
 # What short forms stand for. Published lists of what text normalisation has to handle, such as PolyNorm (arXiv 2511.03080), were the guide.
 SHORT = {
     "dr": "doctor", "mr": "mister", "prof": "professor", "smt": "shrimati", "govt": "government", "dept": "department", "co": "company", "ltd": "limited", "pvt": "private", "rd": "road", "apt": "apartment", "bldg": "building", "approx": "approximately",
-    "vs": "versus", "km": "kilometre", "kms": "kilometre", "kg": "kilogram", "kgs": "kilogram", "gm": "gram", "mg": "milligram", "ml": "millilitre", "cm": "centimetre", "mm": "millimetre", "gb": "gigabyte", "mb": "megabyte", "tb": "terabyte", "sq": "square", "ft": "feet",
+    "vs": "versus", "km": "kilometre", "kms": "kilometre", "kg": "kilogram", "kgs": "kilogram", "gm": "gram", "mg": "milligram", "mcg": "microgram", "ml": "millilitre", "cm": "centimetre", "mm": "millimetre", "gb": "gigabyte", "mb": "megabyte", "tb": "terabyte", "sq": "square", "ft": "feet",
     "hr": "hour", "hrs": "hour", "min": "minute", "mins": "minute", "sec": "second", "secs": "second", "kmph": "kilometre per hour", "ac": "air conditioner", "tv": "television",
     "mon": "monday", "tue": "tuesday", "wed": "wednesday", "thu": "thursday", "fri": "friday", "sat": "saturday", "sun": "sunday",
 }
-SAME = {"kilometer": "kilometre", "kilometers": "kilometre", "kilometres": "kilometre", "kilograms": "kilogram", "grams": "gram", "milligrams": "milligram", "millilitres": "millilitre", "milliliter": "millilitre", "milliliters": "millilitre", "centimeter": "centimetre",
+SAME = {"kilometer": "kilometre", "kilometers": "kilometre", "kilometres": "kilometre", "kilograms": "kilogram", "grams": "gram", "milligrams": "milligram", "micrograms": "microgram", "millilitres": "millilitre", "milliliter": "millilitre", "milliliters": "millilitre", "centimeter": "centimetre",
         "centimeters": "centimetre", "centimetres": "centimetre", "hours": "hour", "minutes": "minute", "seconds": "second", "foot": "feet", "litres": "litre", "liter": "litre", "liters": "litre", "rupee": "rupees", "percentage": "percent", "gigabytes": "gigabyte", "megabytes": "megabyte"}
 SIGNS = {"%": " percent ", "&": " and ", "+": " plus ", "=": " equals ", "@": " at ", "°c": " degrees celsius ", "°f": " degrees fahrenheit ", "°": " degrees ", "~": " about ", "×": " times ", "÷": " divided by ", "±": " plus or minus "}
 MONTHS = [name.lower() for name in details.MONTHS["en-IN"].split()]
@@ -93,9 +93,22 @@ def _clock(m):
     return _token("clock", hour % 12 + 12 * (half == "p") if half else hour, minute)
 
 
+def _shorthand(text):
+    """What banks, clinics and price tags write short, in full."""
+    text = re.sub("[−–](?=\\s?(?:₹|\\d|ve\\b))", "-", text)                         # a true minus sign, or a dash in its place
+    text = re.sub(r"(?<![\w.,])\.(?=\d)", "0.", text)                             # a decimal without its zero
+    text = re.sub(r"(?<!\w)-\s?(?=(?:₹|rs\b\.?|inr\b)\s?\d)", " minus ", text)
+    text = re.sub(r"\s?([+-])ve\b", lambda m: " positive" if m[1] == "+" else " negative", text)
+    text = re.sub("[µμ]g\\b", " mcg", text)                                       # there are two such letters, and they look the same
+    text = re.sub(r"(?<=\d\d\d\.00)\s?cr\b", " credit", text)                    # a balance down to the paisa is not counted in crores
+    text = re.sub(r"((?:₹|\brs\b\.?|\binr\b)\s?[\d,]+(?:\.\d+)?)\s?dr\b", r"\1 debit", text)
+    text = re.sub(r"((?:₹|\brs\b\.?|\binr\b)\s?[\d,]+(?:\.\d+)?)\s?l\b", r"\1 lakh", text)
+    return re.sub(r"(?<![\d/.,])(\d+) ([1-9])/([2-9])(?![\d/])", lambda m: f"{int(m[1]) + int(m[2]) / int(m[3]):.4g}" if int(m[2]) < int(m[3]) else m[0], text)
+
+
 def meaning(text):
     """What the text says, in one fixed form. Two ways of writing the same thing come out the same."""
-    text = re.sub(r"(\d+)?\s?([¼½¾⅓⅔⅛])", _fraction, str(text)).lower()
+    text = _shorthand(re.sub(r"(\d+)?\s?([¼½¾⅓⅔⅛])", _fraction, str(text)).lower())
     text = re.sub(r"\bhalf\b", "0.5", _in_words(re.sub(r"(\d+) and a half\b", r"\1.5", text)))
     text = re.sub(r"(?<![\d/])([1-9])/([2-9]|10)(?![\d/])", lambda m: f" {int(m[1]) / int(m[2]):.4g} " if int(m[1]) < int(m[2]) else m[0], text)
     text = re.sub(r"\b(\d\d?)\.(\d\d)(?= ?[ap]\.?m\b)", r"\1:\2", text)
@@ -142,7 +155,7 @@ def idea_id(title):
 
 def _fits(text, languages):
     """Only Latin letters, digits and signs work in every sentence. Other letters need their own language."""
-    return all(c.isascii() or not c.isalpha() or any(re.match(f"[{LANGUAGES[code].letters}]", c) for code in languages) for c in unicodedata.normalize("NFC", text))
+    return all(c.isascii() or not c.isalpha() or c in "µμ" or any(re.match(f"[{LANGUAGES[code].letters}]", c) for code in languages) for c in unicodedata.normalize("NFC", text))
 
 
 def check(row, have=()):
@@ -192,7 +205,7 @@ Rules:
 - Leave out patterns so common that every voice surely handles them. Think of what people in India really type, and of what a program that turns text into words could easily miss.
 - Use everyday values. No names of real people or companies, no web or email addresses, no brackets of any kind.
 - Use English letters, digits and signs, so the idea works in every language. If an idea needs the letters or the endings of one language, name that language in "languages".
-Think of the areas that published research lists: numbers, decimals, fractions, ordinals, money, dates, times, ranges, units, measures, percentages, short forms, titles, acronyms, numerals, signs, spacing, capital letters, digits of other scripts, and word endings that a language joins to a number.
+Think of the areas that published research lists: numbers, decimals, fractions, ordinals, money, dates, times, ranges, units, measures, percentages, short forms, titles, acronyms, numerals, signs, spacing, capital letters, digits of other scripts, word endings that a language joins to a number, and the shorthand of banks, clinics and price tags.
 Language codes: {languages}.
 {context}Answer with JSON only: [{{"title": "a short name of the pattern, in plain English", "why": "what could go wrong, in under 20 words", "pairs": [["…", "…"], ["…", "…"], ["…", "…"], ["…", "…"]], "languages": []}}]"""
 
