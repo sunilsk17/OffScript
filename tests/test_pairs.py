@@ -28,14 +28,16 @@ def run(folder, bugs=(), only=None, languages=FEW, seed=1, ideas=STARTERS, often
 @pytest.mark.parametrize("one, two", [("5 km", "5 kilometres"), ("₹1,240", "INR 1240"), ("8:30 p.m.", "20:30"), ("12/08/2026", "12 August 2026"), ("Class IX", "Class 9"), ("PAID", "paid"), ("₹2 lakh", "₹2,00,000"),
                                       ("10-15", "10 to 15"), ("two hundred", "200"), ("५०", "50"), ("₹300 तक", "₹300तक"), ("Mon", "Monday"), ("25 °C", "25 degrees celsius"), ("2 and a half", "2.5"),
                                       (".7 km", "0.7 km"), ("40 µg", "40 mcg"), ("40 μg", "40 micrograms"), ("-₹30", "minus ₹30"), ("−3 kg", "-3 kg"), ("Rh -ve", "Rh negative"), ("Rh+ve", "Rh positive"),
-                                      ("₹6,100.00 Cr", "₹6,100 credit"), ("Rs 780 Dr", "₹780 debit"), ("₹9L", "₹9,00,000"), ("3 1/4 cups", "3.25 cups"), ("10–15", "10 to 15")])
+                                      ("₹6,100.00 Cr", "₹6,100 credit"), ("Rs 780 Dr", "₹780 debit"), ("₹9L", "₹9,00,000"), ("3 1/4 cups", "3.25 cups"),
+                                      ("07MAR25", "7 March 2025"), ("Mar'25", "March 2025"), ("0915 hrs", "09:15"), ("4:15-5:45", "4:15 to 5:45"), ("₹30-₹40", "₹30 to ₹40"), ("₹3-4 lakh", "₹3 to 4 lakh"), ("₹70/kg", "₹70 per kg"), ("₹90/yr", "₹90 per year"), ("INR80", "₹80"), ("USD 7", "$7"),
+                                      ("6'2\"", "6 feet 2 inches"), ("BP 110/70", "BP 110 over 70"), ("312/8", "312 for 8"), ("A/c no. 88", "Account number 88"), ("S/o Mohan", "son of Mohan"), ("H.No. 9", "House number 9"), ("2nd flr", "second floor"), ("w.e.f. 3 May", "with effect from 3 May"), ("3 yrs", "3 years"), ("10–15", "10 to 15")])
 def test_two_ways_of_writing_one_thing(one, two):
     assert same(one, two) and same(two, one)
 
 
 @pytest.mark.parametrize("one, two", [("5 km", "5 kilograms"), ("₹500", "₹5,000"), ("8:30 AM", "8:30 PM"), ("9:05 AM", "9:05"), ("12/08/2026", "8 December 2026"), ("Dr. Rao", "Drive Rao"), ("1 23", "12 3"), ("₹500", "$500"), ("2.5", "25"),
                                       ("007", "7"), ("-5", "5"), ("not paid", "paid"), ("3/4", "3.4"), ("1:2", "12"), ("5 lakh", "5"), (".7 km", "7 km"), ("40 µg", "40 mg"), ("40 µg", "40 g"), ("-₹30", "₹30"), ("−3 kg", "3 kg"), ("Rh -ve", "Rh"), ("Rh -ve", "Rh +ve"), ("₹2.5 Cr", "₹2.5 credit"),
-                                      ("₹6,100.00 Cr", "₹6,100 crore"), ("Dr. Rao", "debit Rao"), ("9 L", "9 lakh"), ("3 1/4", "3 0.25"), ("पहला", "दूसरा"), ("राम", "रम"), ("ఐదు", "ఆరు")])
+                                      ("₹6,100.00 Cr", "₹6,100 crore"), ("Dr. Rao", "debit Rao"), ("9 L", "9 lakh"), ("07MAR25", "7 March 2024"), ("4:15-5:45", "4:15"), ("₹30-₹40", "₹30 to ₹50"), ("₹3-4 lakh", "₹3 lakh to 4"), ("₹70/kg", "₹70"), ("₹90/yr", "₹90 per month"), ("USD 7", "₹7"), ("6'2\"", "6 feet 3 inches"), ("BP 110/70", "BP 110"), ("312/8", "312"), ("3/4", "3 for 4"), ("0915 hrs", "9:15 PM"), ("3 1/4", "3 0.25"), ("पहला", "दूसरा"), ("राम", "रम"), ("ఐదు", "ఆరు")])
 def test_texts_that_do_not_mean_the_same_are_never_paired(one, two):
     assert not same(one, two)
 
