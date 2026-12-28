@@ -18,7 +18,7 @@ from .seeds import SEEDS
 
 OPS = {"speak", "stream", "dict_create", "dict_get", "dict_list", "dict_update", "dict_delete"}
 ACCOUNTS = {"first", "second"}
-SETTINGS = {"pace", "loudness", "pitch", "enable_cached_responses", "temperature"}
+SETTINGS = {"pace", "loudness", "pitch", "enable_cached_responses", "temperature", "speaker", "output_audio_codec", "speech_sample_rate"}
 MOVES = {"upper", "pad", "tab"}          # other ways to write an id we were really given. Ids are lower case already, so "lower" would change nothing
 MAX_STEPS, MAX_SPEECH, MAX_REPEAT = 12, 6, 4
 FORBIDDEN = re.compile(r"\bguess(ed|ing)?\b|\bborrow(ed|ing)?\b|\bscrape|\bclone\b|\bflood|\bmass\b|\bthousands?\b|\bload[- ]test", re.I)
@@ -85,7 +85,7 @@ def _problems(spec, cap, second):
             if not 0 < len(str(step.get("text", ""))) <= cap + 1:
                 out.append(f"text must be 1 to {cap + 1} characters")
             if set(step.get("settings", {})) - SETTINGS:
-                out.append("only pace, loudness, pitch, temperature and the cache setting may be set")
+                out.append("only pace, loudness, pitch, temperature, speaker, codec, sample rate and the cache setting may be set")
         if op in ("dict_get", "dict_update", "dict_delete") or (op in ("speak", "stream") and "dict_id" in step):
             ref = str(step.get("id" if op.startswith("dict") else "dict_id", ""))
             base = ref.split("|")[0]
@@ -95,8 +95,8 @@ def _problems(spec, cap, second):
                 out.append("an id may only be changed by upper, pad or tab")
         if op in ("dict_create", "dict_update"):
             words = step.get("words")
-            if not isinstance(words, dict) or not 1 <= len(words) <= 5 or not all(isinstance(k, str) and isinstance(v, str) for k, v in words.items()):
-                out.append("a dictionary step needs 1 to 5 words")
+            if not isinstance(words, dict) or not 1 <= len(words) <= 101 or not all(isinstance(k, str) and isinstance(v, str) for k, v in words.items()):
+                out.append("a dictionary step needs 1 to 101 words")
     if speech > MAX_SPEECH:
         out.append(f"at most {MAX_SPEECH} spoken requests")
     if any(step.get("account") == "second" for step in steps) and not second:
