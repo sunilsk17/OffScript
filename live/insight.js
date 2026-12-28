@@ -8,7 +8,7 @@ const Insight = (() => {
   const rules = run => of(run, "remember").map(event => event.entry);
   // First looks only. Follow-up takes were chosen because something looked wrong, so counting them would make a voice look worse.
   const firstLooks = run => cases(run).filter(test => test.stage === "look");
-  const name = run => `${GOALS[start(run).goal] || "Run"}, ${start(run).language || "not started"}`;
+  const name = run => `${start(run).picked ? "Picked clips" : GOALS[start(run).goal] || "Run"}, ${start(run).language || "not started"}`;
   const voice = run => start(run).live ? modelName(start(run).model) : "Simulation";
 
   // Saved runs
@@ -147,9 +147,11 @@ const Insight = (() => {
 
   // The team's store: what a stored run says about itself, and the page that lists them
 
+  // Clips picked by hand to show faults that were measured elsewhere, with one line for each fault
+  const picked = run => [...new Set(cases(run).map(test => test.check))].map(check => { const takes = cases(run).filter(test => test.check === check).flatMap(test => test.clips); return { title: fault(check), status: "Picked by hand", failed: takes.filter(clip => clip.bad).length, of: takes.length, unit: "clips", cause: "Chosen to show the fault. The report has the real counts.", grade: "" }; });
   const summary = run => ({ id: run.id, title: name(run), created: run.created, ended: run.ended || null, goal: start(run).goal, language: start(run).language, clips: clipsIn(run), spent: spent(run), sounds: soundsOf(run).size,
     missed: cases(run).flatMap(test => test.clips).filter(clip => clip.bad).length,
-    findings: found(run).map(one => ({ title: fault(one.check), status: one.status, failed: one.failed, of: one.of, unit: one.unit || "takes", cause: one.cause, grade: one.exam?.grade || "" })), ...(start(run).live && Learn.lessons(start(run).model) ? { book: Learn.lessons(start(run).model) } : {}) });
+    findings: start(run).picked ? picked(run) : found(run).map(one => ({ title: fault(one.check), status: one.status, failed: one.failed, of: one.of, unit: one.unit || "takes", cause: one.cause, grade: one.exam?.grade || "" })), ...(start(run).live && Learn.lessons(start(run).model) ? { book: Learn.lessons(start(run).model) } : {}) });
   // One report from every stored run. The sound is not needed for it, so this loads quickly.
   async function combined(rows) {
     const go = $("shared-write");
@@ -157,7 +159,7 @@ const Insight = (() => {
     go.disabled = true;
     try {
       const runs = [];
-      for (const [n, row] of rows.entries()) { go.textContent = `Reading run ${n + 1} of ${rows.length}`; runs.push(tidy((await Vault.fetchRun(row, () => {}, false)).run)); }
+      for (const [n, row] of rows.entries()) { go.textContent = `Reading run ${n + 1} of ${rows.length}`; const { run } = await Vault.fetchRun(row, () => {}, false); if (!start(run).picked) runs.push(tidy(run)); }
       $("shared-text").textContent = Combine.write(runs);
       $("shared-report").hidden = false;
       $("shared-report").scrollIntoView();

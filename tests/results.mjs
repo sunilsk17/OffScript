@@ -33,6 +33,12 @@ function report(rows, results = []) {
 const cards = () => load(["live/faults.js"], { Digest, Insight: { advice: () => "Fix it." }, Library: { get: () => null, names: () => ({}) }, about: {}, modelName: id => id, styleName: name => name, fault: check => check, list: items => items.join(", "), cap: text => text, percent: n => `${Math.round(100 * n)}%`, many: (n, word) => `${n} ${word}${n === 1 ? "" : "s"}` }, "Faults").Faults;
 
 const TESTS = {
+  async "clips picked by hand are kept but never counted"() {
+    const hub = Object.assign(team(["runs/a", "runs/b"]), { picked: "runs/b" });
+    for (const visit of [1, 2]) { const page = library(hub); await page.load(); assert.deepEqual(plain(page.get().rows.map(row => row.folder)), ["runs/a"], `visit ${visit}`); }
+    assert.equal(hub.files["runs/_analytics/index.json"].rows.length, 2);
+    assert.equal(hub.fetched.length, 2);
+  },
   "a row keeps how many details needed Prism"() {
     const facts = [{ by: "code" }, { by: "prism" }, { by: "code" }], one = { ...clip("a"), steps: { facts } };
     assert.deepEqual(plain(Digest.make(run("r1", [test(1, "look", { push: "clock", style: "plain" }, [one, clip("b")])])).settled), [1, 3]);
@@ -350,7 +356,7 @@ function library(hub) {
   const Vault = {
     canRead: async () => true, canStore: () => hub.may, folders: async () => hub.folders_.map(folder => ({ folder, seal: hub.seals[folder] })),
     page: async path => { if (path.endsWith("summary.json")) return path.startsWith(hub.half) ? null : { offscript: "stored run", parts: { run: 1, sounds: 0 } }; return hub.files[path] ? structuredClone(hub.files[path]) : null; },
-    fetchRun: async ({ folder }) => { hub.fetched.push(folder); if (folder === hub.broken) throw new Error("cut off"); return { run: run(`r${folder.length}${folder.at(-1).charCodeAt(0)}`, [test(1, "look", { push: "date" }, [clip("a", ["changed words: x"]), clip("b")])]) }; },
+    fetchRun: async ({ folder }) => { hub.fetched.push(folder); if (folder === hub.broken) throw new Error("cut off"); return { run: run(`r${folder.length}${folder.at(-1).charCodeAt(0)}`, [test(1, "look", { push: "date" }, [clip("a", ["changed words: x"]), clip("b")])], folder === hub.picked ? { picked: true } : {}) }; },
     keep: async (_, files) => { if (!hub.may) throw new Error("not allowed"); Object.assign(hub.files, plain(files)); },
   };
   const { Library } = load(["live/digest.js", "live/library.js"], { Vault, Store: { runs: async () => [] }, Debug: { add() {} }, about: { kinds: {}, threats: {}, fixes: {} } }, "Library");

@@ -357,7 +357,9 @@ async function openRun(id) {
   problem("runs-problem");
   begin(run, true);
   run.events.forEach(handle);
-  if (!run.ended) say("This run was stopped before the end.");
+  const picked = run.events.some(event => event.kind === "start" && event.picked);
+  if (picked) say("These clips were picked by hand to show faults. The report has the real counts.");
+  else if (!run.ended) say("This run was stopped before the end.");
   draw();
   location.hash = "run";
 }
