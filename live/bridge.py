@@ -11,7 +11,7 @@ import tomllib
 from dataclasses import replace
 from pathlib import Path
 
-from offscript import compare, details, digits, facts, feelings, focus, hearing, mirror, pack, prove, repair, report, rules, strain, tone
+from offscript import compare, details, digits, facts, feelings, focus, hearing, mirror, pack, pairs, prove, repair, report, rules, strain, tone
 from offscript.agent import Agent
 from offscript.budget import Budget, OutOfBudget
 from offscript.config import public_voice, read_voices
@@ -378,11 +378,11 @@ LOOP = Path("/loop")
 VOICES = Path("/voices.toml")     # where the settings from the page are written, to be read back
 HIDEABLE = ("digits", "ending", "loop")  # planted faults with a cause that can be worked out
 WILD = ("zero", "tail", "code", "english", "echo", "filler")
-POOLS = {"feelings": tuple(FLAT), "details": tuple(details.FAULTS), "mirror": tuple(mirror.FAULTS), "strain": tuple(strain.FAULTS), "sweep": tuple(SWEEP_PLANTED)}
+POOLS = {"feelings": tuple(FLAT), "details": tuple(details.FAULTS), "mirror": tuple(mirror.FAULTS), "pairs": tuple(pairs.FAULTS), "strain": tuple(strain.FAULTS), "sweep": tuple(SWEEP_PLANTED)}
 # Faults that a plain voice shows, so a run in every language can meet them. Each lives in one language, or in one family.
 SHOWS = {"mistakes": tuple(SWEEP_PLANTED), "limits": ("code", "english", "echo", "filler", "tail", "inflate"), "details": tuple(details.FAULTS), "feelings": ("flatsad",),
-         "mirror": tuple(mirror.FAULTS), "strain": tuple(strain.FAULTS)}
-EXAMINED = ("mistakes", "sweep", "limits", "details", "mirror")      # tests whose faults rest on what a listener wrote down
+         "mirror": tuple(mirror.FAULTS), "pairs": tuple(pairs.FAULTS), "strain": tuple(strain.FAULTS)}
+EXAMINED = ("mistakes", "sweep", "limits", "details", "mirror", "pairs")      # tests whose faults rest on what a listener wrote down
 LOOP_HABITS = {**HABITS, "emoji": "obeys directions, and an angry emoji too", "tolerant": "also obeys a direction with spaces inside it or the wrong closing bracket"}
 MOST_EVERY = 900       # most clips of a run in every language. With a key, the spending limit comes long before
 trip = {}
@@ -393,7 +393,7 @@ def about():
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
                   "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
                   "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS), ("mirror", mirror.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES), "planted": hearing.PLANTED, "cards": {row["id"]: {"title": row["title"], "asks": row["asks"]} for row in amount_ideas()},
-                  "strains": strain_ideas(),
+                  "strains": strain_ideas(), "starters": pairs.STARTERS,
                   "amounts": {"ending": SAYS["ending"], "size": SAYS["size"]},
                   "hypotheses": [c._asdict() for c in CHECKS], "seeds": SEEDS, "categories": CATEGORIES, "fixes": FIXES, "suspects": digits.SUSPECTS})
 
@@ -448,8 +448,9 @@ def writer(ideas_key, sarvam_key):
     return None
 
 
-def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False, shuffle=False, suspects=True, every=False):
-    """`every` runs each idea in all of the languages, one clip each, instead of one language for the whole run."""
+def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, seed, tell, notes="", wanted="", voice=0, second_key="", owner=False, ideas_key="", queue="", share=False, shuffle=False, suspects=True, every=False, ideas=""):
+    """`every` runs each idea in all of the languages, one clip each, instead of one language for the whole run.
+    `ideas` are the voice ideas for a "pairs" run, as the page keeps them. They are checked again here, whoever wrote them."""
     trip.clear()
     random.seed(int(seed))      # the same seed makes the same simulation, clip for clip
     shutil.rmtree(LOOP, ignore_errors=True)
@@ -492,7 +493,10 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
     language, languages = asked[0], asked
     wanted = focus.check(json.loads(wanted)) if wanted else None
     planted, only, habit, Loop = [], {}, "", {"customer": CustomerText, "limits": Limits, "feelings": feelings.Feelings, "details": details.Details, "mirror": mirror.Mirror, "strain": strain.Strain, "api": Surface}.get(goal, Explorer)
-    every = bool(every) or goal == "sweep"
+    every = bool(every) or goal in ("sweep", "pairs")
+    extra_ideas = {"pairs": pairs.vet(json.loads(ideas) if ideas else pairs.STARTERS)[0]} if goal == "pairs" else {}
+    if goal == "pairs" and not extra_ideas["pairs"]:
+        raise ValueError("None of these ideas can be tested. Write some new ones first.")
     if every:
         Loop = EVERY.get(goal, Loop)
     def book(lab):
@@ -535,7 +539,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
                 chosen.setdefault("control", replace(public_voice(), name="control"))
         if goal == "api":   # new check ideas are written by DeepSeek. Without its key, code writes them
             think, more = ideas, {"queue": json.loads(queue) if queue else None, "other": other, "owner_ok": bool(owner), "share": bool(share)}
-        agent = Loop(lab, language, scene, random.randrange(10**6), think, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
+        agent = Loop(lab, language, scene, random.randrange(10**6), think, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **extra_ideas, **more)
     else:
         if goal == "customer":
             habit = (random.Random(f"habit {voice}") if voice else random).choice(list(LOOP_HABITS))
@@ -554,14 +558,14 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
             pool = POOLS.get(goal) or (HIDEABLE + WILD if voice and goal == "limits" else HIDEABLE)
             pool = pool + (tuple(LOOP_PLANTED) if goal == "limits" and not voice else ())
             planted = (random.Random(f"faults {voice}") if voice else random).sample(pool, max(0, min(3, int(hidden))))
-        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", only=only, **({"acts": True, "says": details.aloud} if goal in ("feelings", "details") else {}))
+        fake = FakeSarvam(tuple(planted), random.randrange(10**6), often=0.85, obeys=habit or "exact", only=only, **({"acts": True, "says": pairs.aloud if goal == "pairs" else details.aloud} if goal in ("feelings", "details", "pairs") else {}))
         api, other, ideas = Watched(fake, say), fake.other(), None
         if goal == "api" or queue:
             api = Recorded(api, before=sending)
             other = Recorded(other, "second", api.trail, sending)
         lab = Lab(api, voices(), Budget(1e9), LOOP)
         more = {"other": other, "owner_ok": bool(owner), "queue": json.loads(queue) if queue else None} if goal == "api" else {"exam": True, "ears": True} if goal in EXAMINED else {}
-        agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **more)
+        agent = Loop(lab, language, scene, random.randrange(10**6), None, say, looks=max(4, min(120, int(tests))), notes=book(lab), wanted=wanted, **extra_ideas, **more)
     mixed = len(languages) > 1 or every
     if goal == "api":
         agent.languages, agent.every = languages, every
@@ -574,10 +578,10 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
     elif mixed:
         agent.mix(languages)
         agent.looks = min(max(4, min(120, int(tests))), len(agent.points))
-    one = "Every language" if every and len(languages) == len(LANGUAGES) else f"{len(languages)} languages" if every else "Mixed languages" if mixed and goal != "customer" else LANGUAGES[language].name
+    one = "Every language" if every and len(languages) == len(LANGUAGES) else f"{len(languages)} languages" if every and len(languages) > 1 else "Mixed languages" if mixed and goal != "customer" else LANGUAGES[language].name
     trip.update(agent=agent, live=live, planted=planted, goal=goal)
     say("start", live=live, goal=goal, every=every, language=one, scene=SITUATIONS[scene][0], model=lab.voices["new"].model,
-        styles=agent.styles, feels=agent.feels, looks=agent.looks, focus=wanted, book=agent.notes and agent.notes.voice, lessons=len(agent.notes.trusted(agent.GOAL)) if agent.notes else 0)
+        styles=agent.styles, feels=agent.feels, looks=agent.looks, focus=wanted, book=agent.notes and agent.notes.voice, lessons=len(agent.notes.trusted(agent.GOAL)) if agent.notes else 0, **extra_ideas)
     if mixed or shuffle:
         speakers = lab.voices["new"].speakers
         say("cast", languages=languages, speakers={code: list(speakers.get(code, []))[:2] for code in languages} if live else {},
@@ -605,7 +609,7 @@ def run_loop(live, key, settings, language, scene, goal, hidden, limit, tests, s
     why = agent.run()
     if why not in ("spending limit", "refused"):
         agent.finish()
-    say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **SWEEP_PLANTED, **FLAT, **details.FAULTS, **mirror.FAULTS, **strain.FAULTS}[name] + (f" (only in {', '.join(LANGUAGES[code].name for code in only[name])})" if name in only else "") for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
+    say("done", why=why, refusal=getattr(agent, "refusal", None), live=live, memory=agent.memory, unexplained=agent.unexplained, hidden=[{**PLANTED, **HARDER, **LOOP_PLANTED, **API_PLANTED, **SWEEP_PLANTED, **FLAT, **details.FAULTS, **mirror.FAULTS, **pairs.FAULTS, **strain.FAULTS}[name] + (f" (only in {', '.join(LANGUAGES[code].name for code in only[name])})" if name in only else "") for name in planted] + ([f"This voice {LOOP_HABITS[habit]}"] if habit else []))
 
 
 def _why_not(problem, model, language):
@@ -651,6 +655,20 @@ def scout(live, ideas_key, settings, count, second, past, sarvam_key="", share=F
         idea["seed"] = spec.seed_of(idea)
         (dropped if problems else ready).append(idea if not problems else {"title": str(idea.get("title", "")), "why": problems[0]})
     return dumps({"type": "scouted", "ideas": ready, "dropped": dropped, "mended": mended, "by": "DeepSeek" if think else "code"})
+
+
+def voice_ideas(ideas_key, sarvam_key, count, have, wish="", results="", share=False):
+    """New voice tests from DeepSeek: one thing written two ways. Code checks each idea, and nothing is said aloud here."""
+    if ideas_key.strip():
+        good_key(ideas_key.strip())
+    think = writer(ideas_key, good_key(sarvam_key.strip()) if sarvam_key.strip() else "")
+    if not think:
+        raise ValueError("DeepSeek needs a key to write ideas. Add your Sarvam key in Settings, or use the ideas below.")
+    try:
+        found, dropped = pairs.write(think, count, json.loads(have or "[]"), wish, json.loads(results or "[]") if share else ())      # results leave only with the person's OK
+    except (ApiError, NoAccess, pairs.NoIdeas, OSError) as problem:
+        raise ValueError(f"DeepSeek wrote no ideas. {problem}") from None
+    return dumps({"type": "paired", "ideas": found, "dropped": dropped})
 
 
 def fix_check(item, wish, ideas_key, sarvam_key, settings, live, second):
