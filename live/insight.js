@@ -17,7 +17,9 @@ const Insight = (() => {
     return [live ? "" : "Sim", topic || (goal === "api" ? "API checks" : GOALS[goal]) || "Run", spoken].filter(Boolean).join(" \u00b7 ");
   }
   const name = run => label(run.name || (start(run).picked ? "Picked clips" : ""), start(run).goal, start(run).language, run.settings?.language, start(run).live);
-  const rowName = row => label(row.name, row.goal, row.language, row.codes, true);      // only real runs are stored
+  // Clips picked by hand to show faults. They come first in the library, because people are sent there to listen.
+  const handpicked = row => row.findings?.length > 0 && row.findings.every(one => one.status === "Picked by hand");
+  const rowName = row => label(row.name || (handpicked(row) ? "Picked clips" : ""), row.goal, row.language, row.codes, true);      // only real runs are stored
   // The same name twice on one day: the later ones are #2, #3.
   function numbered(items, say) {
     const seen = new Map();
@@ -211,9 +213,9 @@ const Insight = (() => {
     $("shared-tools").hidden = !rows.length;
     $("shared-write").onclick = () => combined(rows);
     Learn.team(rows);
-    list.replaceChildren(...rows.map(row => {
+    list.replaceChildren(...[...rows].sort((a, b) => handpicked(b) - handpicked(a)).map(row => {
       const open = button("Open this run", () => openShared(row, open, "shared-problem"), { className: "second" });
-      return make("article", { className: "sheet" }, make("div", { className: "head" }, make("div", {}, make("h2", { textContent: rowName(row) }), make("p", { className: "soft", textContent: `${when(row.created)}. ${many(row.clips, "clip")}, about ${rupees(row.spent)}${row.ended ? "" : ". Stopped early"}` })), open),
+      return make("article", { className: "sheet" }, make("div", { className: "head" }, make("div", {}, make("h2", { textContent: rowName(row) }), make("p", { className: "soft", textContent: handpicked(row) ? `Start here to listen. ${many(row.clips, "clip")}: each fault, and in most rows the same message said right. Open the run, then the Tests tab.` : `${when(row.created)}. ${many(row.clips, "clip")}, about ${rupees(row.spent)}${row.ended ? "" : ". Stopped early"}` })), open),
         row.findings.length ? make("ul", { className: "plain-list" }, row.findings.map(one => make("li", {}, make("span", { className: "tag" + (/confirmed|every time/i.test(one.status) && !/not/i.test(one.status) ? " bad" : " off"), textContent: one.status }), make("b", { textContent: fault(one.title) }), make("small", { textContent: `${one.failed} of ${one.of} ${one.unit}. ${one.cause}${GRADE[one.grade] ? ` ${GRADE[one.grade][0]}.` : ""}` })))) : make("p", { className: "soft", textContent: row.missed ? `Heard ${many(row.missed, "mistake")}, not repeated yet.` : "No mistake was heard in this run." }));
     }));
   }
