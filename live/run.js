@@ -27,7 +27,7 @@ function problem(where, text) { $(where).textContent = text || ""; $(where).hidd
 const button = (text, onclick, props = {}) => make("button", { type: "button", textContent: text, onclick, ...props });
 
 const NUMBERS = { exact: "detailed amount", round: "amount ending in 00", small: "amount under 100" };
-const GOALS = { limits: "Wild limits", feelings: "Feelings", details: "Dates and details", customer: "Security", mistakes: "Everyday messages", mirror: "Mirror tests", pairs: "New ideas", strain: "Breaking point", sweep: "Everyday messages", api: "The service only" };
+const GOALS = { limits: "Wild limits", feelings: "Feelings", details: "Dates and details", customer: "Security", mistakes: "Everyday messages", mirror: "Mirror tests", pairs: "Same thing, two ways", strain: "Breaking point", sweep: "Everyday messages", api: "Listed checks", all: "Everything" };
 const cap = text => text[0].toUpperCase() + text.slice(1);
 const styleName = style => style === "plain" ? "Plain" : cap(style);
 const amountAs = (part, value) => about.amounts?.[part]?.[value]?.replace("an amount ", "") || String(value).replace(/^ends /, "ending in ");
@@ -159,17 +159,21 @@ const voiceRows = goal => goal === "feelings" ? about.styles.filter(id => id !==
   : Object.entries(about.kinds).filter(([, kind]) => kind.goal === goal).map(([id, kind]) => [id, kind.title, kind.asks]);
 // How big a first pass over all the squares is.
 function firstPass() {
-  const goal = setup().goal.value, languages = swept().length, voice = goal !== "api", picked = goal === "pairs" ? Hypotheses.chosenPairs().length : voice && plan ? plan[goal === "feelings" ? "styles" : "kinds"].length : 0, ideas = voice ? picked || voiceRows(goal).length : 0;
-  const services = isHouse() && !Server.may().team ? 0 : Hypotheses.running(), clips = voice ? languages * (ideas * (["feelings", "mirror", "pairs"].includes(goal) ? 2 : 1) + 1 + (LEARN_CLIPS[goal] || 0)) : 0;
+  const goal = setup().goal.value;
+  return goal !== Suite.ALL ? sizeOf(goal) : Suite.parts().map(sizeOf).reduce((sum, one) => ({ ...sum, ...Object.fromEntries(["ideas", "services", "squares", "clips", "cost", "time"].map(name => [name, sum[name] + one[name]])) }));
+}
+function sizeOf(goal) {
+  const languages = swept().length, voice = goal !== "api", picked = goal === "pairs" ? Hypotheses.chosenPairs().length : voice && plan?.goal === goal ? plan[goal === "feelings" ? "styles" : "kinds"].length : 0, ideas = voice ? picked || voiceRows(goal).length : 0;
+  const services = voice || (isHouse() && !Server.may().team) ? 0 : Hypotheses.running(), clips = voice ? languages * (ideas * (["feelings", "mirror", "pairs"].includes(goal) ? 2 : 1) + 1 + (LEARN_CLIPS[goal] || 0)) : 0;
   return { languages, ideas, services, squares: (ideas + services) * languages, clips, cost: clips * CLIP_COST + services * languages * SERVICE_COST, time: (clips + services * languages * 2) * CLIP_TIME };
 }
 function sweepNote() {
   const size = firstPass(), limit = Number(setup().limit.value), live = isReal(), minutes = Math.max(1, Math.round(size.time / 60));
   if (!size.languages) return "Tick at least one language.";
-  const what = [size.ideas && many(size.ideas, "idea"), size.services && many(size.services, "service idea")].filter(Boolean).join(" and ");
+  const what = [size.ideas && many(size.ideas, "idea"), size.services && many(size.services, "listed check")].filter(Boolean).join(" and ");
   if (!what) return "No idea is ticked, so there is nothing to run yet.";
   const said = `${what} in ${many(size.languages, "language")}: ${many(size.squares, "square")}, each tried once. What fails is repeated, tried next in related languages, and explained.`;
-  const text = size.services ? " Service ideas keep their own text, usually English. Only the language setting and the speaker change." : "";
+  const text = size.services ? " Listed checks keep their own text, usually English. Only the language setting and the speaker change." : "";
   if (!live) return `${said} Free.${text}`;
   const all = Math.ceil(size.cost), proof = Math.ceil(size.cost + (size.ideas ? PROOF_CLIPS * CLIP_COST : 0));
   return `${said} The first pass costs about ${rupees(all)} and takes about ${many(minutes, "minute")} (estimates).${limit < all ? ` Your ${rupees(limit)} limit covers about ${percent(limit / size.cost)} of it.${all > 50 ? " The highest limit is \u20b950, so untick some languages or ideas to see every square." : ""}` : limit < proof ? ` Your ${rupees(limit)} limit covers that, but may not be enough to prove a cause. About ${rupees(Math.min(50, proof))} is.` : ""}${text}`;
@@ -213,7 +217,7 @@ function planned(card) {
   plan = card;
   repeat = null;
   const form = setup(), named = card.languages.map(code => about.languages[code]);
-  form.goal.value = card.goal;
+  form.goal.value = Suite.ALL;      // the plan steers its own part, and the others run as well
   if (card.languages.length === 1) form.language.value = card.languages[0];
   if (card.languages.length > 1) { form.language.value = EVERY; tickLanguages(card.languages); }
   if (card.scene) form.scene.value = card.scene;
@@ -222,8 +226,10 @@ function planned(card) {
   drawPlan();
   setupReady();
 }
+// The part of the test that the plan is about
+const planGoal = () => setup().goal.value === Suite.ALL ? plan?.goal || "" : setup().goal.value;
 function drawPlan() {
-  const goal = setup().goal.value, aimed = aims(goal) && plan && picked(goal).length > 0;
+  const goal = planGoal(), aimed = aims(goal) && plan && picked(goal).length > 0;
   $("plan").hidden = !plan || (!plan.text && !aimed);
   Hypotheses.draw();
   if ($("plan").hidden) return;
@@ -236,14 +242,14 @@ function drawPlan() {
     return node;
   }));
   const none = aims(goal) && !aimed;
-  $("plan").replaceChildren(make("h3", { textContent: "Your plan" }), make("p", { className: "soft", textContent: `${GOALS[goal]}. ${plan.note || ""} ${none ? "We could not match this to an idea, so tick what matters below." : "The matching ideas are ticked below."} ${plan.by === "code" ? "" : `Read by ${plan.by}.`}`.replace(/\s+/g, " ").trim() }),
+  $("plan").replaceChildren(make("h3", { textContent: "Your plan" }), make("p", { className: "soft", textContent: `${plan.note || ""} ${none || !aimed ? "" : `Most of the part “${GOALS[goal]}” goes to: ${picked(goal).map(id => voiceRows(goal).find(([name]) => name === id)?.[1] || styleName(id)).join(", ")}.`} All the other parts run too. ${plan.by === "code" ? "" : `Read by ${plan.by}.`}`.replace(/\s+/g, " ").trim() }),
     ...(["limits", "details", "mirror"].includes(goal) && !isEvery() ? [make("b", { textContent: "Said in this style" }), said] : []),
     ...(aimed && !isEvery() ? [make("label", { className: "slider", htmlFor: "share" }, make("span", {}, "Voice tests that stay on the ticked ideas ", says), share, make("small", { textContent: "The rest look elsewhere, for faults you did not think of." }))] : []),
     button("Clear the plan", () => { plan = null; $("focus-text").value = ""; Hypotheses.clear(); drawPlan(); setupReady(); }, { className: "text" }));
 }
 // Ticking an idea makes a plan, even when nobody wrote one.
 function pickIdea(name, id, on) {
-  plan ||= { text: "", goal: setup().goal.value, languages: [], scene: "", kinds: [], styles: [], share: 80, by: "code" };
+  plan ||= { text: "", goal: planGoal(), languages: [], scene: "", kinds: [], styles: [], share: 80, by: "code" };
   plan[name] = on ? [...plan[name].filter(value => value !== id), id] : plan[name].filter(value => value !== id);
   repeat = null;
   drawPlan();
@@ -253,21 +259,22 @@ const AIMED = ["limits", "feelings", "details", "mirror"];
 // In all languages the ticked ideas are the rows of the grid, so amounts and customer text can be ticked too. A style is an idea only for feelings.
 const aims = goal => AIMED.includes(goal) || (isEvery() && ["mistakes", "customer", "strain"].includes(goal));
 const picked = goal => !plan ? [] : isEvery() ? plan[goal === "feelings" ? "styles" : "kinds"] : [...plan.kinds, ...plan.styles];
-const aim = () => repeat ? repeat.wanted || "" : aims(setup().goal.value) && picked(setup().goal.value).length ? JSON.stringify({ ...plan, goal: setup().goal.value }) : "";
+const aim = () => repeat ? repeat.wanted || "" : plan?.goal === setup().goal.value && aims(setup().goal.value) && picked(setup().goal.value).length ? JSON.stringify({ ...plan, goal: setup().goal.value }) : "";
 
 // What is about to happen, so the size and the cost are clear before anything starts.
 function drawTicket() {
   const form = setup(), live = isReal(), chosen = name => $("start").querySelector(`[name=${name}]:checked`)?.parentElement.textContent.trim();
   const wanted = aim() && JSON.parse(aim()), change = to => button("Change", () => goTo(to), { className: "text" }), speaker = chosen("speaker"), lots = !repeat && form.speaker?.value === RANDOM;
   const guest = isHouse() && !Server.may().team, services = repeat || guest ? 0 : Hypotheses.count();
+  const full = form.goal.value === Suite.ALL, parts = Suite.parts().length;
   const every = repeat ? repeat.every : isEvery(), lessons = lots && !live ? 0 : Learn.count(every && form.goal.value === "mistakes" ? "sweep" : form.goal.value, live ? modelId() : pretendName(form));
-  $("ticket").replaceChildren(...facts([["Test", [GOALS[form.goal.value], change("set-test")]], form.goal.value === "pairs" && !repeat && ["Voice ideas", [Hypotheses.chosenPairs().length ? `${cap(Hypotheses.chosenPairs().map(idea => idea.title.toLowerCase()).join(", "))}. Only these run` : "None ticked yet", change("ideas")]], wanted && ["Voice ideas", [`${cap([...wanted.kinds.map(id => voiceRows(wanted.goal).find(([name]) => name === id)?.[1] || id), ...(every && wanted.goal !== "feelings" ? [] : wanted.styles.map(styleName))].map(text => text[0].toLowerCase() + text.slice(1)).join(", "))}. ${every ? "Only these run" : `${wanted.share}% of tests stay on it`}`, change("ideas")]],
-    services ? ["Service ideas", [form.goal.value === "api" ? `Only the ${many(services, "ticked idea")}` : `${many(services, "idea")}, before the voice test`, change("ideas")]] : !repeat && form.goal.value !== "api" && ["Service ideas", guest ? ["Need your own Sarvam key, so they will not run", change("set-voice")] : ["None ticked, so the security checks of the service will not run", change("ideas")]],
+  $("ticket").replaceChildren(...facts([["Test", full ? `Everything, in ${many(parts, "part")}: ${Suite.parts().map(goal => GOALS[goal].toLowerCase()).join(", ")}` : `Again: ${GOALS[form.goal.value]}`], full && ["Listed ideas", [Hypotheses.sayTicked(), change("ideas")]], form.goal.value === "pairs" && !repeat && ["Voice ideas", [Hypotheses.chosenPairs().length ? `${cap(Hypotheses.chosenPairs().map(idea => idea.title.toLowerCase()).join(", "))}. Only these run` : "None ticked yet", change("ideas")]], wanted && ["Voice ideas", [`${cap([...wanted.kinds.map(id => voiceRows(wanted.goal).find(([name]) => name === id)?.[1] || id), ...(every && wanted.goal !== "feelings" ? [] : wanted.styles.map(styleName))].map(text => text[0].toLowerCase() + text.slice(1)).join(", "))}. ${every ? "Only these run" : `${wanted.share}% of tests stay on it`}`, change("ideas")]],
+    full ? null : services ? ["Service ideas", [form.goal.value === "api" ? `Only the ${many(services, "ticked idea")}` : `${many(services, "idea")}, before the voice test`, change("ideas")]] : !repeat && form.goal.value !== "api" && ["Service ideas", guest ? ["Need your own Sarvam key, so they will not run", change("set-voice")] : ["None ticked, so the security checks of the service will not run", change("ideas")]],
     ["Voice", [live ? modelName(modelId()) : lots ? "A random pretend voice, picked when you press Start" : `Pretend voice ${repeat?.voice || form.pretend.value}`, change("set-voice")]], live && ["Speaker", [repeat ? repeat.speakers?.[0] || "As in Settings" : lots ? "Random, picked when you press Start" : speaker || "Loading", change("set-voice")]],
     ["Language", [every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}, every idea in each` : form.language?.value === RANDOM ? (form.goal.value === "customer" ? "One random language for the voice test, a different one for each service idea" : "A mix. Every test gets a random language") : chosen("language") || "Loading", change("set-voice")]], ["Used for", [form.scene?.value === RANDOM ? "Random, picked when you press Start" : chosen("scene") || "Loading", change("set-voice")]],
-    ["Size", [repeat && every ? "The same as last time" : every ? `${many(firstPass().squares, "square")}, then repeats of what looks wrong` : `Up to ${many(Number(form.tests.value) || 0, "different test")}, then repeats of what looks wrong`, change("set-voice")]], ["Cost", live ? `Stops at ${rupees(form.limit.value)}` : "Free"]]));
-  $("learn-note").textContent = repeat ? "Repeats an old run, with the notebook as it was then. Today's notebook is not changed." : lots && !live ? "Starts with the lessons learned about the pretend voice that is picked, if there are any." : lessons ? `Starts by testing ${many(lessons, "lesson")} from earlier runs, then looks for something new.` : "Nothing learned about this voice yet. This run will start the notebook.";
-  $("start-line").textContent = [GOALS[form.goal.value], live ? modelName(modelId()) : "Simulation", every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}` : form.language?.value === RANDOM ? "mixed languages" : chosen("language"), services && many(services, "service idea"), live ? `stops at ${rupees(form.limit.value)}` : "free"].filter(Boolean).join(" · ");
+    ["Size", [repeat && every ? "The same as last time" : every ? `${many(firstPass().squares, "square")}, then repeats of what looks wrong` : `Up to ${many(Number(form.tests.value) || 0, "different test")}${full ? " in each part" : ""}, then repeats of what looks wrong`, change("set-voice")]], ["Cost", !live ? "Free" : full ? `Stops at ${rupees(form.limit.value)}, shared by the ${parts} parts: about ${rupees(form.limit.value / parts)} each.${form.limit.value / parts < PROOF_CLIPS * CLIP_COST ? ` Proving a cause takes about ${rupees(PROOF_CLIPS * CLIP_COST)}, so expect faults to be found, but few to be explained.` : ""}` : `Stops at ${rupees(form.limit.value)}`]]));
+  $("learn-note").textContent = repeat ? "Repeats an old run, with the notebook as it was then. Today's notebook is not changed." : lots && !live ? "Starts with the lessons learned about the pretend voice that is picked, if there are any." : full ? "Each part starts from what earlier runs learned about this voice, then looks for something new." : lessons ? `Starts by testing ${many(lessons, "lesson")} from earlier runs, then looks for something new.` : "Nothing learned about this voice yet. This run will start the notebook.";
+  $("start-line").textContent = [GOALS[form.goal.value], live ? modelName(modelId()) : "Simulation", every ? `${many(repeat ? repeat.language.split(",").length : swept().length, "language")}` : form.language?.value === RANDOM ? "mixed languages" : chosen("language"), full && many(parts, "part"), live ? `stops at ${rupees(form.limit.value)}` : "free"].filter(Boolean).join(" · ");
   $("ticket-note").textContent = live ? isHouse() ? Server.may().team ? "Paid from the team's Sarvam account." : `We pay for this, up to about ${rupees(Server.may().limit)} a day for each visitor.` : "Real models are paid from your own Sarvam account." : "You will hear beeps, not speech. The pretend voice has faults we hide in it, so the result says nothing about a real voice.";
 }
 const modelId = () => voiceSettings().match(/^\s*model\s*=\s*"([^"]+)"/m)?.[1];
@@ -290,12 +297,11 @@ function setupReady() {
   $("many-languages").hidden = !allOf();
   $("tests-label").hidden = isEvery();
   if (isEvery() && about.languages) $("sweep-note").textContent = sweepNote();
-  $("go").disabled = !ready || Boolean(state?.going);
+  $("go").disabled = !ready || Boolean(state?.going) || Suite.going();
   $("compare-go").disabled = !ready || Boolean(state?.going) || comparing;
-  $("go").textContent = !ready ? "Loading, this can take a moment…" : state?.going ? "A run is going on" : live ? "Start testing" : "Start the simulation";
+  $("go").textContent = !ready ? "Loading, this can take a moment…" : state?.going || Suite.going() ? "A test is going on" : live ? "Start testing" : "Start the simulation";
 }
-$("start").onchange = $("start").oninput = event => { if (event.target.id === "focus-text" || event.target.id === "share") return; repeat = null; if (event.target.name === "language") drawPlan(); if (event.target.name === "mode" || event.target.name === "language") Hypotheses.refresh();
-  if (event.target.name === "goal") { if (plan) { plan.kinds = []; plan.goal = event.target.value; } drawPlan(); } setupReady(); };
+$("start").onchange = $("start").oninput = event => { if (event.target.id === "focus-text" || event.target.id === "share") return; repeat = null; setup().goal.value = Suite.ALL; if (event.target.name === "language") drawPlan(); if (event.target.name === "mode" || event.target.name === "language") Hypotheses.refresh(); setupReady(); };
 setup().voice.addEventListener("input", describeVoice);
 setup().seed.value = newSeed();
 if (!CSS.supports("-webkit-text-security", "disc")) setup().key.type = "password";
@@ -303,26 +309,31 @@ if (!CSS.supports("-webkit-text-security", "disc")) setup().key.type = "password
 $("start").onsubmit = event => {
   event.preventDefault();
   const form = setup(), live = isReal();
-  if (!ready || state?.going) return;
+  if (!ready || state?.going || Suite.going()) return;
   const house = isHouse(), own = !house || Server.may().team;
   if (!own && form.goal.value === "api") return problem("setup-problem", "Tests of the service need your own Sarvam key. Choose another test, or add a key in Settings.");
   if (live && !house && !form.key.value.trim()) return problem("setup-problem", Server.may().tests ? "Real Sarvam models needs your own key, in Settings. To test without one, choose Real voice, on us." : "This browser has no Sarvam key yet. Paste it in Settings, and tick Remember to use it in other tabs too. Or choose the simulation.");
-  if (form.goal.value === "api" && !repeat && !Hypotheses.exact() && !Hypotheses.count() && Hypotheses.options().mode !== "auto" && !Hypotheses.fresh().length) return problem("setup-problem", "Every idea has been tested. Write new ideas, or tick the ones to run again.");
-  if (form.goal.value === "pairs" && !repeat && !Hypotheses.chosenPairs().length) return problem("setup-problem", "Tick at least one idea, or write new ones.");
   if (isEvery() && !repeat && !swept().length) return problem("setup-problem", "Tick at least one language.");
   problem("setup-problem");
+  if (form.goal.value === Suite.ALL) Suite.start(); else { launch(); form.goal.value = Suite.ALL; setupReady(); }
+};
+// Starts one part. Gives the id of its run.
+function launch(part = {}) {
+  const form = setup(), live = isReal(), house = isHouse(), own = !house || Server.may().team;
   const exact = repeat || Hypotheses.exact(), lots = { ...drawLots(), ...(exact && { language: exact.cast?.languages.join(",") || exact.language || form.language.value, scene: form.scene.value, speakers: exact.speakers || [], shuffle: false, random: [] }) };
-  const settings = { live, house, language: lots.language, speakers: lots.speakers, random: lots.random, scene: lots.scene, goal: form.goal.value, hidden: Number(form.hidden.value), limit: Number(form.limit.value), tests: Number(form.tests.value), seed: Number(form.seed.value) || newSeed(),
+  const settings = { live, house, language: lots.language, speakers: lots.speakers, random: lots.random, scene: lots.scene, goal: form.goal.value, hidden: Number(form.hidden.value), limit: part.limit || Number(form.limit.value), ...(part.suite && { suite: part.suite }), tests: Number(form.tests.value), seed: Number(form.seed.value) || newSeed(),
     voice: live ? 0 : exact?.voice != null ? exact.voice : lots.voice, every: repeat ? Boolean(repeat.every) : isEvery(), wanted: aim(), ...(form.goal.value === "pairs" && { pairs: repeat?.pairs || JSON.stringify(Hypotheses.chosenPairs()) }), suspects: Hypotheses.tryWeak(), notes: repeat ? repeat.notes || "" : form.learn.checked ? Learn.text() : "", repeated: Boolean(repeat) };
   // Ideas about the service run on their own, or before the voice test.
-  const service = own && (form.goal.value === "api" || (repeat ? repeat.queue : Hypotheses.count()));
+  const service = own && (form.goal.value === "api" || Boolean(repeat?.queue));
   Object.assign(settings, { owner: form.owner.checked, share: form.share.checked, queue: repeat?.queue || (service ? Hypotheses.queueText(Number(form.rounds.value)) : "") });
   repeat = null;
-  begin({ id: `run-${Date.now()}`, created: Date.now(), settings, events: [] }, false);
+  const id = `run-${Date.now()}`;
+  begin({ id, created: Date.now(), settings, events: [] }, false);
   form.seed.value = newSeed();
   worker.postMessage({ type: "loop", ...settings, key: sarvamKey(), key2: live && service ? form.key2.value.trim() : "", ideas: live && service ? form.ideas.value.trim() : "", shuffle: lots.shuffle, settings: withCast(voiceSettings(), exact?.cast?.speakers || (settings.every ? {} : { [settings.language]: settings.speakers })) });
-  location.hash = "run";
-};
+  if (!(part.suite?.part > 1)) location.hash = "run";      // whoever looks at another page meanwhile stays there
+  return id;
+}
 
 // The run
 
@@ -352,10 +363,11 @@ function begin(run, replay) {
   Evidence.reset();
   draw();
   setupReady();
+  Suite.draw();
 }
 
 async function openRun(id) {
-  if (state?.going) return problem("runs-problem", "A run is still going. Stop it or let it finish first.");
+  if (state?.going || Suite.going()) return problem("runs-problem", "A run is still going. Stop it or let it finish first.");
   const run = await Store.run(id);
   if (!run) return problem("runs-problem", "That run is no longer stored.");
   problem("runs-problem");
@@ -378,7 +390,7 @@ function keep(now) {   // stored often, but not on every event
 }
 
 // The run is over: keep it here, and send it to the team's store if this device does that.
-function ended() { const run = state.run; keep(true).then(() => { Vault.auto(run); Vault.show(run.id); }); }
+function ended(why = "") { const run = state.run; Suite.over(run, why); keep(true).then(() => { Vault.auto(run); Vault.show(run.id); }); }
 
 function draw() {
   const first = state.cases.filter(test => test.stage === "look").flatMap(test => test.clips), wrong = first.filter(clip => clip.bad).length, held = state.memory.filter(box => box?.entry.held).length, limit = state.run.settings?.limit;
@@ -710,7 +722,7 @@ const steps = {
       if (!data.live) $("findings").prepend(make("article", { className: "card calm" }, make("p", { textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." })));
       $("stop").hidden = true;
       $("same-again").hidden = false;
-      if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; ended(); setupReady(); Hypotheses.refresh(); }
+      if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; ended({ refused: "Request after request was refused", "key refused": "The key was refused" }[data.why]); setupReady(); Hypotheses.refresh(); }
       return;
     }
     if (data.why === "refused") {
@@ -734,7 +746,7 @@ const steps = {
     if (!data.live) $("findings").append(make("p", { className: "note", textContent: data.hidden.length ? `This was a simulation. What we hid: ${data.hidden.join(". ")}.` : "This was a simulation. We hid nothing." }));
     $("stop").hidden = true;
     $("same-again").hidden = false;
-    if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; ended(); setupReady(); }
+    if (!state.replay) { state.run.ended = Date.now(); state.run.calls = state.calls; ended({ refused: "Request after request was refused", "key refused": "The key was refused" }[data.why]); setupReady(); }
   },
   rechecked(data) {
     free();
@@ -849,11 +861,11 @@ const replies = {
     if (data.during !== "loop") { free(); offerUnsure(); return problem("run-problem", data.text); }
     state.going = false;
     setupReady();
-    if (!state.cases.length && !state.run.events.some(event => event.kind === "check")) { state = null; $("nav-run").hidden = true; location.hash = "new"; return problem("setup-problem", data.text); }
+    if (!state.cases.length && !state.run.events.some(event => event.kind === "check")) { Suite.finish("A part could not start"); state = null; $("nav-run").hidden = true; location.hash = "new"; return problem("setup-problem", data.text); }
     problem("run-problem", data.text);
     say("The run stopped early.");
     $("stop").hidden = true;
-    ended();
+    ended("The run stopped early");
     draw();
   },
   fixed(data) { Trail.fixed(data); },
@@ -879,7 +891,7 @@ $("stop").onclick = () => {
   worker.terminate();
   ready = false;
   $("findings").querySelectorAll(".do button:not(:first-child)").forEach(node => node.remove());
-  ended();
+  ended("You stopped the test");
   draw();
   setupReady();
   boot();

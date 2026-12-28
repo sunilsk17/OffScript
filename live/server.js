@@ -29,9 +29,9 @@ const Server = (() => {
     $("team-box").hidden = !URL_;
     $("mode-house").hidden = !may.tests;
     $("cfg-house").hidden = $("cfg-house").disabled = !may.tests;
-    if (!may.tests && f.mode.value === "house") { f.mode.value = "sim"; Hypotheses.refresh(); }
+    if (!may.tests && f.mode.value === "house") { f.mode.value = "live"; Hypotheses.refresh(); }
     $("team-state").textContent = !typed() && !may.team ? "" : may.team ? "✓ This code works. Runs can be stored, and real tests need no key." : "The server did not accept this code.";
-    if (may.tests && !settled) { settled = true; if (Config.wanted() === "house") { f.mode.value = "house"; Hypotheses.refresh(); } }      // chosen before this page was reloaded
+    if (may.tests && !settled) { settled = true; if (Config.wanted() === "house" || (Config.wanted() !== "sim" && f.mode.value !== "sim" && !f.key.value.trim())) { f.mode.value = "house"; Hypotheses.refresh(); } }      // chosen before this page was reloaded, or there is no key for the real model
     $("nav-shared").hidden = !(may.results || opened);
     if (typeof about !== "undefined" && about?.hypotheses) Hypotheses.draw();      // the team may ask for more ideas
     if (typeof setupReady === "function") setupReady();

@@ -22,9 +22,9 @@ const Hypotheses = (() => {
     job.dry = added ? 0 : job.dry + 1;
     return !job.stop && !state?.going && job.made < job.of && job.dry < 2;
   }
-  const short = done => done.made >= done.of || !done.made ? "" : done.stop || state?.going ? ` Stopped at ${done.made} of ${done.of}.` : ` You asked for ${done.of}, but nothing new came after that.`;
+  const short = done => done.made >= done.of || !done.made ? "" : done.stop || state?.going ? " Stopped early." : " Nothing new came after that.";
   function stopWriting() { if (job) { job.stop = true; draw(); } }
-  const progress = () => job && { made: job.made, of: job.of, stop: job.stop };
+  const progress = () => job && { made: (job.before || 0) + job.made, of: job.whole || job.of, stop: job.stop };
 
   const NEEDS = { "second key": "A second key", feelings: "Feelings in the voice settings", flash: "A Flash voice", owner: "The owner's OK", websocket: "The command line" };
   const REQUIRES = { two_keys: "second key", one_key: "" };
@@ -76,14 +76,14 @@ const Hypotheses = (() => {
     return { ids: q.keys.filter(key => !/^(idea|scout):/.test(key)), specs: pick("idea:"), seeds: pick("scout:") };
   }
   const count = () => queue().keys.length;
-  const running = () => count() || (setup().goal.value === "api" && options().mode !== "auto" ? fresh().length : 0);      // how many ideas about the service a run would test
+  const running = () => count() || (options().mode === "auto" ? 0 : cache.rows.filter(queueable).length);      // how many ideas about the service a run would test
   // Not tested yet. A simulation does not count as a test of the real voice.
   const untested = row => !row.last || (isReal() && row.last.sim) || (row.last.status === "skipped" && /limit/i.test(row.last.detail));     // one that cannot run here is not tried again
   const fresh = () => cache.rows.filter(row => queueable(row) && untested(row));
-  // With nothing ticked, a service-only run takes what has not been tested. Auto mode writes its own.
+  // With nothing ticked, everything on the list runs, and what was not tested yet goes first. Auto mode writes its own.
   function onlyFresh() {
-    const picked = chosen(), list = fresh();
-    if (count() || options().mode === "auto" || setup().goal.value !== "api") return picked;
+    const picked = chosen(), list = cache.rows.filter(queueable).sort((a, b) => untested(b) - untested(a));
+    if (count() || options().mode === "auto") return picked;
     return { ids: list.filter(row => !/^(idea|scout):/.test(row.key)).map(row => row.key), specs: list.filter(row => row.key.startsWith("idea:")).map(row => row.spec), seeds: list.filter(row => row.key.startsWith("scout:")).map(row => row.item) };
   }
   // A tick is used up once its idea has a result newer than the tick. Ticking it again runs it again.
@@ -98,10 +98,11 @@ const Hypotheses = (() => {
   }
   function describe() {
     const o = options();
-    $("queue-note").textContent = o.mode === "auto" ? "Auto mode: a service-only run keeps writing, testing and following up until you press Stop or the spending limit is reached."
-      : count() ? `${count()} ideas are ticked under New test, and only those run.` : "With nothing ticked, a service-only run tries only the ideas not tested yet.";
+    $("queue-note").textContent = o.mode === "auto" ? "Auto mode: the first part of a test keeps writing, testing and following up until its share of the spending limit is used."
+      : count() ? `${count()} checks are ticked under New test. Of the listed checks only those run.` : "With nothing ticked, every listed check runs.";
   }
   function toggle(row, on) {
+    if (row.pair) { const ids = kept().ticked ?? []; return tickPairs(on ? [...ids, row.pair.id] : ids.filter(id => id !== row.pair.id)); }
     const q = queue(), has = q.keys.includes(row.key);
     if (on === undefined) on = !has;
     if (on && !has) { q.keys.push(row.key); (q.at ||= {})[row.key] = Date.now(); if (row.spec || row.item) q.specs[row.key] = row.spec || row.item; }
@@ -120,8 +121,10 @@ const Hypotheses = (() => {
     problem("hyp-problem");
     if (job) return;
     busy = true;
-    note = "";
-    start("scout");
+    note = pairNote = "";
+    // One press writes both sorts: checks with steps, and one thing written two ways. The second sort needs DeepSeek.
+    const all = wanted(), twins = ideaKey() || setup().ideas.value.trim() ? Math.floor(all / 2) : 0;
+    start("scout", { of: all - twins, twins, whole: all });
     Board.render();
     askScout();
   }
@@ -154,6 +157,7 @@ const Hypotheses = (() => {
       added = mine.made;
       busy = false;
       job = null;
+      if (mine.twins && !mine.stop && !state?.going) setTimeout(() => writePairs("", { of: mine.twins, whole: mine.whole, before: mine.made }));
     }
     const left = (mine ? short(mine) : "") + (data.mended ? ` DeepSeek had to write ${many(data.mended, "idea")} a second time, because the first version could not run.` : "") + (data.dropped.length ? ` ${data.dropped.length} left out${data.by === "code" ? "" : ", also after a second try"}: ${[...new Set(data.dropped.map(item => item.why))].join("; ")}.` : "");
     note = added ? `${many(added, "new idea")} from ${data.by === "code" ? "built-in code" : data.by}, already ticked.${left}` : "";
@@ -197,39 +201,17 @@ const Hypotheses = (() => {
 
   // Drawing the ideas about the voice. board.js draws the ones about the service.
 
-  const FEW = 3;
-  let allVoice = false, tryWeak = true;
+  let tryWeak = true;
   const badge = (text, mood = "") => make("span", { className: `tag${mood}`, textContent: text });
-
-  function idea({ on, title, asks, mark, flip }) {
-    const box = make("input", { type: "checkbox", checked: on, onchange: () => flip(box.checked) });
-    return make("li", {}, make("label", {}, box, make("span", {}, make("b", { textContent: title }), asks)), mark);
-  }
-
-  // The voice: each kind of test is an idea that the agent tries to break.
-  function voiceIdeas() {
-    const goal = setup().goal.value, feelings = goal === "feelings", where = $("voice-ideas");
-    if (goal === "api") return where.replaceChildren();
-    if (goal === "pairs") return pairIdeas(where);
-    const every = isEvery(), rows = aims(goal) ? voiceRows(goal) : [];
-    const name = feelings ? "styles" : "kinds", picked = plan?.[name] || [], voice = isReal() ? modelId() : pretendName(setup());
-    const shown = allVoice ? rows : [...rows.filter(([id]) => picked.includes(id)), ...rows.filter(([id]) => !picked.includes(id))].slice(0, Math.max(FEW, picked.length));
-    const weak = !every && (goal === "limits" || goal === "mistakes") && about.suspects?.[setup().language.value];
-    const first = weak?.length ? [make("ul", {}, idea({ on: tryWeak, title: `Weak amounts: ${weak.map(n => n.toLocaleString("en-IN")).join(", ")}`, asks: "Under suspicion already. They are tried first, then explained digit by digit.", mark: badge("Suspect amounts", " none"), flip: on => { tryWeak = on; } }))] : [];
-    where.replaceChildren(make("h4", { textContent: "About the voice" }), ...first, rows.length ? make("p", { className: "soft", textContent: picked.length ? every ? `${picked.length} ticked. Only these run, in every language.` : `${picked.length} ticked. ${plan.share}% of the tests stay on them.` : every ? "Nothing ticked, so all of them run, in every language." : "Nothing ticked, so the agent looks at all of them." }) : make("p", { className: "soft", textContent: goal === "customer" ? `The security test tries all ${Object.keys(about.threats).length} kinds of customer text.` : "Everyday messages use their own list of tests." }),
-      rows.length ? make("ul", {}, shown.map(([id, title, asks]) => {
-        const [takes, bad] = Learn.tally(every && goal === "mistakes" ? "sweep" : goal, voice, id);
-        return idea({ on: picked.includes(id), title, asks, mark: badge(!takes ? "Not tested yet" : bad ? `${bad} of ${takes} unexplained` : `Fine in ${takes} takes`, !takes ? " none" : bad ? " bad" : ""), flip: on => { pickIdea(name, id, on); } });
-      })) : "", rows.length > FEW ? button(allVoice ? "Show fewer" : `Show all ${rows.length}`, () => { allVoice = !allVoice; voiceIdeas(); }, { className: "text" }) : "");
-  }
 
   // New ideas about the voice: one thing written two ways. DeepSeek writes them, the engine checks them, and they are kept in this browser.
   const PAIRS = "offscript-pairs";
   let writing = false, pairNote = "", papers = false, showAreas = false;
-  const kept = () => get(PAIRS, { ideas: [], off: [] });
+  const kept = () => get(PAIRS, { ideas: [] });
   const pairs = () => { const mine = kept().ideas, own = new Set(mine.map(idea => idea.id)); return [...mine, ...(about.starters || []).filter(idea => !own.has(idea.id))]; };
-  const chosenPairs = () => { const off = new Set(kept().off); return pairs().filter(idea => !off.has(idea.id)); };
-  function tickPairs(ids) { save(PAIRS, { ...kept(), off: pairs().map(idea => idea.id).filter(id => !ids.includes(id)) }); }
+  const tickedPairs = () => { const on = new Set(kept().ticked || []); return pairs().filter(idea => on.has(idea.id)); };
+  const chosenPairs = () => { const on = tickedPairs(); return on.length ? on : pairs(); };      // nothing ticked means all of them, as for the checks
+  function tickPairs(ids) { save(PAIRS, { ideas: kept().ideas, ticked: [...new Set(ids)] }); }
   // What was tried so far: in this browser, and by the whole team if this page may read the stored runs. The newest result of an idea counts.
   function triedPairs() {
     const data = Library.get(), live = isReal(), out = new Map(cache.pairs.map(row => [row.id, { ...row, by: "you" }]));
@@ -241,7 +223,7 @@ const Hypotheses = (() => {
     if (asked || !Vault.canStore()) return;
     asked = true;
     let known = "";
-    Library.watch(data => { const now = data?.rows.map(row => row.id).join(); if (now !== known && !writing && setup().goal.value === "pairs" && !$("view-new").hidden && !$("voice-ideas").contains(document.activeElement)) { known = now; draw(); } });
+    Library.watch(data => { const now = data?.rows.map(row => row.id).join(); if (now !== known && !writing && !$("view-new").hidden && !$("ideas").contains(document.activeElement)) { known = now; draw(); } });
     if (!Library.get()) Library.load().catch(() => {});
   }
   // How many ideas there are for each area that research lists, and what they showed
@@ -254,11 +236,11 @@ const Hypotheses = (() => {
       return { ...area, ideas: ids.length, tested: done.length, bad: done.filter(row => row.bad).length };
     });
   }
-  async function writePairs(area = "") {
+  async function writePairs(area = "", more = {}) {
     if (!ready || job) return;
     writing = true; pairNote = "";
-    problem("hyp-problem");
-    start("pair", { area });
+    if (!more.of) { note = ""; problem("hyp-problem"); }
+    start("pair", { area, ...more });
     draw();
     let found = [], sorry = "";
     if (papers) { try { found = await Server.papers(job.wish); if (!found.length) sorry = " No new paper matched, so the ideas come from the areas alone."; } catch (error) { sorry = ` The paper search did not work (${error.message}), so the ideas come from the areas alone.`; } }
@@ -273,8 +255,8 @@ const Hypotheses = (() => {
   }
   let paperNote = "";
   function paired(data) {
-    const mine = job, before = mine.made ? chosenPairs().map(idea => idea.id) : [], old = kept(), fresh = data.ideas.map(idea => ({ ...idea, by: "DeepSeek", at: Date.now() })), ours = fresh.filter(idea => !idea.paper);
-    if (fresh.length) { save(PAIRS, { ideas: [...fresh, ...old.ideas].slice(0, 1000), off: [] }); tickPairs([...before, ...ours.map(idea => idea.id)]); }      // a new batch is what runs next. An idea from a paper waits for a person to tick it
+    const mine = job, before = mine.made ? tickedPairs().map(idea => idea.id) : [], old = kept(), fresh = data.ideas.map(idea => ({ ...idea, by: "DeepSeek", at: Date.now() })), ours = fresh.filter(idea => !idea.paper);
+    if (fresh.length) { save(PAIRS, { ideas: [...fresh, ...old.ideas].slice(0, 1000), ticked: old.ticked }); tickPairs([...before, ...ours.map(idea => idea.id)]); }      // a new batch is what runs next. An idea from a paper waits for a person to tick it
     mine.dropped.push(...data.dropped);
     mine.waits = (mine.waits || 0) + fresh.length - ours.length;
     if (goOn(fresh.length)) { draw(); setupReady(); return askPairs(); }
@@ -289,7 +271,7 @@ const Hypotheses = (() => {
   // The parts of the Scout box that only voice ideas need
   function voicePanel() {
     const team = Vault.canStore(), search = make("input", { type: "checkbox", checked: papers && team, disabled: !team, onchange: () => { papers = search.checked; } });
-    return { writing, note: pairNote, hasKey: Boolean(ideaKey() || setup().ideas.value.trim()), write: () => writePairs(),
+    return { note: pairNote,
       papers: make("label", { className: "switch" }, search, make("span", {}, make("b", { textContent: "Also look at new papers" }), make("span", { textContent: team ? "Searches arXiv for recent papers and shows DeepSeek their summaries. Your words above are sent to arXiv, so leave out anything private. Nobody has checked what these papers say, so you tick these ideas yourself." : "Needs the team code." }))) };
   }
   const paperLink = paper => make("a", { href: `https://arxiv.org/abs/${encodeURI(paper.id)}`, target: "_blank", rel: "noopener", textContent: paper.title || paper.id });
@@ -301,19 +283,21 @@ const Hypotheses = (() => {
         make("td", {}, badge(!row.tested ? "Not tested yet" : row.bad ? `${row.bad} of ${row.tested} went wrong` : `${row.tested} tested, all fine`, !row.tested ? " none" : row.bad ? " bad" : "")), make("td", {}, hasKey ? button("Write for this", () => writePairs(row.id), { className: "text" }) : "")))))));
     return box;
   }
-  function pairIdeas(where) {
+  // What research lists, below the one list of ideas
+  function areas() {
     askTeam();
-    const on = new Set(chosenPairs().map(idea => idea.id)), hasKey = Boolean(ideaKey() || setup().ideas.value.trim()), rows = pairs(), tried = triedPairs();
-    const shown = allVoice ? rows : rows.slice(0, Math.max(12, on.size));
-    where.replaceChildren(make("h4", { textContent: `Ideas about the voice · ${rows.length}` }), make("p", { className: "soft", textContent: "Each idea is one thing written two ways that mean the same, so both should sound the same." }),
-      areaTable(coverage(tried), hasKey),
-      make("ul", {}, shown.map(idea_ => {
-        const past = tried.get(idea_.id), [one, two] = idea_.pairs[0], only = idea_.languages?.map(languageName).join(", "), area = (about.areas || []).find(row => row.id === areaOf(idea_));
-        const says = make("span", {}, `${one} should sound like ${two}. ${idea_.asks}${only ? ` Only in ${only}.` : ""}${area ? ` Area: ${area.title.toLowerCase()}.` : ""}${idea_.by ? ` By ${idea_.by}.` : ""}`, idea_.paper ? " From a new paper, not checked by us: " : "", idea_.paper ? paperLink(idea_.paper) : "", idea_.paper ? `, which says “${idea_.paper.quote}”` : "");
-        return idea({ on: on.has(idea_.id), title: idea_.title, asks: says, mark: badge(!past ? "Not tested yet" : `${past.by === "you" ? "" : "Team: "}${past.bad ? `wrong in ${past.bad} of ${many(past.all, "language")}` : `fine in ${many(past.all, "language")}`}`, !past ? " none" : past.bad ? " bad" : ""),
-          flip: yes => { tickPairs(rows.map(row => row.id).filter(id => id === idea_.id ? yes : on.has(id))); draw(); setupReady(); } });
-      })), rows.length > shown.length || allVoice ? button(allVoice ? "Show fewer" : `Show all ${rows.length}`, () => { allVoice = !allVoice; draw(); }, { className: "text" }) : "", kept().ideas.length ? button("Remove the ideas DeepSeek wrote", () => { save(PAIRS, { ideas: [], off: [] }); pairNote = ""; draw(); setupReady(); }, { className: "text" }) : "");
+    $("voice-ideas").replaceChildren(areaTable(coverage(triedPairs()), Boolean(ideaKey() || setup().ideas.value.trim())), kept().ideas.length ? button("Remove the two-way ideas DeepSeek wrote", () => { save(PAIRS, { ideas: [] }); pairNote = ""; draw(); setupReady(); }, { className: "text" }) : "");
   }
+  // One thing written two ways, as rows of the same list as the checks
+  function pairRows() {
+    const tried = triedPairs();
+    return pairs().map(idea => {
+      const past = tried.get(idea.id), [one, two] = idea.pairs[0], area = (about.areas || []).find(row => row.id === areaOf(idea)), only = idea.languages?.map(languageName).join(", ");
+      return { key: `pair:${idea.id}`, id: "Two ways", seed: area?.title || "Written two ways", title: idea.title, asks: `“${one}” should sound like “${two}”.${only ? ` Only in ${only}.` : ""}`, severity: "", needs: "", origin: idea.by ? "Scout" : "Built-in", by: idea.by, at: idea.at, tested: past ? 1 : 0, pair: idea,
+        ...(past && { last: { status: past.bad ? "broke" : "held", detail: `${past.by === "you" ? "" : "In a run of the team: "}${past.bad ? `went wrong in ${past.bad} of ${many(past.all, "language")}${past.where?.length ? ` (${past.where.join(", ")})` : ""}` : `sounded the same in ${many(past.all, "language")}`}.`, sim: past.by === "you" && !isReal(), rows: [], evidence: [], clips: [] } }) };
+    });
+  }
+  const sayTicked = () => { const picked = count(), twins = tickedPairs().length, auto = options().mode === "auto"; return `${auto ? "Scout writes checks while the test runs" : picked ? `Only the ${many(picked, "ticked check")}` : `All ${running()} checks`}, and ${twins ? `the ${many(twins, "ticked two-way idea")}` : `all ${pairs().length} two-way ideas`}`; };
   // The newest result of each idea, from the runs in this browser. A simulation says nothing about the real voice.
   async function pairPast() {
     const live = isReal(), seen = new Map();
@@ -330,10 +314,10 @@ const Hypotheses = (() => {
     return [...seen.values()];
   }
 
-  const clear = () => save(QUEUE, { keys: [], specs: {} });
+  const clear = () => { save(QUEUE, { keys: [], specs: {} }); tickPairs([]); };
   function draw() {
-    $("ideas-about").textContent = "Each idea is something that should be true. Scout writes them, tests them, and the agent tries to prove them wrong.";
-    voiceIdeas();
+    $("ideas-about").textContent = "Every test runs the ideas below and all our built-in voice tests. Tick ideas to run only those from this list. With nothing ticked, all of them run.";
+    areas();
     Board.render();
     describe();
   }
@@ -378,10 +362,10 @@ const Hypotheses = (() => {
     return "";
   }
   // For board.js, which draws the ideas about the service.
-  const board = () => ({ rows: cache.rows, past: cache.past, queued: new Set(queue().keys), busy, note, progress: progress() });
+  const board = () => ({ rows: [...cache.rows, ...pairRows()], past: cache.past, queued: new Set([...queue().keys, ...tickedPairs().map(idea => `pair:${idea.id}`)]), busy, note, progress: progress() });
   // A request in plain words can point at checks of the service too.
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
   async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); cache.pairs = await pairPast(); untick(); draw(); }
-  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, fresh, queueText, options, setOption, keepCount, wanted, stopWriting, voicePanel, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
+  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, running, sayTicked, fresh, queueText, options, setOption, keepCount, wanted, stopWriting, voicePanel, paperLink, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
 })();
