@@ -31,11 +31,8 @@ RULES = ("Only what the guide documents. Tags: <happy> <sad> <angry> <fear> <con
 
 
 def angles():
-    """What Scout is asked to look at, one for each round, so the ideas do not all look alike. The team's own list stays in private/."""
-    own = ROOT / "private" / "angles.json"
-    if own.exists():
-        return [RULES + angle for angle in json.loads(own.read_text(encoding="utf8"))]
-    return [RULES + angle for angle in ("Addresses and links said aloud.", "Phone audio formats compared with wav.", "Pronunciation dictionaries.", "Long numbers and codes.")]
+    """What Scout is asked to look at, one for each round, so the ideas do not all look alike. Edit angles.json to change them."""
+    return [RULES + angle for angle in json.loads(Path(__file__).with_name("angles.json").read_text(encoding="utf8"))]
 
 
 def any_voice_for_malayalam_and_odia():
