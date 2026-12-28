@@ -33,6 +33,7 @@ const Server = (() => {
     $("team-state").textContent = !typed() && !may.team ? "" : may.team ? "✓ This code works. Runs can be stored, and real tests need no key." : "The server did not accept this code.";
     if (may.tests && !settled) { settled = true; if (Config.wanted() === "house") { f.mode.value = "house"; Hypotheses.refresh(); } }      // chosen before this page was reloaded
     $("nav-shared").hidden = !(may.results || opened);
+    if (typeof about !== "undefined" && about?.hypotheses) Hypotheses.draw();      // the team may ask for more ideas
     if (typeof setupReady === "function") setupReady();
   }
   let settled = false;

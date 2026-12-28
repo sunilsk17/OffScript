@@ -283,7 +283,7 @@ def write(think, count=5, have=(), wish="", results=(), covered=None, area="", p
     asked = count + SPARE
     if have:
         name = lambda row: f"{str(row.get('title', ''))[:80]}{', such as ' + str(row['pair'][0])[:LONGEST] if row.get('pair') else ''}" if isinstance(row, dict) else str(row)[:80]
-        context += "These were tried already, so write others:\n" + "\n".join(f"- {name(row)}" for row in list(have)[-60:]) + "\n"
+        context += "These were tried already, so write others:\n" + "\n".join(f"- {name(row)}" for row in list(have)[-150:]) + "\n"
     if results:
         context += "What earlier ideas found. Look deeper around what went wrong:\n" + "\n".join(f"- {str(line)[:160]}" for line in list(results)[:20]) + "\n"
     if wish.strip():

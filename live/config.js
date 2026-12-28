@@ -144,7 +144,7 @@ const Config = (() => {
     $("vault-test").onclick = Vault.test;
     form().teamcode.addEventListener("change", () => Server.check());
     $("cfg-mode").onchange = event => { Hypotheses.setOption({ mode: event.target.value }); status(); };
-    $("cfg-count").onchange = event => Hypotheses.setOption({ count: Number(event.target.value) });
+    $("cfg-count").onchange = event => { Hypotheses.setOption({ count: Number(event.target.value) }); event.target.value = Hypotheses.wanted(); };
     $("cfg-listen").onchange = event => Hypotheses.setOption({ listen: event.target.checked });
   }
   function show() { status(); describeVoice(); }

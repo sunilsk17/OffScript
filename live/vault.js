@@ -198,11 +198,13 @@ const Vault = (() => {
 
   // Reading
 
+  const halves = new Map();      // folders whose upload never finished, so they have no summary. Asked for again only when something in them changes
   async function list(root = "runs") {
     let rows;
     try { rows = await (await ask(`/api/datasets/${where()}/tree/main/${root}?limit=1000`)).json(); }
     catch (error) { if (error.status === 404 && (await ask(`/api/datasets/${where()}`)).ok) return []; throw error; }     // nothing stored yet
-    const found = await Promise.all(rows.filter(row => row.type === "directory").map(async row => { try { return { folder: row.path, ...JSON.parse(await read(`${row.path}/summary.json`)) }; } catch (error) { if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
+    const runs = rows.filter(row => row.type === "directory" && !/\/_[^/]*$/.test(row.path) && !(row.oid && halves.get(row.path) === row.oid));
+    const found = await Promise.all(runs.map(async row => { try { return { folder: row.path, ...JSON.parse(await read(`${row.path}/summary.json`)) }; } catch (error) { if (error.status === 404) halves.set(row.path, row.oid); if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
     return found.filter(row => row?.offscript === "stored run" && row.version === 1).sort((a, b) => b.created - a.created);
   }
   async function fetchRun(row, say = () => {}, sound = true) {
