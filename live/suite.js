@@ -9,7 +9,7 @@ const Suite = (() => {
 
   function start() {
     const f = setup();
-    now = { id: `test-${Date.now()}`, limit: Number(f.limit.value), spent: 0, live: isReal(), mode: f.mode.value, rows: parts().map(goal => ({ goal, state: "waiting" })) };
+    now = { id: `test-${Date.now()}`, limit: mostSpent(), spent: 0, live: isReal(), mode: f.mode.value, rows: parts().map(goal => ({ goal, state: "waiting" })) };
     next();
   }
   function next() {
@@ -19,10 +19,12 @@ const Suite = (() => {
     row.state = "going";
     const limit = now.live ? share() : now.limit;
     if (now.live && limit < LEAST) { row.state = "waiting"; return finish("The spending limit was reached"); }
+    const steps = row === now.rows[0] ? {} : now.steps;      // the steps of the parts before, so the test reads as one
     f.goal.value = row.goal;
     f.mode.value = now.mode;      // what is picked on the page meanwhile is for the next test
-    try { row.run = launch({ limit, suite: { id: now.id, part: now.rows.indexOf(row) + 1, of: now.rows.length } }); }
+    try { row.run = launch({ limit, suite: { id: now.id, part: now.rows.indexOf(row) + 1, of: now.rows.length, goals: now.rows.map(one => one.goal), limit: now.limit } }); }
     finally { f.goal.value = ALL; f.mode.value = mode; }
+    Object.assign(state.dig, steps);
     setupReady();
     draw();
   }
@@ -32,6 +34,7 @@ const Suite = (() => {
     if (!row) return;
     row.state = "done";
     now.spent += state?.spent || 0;
+    now.steps = { ...state?.dig };
     if (why) return finish(why);
     const mine = now;
     setTimeout(() => { if (now === mine) next(); }, 400);      // the last clips of this part are still being stored
@@ -40,25 +43,32 @@ const Suite = (() => {
     if (!now) return;
     const rows = now.rows, left = rows.filter(row => row.state === "waiting").length;
     now = null;
-    if (left && why) { $("run-note").hidden = false; $("run-note").textContent = `${why}, so ${many(left, "part")} did not run: ${rows.filter(row => row.state === "waiting").map(row => GOALS[row.goal].toLowerCase()).join(", ")}.`; }
+    if (left && why) { $("run-note").hidden = false; $("run-note").textContent = `${why}, so ${many(left, "part")} did not run.`; }
     setupReady();
     draw();
     setTimeout(draw, 1500);      // the last part is stored by then, so it is on the list too
   }
 
-  // The parts of the test this run belongs to. Those that are over can be opened.
+  // What a part found: checks that broke, and faults that kept coming back
+  const found = run => new Set(run.events.filter(event => event.kind === "check" && event.status === "broke").map(event => event.id)).size + run.events.filter(event => ["remember", "unexplained"].includes(event.kind)).length;
+  // The whole test this run belongs to: every part, also those that did not run. Those that are over can be opened.
   async function draw() {
     const box = $("suite"), run = state?.run, mine = run?.settings?.suite;
     box.hidden = !mine;
     if (!mine) return;
-    const kept = now?.id === mine.id ? [] : (await Store.runs()).filter(one => one.settings?.suite?.id === mine.id).sort((a, b) => a.settings.suite.part - b.settings.suite.part);
+    const kept = (await Store.runs()).filter(one => one.settings?.suite?.id === mine.id && one.id !== run.id);
     if (state?.run !== run) return;      // another run was opened meanwhile
-    const rows = now?.id === mine.id ? now.rows : kept.map(one => ({ goal: one.settings.goal, run: one.id, state: "done" }));
-    box.replaceChildren(make("b", { textContent: now?.id === mine.id ? `Part ${mine.part} of ${mine.of}` : `All ${many(rows.length, "part")} of this test` }), make("ol", {}, rows.map(row => {
-      const node = make("li", { className: row.state }, row.state === "done" && row.run !== run.id && !now ? button(GOALS[row.goal], () => openRun(row.run), { className: "text" }) : make("span", { textContent: GOALS[row.goal] }));
-      if (row.run === run.id) node.setAttribute("aria-current", "step");
+    const last = one => one.events.reduce((sum, event) => event.made != null ? event : sum, {}), others = kept.map(last), going_ = now?.id === mine.id;
+    state.others = { made: others.reduce((sum, one) => sum + (one.made || 0), 0), spent: others.reduce((sum, one) => sum + (one.spent || 0), 0) };
+    const goals = mine.goals || [...kept, run].sort((a, b) => a.settings.suite.part - b.settings.suite.part).map(one => one.settings.goal);
+    const ran = new Map([...kept, run].map(one => [one.settings.goal, one])), missing = goals.filter(goal => !ran.has(goal)).length;
+    box.replaceChildren(make("b", { textContent: going_ ? `Full test: now part ${mine.part} of ${goals.length}, ${GOALS[run.settings.goal].toLowerCase()}` : `Full test: ${missing ? `${goals.length - missing} of ${many(goals.length, "part")} ran` : `all ${many(goals.length, "part")} ran`}. You are looking at ${GOALS[run.settings.goal].toLowerCase()}` }), make("ol", {}, goals.map(goal => {
+      const one = ran.get(goal), here = one?.id === run.id, bugs = one && !(here && going_) ? found(one) : 0, text = `${GOALS[goal]}${bugs ? `: ${bugs} found` : ""}${!one ? going_ ? "" : ", not run" : ""}`;
+      const node = make("li", { className: !one ? "waiting" : here && going_ ? "going" : "done" }, one && !here && !going_ ? button(text, () => openRun(one.id), { className: "text" }) : make("span", { textContent: text }));
+      if (here) node.setAttribute("aria-current", "step");
       return node;
     })));
+    redraw();
   }
   return { ALL, parts, start, over, finish, going, draw };
 })();

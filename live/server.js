@@ -73,6 +73,8 @@ const Server = (() => {
 // Which voice a run uses: "sim" is pretend, "live" is the visitor's own key, "house" is our key through the server.
 const isHouse = () => setup().mode.value === "house";
 const isReal = () => setup().mode.value !== "sim";
+// What one test may spend. Our server stops a guest at the daily amount, so a guest's test is planned for no more than that.
+const mostSpent = () => { const typed = Number(setup().limit.value), may = Server.may(); return isHouse() && !may.team && may.limit ? Math.min(typed, may.limit) : typed; };
 const sarvamKey = (house = isHouse()) => house ? Server.key() : setup().key.value.trim();
 // DeepSeek runs on a Sarvam key too, through Sarvam. So it needs no key of its own, and the team code is enough.
 const ideaKey = () => setup().key.value.trim() || (Server.may().team ? Server.key() : "");

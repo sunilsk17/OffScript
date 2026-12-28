@@ -45,6 +45,8 @@ const Config = (() => {
     if (data.goal === "sweep") data.language = "every";
     // There are no kinds of test any more, and a test uses the real model unless the simulation is picked. What an older page kept does not count as picking it.
     if (!data.whole) { delete data.goal; if (data.mode === "sim") delete data.mode; data.whole = true; write(localStorage, CONFIG, data); }
+    // The limit was ₹10 unless somebody changed it. A test has nine parts now, so it starts at ₹20.
+    if (!data.twenty) { if (String(data.limit) === "10") delete data.limit; data.twenty = true; write(localStorage, CONFIG, data); }
     for (const name of FIELDS) if (data[name] !== undefined && data[name] !== "") f[name].value = data[name];
     if (data.owner !== undefined) f.owner.checked = Boolean(data.owner);
     $("cfg-remember").checked = Boolean(data.remember);
