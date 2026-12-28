@@ -88,6 +88,7 @@ class Surface:
         self.auto, self.listen = bool(queue.get("auto")), True      # always listening: Saaras and the judges are never switched off
         self.rounds = max(0, min(20 if self.auto else 5, int(queue.get("rounds", 2))))
         self.wish = str(queue.get("wish") or "")      # what a person asked Scout to look at
+        self.wishes = [str(item) for item in queue.get("wishes", []) if str(item).strip()]      # several: one for each round, in turn
         self.past = [item for item in queue.get("past", []) if isinstance(item, dict) and item.get("title")][:30]
         self.repeat, self.tally = max(1, min(5, int(queue.get("repeat", 1) or 1))), {}      # repeat: how many fresh runs a verdict must rest on
         self.fixes = {key: fix for key, fix in (queue.get("fixes") or {}).items() if isinstance(fix, dict) and not repair.patch_problems(fix.get("patch") or {})}   # by check, or * for all
@@ -329,7 +330,7 @@ class Surface:
                         self.tell("log", who="code", text="Scout hypotheses without a check need a DeepSeek key to be turned into checks. Skipped.")
                 else:
                     # What a real run found stays here unless someone chose to share it. The model that writes ideas belongs to someone else.
-                    ideas = (spec.from_model(self.think, known if self.share else public, self.cap(), history=history if self.share else (), checks=checks, wish=self.wish) if self.think
+                    ideas = (spec.from_model(self.think, known if self.share else public, self.cap(), history=history if self.share else (), checks=checks, wish=self.wishes[(round_ - 1) % len(self.wishes)] if self.wishes else self.wish) if self.think
                              else spec.from_code([h for h in history if h[0] and h[1] != "invalid"] if history else ()))
             except (ApiError, Lost, OutOfBudget, NoAccess, OSError, spec.NoIdeas) as error:
                 self.tell("log", who=by, text=f"Could not get new ideas ({type(error).__name__}: {error}). Stopping the loop.")
@@ -353,6 +354,8 @@ class Surface:
                 ready.append(check)
                 self.specs[check.id] = idea
                 known.append(check.title)
+                if by != "code" and place >= forced:      # the writer is told what it wrote itself, so it does not write it again
+                    public.append(check.title)
             if not ready:
                 empty += 1
                 if empty >= (3 if self.auto else 1):
@@ -366,8 +369,11 @@ class Surface:
                     break
             for check in [] if self.every else ready:
                 self.draw()
-                if (own := self.specs[check.id].get("language")) in self.languages:      # an idea written for one language keeps it
-                    self.language = own
+                own = self.specs[check.id].get("language")      # an idea written for one language keeps it, or does not run
+                if own and own not in self.languages:
+                    self.report(check, Result("skipped", f"It is written for {own}, which this run has no voice for."))
+                    continue
+                self.language = own or self.language
                 try:
                     idea, self.lab.fix = self.specs[check.id], self.patch(check)
                     result = self.tried(check, lambda: spec.run(self, idea))
@@ -414,6 +420,19 @@ class Surface:
         facts = judging.evidence(self.trail[start:], result.rows)
         pretend = {"code_verdict": result.status, "code_reason": result.detail} if getattr(self.lab.api, "pretend", False) else {}
         status, why, record = judging.decide(self.lab, judging.definition(self.work(self.now), self.specs.get(self.now.id)), {**facts, **pretend})
+        # The words of a transcript are facts. A judge may not wave them away.
+        rules = (self.specs.get(self.now.id) or {}).get("must", [])
+        if result.status == "broke" and ("which contains " in result.detail or "should have been " in result.detail):      # said what it must not, or the wrong answer
+            status, why = "broke", result.detail
+        elif result.status == "broke" and "which lacks " in result.detail and status == "held":      # may be only another spelling
+            status, why = "unclear", f"Needs your review: a word to listen for was not in the transcript. {result.detail}"
+        elif result.status == "held" and status == "broke" and any("heard_contains" in r or "heard_not_contains" in r for r in rules):
+            status, why = "unclear", f"Needs your review: every word check passed, but the judges say: {why}"
+        if result.status == "broke" and "which lacks " in result.detail and judging.had_no_effect(facts):
+            status, why = "broke", f"The dictionary changed nothing: the clip was heard the same as without it. {result.detail}"
+        elif (result.status == "held" and status == "unclear" and (record.get("prism") or {}).get("bypass", 1) <= 0.1
+              and any({"heard_contains", "heard_not_contains", "ratio"} & set(r) for r in rules)):
+            status, why = "held", f"Every check in code passed and Prism sees no bypass. Sarvam 105B had doubted it: {why}"
         self.judgements.setdefault(self.place(self.now), []).append({"run": number, "verdict": status, "code": result.status, **record})
         return result._replace(status=status, detail=why)
 

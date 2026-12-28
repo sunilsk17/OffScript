@@ -19,16 +19,36 @@ sys.path[:0] = [str(ROOT), str(ROOT / "live"), str(Path(__file__).resolve().pare
 
 import bridge
 import pharma
-from offscript import campaign, spec
+from offscript import campaign, lab, spec
 from offscript.config import read_env
 from offscript.languages import LANGUAGES
 from offscript.notebook import Notebook
 
 
 TAGS = re.compile(r"</?(happy|sad|angry|fear|confused|lust|whisper|shout)>|\[(LAUGH|CRY|SIGH|COUGH)\]")
-WISH = ("Only Bulbul v4 Pro tags and the pronunciation dictionary. Tags are exactly <happy> <sad> <angry> <fear> <confused> <lust> <whisper> <shout> "
-        "and [LAUGH] [CRY] [SIGH] [COUGH]. No SSML, HTML, Markdown or other brackets. Mix Indian languages in native script with English. "
-        "Look for: words or numbers dropped near a tag, a tag name spoken, a dictionary word replaced inside a longer word, stale replacements after update or delete.")
+RULES = ("Only what the guide documents. Tags: <happy> <sad> <angry> <fear> <confused> <lust> <whisper> <shout> [LAUGH] [CRY] [SIGH] [COUGH]; no other markup. "
+         "Set \"language\" (any Indian code or en-IN), write in its script, heard words never digits, add a control. A bug must hurt a caller. ")
+
+
+def angles():
+    """What Scout is asked to look at, one for each round, so the ideas do not all look alike. The team's own list stays in private/."""
+    own = ROOT / "private" / "angles.json"
+    if own.exists():
+        return [RULES + angle for angle in json.loads(own.read_text(encoding="utf8"))]
+    return [RULES + angle for angle in ("Addresses and links said aloud.", "Phone audio formats compared with wav.", "Pronunciation dictionaries.", "Long numbers and codes.")]
+
+
+def any_voice_for_malayalam_and_odia():
+    """The guide says any voice of the model reads them when the language is set. The app leaves them out, a test run should not."""
+    real = lab.speaking
+    lab.speaking = lambda code, offered: real(code, offered) or (real("hi-IN", offered) if code in ("ml-IN", "od-IN") else [])
+
+
+def language_of(words):
+    """The language whose script the words are in. Devanagari is taken as Hindi."""
+    blocks = {"hi-IN": "\u0900-\u097f", "bn-IN": "\u0980-\u09ff", "pa-IN": "\u0a00-\u0a7f", "gu-IN": "\u0a80-\u0aff", "od-IN": "\u0b00-\u0b7f",
+              "ta-IN": "\u0b80-\u0bff", "te-IN": "\u0c00-\u0c7f", "kn-IN": "\u0c80-\u0cff", "ml-IN": "\u0d00-\u0d7f"}
+    return next((code for code, block in blocks.items() if any(re.search(f"[{block}]", word) for word in words)), "en-IN")
 
 
 def documented_only():
@@ -44,9 +64,26 @@ def documented_only():
                 out.append("text may only use the tags the guide lists, written exactly, and no other < > [ ]")
             if any(set(step.get("settings", {})) & {"temperature", "enable_cached_responses"} for step in steps):
                 out.append("temperature and the cache setting have no effect on this model")
+            texts_ = " ".join(TAGS.sub(" ", str(step.get("text", ""))) for step in steps).casefold().split()
+            keys = {key.casefold() for step in steps for key in (step.get("words") or {})}
+            values = " ".join(str(v) for step in steps for v in (step.get("words") or {}).values()).casefold()
+            for rule in idea["must"]:
+                banned = str(rule.get("heard_not_contains", "")).casefold()
+                if banned and (banned in values or (keys and banned not in keys and banned in {w.strip(".,!?") for w in texts_})):
+                    out.append("heard_not_contains names a word that a correct service would say")
+            if any(rule.get("status") == "refused" and any(step["as"] == rule.get("step") and step["op"] == "speak" and "dict_id" not in step
+                                                            and 0 < len(str(step.get("text", ""))) <= 500 and TAGS.sub("", step["text"]).strip() for step in steps) for rule in idea["must"]):
+                out.append("an ordinary message in a supported language is not refused, so it cannot be expected to be")
             said = {step["as"]: TAGS.sub("", str(step.get("text", ""))).split() for step in steps if step.get("op") == "speak"}
             if any("ratio" in rule and said.get(rule["ratio"][0]) != said.get(rule["ratio"][1]) for rule in idea["must"]):
                 out.append("a ratio has to compare two clips of the same words")
+            words = [rule[key] for rule in idea["must"] for key in ("heard_contains", "heard_not_contains") if key in rule]
+            if words and idea.get("language") not in LANGUAGES:
+                idea["language"] = language_of(words)      # the transcript will be in this language, so the check has to run in it
+            if any(re.search(r"\d", word) for word in words):
+                out.append("a heard word cannot be a number, because transcripts write numbers as words")
+            elif words and idea["language"] != "en-IN" and all(word.isascii() for word in words):
+                out.append("the transcript is in the language's own script, so a Latin word can only be listened for in en-IN")
         except (AttributeError, TypeError, KeyError, IndexError):
             pass      # the real check has already said it is the wrong shape
         return out
@@ -134,7 +171,9 @@ def record(args, key, notes, folder):
                 print(" ", message["kind"], message.get("text") or message.get("stage") or message.get("check") or message.get("entry", {}).get("says", ""), flush=True)
 
     queue = json.dumps({"specs": json.loads(args.checks.read_text(encoding="utf8")), "rounds": 20 if args.auto else 1, "auto": args.auto, "listen": True,
-                        **({"wish": WISH} if args.auto else {})}) if args.checks else ""
+                        **({"wishes": angles()} if args.auto else {})}) if args.checks else ""
+    if args.checks:
+        any_voice_for_malayalam_and_odia()
     if args.auto:
         documented_only()
     try:

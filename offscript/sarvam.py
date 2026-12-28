@@ -6,6 +6,8 @@ import threading
 import time
 from urllib.parse import quote
 
+from . import audio
+
 try:
     import httpx
     DROPPED, NEVER_SENT = httpx.TransportError, (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
@@ -163,7 +165,9 @@ class Sarvam:
 
     def speak(self, body, timeout=60, tries=4):
         reply = self._post("/text-to-speech", timeout=timeout, tries=tries, json=body)
-        return base64.b64decode(reply["audios"][0]), {
+        sound = base64.b64decode(reply["audios"][0])
+        sound = audio.as_wav(sound, body.get("output_audio_codec"), int(body.get("speech_sample_rate") or 22050))
+        return sound, {
             "request_id": reply.get("request_id"),
             "warnings": reply.get("warnings") or [],
         }
