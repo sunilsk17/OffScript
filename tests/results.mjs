@@ -189,6 +189,13 @@ const TESTS = {
     const [other] = Digest.faults([Digest.make(run("r2", [test(1, "look", { push: "p1" }, [clip("a", ["changed words: x"])]), test(2, "look", { push: "p2" }, [clip("b")])]))]);
     assert.deepEqual([other.sample.good.clip, Boolean(other.sample.good.twin)], ["b.wav", false]);
   },
+  "of two faults that are equally sure, the one in more languages comes first"() {
+    const languages = ["Hindi", "Tamil", "Telugu", "Bengali", "Marathi"], flag = check => [`${check}: x`];
+    const wide = languages.map((language, n) => ({ ...test(n + 1, "look", { push: "wide", language }, [clip(`w${n}`, flag("changed words"))]) }));
+    const narrow = test(9, "look", { push: "narrow", language: "Hindi" }, languages.map((_, n) => clip(`n${n}`, flag("lost words"))));
+    const order = tests => plain(Digest.faults([Digest.make(run("r1", tests))])).map(one => [one.state, one.languages.length]);
+    for (const tests of [[...wide, narrow], [narrow, ...wide]]) { const [first, second] = order(tests); assert.equal(first[0], second[0]); assert.deepEqual([first[1], second[1]], [5, 1]); }
+  },
   "number cleaning that did nothing is never shown as a failed fix"() {
     const point = { number: "exact", style: "plain" }, bad = ["fact:amount: heard 5"];
     const [fault] = Digest.faults([Digest.make(run("r1", [test(1, "look", point, [clip("a", bad)]), { kind: "remember", entry: { check: "fact:amount", says: "x", held: true, right: 1, of: 1, rows: [{ fails: true, point }], facts: [["With words", "4 of 4 came out right"], ["With number cleaning", "0 of 4 came out right"]] } }]))]);
