@@ -8,7 +8,7 @@
 
 **[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: say what you want to test, choose a language, then press **Start the simulation**. It is free and needs no key. The simulation uses a pretend voice with faults we hide in it, and tells you at the end what they were. To test a real Sarvam voice, use your own key, or **Real voice, on us** when we have switched it on.
 
-**[See what it found: 93 voice bugs, 91 of them confirmed by human](https://sunilsk17.github.io/OffScript/voice-bugs/)** in Sarvam's Bulbul v4 Pro. Each one shows the text we sent, the sound that came back, what was heard and what it should say. You can help to check the new ones by ear: open the [ear check](https://sunilsk17.github.io/OffScript/ear_check/).
+**[See what it found: 93 voice bugs, all confirmed by human](https://sunilsk17.github.io/OffScript/voice-bugs/)** in Sarvam's Bulbul v4 Pro. Each one shows the text we sent, the sound that came back, what was heard and what it should say. You can also check them by ear yourself: open the [ear check](https://sunilsk17.github.io/OffScript/ear_check/).
 
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in **all 11 languages Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
 
@@ -217,7 +217,7 @@ It found nothing wrong on healthy voices, as long as the listener heard well. Wh
 
 **Wild limits** run in the simulation. The sentences are drafts by Sarvam 105B.
 
-**On a real voice,** wild limits and security have had short runs only. The bugs we found on the real voice are on the [Voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/) page. 91 of 93 are confirmed by human.
+**On a real voice,** wild limits and security have had short runs only. The bugs we found on the real voice are on the [Voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/) page. All 93 are confirmed by human.
 
 ## The command-line hunt
 

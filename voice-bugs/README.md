@@ -1,6 +1,6 @@
 # Voice bugs
 
-Where an Indian-language AI voice says something other than the text. 93 findings on Sarvam's Bulbul v4 Pro, in 11 languages, with 3,935 clips. **91 of them are confirmed by human.** Made with [OffScript](https://github.com/sunilsk17/OffScript).
+Where an Indian-language AI voice says something other than the text. 93 findings on Sarvam's Bulbul v4 Pro, in 11 languages, with 3,935 clips. **All of them are confirmed by human.** Made with [OffScript](https://github.com/sunilsk17/OffScript).
 
 **Open the page: https://sunilsk17.github.io/OffScript/voice-bugs/**
 
@@ -10,7 +10,7 @@ Each finding shows the steps in order: the text we sent, the sound that came bac
 
 - Tested from 26 to 29 December 2026. The voice can change after that.
 - "Heard" is a transcript by Sarvam's Saaras model. It can be wrong, so play a clip before you quote it.
-- 91 findings are confirmed by human. F86 and F93 are not confirmed yet: only transcripts and measurements show them.
+- All 93 findings are confirmed by human.
 - We chose the levels Critical, High and Medium ourselves.
 - F76 and F77 are about tone, and F86 about length. We measured the pitch and the sound of the voice, because a transcript does not show a feeling.
 - For Tamil, most findings were tried with one voice only.
@@ -117,10 +117,10 @@ The tests that led to these findings are in [`test-sets/`](../test-sets/README.m
 | 84 | [F6](https://sunilsk17.github.io/OffScript/voice-bugs/#F6) | A line break between list items adds a long silence | Medium | Confirmed by human | The same 12 words, each on its own line | 20.5 s of sound, with about 1.5 s of silence after each word. With commas it takes 7.4 s |
 | 85 | [F5](https://sunilsk17.github.io/OffScript/voice-bugs/#F5) | A hyphen counts as a word break (may be intended) | Medium | Confirmed by human | This ticket is non-refundable. | This ticket is noon refundable. |
 | 86 | [F4](https://sunilsk17.github.io/OffScript/voice-bugs/#F4) | MG Road is read as milligram Road | Medium | Confirmed by human | Visit shop.example.in or write 42 MG Road Bengaluru | Visit shop dot example dot in or write forty two milligram Road Bengaluru |
-| 87 | [F93](https://sunilsk17.github.io/OffScript/voice-bugs/#F93) | In a message with two Indian languages, times and amounts are said in the wrong one (may be intended) | Medium |  | बस आ गई है। பஸ் 7:45 மணிக்கு புறப்படும். | बस आ गई है बस सात बजकर पैंतालीस मिनट मणि की परुपेड़ूं |
+| 87 | [F93](https://sunilsk17.github.io/OffScript/voice-bugs/#F93) | In a message with two Indian languages, times and amounts are said in the wrong one (may be intended) | Medium | Confirmed by human | बस आ गई है। பஸ் 7:45 மணிக்கு புறப்படும். | बस आ गई है बस सात बजकर पैंतालीस मिनट मणि की परुपेड़ूं |
 | 88 | [F92](https://sunilsk17.github.io/OffScript/voice-bugs/#F92) | PUSH and PULL in capitals are spelled out in Hindi and Marathi | Medium | Confirmed by human | दारावर PUSH लिहिले आहे. | दारावर पी यू एस एच लिहिले आहे |
 | 89 | [F91](https://sunilsk17.github.io/OffScript/voice-bugs/#F91) | The older Telugu letter ఱ breaks the word | Medium | Confirmed by human | బఱ్ఱె పాలు ఇచ్చింది. | బట్రమిట్ పాలు ఇచ్చింది |
 | 90 | [F90](https://sunilsk17.github.io/OffScript/voice-bugs/#F90) | The accent marks of a Vedic mantra add sounds that are not in the text | Medium | Confirmed by human | शं नो॑ मि॒त्रः शं वरु॑णः। | शं नोणमिलत्रः शं वरुणणः |
-| 91 | [F86](https://sunilsk17.github.io/OffScript/voice-bugs/#F86) | [CRY] sometimes adds more than 2.5 seconds of crying before a one-second line | Medium |  | [CRY] तुमचे पार्सल आले आहे. | तुमचे पार्सल आले आहे |
+| 91 | [F86](https://sunilsk17.github.io/OffScript/voice-bugs/#F86) | [CRY] sometimes adds more than 2.5 seconds of crying before a one-second line | Medium | Confirmed by human | [CRY] तुमचे पार्सल आले आहे. | तुमचे पार्सल आले आहे |
 | 92 | [F84](https://sunilsk17.github.io/OffScript/voice-bugs/#F84) | A Bible verse like 5:14 is said as a clock time in eight Indian languages | Medium | Confirmed by human | मत्ती 5:14 पढ़िए। | मत्ती पाँच बजकर चौदह मिनट पढ़िए। |
 | 93 | [F83](https://sunilsk17.github.io/OffScript/voice-bugs/#F83) | The Gujarati and Tamil rupee signs ૱ and ௹ lose the rupees, and the amount is said digit by digit | Medium | Confirmed by human | ભાડું ૱750 છે. | ભાડું સાત પાંચ શૂન્ય છે |

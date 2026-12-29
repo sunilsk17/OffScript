@@ -1,6 +1,6 @@
 # Ear check
 
-Check the [voice bugs](../voice-bugs/README.md) by ear. 91 of 93 are confirmed by human. F86 and F93 still need a listener. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
+Check the [voice bugs](../voice-bugs/README.md) by ear. All 93 are confirmed by human. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
 
 ## The easy way
 
