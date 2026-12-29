@@ -18,7 +18,11 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 >
 > [Vedant Mahajan](https://x.com/Vedant817/status/2137805772595892638), who built JUGAAD in the same hackathon, 29 December 2026
 
-🎥 **[Stranger test: watch the recording](https://drive.google.com/file/d/1OR2YegqN9eIkt1T0PHCzm5-ER5v-62g9/view?usp=sharing).** Someone who is not on our team tries OffScript, calls it nice and praises the work.
+🎥 **[Stranger test: watch the recording](https://drive.google.com/file/d/1OR2YegqN9eIkt1T0PHCzm5-ER5v-62g9/view?usp=sharing).** Someone who is not on our team tries OffScript. They found it **very interesting**, and said it **can be reused for other models and purposes**. Their feedback:
+
+> - OffScript tests Indic-language AI voices **the way listeners hear them**: every clip is transcribed back to text and checked against what it was meant to say, across 11 languages, speakers, emotion tags and sound tags.
+> - An agent called Scout proposes tests, runs them and follows up, while repeat-only reporting, a per-test spending cap in rupees and a seeded simulation mode keep runs cheap, repeatable and free of noise.
+> - Machine findings are only leads and **native speakers make the final call**, so every reported bug comes with evidence a team can replay.
 
 ## Watch it work
 
