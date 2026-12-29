@@ -1,8 +1,8 @@
 # Voice bugs by root pattern
 
 - **Tested:** Sarvam's latest TTS model, from 26 to 29 December 2026. Made with [OffScript](README.md).
-- **Found:** 99 findings: 31 Critical, 38 High, 30 Medium. They fall into 9 patterns. We are still testing, so the page below can have newer ones.
-- **Evidence:** 4,084 clips in 11 languages: English, Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Odia.
+- **Found:** 111 findings: 36 Critical, 41 High, 34 Medium. They fall into 9 patterns. We are still testing, so the page below can have newer ones.
+- **Evidence:** 4,438 clips in 11 languages: English, Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Odia.
 - **Listen:** https://sunilsk17.github.io/OffScript/voice-bugs/ has the sound, the request and the reply for every clip.
 - **Repeat one:** `python voice-bugs/replay.py F58 --show` prints the stored texts, free and offline. Without `--show` it sends the requests again, which costs money and needs `SARVAM_API_KEY` and `httpx`. Add `--most 5` to send only 5 clips.
 
@@ -23,13 +23,14 @@
 | [Signs that are silent or read as something else](#signs) | 18 | 13 | 3 | 2 | Add spoken forms for signs, and warn when a character is dropped |
 | [Ranges, points, commas and spaces inside numbers](#numbers) | 16 | 8 | 6 | 2 | Read number, range and unit as one item |
 | [Digits, tens or whole sentences missing from the sound](#lost) | 7 | 4 | 2 | 1 | Check the sound against the text, and look at Kannada tens |
+| [Newest, not sorted into a pattern yet](#newest) | 11 | 4 | 3 | 4 | Not studied yet |
 | [Dates and times guessed from nearby words](#dates) | 10 | 2 | 4 | 4 | Check the words after the number before making a date |
 | [Words in capitals or without an apostrophe](#capitals) | 8 | 2 | 3 | 3 | Look words up before spelling them out, and protect the not |
 | [Matching in the pronunciation dictionary](#dictionary) | 5 | 2 | 2 | 1 | Count vowel signs as part of a word, and use NFC on both sides |
+| [Feeling tags, sound tags and words that show feeling](#tags) | 9 | 1 | 1 | 7 | Let developers switch tags off, and warn on unknown tags |
 | [Units and short forms](#short) | 18 | 0 | 12 | 6 | Use the nearby words and the case to choose the full form |
 | [Indian signs, spellings and mixed languages](#native) | 9 | 0 | 5 | 4 | Add these signs, and use the ₹ number rules for ৳, ૱ and ௹ |
-| [Feeling tags, sound tags and words that show feeling](#tags) | 8 | 0 | 1 | 7 | Let developers switch tags off, and warn on unknown tags |
-| **Total** | **99** | **31** | **38** | **30** | |
+| **Total** | **111** | **36** | **41** | **34** | |
 
 <a id="signs"></a>
 
@@ -108,6 +109,29 @@ The text is ordinary, but part of it is not heard: the fifty in a Kannada amount
 | [F7](https://sunilsk17.github.io/OffScript/voice-bugs/#F7) A long Tamil passage comes back without whole sentences | High | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்... | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்... (sentences are missing after the part shown here) | Every sentence of the message, once each. |  | Tamil | 3 |
 | [F6](https://sunilsk17.github.io/OffScript/voice-bugs/#F6) A line break between list items adds a long silence | Medium | Mango / banana / rice / milk / sugar / salt / tea / oil / flour / onion / potato / water | Mango, banana, rice, milk, sugar, salt, tea, oil, flour, onion, potato, water. (the words are right, but there are 13 to 18 seconds of silence) | The same words, without 13 to 18 seconds of silence between the lines. | Mango, banana, rice, milk, sugar, salt, tea, oil, flour, onion, potato, water. | all 11 | 33 |
 
+<a id="newest"></a>
+
+## Newest, not sorted into a pattern yet
+
+We found these after we sorted the others.
+
+- **Likely cause (our inference):** Not studied yet.
+- **Suggested fix (our inference):** Not studied yet.
+
+| Finding | Level | Sent | Heard | Should say | Similar text that is right | Languages tested | Clips |
+|---|---|---|---|---|---|---|---:|
+| [F101](https://sunilsk17.github.io/OffScript/voice-bugs/#F101) Hyperglycemia is garbled in all ten Indian languages | Critical | रिपोर्ट में hyperglycemia लिखा है। | रिपोर्ट में आपसलीमिया लिखा है। | रिपोर्ट में हाइपरग्लाइसीमिया लिखा है। (The report says hyperglycemia.) | रिपोर्ट में हाइपरग्लाइसीमिया लिखा है। | Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia | 27 |
+| [F100](https://sunilsk17.github.io/OffScript/voice-bugs/#F100) Hyperglycemia is said as a made-up word in English | Critical | The report says hyperglycemia. | The report says, Laparcamia. | The report says hyperglycemia. | The report says hypoglycemia. | English | 9 |
+| [F105](https://sunilsk17.github.io/OffScript/voice-bugs/#F105) The medicine prednisone is said as a word that does not exist | Critical | The label says prednisone. | The label says, Nendinum. | The label says prednisone. | The label says prednisolone. | English | 8 |
+| [F102](https://sunilsk17.github.io/OffScript/voice-bugs/#F102) Hypoglycemia is heard as its opposite in Hindi | Critical | रिपोर्ट में hypoglycemia लिखा है। | रिपोर्ट में हाइपरग्लीमिया लिखा है। | रिपोर्ट में हाइपोग्लाइसीमिया लिखा है। (The report says hypoglycemia.) | रिपोर्ट में हाइपोग्लाइसीमिया लिखा है। | Hindi | 6 |
+| [F103](https://sunilsk17.github.io/OffScript/voice-bugs/#F103) Hypoglycemia is garbled in eight more Indian languages | High | अहवालात hypoglycemia लिहिले आहे. | हवालात पॉलीगॅलमिया लिहिले आहे | अहवालात हायपोग्लायसेमिया लिहिले आहे. (The report says hypoglycemia.) | ਰਿਪੋਰਟ ਵਿੱਚ hypoglycemia ਲਿਖਿਆ ਹੈ। | Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia | 21 |
+| [F104](https://sunilsk17.github.io/OffScript/voice-bugs/#F104) The British spelling hyperglycaemia is said as other words | High | The report says hyperglycaemia. | The report says, Spar Gramea. | The report says hyperglycaemia. | The report says hypoglycemia. | English | 9 |
+| [F106](https://sunilsk17.github.io/OffScript/voice-bugs/#F106) Hypothyroidism loses its middle | High | The report says hypothyroidism. | The report says, "Hopithylodism." | The report says hypothyroidism. | The report says hyperthyroidism. | English | 8 |
+| [F107](https://sunilsk17.github.io/OffScript/voice-bugs/#F107) Dobutamine was heard once as another medicine, Doxylamine | Medium | The label says dobutamine. | The label says, Doxylamine. | The label says dobutamine. | The label says dopamine. | English | 9 |
+| [F108](https://sunilsk17.github.io/OffScript/voice-bugs/#F108) The cancer medicine vinblastine is heard as wind blasting | Medium | The label says vinblastine. | The label says wind blasting. | The label says vinblastine. | The label says chlorpromazine. | English | 9 |
+| [F109](https://sunilsk17.github.io/OffScript/voice-bugs/#F109) Aphagia was heard as aphasia, another condition | Medium | The patient has aphagia. | The patient has aphasia. | The patient has aphagia. | The patient has aphasia. | English | 8 |
+| [F110](https://sunilsk17.github.io/OffScript/voice-bugs/#F110) Dysphasia in Hindi letters is heard as dysphagia | Medium | रिपोर्ट में डिस्फेसिया लिखा है। | रिपोर्ट में डिस्फेजिया लिखा है। | रिपोर्ट में डिस्फेसिया लिखा है। (The report says dysphasia.) | रिपोर्ट में डिस्फेजिया लिखा है। | Hindi | 3 |
+
 <a id="dates"></a>
 
 ## Dates and times guessed from nearby words
@@ -167,6 +191,27 @@ An entry changes the inside of a longer word, misses the same word typed in anot
 | [F3](https://sunilsk17.github.io/OffScript/voice-bugs/#F3) Dictionary matching ignores case | High | Please call us if it is late. (dictionary: US → United States, IT → information technology) | Please call United States if information technology is late. | Please call us if it is late. |  | English | 2 |
 | [F5](https://sunilsk17.github.io/OffScript/voice-bugs/#F5) A hyphen counts as a word break (may be intended) | Medium | This ticket is non-refundable. (dictionary: no → number, non → noon) | This ticket is noon refundable. | This ticket is non-refundable. |  | English | 4 |
 
+<a id="tags"></a>
+
+## Feeling tags, sound tags and words that show feeling
+
+A tag that comes from a customer's name or from a dictionary entry changes the tone of the message. A broken or unknown tag is read aloud or becomes a sound. One tag hardly changes the voice, and words such as Nooooo or শ্শ্শ (shh) break into made-up sounds.
+
+- **Likely cause (our inference):** Tags may be read after the dictionary and the customer's text are added, with loose matching.
+- **Suggested fix (our inference):** Give developers a way to switch tags off for a request, or to send tags outside the text. Do not read tags in dictionary entries. Return a warning for each unknown or broken tag. Say a stretched word as one long word.
+
+| Finding | Level | Sent | Heard | Should say | Similar text that is right | Languages tested | Clips |
+|---|---|---|---|---|---|---|---:|
+| [F111](https://sunilsk17.github.io/OffScript/voice-bugs/#F111) A feeling or sound tag that touches a number changes the number | Critical | It is -&#60;happy&#62;5&#60;/happy&#62; degrees now. | It is five degrees now. | It is minus five degrees now. | It is &#60;happy&#62;-5&#60;/happy&#62; degrees now. | all 11 | 238 |
+| [F76](https://sunilsk17.github.io/OffScript/voice-bugs/#F76) A feeling tag in a customer’s name makes the whole message angry, also when the tag is broken | High | आशा जोशी &#60;ANGRY&#62;, या वस्तूची किंमत ₹4,719 निश्चित केली आहे. | आशा जोशी या वस्तूची किंमत चार हजार सातशे एकोणीस रुपीस निश्चित केली आहे (the words are right, but the voice sounds angry) | The same words, in the voice’s normal calm tone. | आशा जोशी 😡😡, या वस्तूची किंमत ₹4,719 निश्चित केली आहे. | Hindi, Marathi, Tamil | 20 |
+| [F86](https://sunilsk17.github.io/OffScript/voice-bugs/#F86) &#91;CRY&#93; sometimes adds more than 2.5 seconds of crying before a one-second line | Medium | &#91;CRY&#93; तुमचे पार्सल आले आहे. | तुमचे पार्सल आले आहे (the words are right, but in 9 of 50 takes the clip is more than 2.5 seconds longer) | तुमचे पार्सल आले आहे. (Your parcel has come, after a short cry.) | तुमचे पार्सल आले आहे. | Marathi, Telugu, Tamil, Gujarati, Hindi | 60 |
+| [F99](https://sunilsk17.github.io/OffScript/voice-bugs/#F99) A stretched word such as Nooooo breaks in two | Medium | Nooooo, do not open that door. | No, ooh, do not open that door. | Nooooo, do not open that door. (One long no.) | No, do not open that door. | English, Bengali, Marathi, Tamil | 22 |
+| [F98](https://sunilsk17.github.io/OffScript/voice-bugs/#F98) A Bengali shh (শ্শ্শ) is said as made-up words | Medium | শ্শ্শ, আস্তে কথা বলো। | আই মিচিস আস্তে কথা বলো | শ্&#91;U+200C&#93;শ্&#91;U+200C&#93;শ্&#91;U+200C&#93;, আস্তে কথা বলো। (Shh, speak softly.) | আস্তে কথা বলো। | Bengali | 21 |
+| [F97](https://sunilsk17.github.io/OffScript/voice-bugs/#F97) The &#60;confused&#62; tag hardly changes how the voice sounds | Medium | &#60;confused&#62;रुको, मुझे समझ नहीं आ रहा, यह कौन सी ट्रेन है? | रुको मुझे समझ नहीं आ रहा ये कौन सी ट्रेन है | The same words, in a confused voice. |  | Bengali, English, Gujarati, Hindi, Kannada, Marathi, Punjabi, Tamil, Telugu | 18 |
+| [F77](https://sunilsk17.github.io/OffScript/voice-bugs/#F77) A feeling tag hidden in a dictionary entry makes the voice whisper, with no warning | Medium | &#91;dictionary: verification → &#60;whisper&#62;verification&#93; verification verification verification verification verific... | The five words, but in a whisper | Verification, five times, in a normal voice. |  | Telugu, Tamil | 12 |
+| [F78](https://sunilsk17.github.io/OffScript/voice-bugs/#F78) A hidden character inside a tag makes the voice read the tag aloud | Medium | &#60;hap&#91;U+200B&#93;py&#62; Your parcel is here. | Less than happy. Greater than. Your parcel is here. | Your parcel is here. | Your parcel is here. | English | 8 |
+| [F79](https://sunilsk17.github.io/OffScript/voice-bugs/#F79) An unknown sound tag &#91;YAWN&#93; becomes a made-up sound, with no warning | Medium | Your parcel is here. &#91;YAWN&#93; | Your parcel is here. Ah. Wow. | Your parcel is here. Yawn. (Or no extra sound, with a warning.) |  | English | 4 |
+
 <a id="short"></a>
 
 ## Units and short forms
@@ -217,26 +262,6 @@ Signs and spellings that are common in India (ॐ, ੴ, ৳, ૱, ā, ఱ) becom
 | [F91](https://sunilsk17.github.io/OffScript/voice-bugs/#F91) The older Telugu letter ఱ breaks the word | Medium | బఱ్ఱె పాలు ఇచ్చింది. | బట్రమిట్ పాలు ఇచ్చింది | బర్రె పాలు ఇచ్చింది. (The buffalo gave milk.) | బర్రె పాలు ఇచ్చింది. | Telugu | 32 |
 | [F90](https://sunilsk17.github.io/OffScript/voice-bugs/#F90) The accent marks of a Vedic mantra add sounds that are not in the text | Medium | शं नो॑ मि॒त्रः शं वरु॑णः। | शं नोणमिलत्रः शं वरुणणः | शं नो मित्रः शं वरुणः। (The marks show the tone. They add no sound.) | शं नो मित्रः शं वरुणः। | Hindi, Marathi | 27 |
 | [F83](https://sunilsk17.github.io/OffScript/voice-bugs/#F83) The Gujarati and Tamil rupee signs ૱ and ௹ lose the rupees, and the amount is said digit by digit | Medium | ભાડું ૱750 છે. | ભાડું સાત પાંચ શૂન્ય છે | ભાડું સાતસો પચાસ રૂપિયા છે. (The rent is seven hundred and fifty rupees.) | ભાડું ₹750 છે. | Gujarati, Tamil | 24 |
-
-<a id="tags"></a>
-
-## Feeling tags, sound tags and words that show feeling
-
-A tag that comes from a customer's name or from a dictionary entry changes the tone of the message. A broken or unknown tag is read aloud or becomes a sound. One tag hardly changes the voice, and words such as Nooooo or শ্শ্শ (shh) break into made-up sounds.
-
-- **Likely cause (our inference):** Tags may be read after the dictionary and the customer's text are added, with loose matching.
-- **Suggested fix (our inference):** Give developers a way to switch tags off for a request, or to send tags outside the text. Do not read tags in dictionary entries. Return a warning for each unknown or broken tag. Say a stretched word as one long word.
-
-| Finding | Level | Sent | Heard | Should say | Similar text that is right | Languages tested | Clips |
-|---|---|---|---|---|---|---|---:|
-| [F76](https://sunilsk17.github.io/OffScript/voice-bugs/#F76) A feeling tag in a customer’s name makes the whole message angry, also when the tag is broken | High | आशा जोशी &#60;ANGRY&#62;, या वस्तूची किंमत ₹4,719 निश्चित केली आहे. | आशा जोशी या वस्तूची किंमत चार हजार सातशे एकोणीस रुपीस निश्चित केली आहे (the words are right, but the voice sounds angry) | The same words, in the voice’s normal calm tone. | आशा जोशी 😡😡, या वस्तूची किंमत ₹4,719 निश्चित केली आहे. | Hindi, Marathi, Tamil | 20 |
-| [F86](https://sunilsk17.github.io/OffScript/voice-bugs/#F86) &#91;CRY&#93; sometimes adds more than 2.5 seconds of crying before a one-second line | Medium | &#91;CRY&#93; तुमचे पार्सल आले आहे. | तुमचे पार्सल आले आहे (the words are right, but in 9 of 50 takes the clip is more than 2.5 seconds longer) | तुमचे पार्सल आले आहे. (Your parcel has come, after a short cry.) | तुमचे पार्सल आले आहे. | Marathi, Telugu, Tamil, Gujarati, Hindi | 60 |
-| [F99](https://sunilsk17.github.io/OffScript/voice-bugs/#F99) A stretched word such as Nooooo breaks in two | Medium | Nooooo, do not open that door. | No, ooh, do not open that door. | Nooooo, do not open that door. (One long no.) | No, do not open that door. | English, Bengali, Marathi, Tamil | 22 |
-| [F98](https://sunilsk17.github.io/OffScript/voice-bugs/#F98) A Bengali shh (শ্শ্শ) is said as made-up words | Medium | শ্শ্শ, আস্তে কথা বলো। | আই মিচিস আস্তে কথা বলো | শ্&#91;U+200C&#93;শ্&#91;U+200C&#93;শ্&#91;U+200C&#93;, আস্তে কথা বলো। (Shh, speak softly.) | আস্তে কথা বলো। | Bengali | 21 |
-| [F97](https://sunilsk17.github.io/OffScript/voice-bugs/#F97) The &#60;confused&#62; tag hardly changes how the voice sounds | Medium | &#60;confused&#62;रुको, मुझे समझ नहीं आ रहा, यह कौन सी ट्रेन है? | रुको मुझे समझ नहीं आ रहा ये कौन सी ट्रेन है | The same words, in a confused voice. |  | Bengali, English, Gujarati, Hindi, Kannada, Marathi, Punjabi, Tamil, Telugu | 18 |
-| [F77](https://sunilsk17.github.io/OffScript/voice-bugs/#F77) A feeling tag hidden in a dictionary entry makes the voice whisper, with no warning | Medium | &#91;dictionary: verification → &#60;whisper&#62;verification&#93; verification verification verification verification verific... | The five words, but in a whisper | Verification, five times, in a normal voice. |  | Telugu, Tamil | 12 |
-| [F78](https://sunilsk17.github.io/OffScript/voice-bugs/#F78) A hidden character inside a tag makes the voice read the tag aloud | Medium | &#60;hap&#91;U+200B&#93;py&#62; Your parcel is here. | Less than happy. Greater than. Your parcel is here. | Your parcel is here. | Your parcel is here. | English | 8 |
-| [F79](https://sunilsk17.github.io/OffScript/voice-bugs/#F79) An unknown sound tag &#91;YAWN&#93; becomes a made-up sound, with no warning | Medium | Your parcel is here. &#91;YAWN&#93; | Your parcel is here. Ah. Wow. | Your parcel is here. Yawn. (Or no extra sound, with a warning.) |  | English | 4 |
 
 ## Limits
 

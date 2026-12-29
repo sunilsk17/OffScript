@@ -30,7 +30,7 @@ PATTERNS = {
     "short": ["F4", "F24", "F34", "F37", "F38", "F42", "F46", "F50", "F57", "F63", "F64", "F67", "F69", "F70",
               "F74", "F75", "F89", "F95"],
     "native": ["F80", "F81", "F82", "F83", "F85", "F88", "F90", "F91", "F93"],
-    "tags": ["F76", "F77", "F78", "F79", "F86", "F97", "F98", "F99"],
+    "tags": ["F76", "F77", "F78", "F79", "F86", "F97", "F98", "F99", "F111"],
 }
 
 # name, what we see, likely cause (our inference), suggested fix (our inference), short fix for the table

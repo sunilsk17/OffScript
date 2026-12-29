@@ -28,14 +28,14 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 
 ## Results at a glance
 
-| What | On 29 December, 11 PM. The badges above show the count now |
+| What | On 29 December, 11:35 PM. The badges above show the count now |
 | --- | --- |
-| **Findings** | **99**: 31 critical, 38 high, 30 medium. A bug joins the list only after a person confirms it |
+| **Findings** | **111**: 36 critical, 41 high, 34 medium. A bug joins the list only after a person confirms it |
 | **Human check** | **17 native speakers, in all 10 Indian languages we tested**, over hours of listening. English was checked too |
-| **Evidence** | **4,084 clips** from the real voice, 4,064 of them with their Sarvam request ID |
-| **Tried** | **2,752 different texts**, 33 speaker voices |
+| **Evidence** | **4,438 clips** from the real voice, 4,418 of them with their Sarvam request ID |
+| **Tried** | **2,915 different texts**, 33 speaker voices |
 | **Languages** | **All 11 that Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu |
-| **Reach** | 50 findings were tested in five or more languages, and 30 in all 11 |
+| **Reach** | 53 findings were tested in five or more languages, and 31 in all 11 |
 | **Tested** | 26 to 29 December 2026 |
 
 `python voice-bugs/facts.py` counts these again from the data. It is free and works offline. We are still testing, so the numbers grow.
@@ -59,7 +59,7 @@ The counts add up several voices and wordings of the same fault. "The voice said
 
 ## The patterns behind the bugs
 
-Close to a hundred separate bugs are a long list. Nine groups are a plan. [**BUGS.md**](BUGS.md) lists each finding once, with what we sent, what was heard, what it should say, and in 48 cases a similar text that is right.
+More than a hundred separate bugs are a long list. Nine groups are a plan. [**BUGS.md**](BUGS.md) lists each finding once, with what we sent, what was heard, what it should say, and in 60 cases a similar text that is right.
 
 | Pattern | Findings | Critical | What would fix the group (our inference) |
 | --- | ---: | ---: | --- |
@@ -71,8 +71,9 @@ Close to a hundred separate bugs are a long list. Nine groups are a plan. [**BUG
 | [Matching in the pronunciation dictionary](BUGS.md#dictionary) | 5 | 2 | Count vowel signs as part of a word, and use NFC on both sides |
 | [Units and short forms](BUGS.md#short) | 18 | 0 | Use the nearby words and the case to choose the full form |
 | [Indian signs, spellings and mixed languages](BUGS.md#native) | 9 | 0 | Add these signs, and use the ₹ number rules for ৳, ૱ and ௹ |
-| [Feeling tags, sound tags and words that show feeling](BUGS.md#tags) | 8 | 0 | Let developers switch tags off, and warn on unknown tags |
-| **Total** | **99** | **31** |  |
+| [Feeling tags, sound tags and words that show feeling](BUGS.md#tags) | 9 | 1 | Let developers switch tags off, and warn on unknown tags |
+| [Newest: medical words that are said as other words](BUGS.md#newest) | 11 | 4 | Not studied yet |
+| **Total** | **111** | **36** |  |
 
 ### Why these bugs are easy to miss
 
