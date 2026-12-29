@@ -19,7 +19,7 @@ def facts():
         "Critical, high, medium": f"{level['Critical']}, {level['High']}, {level['Medium']}",
         "Marked as confirmed by human": sum(f.get("ear") == "yes" for f in findings),
         "Clips": len(clips),
-        "Different Sarvam request IDs": len({row["r"]["request_id"] for row in clips.values()}),
+        "Clips with their own Sarvam request ID": len({row["r"]["request_id"] for row in clips.values() if "request_id" in row["r"]}),
         "Clips with no sound file": sum(not (HERE / "audio" / f"{name}.mp3").exists() for name in clips),
         "Different texts": len({row["t"] for row in clips.values()}),
         "Speaker voices": len({row["q"].get("speaker") for row in clips.values()}),

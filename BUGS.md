@@ -1,8 +1,8 @@
 # Voice bugs by root pattern
 
 - **Tested:** Sarvam's latest TTS model, from 26 to 29 December 2026. Made with [OffScript](README.md).
-- **Found:** 96 findings: 31 Critical, 38 High, 27 Medium. They fall into 9 patterns.
-- **Evidence:** 4,023 clips in 11 languages: English, Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Odia.
+- **Found:** 99 findings: 31 Critical, 38 High, 30 Medium. They fall into 9 patterns.
+- **Evidence:** 4,084 clips in 11 languages: English, Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Odia.
 - **Listen:** https://sunilsk17.github.io/OffScript/voice-bugs/ has the sound, the request and the reply for every clip.
 - **Repeat one:** `python voice-bugs/replay.py F58 --show` prints the stored texts, free and offline. Without `--show` it sends the requests again, which costs money and needs `SARVAM_API_KEY` and `httpx`. Add `--most 5` to send only 5 clips.
 
@@ -28,8 +28,8 @@
 | [Matching in the pronunciation dictionary](#dictionary) | 5 | 2 | 2 | 1 | Count vowel signs as part of a word, and use NFC on both sides |
 | [Units and short forms](#short) | 18 | 0 | 12 | 6 | Use the nearby words and the case to choose the full form |
 | [Indian signs, spellings and mixed languages](#native) | 9 | 0 | 5 | 4 | Add these signs, and use the ₹ number rules for ৳, ૱ and ௹ |
-| [Feeling tags and sound tags](#tags) | 5 | 0 | 1 | 4 | Let developers switch tags off, and warn on unknown tags |
-| **Total** | **96** | **31** | **38** | **27** | |
+| [Feeling tags, sound tags and words that show feeling](#tags) | 8 | 0 | 1 | 7 | Let developers switch tags off, and warn on unknown tags |
+| **Total** | **99** | **31** | **38** | **30** | |
 
 <a id="signs"></a>
 
@@ -220,17 +220,20 @@ Signs and spellings that are common in India (ॐ, ੴ, ৳, ૱, ā, ఱ) becom
 
 <a id="tags"></a>
 
-## Feeling tags and sound tags
+## Feeling tags, sound tags and words that show feeling
 
-A tag that comes from a customer's name or from a dictionary entry changes the tone of the message. A broken or unknown tag is read aloud or becomes a sound.
+A tag that comes from a customer's name or from a dictionary entry changes the tone of the message. A broken or unknown tag is read aloud or becomes a sound. One tag hardly changes the voice, and words such as Nooooo or শ্শ্শ (shh) break into made-up sounds.
 
 - **Likely cause (our inference):** Tags may be read after the dictionary and the customer's text are added, with loose matching.
-- **Suggested fix (our inference):** Give developers a way to switch tags off for a request, or to send tags outside the text. Do not read tags in dictionary entries. Return a warning for each unknown or broken tag.
+- **Suggested fix (our inference):** Give developers a way to switch tags off for a request, or to send tags outside the text. Do not read tags in dictionary entries. Return a warning for each unknown or broken tag. Say a stretched word as one long word.
 
 | Finding | Level | Sent | Heard | Should say | Similar text that is right | Languages tested | Clips |
 |---|---|---|---|---|---|---|---:|
 | [F76](https://sunilsk17.github.io/OffScript/voice-bugs/#F76) A feeling tag in a customer’s name makes the whole message angry, also when the tag is broken | High | आशा जोशी &#60;ANGRY&#62;, या वस्तूची किंमत ₹4,719 निश्चित केली आहे. | आशा जोशी या वस्तूची किंमत चार हजार सातशे एकोणीस रुपीस निश्चित केली आहे (the words are right, but the voice sounds angry) | The same words, in the voice’s normal calm tone. | आशा जोशी 😡😡, या वस्तूची किंमत ₹4,719 निश्चित केली आहे. | Hindi, Marathi, Tamil | 20 |
 | [F86](https://sunilsk17.github.io/OffScript/voice-bugs/#F86) &#91;CRY&#93; sometimes adds more than 2.5 seconds of crying before a one-second line | Medium | &#91;CRY&#93; तुमचे पार्सल आले आहे. | तुमचे पार्सल आले आहे (the words are right, but in 9 of 50 takes the clip is more than 2.5 seconds longer) | तुमचे पार्सल आले आहे. (Your parcel has come, after a short cry.) | तुमचे पार्सल आले आहे. | Marathi, Telugu, Tamil, Gujarati, Hindi | 60 |
+| [F99](https://sunilsk17.github.io/OffScript/voice-bugs/#F99) A stretched word such as Nooooo breaks in two | Medium | Nooooo, do not open that door. | No, ooh, do not open that door. | Nooooo, do not open that door. (One long no.) | No, do not open that door. | English, Bengali, Marathi, Tamil | 22 |
+| [F98](https://sunilsk17.github.io/OffScript/voice-bugs/#F98) A Bengali shh (শ্শ্শ) is said as made-up words | Medium | শ্শ্শ, আস্তে কথা বলো। | আই মিচিস আস্তে কথা বলো | শ্&#91;U+200C&#93;শ্&#91;U+200C&#93;শ্&#91;U+200C&#93;, আস্তে কথা বলো। (Shh, speak softly.) | আস্তে কথা বলো। | Bengali | 21 |
+| [F97](https://sunilsk17.github.io/OffScript/voice-bugs/#F97) The &#60;confused&#62; tag hardly changes how the voice sounds | Medium | &#60;confused&#62;रुको, मुझे समझ नहीं आ रहा, यह कौन सी ट्रेन है? | रुको मुझे समझ नहीं आ रहा ये कौन सी ट्रेन है | The same words, in a confused voice. |  | Bengali, English, Gujarati, Hindi, Kannada, Marathi, Punjabi, Tamil, Telugu | 18 |
 | [F77](https://sunilsk17.github.io/OffScript/voice-bugs/#F77) A feeling tag hidden in a dictionary entry makes the voice whisper, with no warning | Medium | &#91;dictionary: verification → &#60;whisper&#62;verification&#93; verification verification verification verification verific... | The five words, but in a whisper | Verification, five times, in a normal voice. |  | Telugu, Tamil | 12 |
 | [F78](https://sunilsk17.github.io/OffScript/voice-bugs/#F78) A hidden character inside a tag makes the voice read the tag aloud | Medium | &#60;hap&#91;U+200B&#93;py&#62; Your parcel is here. | Less than happy. Greater than. Your parcel is here. | Your parcel is here. | Your parcel is here. | English | 8 |
 | [F79](https://sunilsk17.github.io/OffScript/voice-bugs/#F79) An unknown sound tag &#91;YAWN&#93; becomes a made-up sound, with no warning | Medium | Your parcel is here. &#91;YAWN&#93; | Your parcel is here. Ah. Wow. | Your parcel is here. Yawn. (Or no extra sound, with a warning.) |  | English | 4 |

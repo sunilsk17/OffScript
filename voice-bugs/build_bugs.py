@@ -29,7 +29,7 @@ PATTERNS = {
     "short": ["F4", "F24", "F34", "F37", "F38", "F42", "F46", "F50", "F57", "F63", "F64", "F67", "F69", "F70",
               "F74", "F75", "F89", "F95"],
     "native": ["F80", "F81", "F82", "F83", "F85", "F88", "F90", "F91", "F93"],
-    "tags": ["F76", "F77", "F78", "F79", "F86"],
+    "tags": ["F76", "F77", "F78", "F79", "F86", "F97", "F98", "F99"],
 }
 
 # name, what we see, likely cause (our inference), suggested fix (our inference), short fix for the table
@@ -74,10 +74,10 @@ ABOUT = {
                "These characters may be rare in the training text and may have no rule of their own. In messages with two languages, one language code seems to decide how every number is said.",
                "Add spoken forms for these signs and use the ₹ number rules for ৳, ૱ and ௹, with the right currency word. Read ā and ī as a and i when nothing better is known. Choose the language of a number from the script around it.",
                "Add these signs, and use the ₹ number rules for ৳, ૱ and ௹"),
-    "tags": ("Feeling tags and sound tags",
-             "A tag that comes from a customer's name or from a dictionary entry changes the tone of the message. A broken or unknown tag is read aloud or becomes a sound.",
+    "tags": ("Feeling tags, sound tags and words that show feeling",
+             "A tag that comes from a customer's name or from a dictionary entry changes the tone of the message. A broken or unknown tag is read aloud or becomes a sound. One tag hardly changes the voice, and words such as Nooooo or শ্শ্শ (shh) break into made-up sounds.",
              "Tags may be read after the dictionary and the customer's text are added, with loose matching.",
-             "Give developers a way to switch tags off for a request, or to send tags outside the text. Do not read tags in dictionary entries. Return a warning for each unknown or broken tag.",
+             "Give developers a way to switch tags off for a request, or to send tags outside the text. Do not read tags in dictionary entries. Return a warning for each unknown or broken tag. Say a stretched word as one long word.",
              "Let developers switch tags off, and warn on unknown tags"),
 }
 

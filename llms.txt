@@ -1,0 +1,19 @@
+# OffScript
+
+> A testing agent for expressive Indian-language AI voices, built for the Sarvam Year-End Hackathon 2026, Beta Testers track. It was used on Sarvam's latest TTS model from 26 to 29 December 2026: 99 findings (31 critical, 38 high, 30 medium), 4,084 clips, 11 languages.
+
+"Heard" is a transcript by Sarvam's Saaras model and can be wrong. All 99 findings are marked as confirmed by human. Nine native speakers took part in the listening, in Tamil, Kannada, Telugu, Hindi, Marathi, Malayalam, Gujarati and Odia, with English and a few Bengali clips checked too and no native speaker for Punjabi; their individual answers are not in the repository. Counts of clips are evidence, not failure rates. Simulation results are labelled as such. `python voice-bugs/facts.py` recounts the numbers offline.
+
+## Evidence
+
+- [BUGS.md](https://github.com/sunilsk17/OffScript/blob/main/BUGS.md): all findings by root pattern, with likely causes and suggested fixes (our inference)
+- [Voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/): every finding with its request, sound, transcript and expected words
+- [Findings as data](https://github.com/sunilsk17/OffScript/blob/main/voice-bugs/data/index.json): JSON, with one file for each finding beside it
+- [Evidence Library](https://sunilsk17.github.io/OffScript/#shared): stored real runs with clips and logs
+
+## Method
+
+- [README](https://github.com/sunilsk17/OffScript/blob/main/README.md): summary, claims with a way to check each, and limits
+- [How OffScript works](https://github.com/sunilsk17/OffScript/blob/main/docs/HOW_IT_WORKS.md): the loop, and how the tester itself was tested
+- [Running OffScript](https://github.com/sunilsk17/OffScript/blob/main/docs/RUNNING.md): commands, hosting and storage
+- [Test sets](https://github.com/sunilsk17/OffScript/blob/main/test-sets/README.md): the checks that led to the findings
