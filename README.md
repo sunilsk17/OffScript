@@ -12,11 +12,13 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 | --- | --- | --- | --- | --- |
 | Text, sound, transcript | 10 root patterns, each with a suggested fix | 103 real runs, open to all | No key, no sign-up | Listen, then decide |
 
-### 💬 What another team says
+## From people outside our team
 
 > **"Shoutout to @SunilSK_3125's OffScript (Checkpoint 4): inspired us to publish exact test sums & keep machine verdicts, NFC diffs, and human-ear checks separate in JUGAAD's Proof & limits!"**
 >
 > [Vedant Mahajan](https://x.com/Vedant817/status/2137805772595892638), who built JUGAAD in the same hackathon, 29 December 2026
+
+🎥 **[Stranger test: watch the recording](https://drive.google.com/file/d/1OR2YegqN9eIkt1T0PHCzm5-ER5v-62g9/view?usp=sharing).** Someone who is not on our team uses OffScript.
 
 ## Watch it work
 
