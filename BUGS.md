@@ -1,7 +1,7 @@
 # Voice bugs by root pattern
 
 - **Tested:** Sarvam's latest TTS model, from 26 to 29 December 2026. Made with [OffScript](README.md).
-- **Found:** 111 findings: 36 Critical, 41 High, 34 Medium. They fall into 9 patterns. We are still testing, so the page below can have newer ones.
+- **Found:** 111 findings: 36 Critical, 41 High, 34 Medium. They fall into 10 patterns. We are still testing, so the page below can have newer ones.
 - **Evidence:** 4,438 clips in 11 languages: English, Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Odia.
 - **Listen:** https://sunilsk17.github.io/OffScript/voice-bugs/ has the sound, the request and the reply for every clip.
 - **Repeat one:** `python voice-bugs/replay.py F58 --show` prints the stored texts, free and offline. Without `--show` it sends the requests again, which costs money and needs `SARVAM_API_KEY` and `httpx`. Add `--most 5` to send only 5 clips.
@@ -23,7 +23,7 @@
 | [Signs that are silent or read as something else](#signs) | 18 | 13 | 3 | 2 | Add spoken forms for signs, and warn when a character is dropped |
 | [Ranges, points, commas and spaces inside numbers](#numbers) | 16 | 8 | 6 | 2 | Read number, range and unit as one item |
 | [Digits, tens or whole sentences missing from the sound](#lost) | 7 | 4 | 2 | 1 | Check the sound against the text, and look at Kannada tens |
-| [Newest, not sorted into a pattern yet](#newest) | 11 | 4 | 3 | 4 | Not studied yet |
+| [Medical words said as other words](#medical) | 11 | 4 | 3 | 4 | Test medicine and condition names before each release, against the older voice |
 | [Dates and times guessed from nearby words](#dates) | 10 | 2 | 4 | 4 | Check the words after the number before making a date |
 | [Words in capitals or without an apostrophe](#capitals) | 8 | 2 | 3 | 3 | Look words up before spelling them out, and protect the not |
 | [Matching in the pronunciation dictionary](#dictionary) | 5 | 2 | 2 | 1 | Count vowel signs as part of a word, and use NFC on both sides |
@@ -109,14 +109,14 @@ The text is ordinary, but part of it is not heard: the fifty in a Kannada amount
 | [F7](https://sunilsk17.github.io/OffScript/voice-bugs/#F7) A long Tamil passage comes back without whole sentences | High | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்... | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்... (sentences are missing after the part shown here) | Every sentence of the message, once each. |  | Tamil | 3 |
 | [F6](https://sunilsk17.github.io/OffScript/voice-bugs/#F6) A line break between list items adds a long silence | Medium | Mango / banana / rice / milk / sugar / salt / tea / oil / flour / onion / potato / water | Mango, banana, rice, milk, sugar, salt, tea, oil, flour, onion, potato, water. (the words are right, but there are 13 to 18 seconds of silence) | The same words, without 13 to 18 seconds of silence between the lines. | Mango, banana, rice, milk, sugar, salt, tea, oil, flour, onion, potato, water. | all 11 | 33 |
 
-<a id="newest"></a>
+<a id="medical"></a>
 
-## Newest, not sorted into a pattern yet
+## Medical words said as other words
 
-We found these after we sorted the others.
+Long medical words lose or swap their parts, so a listener hears a made-up word, another medicine or the opposite condition. In the same tests the older voice, Bulbul v4 Flash, said most of these words right.
 
-- **Likely cause (our inference):** Not studied yet.
-- **Suggested fix (our inference):** Not studied yet.
+- **Likely cause (our inference):** The voice may have heard these long words too rarely, above all as English words inside an Indian-language sentence. Since the older voice says most of them right, this may be a step back in the new one. For F107 and F108 the older voice was not heard right either, so the transcriber may find those words hard.
+- **Suggested fix (our inference):** Add a list of medicine and condition names to the tests before each release, and compare with the voice before it. Until then, write the word in the letters of the language: in Hindi that was right in the few takes we tried (F101 and F102).
 
 | Finding | Level | Sent | Heard | Should say | Similar text that is right | Languages tested | Clips |
 |---|---|---|---|---|---|---|---:|
