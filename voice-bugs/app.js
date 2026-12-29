@@ -163,11 +163,12 @@ function list() {
   try {
     const data = await get("data/index.json"), rank = f => { const i = FIRST.indexOf(f.id); return f.ear === "no" ? 99 : i < 0 || !f.ear ? FIRST.length : i; };
     all = data.findings.sort((a, b) => rank(a) - rank(b) || ORDER[a.sev] - ORDER[b.sev] || !a.ear - !b.ear || b.n - a.n);
-    $("facts").textContent = `${count(real(all).length, "finding")}, ${all.filter(f => f.ear === "yes").length} confirmed by human. ${count(data.clips, "clip")}, 11 languages. Tested from 26 to 29 December 2026.`;
+    $("facts").textContent = `${count(real(all).length, "finding")}, ${all.every(f => f.ear === "yes") ? "all" : all.filter(f => f.ear === "yes").length} confirmed by human. ${count(data.clips, "clip")}, 11 languages. Tested from 26 to 29 December 2026.`;
   } catch {
     $("count").textContent = "The findings did not load. Check your connection, then reload the page.";
     return;
   }
+  document.querySelector(".only").hidden = all.every(f => f.ear === "yes");
   for (const topic of [...new Set(all.map(f => f.topic))].sort()) $("topic").append(new Option(topic, topic));
   for (const [l, name] of Object.entries(L)) $("lang").append(new Option(name, l));
   for (const id of ["q", "topic", "lang", "ear"]) $(id).oninput = list;
