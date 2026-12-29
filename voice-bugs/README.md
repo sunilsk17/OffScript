@@ -1,6 +1,6 @@
 # Voice bugs
 
-Where an Indian-language AI voice says something other than the text. 96 findings on Sarvam's Bulbul v4 Pro, in 11 languages, with 4,023 clips. **All of them are confirmed by human.** Made with [OffScript](https://github.com/sunilsk17/OffScript).
+Where an Indian-language AI voice says something other than the text. 99 findings on Sarvam's Bulbul v4 Pro, in 11 languages, with 4,084 clips. **All of them are confirmed by human.** Made with [OffScript](https://github.com/sunilsk17/OffScript).
 
 **Open the page: https://sunilsk17.github.io/OffScript/voice-bugs/**
 
@@ -10,9 +10,9 @@ Each finding shows the steps in order: the text we sent, the sound that came bac
 
 - Tested from 26 to 29 December 2026. The voice can change after that.
 - "Heard" is a transcript by Sarvam's Saaras model. It can be wrong, so play a clip before you quote it.
-- All 96 findings are confirmed by human.
+- All 99 findings are confirmed by human.
 - We chose the levels Critical, High and Medium ourselves.
-- F76 and F77 are about tone, and F86 about length. We measured the pitch and the sound of the voice, because a transcript does not show a feeling.
+- F76, F77 and F97 are about tone, and F86 about length. We measured the pitch and the sound of the voice, because a transcript does not show a feeling.
 - For Tamil, most findings were tried with one voice only.
 - A clip can be evidence for more than one finding.
 
@@ -127,3 +127,6 @@ The tests that led to these findings are in [`test-sets/`](../test-sets/README.m
 | 94 | [F84](https://sunilsk17.github.io/OffScript/voice-bugs/#F84) | A Bible verse like 5:14 is said as a clock time in eight Indian languages | Medium | Confirmed by human | मत्ती 5:14 पढ़िए। | मत्ती पाँच बजकर चौदह मिनट पढ़िए। |
 | 95 | [F83](https://sunilsk17.github.io/OffScript/voice-bugs/#F83) | The Gujarati and Tamil rupee signs ૱ and ௹ lose the rupees, and the amount is said digit by digit | Medium | Confirmed by human | ભાડું ૱750 છે. | ભાડું સાત પાંચ શૂન્ય છે |
 | 96 | [F95](https://sunilsk17.github.io/OffScript/voice-bugs/#F95) | Stage II of an illness loses the two in Punjabi | Medium | Confirmed by human | ਕਿਰਪਾ ਕਰਕੇ ਇਹ ਲਿਖ ਲਓ: Stage II hypertension। | ਕਿਰਪਾ ਕਰਕੇ ਇਹ ਲਿਖ ਲਓ ਸਟੇਜ ਟੀ ਈ ਹਾਈਪਰਟੈਨਸ਼ਨ। |
+| 97 | [F97](https://sunilsk17.github.io/OffScript/voice-bugs/#F97) | The <confused> tag hardly changes how the voice sounds | Medium | Confirmed by human | &lt;confused>रुको, मुझे समझ नहीं आ रहा, यह कौन सी ट्रेन है? | रुको मुझे समझ नहीं आ रहा ये कौन सी ट्रेन है |
+| 98 | [F98](https://sunilsk17.github.io/OffScript/voice-bugs/#F98) | A Bengali shh (শ্শ্শ) is said as made-up words | Medium | Confirmed by human | শ্শ্শ, আস্তে কথা বলো। | আই মিচিস আস্তে কথা বলো |
+| 99 | [F99](https://sunilsk17.github.io/OffScript/voice-bugs/#F99) | A stretched word such as Nooooo breaks in two | Medium | Confirmed by human | Nooooo, do not open that door. | No, ooh, do not open that door. |
