@@ -7,6 +7,8 @@ const count = (n, word) => `${n.toLocaleString("en-IN")} ${word}${n === 1 ? "" :
 let all = [], hit = [], severity = "", playing = null, wanted = 0, last = "";
 const loaded = {};
 
+const human = f => f.ear ? el("span", "ear", "✓ Confirmed by human") : null;
+
 // A hidden character breaks some texts, so the page shows where it is.
 const seen = text => text.replaceAll("\u200b", "[hidden character]");
 
@@ -98,9 +100,9 @@ function draw(found, full) {
   steps.push(["", "Try it yourself", el("p", "", "This sends the same text to the real voice. It needs your own Sarvam key, and it costs money."), el("pre", "", `python replay.py ${found.id}`)]);
   const title = el("h1", "", found.title);
   title.tabIndex = -1;
-  $("one").replaceChildren(el("nav", "nav", back, link(hit[at - 1], "Previous"), at < 0 ? null : link(hit[at + 1], "Next")), title,
-    el("p", "soft", el("span", found.sev, `${found.sev}. `), `${found.id}, ${found.topic.toLowerCase()}. Not confirmed by ear yet.`),
-    el("ol", "", ...steps.map(([tone, name, ...parts], i) => el("li", tone, el("span", "n", String(i + 1)), el("h2", "", name), ...parts))));
+  $("one").replaceChildren(...[el("nav", "nav", back, link(hit[at - 1], "Previous"), at < 0 ? null : link(hit[at + 1], "Next")), title,
+    el("p", "soft", el("span", found.sev, `${found.sev}. `), `${found.id}, ${found.topic.toLowerCase()}. `, human(found) || ""),
+    el("ol", "", ...steps.map(([tone, name, ...parts], i) => el("li", tone, el("span", "n", String(i + 1)), el("h2", "", name), ...parts)))].filter(Boolean));
   document.title = `${found.id}: ${found.title}`;
   scrollTo(0, 0);
   title.focus({ preventScroll: true });
@@ -135,13 +137,13 @@ async function get(path) {
 }
 
 function list() {
-  const q = $("q").value.trim().toLowerCase(), topic = $("topic").value, lang = $("lang").value;
-  hit = all.filter(f => (!severity || f.sev === severity) && (!topic || f.topic === topic) && (!lang || f.langs[lang])
+  const q = $("q").value.trim().toLowerCase(), topic = $("topic").value, lang = $("lang").value, by = $("ear").checked;
+  hit = all.filter(f => (!severity || f.sev === severity) && (!topic || f.topic === topic) && (!lang || f.langs[lang]) && (!by || f.ear)
     && (!q || f.id.toLowerCase() === q || [f.title, f.topic, f.t, f.h, f.find, ...Object.keys(f.langs).map(l => L[l])].join(" ").toLowerCase().includes(q)));
   $("count").textContent = hit.length ? count(hit.length, "finding") : "No finding matches. Clear the search or pick another topic.";
   const head = el("div", "row head", el("span", "", "S.No."), el("span", "", "ID"), el("span", "", "Finding"), el("span", "sev", "Level"));
   $("list").replaceChildren(...(hit.length ? [head] : []), ...hit.map((f, i) => {
-    const row = el("a", "row", el("span", "no", String(i + 1)), el("span", "id", f.id), el("span", "t", f.title), el("span", `sev ${f.sev}`, f.sev), el("span", "go", "›"),
+    const row = el("a", "row", el("span", "no", String(i + 1)), el("span", "id", f.id), el("span", "t", f.title, human(f) || ""), el("span", `sev ${f.sev}`, f.sev), el("span", "go", "›"),
       el("span", "pair", el("span", "", "Sent"), el("q", "", seen(f.t)), el("span", "", "Heard"), el("span", "", el("q", "", mark(f.h, f.bad)), f.m && !f.bad ? el("span", "w", " in the wrong tone") : null)));
     row.href = `#${f.id}`;
     row.dataset.id = f.id;
@@ -158,16 +160,16 @@ function list() {
 
 (async () => {
   try {
-    const data = await get("data/index.json"), rank = f => { const i = FIRST.indexOf(f.id); return i < 0 ? FIRST.length : i; };
-    all = data.findings.sort((a, b) => rank(a) - rank(b) || ORDER[a.sev] - ORDER[b.sev] || b.n - a.n);
-    $("facts").textContent = `${count(all.length, "finding")}, ${count(data.clips, "clip")}, 11 languages. Tested from 26 to 29 December 2026. Not confirmed by ear yet.`;
+    const data = await get("data/index.json"), rank = f => { const i = FIRST.indexOf(f.id); return i < 0 || !f.ear ? FIRST.length : i; };
+    all = data.findings.sort((a, b) => rank(a) - rank(b) || ORDER[a.sev] - ORDER[b.sev] || !a.ear - !b.ear || b.n - a.n);
+    $("facts").textContent = `${count(all.length, "finding")}, ${all.filter(f => f.ear).length} confirmed by human. ${count(data.clips, "clip")}, 11 languages. Tested from 26 to 29 December 2026.`;
   } catch {
     $("count").textContent = "The findings did not load. Check your connection, then reload the page.";
     return;
   }
   for (const topic of [...new Set(all.map(f => f.topic))].sort()) $("topic").append(new Option(topic, topic));
   for (const [l, name] of Object.entries(L)) $("lang").append(new Option(name, l));
-  for (const id of ["q", "topic", "lang"]) $(id).oninput = list;
+  for (const id of ["q", "topic", "lang", "ear"]) $(id).oninput = list;
   list();
   addEventListener("hashchange", route);
   route();

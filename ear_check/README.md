@@ -1,6 +1,6 @@
 # Ear check
 
-Help us confirm the [79 voice bugs](../voice-bugs/README.md) by ear. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
+Help us check the [voice bugs](../voice-bugs/README.md) by ear. 59 of 79 are confirmed by human. The findings that still need a listener are at the top of the list. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
 
 ## The easy way
 
