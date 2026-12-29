@@ -12,6 +12,7 @@ from offscript.budget import Budget
 from offscript.fake import FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.languages import LANGUAGES
+from offscript.limits import WAYS
 from offscript.notebook import BadNotebook, Notebook
 from offscript.sweep import EVERY
 
@@ -52,7 +53,9 @@ def test_every_square_comes_once_and_every_language_early():
 def test_a_healthy_voice_fills_the_whole_grid(tmp_path, goal):
     agent, _ = run(tmp_path, goal)
     assert agent.why == "looked everywhere" and not agent.memory and not agent.unexplained
-    assert set(states(agent).values()) == {"passed once"} and len(states(agent)) == (len(agent.ideas) + 1) * len(FEW)
+    away = {square for square, state in states(agent).items() if state == "not here"}
+    assert away == ({("way", code) for code in FEW if code not in WAYS} if goal == "limits" else set())      # directions have sentences in a few languages only
+    assert {state for square, state in states(agent).items() if square not in away} == {"passed once"} and len(states(agent)) == (len(agent.ideas) + 1) * len(FEW)
 
 
 @pytest.mark.parametrize("goal, bug, idea, says", [

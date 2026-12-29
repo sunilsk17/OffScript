@@ -435,6 +435,13 @@ class Every:
 class EveryLimit(Every, limits.Limits):
     NAMES = limits.KINDS
 
+    @staticmethod
+    def has(kind, language):
+        return True         # the first language does not decide what the others can do
+
+    def possible(self, name, language):
+        return limits.Limits.has(name, language)
+
     def rows(self):
         return [{"id": name, "title": self.NAMES[name][0], "asks": self.NAMES[name][1], "when": {"push": name}} for name in self.space["push"]]
 

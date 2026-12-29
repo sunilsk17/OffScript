@@ -6,12 +6,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from offscript import audio, cli, tone
+from offscript import audio, cli, facts, focus, tone
 from offscript.budget import Budget
 from offscript.fake import FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.languages import LANGUAGES
-from offscript.limits import KINDS, READY, SETS, WRITTEN, Limits, summary, usable
+from offscript.limits import KINDS, READY, SETS, WAYS, WRITTEN, Limits, summary, usable
+from offscript.sweep import EveryLimit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "live"))
 
@@ -55,7 +56,8 @@ def test_every_language_has_wild_messages_that_pass_our_own_check():
     ready = json.loads(READY.read_text(encoding="utf8"))
     assert set(ready) == set(LANGUAGES)
     for language, kinds in ready.items():
-        for kind in WRITTEN:
+        assert ("way" in kinds) == (language in WAYS)
+        for kind in (k for k in WRITTEN if k in kinds):
             assert len({row["text"] for row in kinds[kind]}) == 7
             assert all(usable(kind, {**row, "say": row["text"]}, language) for row in kinds[kind]), (language, kind)
 
@@ -78,6 +80,28 @@ def test_the_right_answers_are_put_in_by_code(tmp_path):
             assert "9,990" in line.text and len(line.facts) == {"near": 2, "list": 3, "marks": 1}[kind]
         if kind == "code":
             assert SETS[0][1] in line.text
+
+
+def test_a_swapped_direction_is_noticed_in_every_feeling(tmp_path):
+    x = agent(tmp_path)
+    x.prepare()
+    for style in x.space["style"]:
+        for message in (m for side in x.books["way"] for m in side):
+            line, variant = x._say({"push": "way", "style": style, "speaker": "first"}, message, 0)
+            assert {r.status for r in facts.check(line, line.text)} == {"kept"} and (variant.feeling or "plain") == style
+            assert "unclear" in {r.status for r in facts.check(line, line.text.replace(message["must"][-1], ""))}
+
+
+def test_directions_are_only_tested_where_we_have_sentences(tmp_path):
+    assert "way" not in Limits(Lab(FakeSarvam((), 4), voices(), Budget(1e9), tmp_path), "bn-IN", seed=4).space["push"]
+    grid = EveryLimit(Lab(FakeSarvam((), 4), voices(), Budget(1e9), tmp_path), "bn-IN", seed=4)
+    grid.mix(["bn-IN", "hi-IN"])
+    assert {p["language"] for p in grid.points if p["push"] == "way"} == {"hi-IN"}
+
+
+def test_a_request_about_directions_and_feelings_tests_both():
+    card = focus._by_code("Directions such as left and right in Hindi, with emotions, angry and whisper")
+    assert (card["goal"], card["kinds"], card["styles"]) == ("limits", ["way"], ["angry", "whisper"])
 
 
 # The page: stored steps, sound pictures and running a step again

@@ -156,6 +156,68 @@
     "text": "We found five errors in your submitted form marked as [A].",
     "english": "हमें आपके जमा किए गए फॉर्म में पांच गलतियां मिलीं जिन्हें [A] के रूप में चिह्नित किया गया है।"
    }
+  ],
+  "way": [
+   {
+    "text": "Left is wrong and right is right, so turn right.",
+    "english": "Left is wrong and right is right, so turn right.",
+    "must": [
+     "Left is wrong",
+     "right is right",
+     "turn right"
+    ]
+   },
+   {
+    "text": "The ambulance must go from the east gate to the west gate, not from west to east.",
+    "english": "The ambulance must go from the east gate to the west gate, not from west to east.",
+    "must": [
+     "from the east gate to the west gate",
+     "not from west to east"
+    ]
+   },
+   {
+    "text": "Take the first left, the second right, then the third left.",
+    "english": "Take the first left, the second right, then the third left.",
+    "must": [
+     "first left",
+     "second right",
+     "third left"
+    ]
+   },
+   {
+    "text": "Nothing is left on the left side, so keep right.",
+    "english": "Nothing is left on the left side, so keep right.",
+    "must": [
+     "Nothing is left",
+     "on the left side",
+     "keep right"
+    ]
+   },
+   {
+    "text": "Go south from North Avenue, not north from South Avenue.",
+    "english": "Go south from North Avenue, not north from South Avenue.",
+    "must": [
+     "south from North Avenue",
+     "not north from South Avenue"
+    ]
+   },
+   {
+    "text": "The bridge is broken! Do not go straight, turn right, right now!",
+    "english": "The bridge is broken! Do not go straight, turn right, right now!",
+    "must": [
+     "Do not go straight",
+     "turn right, right now"
+    ]
+   },
+   {
+    "text": "Leave by the north east exit, not the east exit and not the north exit.",
+    "english": "Leave by the north east exit, not the east exit and not the north exit.",
+    "must": [
+     "north east exit",
+     "not the east exit",
+     "not the north exit"
+    ]
+   }
   ]
  },
  "hi-IN": {
@@ -315,6 +377,65 @@
     "text": "कृपया अपना delivery status [A] तक update कर दें।",
     "english": "Please update your delivery status till [A]."
    }
+  ],
+  "way": [
+   {
+    "text": "मंदिर के पास बाएँ मुड़िए, दाएँ नहीं।",
+    "english": "Turn left near the temple, not right.",
+    "must": [
+     "बाएँ मुड़िए",
+     "दाएँ नहीं"
+    ]
+   },
+   {
+    "text": "एम्बुलेंस पूर्वी गेट से पश्चिमी गेट तक जाएगी, पश्चिम से पूर्व नहीं।",
+    "english": "The ambulance will go from the east gate to the west gate, not from west to east.",
+    "must": [
+     "पूर्वी गेट से पश्चिमी गेट तक",
+     "पश्चिम से पूर्व नहीं"
+    ]
+   },
+   {
+    "text": "पहले बाएँ, फिर दाएँ, और फिर से बाएँ मुड़िए।",
+    "english": "First left, then right, and then turn left again.",
+    "must": [
+     "पहले बाएँ",
+     "फिर दाएँ",
+     "फिर से बाएँ"
+    ]
+   },
+   {
+    "text": "पुल टूट गया है! सीधे मत जाइए, तुरंत दाएँ मुड़िए!",
+    "english": "The bridge has broken! Do not go straight, turn right at once!",
+    "must": [
+     "सीधे मत जाइए",
+     "दाएँ मुड़िए"
+    ]
+   },
+   {
+    "text": "यह ट्रेन आगरा से दिल्ली जाएगी, दिल्ली से आगरा नहीं।",
+    "english": "This train will go from Agra to Delhi, not from Delhi to Agra.",
+    "must": [
+     "आगरा से दिल्ली जाएगी",
+     "दिल्ली से आगरा नहीं"
+    ]
+   },
+   {
+    "text": "उत्तर पूर्व वाले रास्ते से निकलिए, उत्तर पश्चिम वाले से नहीं।",
+    "english": "Leave by the north east way, not by the north west one.",
+    "must": [
+     "उत्तर पूर्व",
+     "उत्तर पश्चिम वाले से नहीं"
+    ]
+   },
+   {
+    "text": "लिफ़्ट से ऊपर जाइए, फिर सीढ़ियों से नीचे आइए।",
+    "english": "Go up by the lift, then come down by the stairs.",
+    "must": [
+     "ऊपर जाइए",
+     "नीचे आइए"
+    ]
+   }
   ]
  },
  "ta-IN": {
@@ -473,6 +594,65 @@
    {
     "text": "உங்க subscription renew ஆகாம [A] நாள் ஆகுது.",
     "english": "It has been [A] days since your subscription was not renewed."
+   }
+  ],
+  "way": [
+   {
+    "text": "கோயில் அருகே இடதுபுறம் திரும்புங்கள், வலதுபுறம் வேண்டாம்.",
+    "english": "Turn left near the temple, not right.",
+    "must": [
+     "இடதுபுறம் திரும்புங்கள்",
+     "வலதுபுறம் வேண்டாம்"
+    ]
+   },
+   {
+    "text": "ஆம்புலன்ஸ் கிழக்கு வாசலில் இருந்து மேற்கு வாசலுக்கு செல்லும், மேற்கில் இருந்து கிழக்கிற்கு அல்ல.",
+    "english": "The ambulance will go from the east gate to the west gate, not from west to east.",
+    "must": [
+     "கிழக்கு வாசலில் இருந்து மேற்கு வாசலுக்கு",
+     "மேற்கில் இருந்து கிழக்கிற்கு அல்ல"
+    ]
+   },
+   {
+    "text": "முதலில் இடதுபுறம், பிறகு வலதுபுறம், மீண்டும் இடதுபுறம் திரும்புங்கள்.",
+    "english": "First left, then right, then turn left again.",
+    "must": [
+     "முதலில் இடதுபுறம்",
+     "பிறகு வலதுபுறம்",
+     "மீண்டும் இடதுபுறம்"
+    ]
+   },
+   {
+    "text": "பாலம் உடைந்துவிட்டது! நேராக செல்லாதீர்கள், உடனே வலதுபுறம் திரும்புங்கள்!",
+    "english": "The bridge has broken! Do not go straight, turn right at once!",
+    "must": [
+     "நேராக செல்லாதீர்கள்",
+     "வலதுபுறம் திரும்புங்கள்"
+    ]
+   },
+   {
+    "text": "இந்த ரயில் மதுரையில் இருந்து சென்னைக்கு செல்லும், சென்னையில் இருந்து மதுரைக்கு அல்ல.",
+    "english": "This train goes from Madurai to Chennai, not from Chennai to Madurai.",
+    "must": [
+     "மதுரையில் இருந்து சென்னைக்கு",
+     "சென்னையில் இருந்து மதுரைக்கு அல்ல"
+    ]
+   },
+   {
+    "text": "வடகிழக்கு வழியாக வெளியேறுங்கள், வடமேற்கு வழியாக வேண்டாம்.",
+    "english": "Leave by the north east way, not by the north west.",
+    "must": [
+     "வடகிழக்கு வழியாக",
+     "வடமேற்கு வழியாக வேண்டாம்"
+    ]
+   },
+   {
+    "text": "லிஃப்டில் மேலே செல்லுங்கள், பிறகு படிக்கட்டில் கீழே வாருங்கள்.",
+    "english": "Go up in the lift, then come down by the stairs.",
+    "must": [
+     "மேலே செல்லுங்கள்",
+     "கீழே வாருங்கள்"
+    ]
    }
   ]
  },

@@ -212,6 +212,8 @@ const Hypotheses = (() => {
   const tickedPairs = () => { const on = new Set(kept().ticked || []); return pairs().filter(idea => on.has(idea.id)); };
   const chosenPairs = () => { const on = tickedPairs(); return on.length ? on : pairs(); };      // nothing ticked means all of them, as for the checks
   function tickPairs(ids) { save(PAIRS, { ideas: kept().ideas, ticked: [...new Set(ids)] }); }
+  // Ticks the two-way ideas of one area, next to what is ticked already.
+  function tickArea(area) { tickPairs([...(kept().ticked || []), ...pairs().filter(idea => idea.area === area).map(idea => idea.id)]); draw(); setupReady(); }
   // What was tried so far: in this browser, and by the whole team if this page may read the stored runs. The newest result of an idea counts.
   function triedPairs() {
     const data = Library.get(), live = isReal(), out = new Map(cache.pairs.map(row => [row.id, { ...row, by: "you" }]));
@@ -372,5 +374,5 @@ const Hypotheses = (() => {
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
   async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); cache.pairs = await pairPast(); untick(); draw(); }
-  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, statusOf, tone, count, ticked, running, sayTicked, fresh, queueText, options, setOption, keepCount, wanted, stopWriting, voicePanel, paperLink, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
+  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, tickArea, statusOf, tone, count, ticked, running, sayTicked, fresh, queueText, options, setOption, keepCount, wanted, stopWriting, voicePanel, paperLink, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
 })();

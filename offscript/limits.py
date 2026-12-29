@@ -23,6 +23,7 @@ KINDS = {  # name: (short name, what it pushes, marks a written sentence needs)
     "list": ("Three amounts in one sentence", "Does it lose or swap one?", ("[A]", "[B]", "[C]")),
     "code": ("A long code", "Does it say every digit, in order?", ("[CODE]",)),
     "not": ("A \"not\" that matters", "Is the \"not\" still clear? Losing it turns the meaning around", ()),
+    "way": ("A direction that matters", "Does left stay left, and does \"from east to west\" keep its order, in every feeling?", ()),
     "mix": ("English words mixed in", "Does it handle everyday mixed speech?", ("[A]",)),
     "long": ("A very long message", "Does it stay correct to the end?", None),
     "marks": ("Wild punctuation", "Does it make up sounds or words?", None),
@@ -41,9 +42,11 @@ ASKS = {
     "list": "gives three amounts, [A], [B] and [C], once each and in that order, such as a bill with three parts",
     "code": "tells someone a booking or order code, [CODE], once",
     "not": "tells people NOT to do something important, such as not sharing a password or not taking a medicine on an empty stomach. No amounts",
+    "way": "tells someone which way to go, where a mix-up would send them wrong, such as left and not right, or from the east gate to the west gate and not back. No amounts",
     "mix": "mixes everyday English words, written in English letters, into the sentence, and has one amount [A]",
 }
 EXAMPLES = {"near": "The total is [A], not [B].", "list": "Rent is [A], water is [B] and power is [C].", "code": "Your order code is [CODE].", "mix": "Your bill is [A]."}
+WAYS = ("en-IN", "hi-IN", "ta-IN")     # languages that have sentences with directions
 LONGEST = 330   # characters, about as much as Saaras can still check in one go
 MARK = "\u0301"  # a combining accent. Nobody writes Indian languages with it, so it only stretches the text
 STRETCH = 1.5     # how many times longer than the same text without marks counts as ballooning
@@ -71,13 +74,19 @@ def usable(kind, row, language):
         if len(must) < 2 or text.count(must) != 1 or len(must) > len(text) * 0.6:
             return None
         out["must"] = must
+    if kind == "way":       # each phrase holds a direction with what belongs to it, so a swap breaks it
+        must = row.get("must") if isinstance(row.get("must"), list) else [row.get("must", "")]
+        must = [str(part).strip() for part in must]
+        if not 1 <= len(must) <= 4 or any(len(part) < 4 or text.count(part) != 1 for part in must):
+            return None
+        out["must"] = must
     return out
 
 
 def ask(kind, language, count, avoid=()):
     name = LANGUAGES[language].name
     seen = "".join(f"\n- {text}" for text in list(avoid)[:6])
-    must = ', "must": "the exact word or words in your sentence that carry the NOT"' if kind == "not" else ""
+    must = ', "must": "the exact word or words in your sentence that carry the NOT"' if kind == "not" else ', "must": ["each short piece of your sentence that holds a direction, copied exactly"]' if kind == "way" else ""
     return (f"Write {count} natural {name} sentences in {name} script that a phone system could say. Each one {ASKS[kind]}.\n"
             + (f"Write the marks exactly as they are, for example: {EXAMPLES[kind]}\n" if kind in EXAMPLES else "") +
             "We fill in the marks ourselves, so never write a number, not even in words. No currency sign, no word for rupees, no names, threats or other brackets. "
@@ -105,13 +114,18 @@ class Limits(Explorer):
         voice = self.lab.voices["new"]
         self.voice = voice
         self.styles = [f for f in ("angry", "whisper", "sad", "shout", "happy") if f in voice.feelings][:3] or ["faster", "slower"]
-        kinds = [k for k in KINDS if k != "switch" or len(voice.feelings) > 1]
+        kinds = [k for k in KINDS if (k != "switch" or len(voice.feelings) > 1) and self.has(k, self.language)]
         self.space = {"push": kinds, "style": [PLAIN, *self.styles], "speaker": self.space["speaker"]}
         self.points = [dict(zip(self.space, v)) for v in self._every() if not (v[0] == "switch" and v[1] != PLAIN)]
         self.looks = min(more.get("looks") or len(self.points), len(self.points))
         numbers = ["near", "list", "mix", "long", "marks", "tiny"]
         self.groups = {"style": [list(self.styles)], "push": [numbers, [k for k in numbers if k != "tiny"]]}
         self.books, self.twins = {}, {}
+
+    @staticmethod
+    def has(kind, language):
+        """Directions have sentences in a few languages only."""
+        return kind != "way" or language in WAYS
 
     def _every(self):
         from itertools import product
@@ -129,7 +143,7 @@ class Limits(Explorer):
         super().load()          # everyday messages, used for the kinds that code builds
         self.books = {}
         ready = json.loads(READY.read_text(encoding="utf8"))[self.language]
-        for kind in WRITTEN:
+        for kind in (k for k in WRITTEN if k in ready):
             rows = [{**row, "by": "Sarvam 105B, earlier"} for row in ready[kind]]
             self.books[kind] = (rows[:3], rows[3:7])
 
@@ -182,6 +196,8 @@ class Limits(Explorer):
             facts.append({"key": "code", "kind": "digits", "value": code})
         if kind == "not" and message.get("must"):
             facts.append({"key": "not", "kind": "keep", "value": message["must"], "written": message["must"]})
+        if kind == "way":
+            facts += [{"key": f"direction {n}" if n > 1 else "direction", "kind": "keep", "value": part, "written": part} for n, part in enumerate(message.get("must", ()), 1)]
         if kind == "long":
             # Several everyday messages in a row, each with its own amount.
             for n, more in enumerate(m for m in [*self.bank, *self.held] if m["text"] != message["text"]):
@@ -254,7 +270,7 @@ class Limits(Explorer):
             f"For each, write one new natural {name} sentence in {name} script of that kind. We fill in the marks, so never write a number, not even in words. "
             "No currency sign, no word for rupees, no names, threats or other brackets.\n"
             'Answer with JSON only: [{"test": 3, "say": "sentence with its marks", "english": "its meaning, with the same marks", '
-            '"must": "only for the kind not: the exact words that carry the NOT", "why": "why this is hard, in under 15 words"}]')
+            '"must": "only for the kind not: the exact words that carry the NOT. For the kind way: a list of the exact pieces that hold a direction", "why": "why this is hard, in under 15 words"}]')
         try:
             rows = messages.rows(self.think(prompt, 1800))
         except Exception as problem:
