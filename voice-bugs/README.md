@@ -20,8 +20,10 @@ Each finding shows the steps in order: the text we sent, the sound that came bac
 |---|---|
 | `data/index.json` | The list of findings |
 | `data/F58.json` | One finding: every request, reply and transcript |
-| `audio/` | Every clip, as MP3. The service sent WAV |
+| `audio/` | Every clip, as MP3. The WAV files that the service sent are in the [release](https://github.com/sunilsk17/OffScript/releases/tag/evidence-2026-12-29) |
 | `replay.py` | Sends the same requests again: `python replay.py F58 --show` is free |
+
+The tests that led to these findings are in [`test-sets/`](../test-sets/README.md).
 
 ## All findings
 

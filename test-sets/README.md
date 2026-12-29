@@ -12,7 +12,7 @@ These are the real checks, test sets and scripts that led to the [75 voice bugs]
 | `tools/` | Reads transcripts and compares them |
 | `tests/` | The tests of the pack |
 
-The original sound files and the full logs of our runs are in the [releases](https://github.com/sunilsk17/OffScript/releases).
+The original sound files and the full logs of our runs are in the [release](https://github.com/sunilsk17/OffScript/releases/tag/evidence-2026-12-29).
 
 ## Use them
 
@@ -22,6 +22,8 @@ The scripts expect this folder to be called `private`, next to `offscript/`:
 cp -r test-sets private
 pytest private/tests
 ```
+
+35 of the 36 tests of the pack pass. `test_a_check_can_listen_to_what_was_said_and_is_skipped_when_listening_is_off` fails.
 
 OffScript then loads `private/pack.py` by itself. The live page does not use these checks.
 
