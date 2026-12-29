@@ -79,17 +79,7 @@ Ninety-nine separate bugs are a long list. Nine groups are a plan. [**BUGS.md**]
 
 One bad clip is not enough. Voices vary, and speech recognition mishears too. So the app checks a mistake again and again before it reports one:
 
-```mermaid
-flowchart LR
-    A["<b>Plan</b><br/>Sarvam 105B<br/>writes hard<br/>messages"] --> B["<b>Speak</b><br/>the voice<br/>under test"]
-    B --> C["<b>Hear</b><br/>Saaras writes<br/>every word"]
-    C --> D{"Same<br/>meaning?"}
-    D -- yes --> A
-    D -- no --> E["<b>Repeat</b><br/>4 to 16 takes.<br/>Voice or<br/>listener?"]
-    E --> G["<b>Explain</b><br/>and predict<br/>8 new<br/>messages"]
-    G --> I["<b>People</b><br/>listen"]
-    I -. lessons .-> A
-```
+![The loop. Sarvam 105B plans hard messages, the voice under test says them, and Saaras writes down every word. If the amount, date or not is still right, the next test is planned. If it is wrong, the agent repeats it 4 to 16 times, checks if the voice or the listener is to blame, explains the cause and predicts 8 new messages. People listen and have the last word. A cause that predicts correctly becomes a lesson for the next run.](docs/loop.svg)
 
 - **Code compares the facts.** Amounts, codes and dates are checked by fixed rules. Sarvam Prism settles what rules cannot.
 - **Second opinion.** When Saaras hears a mistake, Saaras in another mode and Dictate hear the same clip. Two of three must agree on the same mistake in the same place.
