@@ -53,7 +53,7 @@ class Page(SimpleHTTPRequestHandler):
             return self.send(200, (HERE / "index.html").read_bytes().replace(b'<html lang="en">', b'<html lang="en" data-server>', 1), "text/html")
         if path == "/results":
             return self.send(200, answers())
-        if re.fullmatch(r"/data/(index|F\d+)\.json|/audio/[\w-]+\.mp3", path):
+        if re.fullmatch(r"/data/(index|to-check|F\d+)\.json|/audio/[\w-]+\.mp3", path):
             return super().do_GET()
         self.send(404, {"error": "not found"})
 
