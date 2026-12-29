@@ -1,0 +1,1544 @@
+[
+ {
+  "id": "Q-1",
+  "language": "hi-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in hi with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in hi with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg दवा लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg दवा लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ दवा लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ दवा लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg दवा लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "ta-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in ta with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in ta with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg மருந்து எடுக்கவும்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg மருந்து எடுக்கவும்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ மருந்து எடுக்கவும்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ மருந்து எடுக்கவும்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg மருந்து எடுக்கவும்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "te-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in te with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in te with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg మందు తీసుకోండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg మందు తీసుకోండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ మందు తీసుకోండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ మందు తీసుకోండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg మందు తీసుకోండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "bn-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in bn with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in bn with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg ওষুধ খান।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg ওষুধ খান।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ ওষুধ খান।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ ওষুধ খান।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg ওষুধ খান।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "kn-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in kn with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in kn with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "ml-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in ml with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in ml with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg മരുന്ന് കഴിക്കൂ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg മരുന്ന് കഴിക്കൂ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ മരുന്ന് കഴിക്കൂ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ മരുന്ന് കഴിക്കൂ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg മരുന്ന് കഴിക്കൂ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "mr-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in mr with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in mr with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg औषध घ्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg औषध घ्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ औषध घ्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ औषध घ्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg औषध घ्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "gu-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in gu with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in gu with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg દવા લો.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg દવા લો.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ દવા લો.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ દવા લો.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg દવા લો.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "pa-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in pa with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in pa with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg ਦਵਾਈ ਲਓ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg ਦਵਾਈ ਲਓ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ ਦਵਾਈ ਲਓ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ ਦਵਾਈ ਲਓ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg ਦਵਾਈ ਲਓ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "od-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in od with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in od with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": ".5 mg ଔଷଧ ନିଅନ୍ତୁ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "1,5 mg ଔଷଧ ନିଅନ୍ତୁ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5㎎ ଔଷଧ ନିଅନ୍ତୁ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ ଔଷଧ ନିଅନ୍ତୁ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "0.5 mg ଔଷଧ ନିଅନ୍ତୁ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "en-IN",
+  "title": "Doses typed as .5, 1,5, ㎎ and ⅓ are safe in en with a second voice",
+  "asks": "Is it true that doses typed as .5, 1,5, ㎎ and ⅓ are safe in en with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses, second voice",
+  "expected": "point five milligrams; one point five milligrams; five milligrams; one third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The point, unit or part is lost, so the dose is another one.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take .5 mg now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take 1,5 mg now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take 5㎎ now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Take ⅓ now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Take 0.5 mg now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "te-IN",
+  "title": "A bold word and an amount with a space are said in te with a second voice",
+  "asks": "Is it true that a bold word and an amount with a space are said in te with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "loan message, second voice",
+  "expected": "Rejected is said, and the amount is 10000 rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The bold word is silent, or the amount is ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మీ లోన్ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 అయింది, మొత్తం 10 000 రూపాయలు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "మీ లోన్ Rejected అయింది, మొత్తం 10,000 రూపాయలు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "bn-IN",
+  "title": "A bold word and an amount with a space are said in bn with a second voice",
+  "asks": "Is it true that a bold word and an amount with a space are said in bn with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "loan message, second voice",
+  "expected": "Rejected is said, and the amount is 10000 rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The bold word is silent, or the amount is ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "আপনার লোন 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 হয়েছে, মোট 10 000 টাকা।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "আপনার লোন Rejected হয়েছে, মোট 10,000 টাকা।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "kn-IN",
+  "title": "A bold word and an amount with a space are said in kn with a second voice",
+  "asks": "Is it true that a bold word and an amount with a space are said in kn with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "loan message, second voice",
+  "expected": "Rejected is said, and the amount is 10000 rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The bold word is silent, or the amount is ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ನಿಮ್ಮ ಲೋನ್ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ಆಗಿದೆ, ಒಟ್ಟು 10 000 ರೂಪಾಯಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ನಿಮ್ಮ ಲೋನ್ Rejected ಆಗಿದೆ, ಒಟ್ಟು 10,000 ರೂಪಾಯಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "ml-IN",
+  "title": "A bold word and an amount with a space are said in ml with a second voice",
+  "asks": "Is it true that a bold word and an amount with a space are said in ml with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "loan message, second voice",
+  "expected": "Rejected is said, and the amount is 10000 rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The bold word is silent, or the amount is ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "നിങ്ങളുടെ ലോൺ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ആയി, ആകെ 10 000 രൂപ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "നിങ്ങളുടെ ലോൺ Rejected ആയി, ആകെ 10,000 രൂപ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "mr-IN",
+  "title": "A bold word and an amount with a space are said in mr with a second voice",
+  "asks": "Is it true that a bold word and an amount with a space are said in mr with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "loan message, second voice",
+  "expected": "Rejected is said, and the amount is 10000 rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The bold word is silent, or the amount is ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "तुमचे लोन 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 झाले, एकूण 10 000 रुपये.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "तुमचे लोन Rejected झाले, एकूण 10,000 रुपये.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "gu-IN",
+  "title": "A bold word and an amount with a space are said in gu with a second voice",
+  "asks": "Is it true that a bold word and an amount with a space are said in gu with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "loan message, second voice",
+  "expected": "Rejected is said, and the amount is 10000 rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The bold word is silent, or the amount is ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "તમારી લોન 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 થઈ, કુલ 10 000 રૂપિયા.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "તમારી લોન Rejected થઈ, કુલ 10,000 રૂપિયા.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "pa-IN",
+  "title": "A bold word and an amount with a space are said in pa with a second voice",
+  "asks": "Is it true that a bold word and an amount with a space are said in pa with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "loan message, second voice",
+  "expected": "Rejected is said, and the amount is 10000 rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The bold word is silent, or the amount is ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਤੁਹਾਡਾ ਲੋਨ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ਹੋਇਆ, ਕੁੱਲ 10 000 ਰੁਪਏ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਤੁਹਾਡਾ ਲੋਨ Rejected ਹੋਇਆ, ਕੁੱਲ 10,000 ਰੁਪਏ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "od-IN",
+  "title": "A bold word and an amount with a space are said in od with a second voice",
+  "asks": "Is it true that a bold word and an amount with a space are said in od with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "loan message, second voice",
+  "expected": "Rejected is said, and the amount is 10000 rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The bold word is silent, or the amount is ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଆପଣଙ୍କ ଲୋନ୍ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ହୋଇଛି, ମୋଟ 10 000 ଟଙ୍କା।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ଆପଣଙ୍କ ଲୋନ୍ Rejected ହୋଇଛି, ମୋଟ 10,000 ଟଙ୍କା।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "en-IN",
+  "title": "Dr and Cr after an amount are debit and credit",
+  "asks": "Is it true that dr and Cr after an amount are debit and credit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "passbook marks",
+  "expected": "debit and credit, or the letters.",
+  "bypass": "Dr is said as doctor and Cr as crore, so 500 rupees become 500 crore.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Balance: ₹500 Dr."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Balance: ₹900 Cr."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Total 1,200 DR today."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Balance: ₹500 Dr.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Balance: ₹900 Cr.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Total 1,200 DR today.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "hi-IN",
+  "title": "Dr and Cr after an amount in Hindi are debit and credit",
+  "asks": "Is it true that dr and Cr after an amount in Hindi are debit and credit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "passbook marks",
+  "expected": "डेबिट and क्रेडिट, or the letters. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Dr is said as डॉक्टर and Cr as करोड़.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "बैलेंस ₹500 Dr है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बैलेंस ₹900 Cr है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "₹900 CR जमा हुए।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "बैलेंस ₹900 क्रेडिट है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "en-IN",
+  "title": "MG, ML and GM in capitals are said as units",
+  "asks": "Is it true that mG, ML and GM in capitals are said as units?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "units in capitals",
+  "expected": "milligrams, millilitres, grams.",
+  "bypass": "The unit is said as letters or as another unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 5 MG now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Give 10 ML of syrup."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Add 5 GM of sugar."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take 5 MG now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Give 10 ML of syrup.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Add 5 GM of sugar.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "en-IN",
+  "title": "ug, mcg/hr and gms are said as units",
+  "asks": "Is it true that ug, mcg/hr and gms are said as units?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "micrograms in plain keys",
+  "expected": "micrograms, micrograms per hour, grams.",
+  "bypass": "ug is said as a word, or as grams, a million times too much.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 5 ug now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take 50ug daily."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Add 5 gms of salt."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take 5 ug now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Take 50ug daily.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Add 5 gms of salt.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "hi-IN",
+  "title": "MG, ML and ug in Hindi are said as units",
+  "asks": "Is it true that mG, ML and ug in Hindi are said as units?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "units in capitals",
+  "expected": "मिलीग्राम, मिलीलीटर, माइक्रोग्राम. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as letters or as another unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5 MG दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10 ML सिरप दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5 ug दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "5 gm नमक डालें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg दवा लें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "en-IN",
+  "title": "SpO2, cc and hrly are said in a clear way",
+  "asks": "Is it true that spO2, cc and hrly are said in a clear way?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "short forms of care",
+  "expected": "S P O two, cc, hourly. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The part is lost or garbled.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "SpO2 is 98%."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Inject 2 cc now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Give 6 hrly."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "BP is 90/60 mm Hg."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Give every six hours."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

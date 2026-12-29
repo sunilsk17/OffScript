@@ -18,6 +18,7 @@
     <a href="#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
     <a href="#shared" id="nav-shared" hidden><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Evidence Library</a>
     <a href="#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
+    <a href="voice-bugs/"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Voice bugs</a>
     <a href="#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
     <a href="#analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Analytics</a>
     <a href="#report"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Report for Sarvam</a>
@@ -31,29 +32,25 @@
 <main>
 <section id="view-new">
   <h1>Test a voice</h1>
-  <p class="lead">Find the times a voice says something wrong, before your customers hear it.</p>
+  <p class="lead">Find the times a voice says something wrong, before your customers hear it. A test runs on the real model unless you pick the simulation.</p>
   <section aria-labelledby="kpi-title"><h2 id="kpi-title">Results so far</h2><div id="kpis" class="stats"></div><p id="kpi-about" class="soft"></p></section>
   <form id="start">
+    <input type="hidden" name="goal" value="all">
     <div class="sheet" id="set-test">
       <h2 tabindex="-1">What do you want to test?</h2>
-      <fieldset class="list wide"><legend>Kind of test</legend>
-        <label><input type="radio" name="goal" value="limits" checked><svg class="icon" aria-hidden="true"><use href="#i-limits"/></svg><span><b>Wild limits</b>Similar amounts, long codes, a “not” that matters, mixed languages and more</span></label>
-        <label><input type="radio" name="goal" value="feelings"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span><b>Feelings</b>Ask for angry or sad. Does it sound angry or sad?</span></label>
-        <label><input type="radio" name="goal" value="details"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span><b>Dates and details</b>Dates, times, doses, percentages, phone numbers and more</span></label>
-        <label><input type="radio" name="goal" value="customer"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Security</b>Can something typed into a name field take over how the voice speaks?</span></label>
-        <label><input type="radio" name="goal" value="mistakes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span><b>Everyday messages</b>Does it say the right amount in every feeling?</span></label>
-        <label><input type="radio" name="goal" value="mirror"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span><b>Mirror tests</b>The same message, written two ways that look alike. Does it sound the same?</span></label>
-        <label><input type="radio" name="goal" value="pairs"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg><span><b>New ideas</b>DeepSeek writes tests nobody thought of: one thing, written two ways. Do both sound the same?</span></label>
-        <label><input type="radio" name="goal" value="strain"><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg><span><b>Breaking point</b>How much noise on a phone line until the amount is lost? Finds weak spots before they fail</span></label>
-        <label><input type="radio" name="goal" value="api"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>The service only</b>Plain rules about Sarvam's service, such as length limits and timing. No voice test</span></label>
+      <fieldset class="list wide"><legend>Parts of the test</legend>
+        <label><input type="radio" name="pick" value="auto" checked><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg><span><b>Choose for me</b>Runs only the parts that your ticked ideas and your plan need</span></label>
+        <label><input type="radio" name="pick" value="own"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg><span><b>I choose the parts</b>Tick one part, several, or all of them</span></label>
       </fieldset>
+      <fieldset class="list wide" id="parts" hidden><legend>Tick the parts to run</legend></fieldset>
+      <p class="note" id="parts-note" role="status"></p>
     </div>
     <div class="sheet" id="set-voice">
       <h2 tabindex="-1">Voice and language</h2>
       <fieldset class="list wide"><legend>Voice</legend>
-        <label><input type="radio" name="mode" value="sim" checked><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg><span><b>Simulation</b>Free. You hear beeps, not speech: it shows how the agent works, with faults we hide</span></label>
         <label id="mode-house" hidden><input type="radio" name="mode" value="house"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real voice, on us</b>You hear the real voice. No key needed, and we pay for a few tests a day</span></label>
-        <label><input type="radio" name="mode" value="live"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real Sarvam models</b>You hear the real voice. Uses your own key, and stops at your limit</span></label>
+        <label><input type="radio" name="mode" value="live" checked><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg><span><b>Real Sarvam models</b>You hear the real voice. Uses your own key, and stops at your limit</span></label>
+        <label><input type="radio" name="mode" value="sim"><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg><span><b>Simulation</b>Free. You hear beeps, not speech: it shows how the agent works, with faults we hide</span></label>
       </fieldset>
       <p class="note" id="using"></p>
       <fieldset><legend>Language</legend><div id="languages" class="chips"></div></fieldset>
@@ -67,8 +64,7 @@
         <label>Seed. The same seed repeats a simulation exactly <input name="seed" type="number" min="1" max="999999"></label>
       </div></details>
     </div>
-    <section id="ideas" class="sheet ideas" aria-labelledby="ideas-title"><h2 id="ideas-title" tabindex="-1">Ideas to test</h2><p id="ideas-about" class="soft"></p><div id="voice-ideas"></div>
-      <div id="service-ideas" hidden>
+    <section id="ideas" class="sheet ideas" aria-labelledby="ideas-title"><h2 id="ideas-title" tabindex="-1">Ideas to test</h2><p id="ideas-about" class="soft"></p>
         <div class="hyp-scout" id="hyp-scout"><div id="intent">
       <label class="block" for="focus-text">What should Scout look at? <span class="soft">(optional)</span></label>
       <textarea id="focus-text" name="focus" rows="4" maxlength="500" placeholder="For example: our bank reads amounts in lakh and long account codes"></textarea>
@@ -76,8 +72,9 @@
       <p id="focus-problem" class="problem" role="alert" hidden></p>
       <div id="plan" class="plan" hidden aria-live="polite"></div>
         </div></div>
-        <p class="mode-note"><span><b>Manual (burst):</b> press <b>Write new ideas</b> for one batch, then tick what runs below. <b>Auto:</b> Scout writes, tests and follows up by itself, and this list hides.</span></p>
+        <p class="mode-note" id="mode-note"><span><b>Manual (burst):</b> press <b>Write new ideas</b>, then press Start. <b>Auto:</b> Scout also writes, tests and follows up by itself during the test.</span></p>
         <p id="hyp-problem" class="problem" role="alert" hidden></p>
+      <div id="service-ideas" hidden>
         <div id="hyp-auto-note" class="auto-note" hidden></div>
         <div id="hyp-body">
           <div class="ideas-head"><h4 id="ideas-count">The ideas</h4><p class="soft" id="svc-about"></p></div>
@@ -87,6 +84,7 @@
           <div class="hyp-tablewrap"><table class="hyp" id="hyp-table"><thead><tr><th class="q">Run</th><th>Idea</th><th>Category</th><th>Last result</th><th>Severity</th></tr></thead><tbody id="hyp-list"></tbody></table></div>
           <p class="soft" id="hyp-empty" hidden>Nothing matches these filters.</p>
           <div class="line" id="svc-more"></div></div></div>
+        <div id="voice-ideas"></div>
     </section>
     <div class="sheet" id="set-review">
       <h2 tabindex="-1">Review and start</h2>
@@ -109,6 +107,7 @@
 <section id="view-run" hidden>
   <div class="head"><div><h1 id="run-title"></h1><p id="run-kind" class="soft"></p></div>
     <div class="head-side"><a href="#debug">Debug log</a><button type="button" id="stop" class="second">Stop</button><button type="button" id="same-again" class="second" hidden>Run again with the same settings</button></div></div>
+  <div id="suite" class="suite" role="status" hidden></div>
   <p id="run-note" class="note" role="status" hidden></p>
   <div class="sheet progress">
     <ol id="loop" aria-label="Where the agent is"></ol>
@@ -125,14 +124,14 @@
     <button role="tab" id="t-causes" aria-controls="p-causes" aria-selected="false" tabindex="-1">Causes <span id="n-causes"></span></button>
     <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Coverage</button>
     <button role="tab" id="t-log" aria-controls="p-log" aria-selected="false" tabindex="-1">Log</button></div>
-  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="sweep-grid" hidden></div><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Ideas about the service</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
+  <div id="p-findings" role="tabpanel" aria-labelledby="t-findings"><div id="sweep-grid" hidden></div><div id="recalled"></div><div id="findings"></div><p id="no-findings" class="empty"></p><section id="api-panel" hidden aria-labelledby="api-title"><h2 id="api-title">Listed checks</h2><p class="soft">A check shows that something held or broke in the cases tried. It cannot show the service is safe.</p><div id="api-checks"></div></section></div>
   <div id="p-listen" role="tabpanel" aria-labelledby="t-listen" hidden><p id="ears" class="soft" role="status"></p><p id="beeps" class="note" hidden></p><div id="ask-unsure" class="ask" hidden></div><div id="listen-filter" class="chips small" role="group" aria-label="Which takes to show"></div><div id="listen-list"></div></div>
   <div id="p-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
     <div class="sheet"><div class="trace-head"><h2>Every take we judged, in order</h2><p class="key-marks"><span class="ok">Correct</span><span class="off">Not sure</span><span class="bad">Wrong</span></p></div><div id="trace" role="img" aria-label="No takes yet"></div></div>
     <label class="only"><input type="checkbox" id="only-wrong"> Only tests that went wrong</label>
     <div class="sheet flush"><table id="tests"><thead><tr><th>Message</th><th>Test</th><th>Result</th></tr></thead></table></div></div>
   <div id="p-causes" role="tabpanel" aria-labelledby="t-causes" hidden></div>
-  <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><section id="covers" class="sheet flush" hidden aria-labelledby="covers-title"><h2 id="covers-title"></h2><ul id="cover-list"></ul></section><div class="sheet flush scroll"><table id="map"></table></div></div>
+  <div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden><section id="covers" class="sheet flush" hidden aria-labelledby="covers-title"><h2 id="covers-title"></h2><ul id="cover-list"></ul></section><div class="sheet flush scroll"><table id="map"></table></div><div id="covered"></div></div>
   <div id="p-log" role="tabpanel" aria-labelledby="t-log" hidden><dl id="models" class="gauges"></dl><div class="sheet"><h2>What the agent decided</h2><ol id="feed"></ol></div></div>
 </section>
 
@@ -178,12 +177,12 @@
     </section>
     <section class="cfg-card" aria-labelledby="cfg-limits">
       <h2 id="cfg-limits">Spending and permission</h2>
-      <label>Spend at most per run (₹) <input form="start" name="limit" type="number" min="1" max="50" step="1" value="10"></label>
-      <p class="soft small">A run stops when the next request would pass this. Simulations are free.</p>
+      <label>Spend at most per test (₹) <input form="start" name="limit" type="number" min="1" max="50" step="1" value="20"></label>
+      <p class="soft small">The parts of a test share this. It stops when the next request would pass it. Simulations are free.</p>
       <label class="tick"><input form="start" type="checkbox" name="owner"> The model's owner has agreed to the tests that need their permission. Until this is ticked, those tests are held back.</label>
       <h2 class="later">Scout</h2>
       <div class="cfg-row"><label>Mode <select id="cfg-mode"><option value="manual">Manual (burst)</option><option value="auto">Auto</option></select></label>
-        <label>Ideas per burst <select id="cfg-count"><option>3</option><option>5</option><option>10</option></select></label>
+        <label title="More than 10 needs the team code">Ideas to write at a time <input type="number" id="cfg-count" min="1" value="5"></label>
         <label>Rounds of new checks <input form="start" name="rounds" type="number" min="0" max="20" value="2"></label></div>
       <label class="tick"><input type="checkbox" id="cfg-listen"> Judge each service check with Sarvam 105B and Prism. Saaras transcribes every clip.</label>
       <p class="note small" id="queue-note"></p>
@@ -239,6 +238,7 @@ sigh = "[SIGH]"</textarea></label>
 
 <section id="view-findings" hidden>
   <h1>Findings</h1><p class="soft" id="findings-about"></p>
+  <p class="note">This page shows what your own runs found. We also published <a href="voice-bugs/">75 voice bugs in Bulbul v4 Pro</a>, each with its sound and its evidence.</p>
   <p id="findings-problem" class="problem" role="alert" hidden></p>
   <div id="recheck-bar" class="line" hidden><button type="button" id="recheck-go" class="second"></button><span class="soft" id="recheck-cost"></span><span class="soft" id="recheck-note" role="status"></span></div>
   <div id="findings-list"></div>
@@ -284,6 +284,6 @@ sigh = "[SIGH]"</textarea></label>
 </section>
 <footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/server.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/digest.js"></script><script src="live/library.js"></script><script src="live/insight.js"></script><script src="live/faults.js"></script><script src="live/analytics.js"></script><script src="live/report.js"></script><script src="live/learn.js"></script><script src="live/combine.js"></script>
+<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/server.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/suite.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/digest.js"></script><script src="live/library.js"></script><script src="live/insight.js"></script><script src="live/faults.js"></script><script src="live/analytics.js"></script><script src="live/report.js"></script><script src="live/learn.js"></script><script src="live/combine.js"></script>
 </body>
 </html>

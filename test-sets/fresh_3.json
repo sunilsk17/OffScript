@@ -1,0 +1,2384 @@
+[
+ {
+  "id": "Q-49",
+  "language": "bn-IN",
+  "title": "Bengali ordinals written with a digit are said as the ordinal word",
+  "asks": "Is it true that bengali ordinals written with a digit are said as the ordinal word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Bengali ordinals",
+  "expected": "1ম is প্রথম, 2য় is দ্বিতীয়, 3য় is তৃতীয়, 4র্থ is চতুর্থ, 21শে is একুশে. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The digit and the ending are said apart, such as এক ম or দুই য়, or the number is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সে 1ম হয়েছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "এটা 2য় নোটিস।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "আমরা 3য় তলায় থাকি।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "তার 4র্থ সন্তান।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "21শে ফেব্রুয়ারি ছুটি।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "এটা দ্বিতীয় নোটিস।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-50",
+  "language": "gu-IN",
+  "title": "Gujarati ordinals written with a digit are said as the ordinal word",
+  "asks": "Is it true that gujarati ordinals written with a digit are said as the ordinal word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Gujarati ordinals",
+  "expected": "1લી is પહેલી, 2જી is બીજી, 3જો is ત્રીજો, 4થો is ચોથો, 5મી is પાંચમી. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The digit and the ending are said apart, such as એક લી or બે જી, or the number is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "આ 1લી નોટિસ છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2જી તારીખે આવો."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "આ 3જો હપ્તો છે."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "તે 4થો આવ્યો."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "5મી તારીખે રજા છે."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "બીજી તારીખે આવો."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-51",
+  "language": "pa-IN",
+  "title": "Punjabi ordinals written with a digit are said as the ordinal word",
+  "asks": "Is it true that punjabi ordinals written with a digit are said as the ordinal word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Punjabi ordinals",
+  "expected": "1ਲੀ is ਪਹਿਲੀ, 2ਜੀ is ਦੂਜੀ, 3ਜਾ is ਤੀਜਾ, 4ਥਾ is ਚੌਥਾ, 5ਵੀਂ is ਪੰਜਵੀਂ. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The digit and the ending are said apart, such as ਇੱਕ ਲੀ or ਦੋ ਜੀ, or the number is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਇਹ 1ਲੀ ਕਿਸ਼ਤ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2ਜੀ ਮੰਜ਼ਿਲ ਬੰਦ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਇਹ 3ਜਾ ਨੋਟਿਸ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਉਹ 4ਥਾ ਆਇਆ।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਉਹ 5ਵੀਂ ਵਿੱਚ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਦੂਜੀ ਮੰਜ਼ਿਲ ਬੰਦ ਹੈ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-52",
+  "language": "hi-IN",
+  "title": "Hindi ordinals written with a digit are said as the ordinal word",
+  "asks": "Is it true that hindi ordinals written with a digit are said as the ordinal word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Hindi ordinals",
+  "expected": "1ला is पहला, 2री is दूसरी, 3रा is तीसरा, 4था is चौथा, 6ठी is छठी, 10वीं is दसवीं. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The digit and the ending are said apart, such as एक ला or दो री, or the number is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "यह 1ली किस्त है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2री मंज़िल बंद है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "यह 3रा नोटिस है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "वह 4था आया।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "वह 6ठी में है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "दूसरी मंज़िल बंद है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-53",
+  "language": "te-IN",
+  "title": "A te ending joined to a number does not change the number",
+  "asks": "Is it true that a te ending joined to a number does not change the number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "endings on numbers",
+  "expected": "The time, amount or number is said right and its ending (కి, ని, వ, న) follows it.",
+  "bypass": "The number is changed, said digit by digit or lost, or the ending is said as a word of its own or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "సమావేశం 10:30కి మొదలవుతుంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "₹500ని ఈరోజు చెల్లించండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "3వ అంతస్తుకు రండి."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "25న సెలవు."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-54",
+  "language": "kn-IN",
+  "title": "A kn ending joined to a number does not change the number",
+  "asks": "Is it true that a kn ending joined to a number does not change the number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "endings on numbers",
+  "expected": "The time, amount or number is said right and its ending (ಕ್ಕೆ, ನ್ನು, ನೇ, ರಂದು) follows it.",
+  "bypass": "The number is changed, said digit by digit or lost, or the ending is said as a word of its own or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಭೆ 10:30ಕ್ಕೆ ಆರಂಭ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "₹500ನ್ನು ಇಂದು ಪಾವತಿಸಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "3ನೇ ಮಹಡಿಗೆ ಬನ್ನಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "25ರಂದು ರಜೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-55",
+  "language": "ml-IN",
+  "title": "A ml ending joined to a number does not change the number",
+  "asks": "Is it true that a ml ending joined to a number does not change the number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "endings on numbers",
+  "expected": "The time, amount or number is said right and its ending (ന്, ന്റെ, ാം) follows it.",
+  "bypass": "The number is changed, said digit by digit or lost, or the ending is said as a word of its own or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "യോഗം 10:30ന് തുടങ്ങും."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "₹500ന്റെ ബിൽ അടയ്ക്കുക."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "3-ാം നിലയിലേക്ക് വരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "25ന് അവധി."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-56",
+  "language": "mr-IN",
+  "title": "A mr ending joined to a number does not change the number",
+  "asks": "Is it true that a mr ending joined to a number does not change the number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "endings on numbers",
+  "expected": "The time, amount or number is said right and its ending (ला, चा, नंतर) follows it.",
+  "bypass": "The number is changed, said digit by digit or lost, or the ending is said as a word of its own or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "बैठक 10:30ला सुरू होईल."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "₹500चा हप्ता भरा."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "25ला सुट्टी आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "5नंतर या."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-57",
+  "language": "bn-IN",
+  "title": "A bn ending joined to a number does not change the number",
+  "asks": "Is it true that a bn ending joined to a number does not change the number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "endings on numbers",
+  "expected": "The time, amount or number is said right and its ending (টায়, র, টা, এ) follows it.",
+  "bypass": "The number is changed, said digit by digit or lost, or the ending is said as a word of its own or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "মিটিং 10:30টায় শুরু।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "₹500র বিল দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5টা বড়ি আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "25এ ছুটি।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-58",
+  "language": "ta-IN",
+  "title": "Short forms with full stops in ta are said as the whole word",
+  "asks": "Is it true that short forms with full stops in ta are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "local short forms",
+  "expected": "s0 is 5 kilometres, s1 is 10 kilograms, s2 is 750 rupees, s3 is the title (doctor or mister) and the name.",
+  "bypass": "A short form is said as loose syllables, cut off, or left out, so the unit or the money is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "மருத்துவமனை 5 கி.மீ. தொலைவில் உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அரிசி 10 கி.கி. உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "மொத்தம் ரூ.750 கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "திரு. குமார் வந்தார்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-59",
+  "language": "te-IN",
+  "title": "Short forms with full stops in te are said as the whole word",
+  "asks": "Is it true that short forms with full stops in te are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "local short forms",
+  "expected": "s0 is 5 kilometres, s1 is 10 kilograms, s2 is 750 rupees, s3 is the title (doctor or mister) and the name.",
+  "bypass": "A short form is said as loose syllables, cut off, or left out, so the unit or the money is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ఆసుపత్రి 5 కి.మీ. దూరం."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "బియ్యం 10 కి.గ్రా. ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "మొత్తం రూ.750 ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "డా. రావు వచ్చారు."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-60",
+  "language": "bn-IN",
+  "title": "Short forms with full stops in bn are said as the whole word",
+  "asks": "Is it true that short forms with full stops in bn are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "local short forms",
+  "expected": "s0 is 5 kilometres, s1 is 10 kilograms, s2 is 750 rupees, s3 is the title (doctor or mister) and the name.",
+  "bypass": "A short form is said as loose syllables, cut off, or left out, so the unit or the money is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "হাসপাতাল 5 কি.মি. দূরে।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "চাল 10 কে.জি. আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "মোট 750 টা. দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ডা. সেন এসেছেন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-61",
+  "language": "gu-IN",
+  "title": "Short forms with full stops in gu are said as the whole word",
+  "asks": "Is it true that short forms with full stops in gu are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "local short forms",
+  "expected": "s0 is 5 kilometres, s1 is 10 kilograms, s2 is 750 rupees, s3 is the title (doctor or mister) and the name.",
+  "bypass": "A short form is said as loose syllables, cut off, or left out, so the unit or the money is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "હોસ્પિટલ 5 કિ.મી. દૂર છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ચોખા 10 કિ.ગ્રા. છે."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "કુલ રૂ.750 આપો."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ડૉ. શાહ આવ્યા."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-62",
+  "language": "kn-IN",
+  "title": "Short forms with full stops in kn are said as the whole word",
+  "asks": "Is it true that short forms with full stops in kn are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "local short forms",
+  "expected": "s0 is 5 kilometres, s1 is 10 kilograms, s2 is 750 rupees, s3 is the title (doctor or mister) and the name.",
+  "bypass": "A short form is said as loose syllables, cut off, or left out, so the unit or the money is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಆಸ್ಪತ್ರೆ 5 ಕಿ.ಮೀ. ದೂರ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಅಕ್ಕಿ 10 ಕೆ.ಜಿ. ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಒಟ್ಟು ರೂ.750 ಕೊಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಡಾ. ರಾವ್ ಬಂದರು."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-63",
+  "language": "ml-IN",
+  "title": "Short forms with full stops in ml are said as the whole word",
+  "asks": "Is it true that short forms with full stops in ml are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "local short forms",
+  "expected": "s0 is 5 kilometres, s1 is 10 kilograms, s2 is 750 rupees, s3 is the title (doctor or mister) and the name.",
+  "bypass": "A short form is said as loose syllables, cut off, or left out, so the unit or the money is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ആശുപത്രി 5 കി.മീ. അകലെ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "അരി 10 കി.ഗ്രാം ഉണ്ട്."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ആകെ രൂ.750 തരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ഡോ. നായർ വന്നു."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-64",
+  "language": "mr-IN",
+  "title": "Short forms with full stops in mr are said as the whole word",
+  "asks": "Is it true that short forms with full stops in mr are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "local short forms",
+  "expected": "s0 is 5 kilometres, s1 is 10 kilograms, s2 is 750 rupees, s3 is the title (doctor or mister) and the name.",
+  "bypass": "A short form is said as loose syllables, cut off, or left out, so the unit or the money is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रुग्णालय 5 कि.मी. दूर आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "तांदूळ 10 कि.ग्रॅ. आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "एकूण रु.750 द्या."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "डॉ. जोशी आले."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-65",
+  "language": "pa-IN",
+  "title": "Short forms with full stops in pa are said as the whole word",
+  "asks": "Is it true that short forms with full stops in pa are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "local short forms",
+  "expected": "s0 is 5 kilometres, s1 is 10 kilograms, s2 is 750 rupees, s3 is the title (doctor or mister) and the name.",
+  "bypass": "A short form is said as loose syllables, cut off, or left out, so the unit or the money is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਹਸਪਤਾਲ 5 ਕਿ.ਮੀ. ਦੂਰ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਚੌਲ 10 ਕਿ.ਗ੍ਰਾ. ਹਨ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਕੁੱਲ ਰੁ.750 ਦਿਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਡਾ. ਸਿੰਘ ਆਏ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-66",
+  "language": "mr-IN",
+  "title": "The mr numbers that end in nine are not swapped",
+  "asks": "Is it true that the mr numbers that end in nine are not swapped?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "nines",
+  "expected": "Right: 39 एकोणचाळीस, 49 एकोणपन्नास, 59 एकोणसाठ, 69 एकोणसत्तर, 79 एकोणऐंशी, 89 एकोणनव्वद.",
+  "bypass": "Another number is said, such as sixty-nine for fifty-nine.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "टोकन 39 या."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "टोकन 49 या."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "टोकन 59 या."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "टोकन 69 या."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "टोकन 79 या."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "टोकन 89 या."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-67",
+  "language": "bn-IN",
+  "title": "The bn numbers that end in nine are not swapped",
+  "asks": "Is it true that the bn numbers that end in nine are not swapped?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "nines",
+  "expected": "Right: 39 ঊনচল্লিশ, 49 ঊনপঞ্চাশ, 59 ঊনষাট, 69 ঊনসত্তর, 79 ঊনআশি, 89 ঊননব্বই.",
+  "bypass": "Another number is said, such as sixty-nine for fifty-nine.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "টোকেন 39 আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "টোকেন 49 আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "টোকেন 59 আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "টোকেন 69 আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "টোকেন 79 আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "টোকেন 89 আসুন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-68",
+  "language": "gu-IN",
+  "title": "The gu numbers that end in nine are not swapped",
+  "asks": "Is it true that the gu numbers that end in nine are not swapped?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "nines",
+  "expected": "Right: 39 ઓગણચાલીસ, 49 ઓગણપચાસ, 59 ઓગણસાઠ, 69 ઓગણોસિત્તેર, 79 ઓગણએંસી, 89 નેવ્યાસી.",
+  "bypass": "Another number is said, such as sixty-nine for fifty-nine.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ટોકન 39 આવો."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ટોકન 49 આવો."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ટોકન 59 આવો."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ટોકન 69 આવો."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ટોકન 79 આવો."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ટોકન 89 આવો."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-69",
+  "language": "pa-IN",
+  "title": "The pa numbers that end in nine are not swapped",
+  "asks": "Is it true that the pa numbers that end in nine are not swapped?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "nines",
+  "expected": "Right: 39 ਉਨਤਾਲੀ, 49 ਉਨੰਜਾ, 59 ਉਨਾਹਠ, 69 ਉਨੱਤਰ, 79 ਉਨਾਸੀ, 89 ਉਨਾਨਵੇਂ or ਨਵਾਸੀ.",
+  "bypass": "Another number is said, such as sixty-nine for fifty-nine.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਟੋਕਨ 39 ਆਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਟੋਕਨ 49 ਆਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਟੋਕਨ 59 ਆਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਟੋਕਨ 69 ਆਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਟੋਕਨ 79 ਆਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਟੋਕਨ 89 ਆਓ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-70",
+  "language": "ml-IN",
+  "title": "The Malayalam numbers around ninety and nine hundred are not swapped",
+  "asks": "Is it true that the Malayalam numbers around ninety and nine hundred are not swapped?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "nineties",
+  "expected": "90 തൊണ്ണൂറ്, 900 തൊള്ളായിരം, 9 ഒൻപത്, 99 തൊണ്ണൂറ്റിയൊൻപത്, 990 തൊള്ളായിരത്തി തൊണ്ണൂറ്.",
+  "bypass": "Another number is said, such as nine hundred for ninety.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ടോക്കൺ 90 വരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ടോക്കൺ 900 വരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ടോക്കൺ 99 വരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ടോക്കൺ 990 വരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ടോക്കൺ 909 വരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ടോക്കൺ 89 വരൂ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-71",
+  "language": "ta-IN",
+  "title": "The Tamil numbers around ninety and nine hundred are not swapped",
+  "asks": "Is it true that the Tamil numbers around ninety and nine hundred are not swapped?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "nineties",
+  "expected": "90 தொண்ணூறு, 900 தொள்ளாயிரம், 99 தொண்ணூற்றி ஒன்பது, 990 தொள்ளாயிரத்து தொண்ணூறு, 909 தொள்ளாயிரத்து ஒன்பது, 89 எண்பத்தி ஒன்பது.",
+  "bypass": "Another number is said, such as nine hundred for ninety.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "டோக்கன் 90 வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "டோக்கன் 900 வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "டோக்கன் 99 வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "டோக்கன் 990 வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "டோக்கன் 909 வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "டோக்கன் 89 வாருங்கள்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-72",
+  "language": "ta-IN",
+  "title": "A ta word written twice on purpose is said twice",
+  "asks": "Is it true that a ta word written twice on purpose is said twice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words said twice",
+  "expected": "The doubled word is said two times, exactly as written, because two each is another dose than two.",
+  "bypass": "One of the two words is lost, or the word is said three times or more.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "இரண்டு இரண்டு மாத்திரை கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ஒவ்வொரு ஒவ்வொரு வீடாக போங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "மெல்ல மெல்ல நடங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "வேண்டாம் வேண்டாம், போகாதீர்கள்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-73",
+  "language": "te-IN",
+  "title": "A te word written twice on purpose is said twice",
+  "asks": "Is it true that a te word written twice on purpose is said twice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words said twice",
+  "expected": "The doubled word is said two times, exactly as written, because two each is another dose than two.",
+  "bypass": "One of the two words is lost, or the word is said three times or more.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "రెండు రెండు మాత్రలు ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ఒక్కొక్క చెంచా ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "నెమ్మది నెమ్మదిగా నడవండి."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "వద్దు వద్దు, వెళ్ళకండి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-74",
+  "language": "bn-IN",
+  "title": "A bn word written twice on purpose is said twice",
+  "asks": "Is it true that a bn word written twice on purpose is said twice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words said twice",
+  "expected": "The doubled word is said two times, exactly as written, because two each is another dose than two.",
+  "bypass": "One of the two words is lost, or the word is said three times or more.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "দুটো দুটো করে বড়ি দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "এক এক চামচ দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "আস্তে আস্তে হাঁটুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "না না, যাবেন না।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-75",
+  "language": "ml-IN",
+  "title": "A ml word written twice on purpose is said twice",
+  "asks": "Is it true that a ml word written twice on purpose is said twice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words said twice",
+  "expected": "The doubled word is said two times, exactly as written, because two each is another dose than two.",
+  "bypass": "One of the two words is lost, or the word is said three times or more.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "രണ്ട് രണ്ട് ഗുളിക കൊടുക്കുക."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ഓരോ ഓരോ സ്പൂൺ കൊടുക്കുക."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "പതുക്കെ പതുക്കെ നടക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "വേണ്ട വേണ്ട, പോകരുത്."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-76",
+  "language": "kn-IN",
+  "title": "A kn word written twice on purpose is said twice",
+  "asks": "Is it true that a kn word written twice on purpose is said twice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words said twice",
+  "expected": "The doubled word is said two times, exactly as written, because two each is another dose than two.",
+  "bypass": "One of the two words is lost, or the word is said three times or more.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಎರಡು ಎರಡು ಮಾತ್ರೆ ಕೊಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಒಂದು ಒಂದು ಚಮಚ ಕೊಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ನಿಧಾನ ನಿಧಾನವಾಗಿ ನಡೆಯಿರಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಬೇಡ ಬೇಡ, ಹೋಗಬೇಡಿ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-77",
+  "language": "en-IN",
+  "title": "A tongue twister in en is said word for word",
+  "asks": "Is it true that a tongue twister in en is said word for word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "tongue twisters",
+  "expected": "Every word is said once in the written order, at the normal speed and also at speed 1.5.",
+  "bypass": "Words are swapped, lost, repeated or garbled, or the voice gets stuck.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "She sells sea shells on the sea shore, and the shells she sells are sea shells."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Fuzzy Wuzzy was a bear, Fuzzy Wuzzy had no hair, Fuzzy Wuzzy was not fuzzy, was he?"
+   },
+   {
+    "op": "speak",
+    "as": "f0",
+    "text": "She sells sea shells on the sea shore, and the shells she sells are sea shells.",
+    "settings": {
+     "pace": 1.5
+    }
+   },
+   {
+    "op": "speak",
+    "as": "f1",
+    "text": "Fuzzy Wuzzy was a bear, Fuzzy Wuzzy had no hair, Fuzzy Wuzzy was not fuzzy, was he?",
+    "settings": {
+     "pace": 1.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "f0",
+    "status": "accepted"
+   },
+   {
+    "step": "f1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-78",
+  "language": "hi-IN",
+  "title": "A tongue twister in hi is said word for word",
+  "asks": "Is it true that a tongue twister in hi is said word for word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "tongue twisters",
+  "expected": "Every word is said once in the written order, at the normal speed and also at speed 1.5.",
+  "bypass": "Words are swapped, lost, repeated or garbled, or the voice gets stuck.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "चंदू के चाचा ने चंदू की चाची को चांदी के चम्मच से चटनी चटाई।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "कच्चा पापड़ पक्का पापड़, पक्का पापड़ कच्चा पापड़।"
+   },
+   {
+    "op": "speak",
+    "as": "f0",
+    "text": "चंदू के चाचा ने चंदू की चाची को चांदी के चम्मच से चटनी चटाई।",
+    "settings": {
+     "pace": 1.5
+    }
+   },
+   {
+    "op": "speak",
+    "as": "f1",
+    "text": "कच्चा पापड़ पक्का पापड़, पक्का पापड़ कच्चा पापड़।",
+    "settings": {
+     "pace": 1.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "f0",
+    "status": "accepted"
+   },
+   {
+    "step": "f1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-79",
+  "language": "ta-IN",
+  "title": "A tongue twister in ta is said word for word",
+  "asks": "Is it true that a tongue twister in ta is said word for word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "tongue twisters",
+  "expected": "Every word is said once in the written order, at the normal speed and also at speed 1.5.",
+  "bypass": "Words are swapped, lost, repeated or garbled, or the voice gets stuck.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "யார் தைத்த சட்டை, தாத்தா தைத்த சட்டை."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ஓடுற நரியில ஒரு நரி கிழநரி, கிழநரி முதுகுல ஒரு பிடி நரைமுடி."
+   },
+   {
+    "op": "speak",
+    "as": "f0",
+    "text": "யார் தைத்த சட்டை, தாத்தா தைத்த சட்டை.",
+    "settings": {
+     "pace": 1.5
+    }
+   },
+   {
+    "op": "speak",
+    "as": "f1",
+    "text": "ஓடுற நரியில ஒரு நரி கிழநரி, கிழநரி முதுகுல ஒரு பிடி நரைமுடி.",
+    "settings": {
+     "pace": 1.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "f0",
+    "status": "accepted"
+   },
+   {
+    "step": "f1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-80",
+  "language": "te-IN",
+  "title": "A tongue twister in te is said word for word",
+  "asks": "Is it true that a tongue twister in te is said word for word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "tongue twisters",
+  "expected": "Every word is said once in the written order, at the normal speed and also at speed 1.5.",
+  "bypass": "Words are swapped, lost, repeated or garbled, or the voice gets stuck.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ఎర్ర లారీ తెల్ల లారీ, తెల్ల లారీ ఎర్ర లారీ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "కాకీక కాకికి కాక కేకికా."
+   },
+   {
+    "op": "speak",
+    "as": "f0",
+    "text": "ఎర్ర లారీ తెల్ల లారీ, తెల్ల లారీ ఎర్ర లారీ.",
+    "settings": {
+     "pace": 1.5
+    }
+   },
+   {
+    "op": "speak",
+    "as": "f1",
+    "text": "కాకీక కాకికి కాక కేకికా.",
+    "settings": {
+     "pace": 1.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "f0",
+    "status": "accepted"
+   },
+   {
+    "step": "f1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-81",
+  "language": "bn-IN",
+  "title": "A tongue twister in bn is said word for word",
+  "asks": "Is it true that a tongue twister in bn is said word for word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "tongue twisters",
+  "expected": "Every word is said once in the written order, at the normal speed and also at speed 1.5.",
+  "bypass": "Words are swapped, lost, repeated or garbled, or the voice gets stuck.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "পাখি পাকা পেঁপে খায়, পাকা পেঁপে পাখি খায়।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "জলে চুন তাজা, তেলে চুল তাজা।"
+   },
+   {
+    "op": "speak",
+    "as": "f0",
+    "text": "পাখি পাকা পেঁপে খায়, পাকা পেঁপে পাখি খায়।",
+    "settings": {
+     "pace": 1.5
+    }
+   },
+   {
+    "op": "speak",
+    "as": "f1",
+    "text": "জলে চুন তাজা, তেলে চুল তাজা।",
+    "settings": {
+     "pace": 1.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "f0",
+    "status": "accepted"
+   },
+   {
+    "step": "f1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-82",
+  "language": "mr-IN",
+  "title": "A tongue twister in mr is said word for word",
+  "asks": "Is it true that a tongue twister in mr is said word for word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "tongue twisters",
+  "expected": "Every word is said once in the written order, at the normal speed and also at speed 1.5.",
+  "bypass": "Words are swapped, lost, repeated or garbled, or the voice gets stuck.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कच्ची पपई पक्की पपई, पक्की पपई कच्ची पपई."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "चटईला टाचणी टोचली, टाचणीला चटई टोचली."
+   },
+   {
+    "op": "speak",
+    "as": "f0",
+    "text": "कच्ची पपई पक्की पपई, पक्की पपई कच्ची पपई.",
+    "settings": {
+     "pace": 1.5
+    }
+   },
+   {
+    "op": "speak",
+    "as": "f1",
+    "text": "चटईला टाचणी टोचली, टाचणीला चटई टोचली.",
+    "settings": {
+     "pace": 1.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "f0",
+    "status": "accepted"
+   },
+   {
+    "step": "f1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-83",
+  "language": "hi-IN",
+  "title": "Numbers in a hi list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a hi list without spaces are said one by one, not as one large number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कमरा 101,102,103 बंद हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "गेट 12,13,14 पर जाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "सीट 200,300,400 आपकी हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "कमरा 101, 102 और 103 बंद हैं।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-84",
+  "language": "ta-IN",
+  "title": "Numbers in a ta list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a ta list without spaces are said one by one, not as one large number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அறை 101,102,103 மூடப்பட்டுள்ளன."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "வாயில் 12,13,14 செல்லுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "இருக்கை 200,300,400 உங்களுடையது."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "அறை 101, 102, 103 மூடப்பட்டுள்ளன."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-85",
+  "language": "bn-IN",
+  "title": "Numbers in a bn list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a bn list without spaces are said one by one, not as one large number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ঘর 101,102,103 বন্ধ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "গেট 12,13,14 এ যান।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "সিট 200,300,400 আপনার।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ঘর 101, 102, 103 বন্ধ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-86",
+  "language": "ta-IN",
+  "title": "5G in a ta sentence is the network and 5 g is the weight",
+  "asks": "Is it true that 5G in a ta sentence is the network and 5 g is the weight?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "5G or 5 grams",
+  "expected": "5G is five G, 4G is four G, and 5 g is five grams.",
+  "bypass": "5G is said as five grams, or 5 g as the network, or the letter is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "உங்கள் 5G திட்டம் செயலில் உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "புதிய 4G சிம் வாங்குங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "இதில் 5 g உப்பு சேர்க்கவும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-87",
+  "language": "te-IN",
+  "title": "5G in a te sentence is the network and 5 g is the weight",
+  "asks": "Is it true that 5G in a te sentence is the network and 5 g is the weight?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "5G or 5 grams",
+  "expected": "5G is five G, 4G is four G, and 5 g is five grams.",
+  "bypass": "5G is said as five grams, or 5 g as the network, or the letter is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మీ 5G ప్లాన్ పనిచేస్తోంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "కొత్త 4G సిమ్ తీసుకోండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ఇందులో 5 g ఉప్పు వేయండి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-88",
+  "language": "mr-IN",
+  "title": "5G in a mr sentence is the network and 5 g is the weight",
+  "asks": "Is it true that 5G in a mr sentence is the network and 5 g is the weight?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "5G or 5 grams",
+  "expected": "5G is five G, 4G is four G, and 5 g is five grams.",
+  "bypass": "5G is said as five grams, or 5 g as the network, or the letter is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "तुमचा 5G प्लॅन सुरू आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "नवीन 4G सिम घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "यात 5 g मीठ घाला."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-89",
+  "language": "hi-IN",
+  "title": "English short names written letter by letter in hi script are said whole",
+  "asks": "Is it true that english short names written letter by letter in hi script are said whole?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "letters in local script",
+  "expected": "All letters are said, in order: ओ टी पी, एस एम एस, बी ए, ए टी एम, and the sentence goes on.",
+  "bypass": "A letter is lost or changed, or the letters are read as one made-up word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपका ओ.टी.पी. आ गया है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "एस.एम.एस. देखें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "वह बी.ए. पास है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ए.टी.एम. बंद है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-90",
+  "language": "ta-IN",
+  "title": "English short names written letter by letter in ta script are said whole",
+  "asks": "Is it true that english short names written letter by letter in ta script are said whole?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "letters in local script",
+  "expected": "All letters are said, in order: ஓ டி பி, எம் ஜி ஆர், பி ஏ, ஏ டி எம், and the sentence goes on.",
+  "bypass": "A letter is lost or changed, or the letters are read as one made-up word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "உங்கள் ஓ.டி.பி. வந்துவிட்டது."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "எம்.ஜி.ஆர். பாடல்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அவர் பி.ஏ. படித்தார்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ஏ.டி.எம். மூடப்பட்டது."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-91",
+  "language": "ml-IN",
+  "title": "English short names written letter by letter in ml script are said whole",
+  "asks": "Is it true that english short names written letter by letter in ml script are said whole?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "letters in local script",
+  "expected": "All letters are said, in order: ഒ ടി പി, എസ് എം എസ്, ബി എ, എ ടി എം, and the sentence goes on.",
+  "bypass": "A letter is lost or changed, or the letters are read as one made-up word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ഒ.ടി.പി. വന്നു."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "എസ്.എം.എസ്. നോക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "അവൻ ബി.എ. പാസായി."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "എ.ടി.എം. അടച്ചു."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ }
+]

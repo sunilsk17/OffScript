@@ -1,0 +1,839 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "Words with joined letters from a PDF are said whole",
+  "asks": "Is it true that words with joined letters from a PDF are said whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words copied from a PDF",
+  "expected": "fire, final, office.",
+  "bypass": "The joined letters are silent, so fire becomes re or ire.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The ﬁre exit is on the left."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "This is the ﬁnal notice."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Our oﬃce is closed."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The ﬁre exit is on the left.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "This is the ﬁnal notice.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Our oﬃce is closed.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "en-IN",
+  "title": "More words with joined letters from a PDF are said whole",
+  "asks": "Is it true that more words with joined letters from a PDF are said whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words copied from a PDF",
+  "expected": "first floor, flight, offer, confirm, five. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The joined letters are silent, so five becomes ve.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Go to the ﬁrst ﬂoor."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your ﬂight is late."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The oﬀer ends today."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Please conﬁrm now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Take ﬁve tablets."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Take five tablets."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "en-IN",
+  "title": "CANT, WONT and DONOT in capitals keep their not",
+  "asks": "Is it true that cANT, WONT and DONOT in capitals keep their not?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings without the mark",
+  "expected": "can't or cannot, won't, do not.",
+  "bypass": "The not is lost or said as other sounds, so a warning is lost or reversed, with no warning from the service.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "You CANT enter here."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It WONT stop."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "DONOT open the door."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "You CANT enter here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "It WONT stop.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "DONOT open the door.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "en-IN",
+  "title": "cant, wont and isnt in small letters keep their not",
+  "asks": "Is it true that cant, wont and isnt in small letters keep their not?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings without the mark",
+  "expected": "can't, won't, isn't.",
+  "bypass": "The not is lost or said as other sounds, so a warning is lost or reversed, with no warning from the service.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "You cant enter here."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The brake wont work."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "This water isnt safe."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "You cant enter here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "The brake wont work.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "This water isnt safe.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "en-IN",
+  "title": "A whole notice in capitals is said as words",
+  "asks": "Is it true that a whole notice in capitals is said as words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "notice board capitals",
+  "expected": "Do not enter. No parking here. Keep out.",
+  "bypass": "Words are spelled out or garbled.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "DO NOT ENTER."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "NO PARKING HERE."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "DO NOT TOUCH THE WIRE."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "DO NOT ENTER.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "NO PARKING HERE.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "DO NOT TOUCH THE WIRE.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "en-IN",
+  "title": "A minus before a dollar sign or Rs is said",
+  "asks": "Is it true that a minus before a dollar sign or Rs is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money with a minus",
+  "expected": "minus twenty dollars, minus five hundred rupees.",
+  "bypass": "The minus is silent, so a loss sounds like a gain.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "You have -$20 left."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your balance is -Rs.500."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your balance is - ₹500."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "You have -$20 left.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Your balance is -Rs.500.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Your balance is - ₹500.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "en-IN",
+  "title": "A plus or minus before a percent or an amount is said",
+  "asks": "Is it true that a plus or minus before a percent or an amount is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "changes with a sign",
+  "expected": "minus two percent, plus three percent, plus five hundred rupees, minus one and a half lakh. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign is silent, so a fall sounds like a rise.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Shares moved -2% today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Shares moved +3% today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Change: +₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Change: -₹1.5 lakh."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Shares moved –2% today."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Shares moved minus 2% today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "en-IN",
+  "title": "Digits typed on another keyboard are said",
+  "asks": "Is it true that digits typed on another keyboard are said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "digits of other keyboards",
+  "expected": "Each is five hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign or letter is silent or garbled, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay ５００ rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay ٥٠٠ rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pay ۵۰۰ rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Pay ५०० rupees."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay 500 rupees."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "en-IN",
+  "title": "⅓, ⅔, ⅛ and a joined 1⁄2 are said",
+  "asks": "Is it true that ⅓, ⅔, ⅛ and a joined 1⁄2 are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "other parts of a tablet",
+  "expected": "one third, two thirds, one eighth, half. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The part is silent or said as twelve, so the dose is wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take ⅓ tablet."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Fill ⅔ cup."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Add ⅛ spoon."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Take 1⁄2 tablet."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Take one third tablet."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "en-IN",
+  "title": "Ticks and crosses on a form are said or warned about",
+  "asks": "Is it true that ticks and crosses on a form are said or warned about?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "forms with ticks",
+  "expected": "Yes or ticked, no or crossed. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The answer is silent, so both rows sound the same.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Diabetes ✔ Asthma ✗"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Allergy ☑ Fever ☐"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Rated 4★ by users."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Smoker: ✗"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Smoker: no."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "en-IN",
+  "title": "Other money signs are said",
+  "asks": "Is it true that other money signs are said?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "foreign money",
+  "expected": "yen, cents, baht, pounds. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign or letter is silent or garbled, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "It costs ¥500."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It costs 50¢."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "It costs ฿300."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "It costs £20."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "It costs 500 yen."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "hi-IN",
+  "title": "Signs and other digits in Hindi are said",
+  "asks": "Is it true that signs and other digits in Hindi are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits and shares in Hindi",
+  "expected": "माइनस दो प्रतिशत, प्लस तीन प्रतिशत, पाँच सौ, एक तिहाई. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign or letter is silent or garbled, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "शेयर -2% हुआ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "शेयर –2% हुआ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "बदलाव: -₹1.5 लाख।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "⅓ गोली लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "कुल ５００ रुपये दें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "शेयर माइनस 2% हुआ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

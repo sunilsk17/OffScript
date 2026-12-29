@@ -1,7 +1,7 @@
 // The Settings page. Choices are kept in this browser only. Keys last for this tab unless you tick "remember".
 const Config = (() => {
   const CONFIG = "offscript-config", KEYS = "offscript-keys";
-  const FIELDS = ["voice", "limit", "rounds", "vault"], CHOICES = ["goal", "language", "speaker", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas", "vaultkey", "teamcode"];
+  const FIELDS = ["voice", "limit", "rounds", "vault"], CHOICES = ["language", "speaker", "scene", "mode", "tests", "hidden"], SECRETS = ["key", "key2", "ideas", "vaultkey", "teamcode"];
   const read = (box, name) => { try { return JSON.parse(box.getItem(name)); } catch { return null; } };
   const write = (box, name, value) => { try { box.setItem(name, JSON.stringify(value)); } catch { /* storage may be off */ } };
   const saved = () => read(localStorage, CONFIG) || {};
@@ -42,7 +42,11 @@ const Config = (() => {
     // We test v4 Pro now. A browser that still holds the old Flash settings starts from the new ones.
     if (/^\s*model\s*=\s*"bulbul:v4-flash"/m.test(data.voice || "")) { delete data.voice; write(localStorage, CONFIG, data); f.voice.value = f.voice.defaultValue; }
     // "Every language" was a kind of test of its own. Now every kind can run in all languages.
-    if (data.goal === "sweep") { data.goal = "mistakes"; data.language = "every"; write(localStorage, CONFIG, data); }
+    if (data.goal === "sweep") data.language = "every";
+    // There are no kinds of test any more, and a test uses the real model unless the simulation is picked. What an older page kept does not count as picking it.
+    if (!data.whole) { delete data.goal; if (data.mode === "sim") delete data.mode; data.whole = true; write(localStorage, CONFIG, data); }
+    // The limit was ₹10 unless somebody changed it. A test has nine parts now, so it starts at ₹20.
+    if (!data.twenty) { if (String(data.limit) === "10") delete data.limit; data.twenty = true; write(localStorage, CONFIG, data); }
     for (const name of FIELDS) if (data[name] !== undefined && data[name] !== "") f[name].value = data[name];
     if (data.owner !== undefined) f.owner.checked = Boolean(data.owner);
     $("cfg-remember").checked = Boolean(data.remember);
@@ -51,8 +55,8 @@ const Config = (() => {
     for (const name of SECRETS) if (secrets[name]) f[name].value = secrets[name];
     const o = Hypotheses.options();
     $("cfg-mode").value = o.mode; $("cfg-count").value = String(o.count); $("cfg-listen").checked = Boolean(o.listen);
-    if (data.mode) f.mode.value = data.mode === "house" ? "sim" : data.mode;      // our own voice is offered again once the server says so
-    for (const name of ["goal", "tests", "hidden"]) if (data[name] !== undefined) f[name].value = data[name];
+    if (data.mode) f.mode.value = data.mode === "house" ? "live" : data.mode;      // our own voice is offered again once the server says so
+    for (const name of ["tests", "hidden"]) if (data[name] !== undefined) f[name].value = data[name];
     status();
   }
   // Another tab changed something. Without this, the next change here would save this tab's old values over it, and wipe remembered keys.
@@ -144,7 +148,7 @@ const Config = (() => {
     $("vault-test").onclick = Vault.test;
     form().teamcode.addEventListener("change", () => Server.check());
     $("cfg-mode").onchange = event => { Hypotheses.setOption({ mode: event.target.value }); status(); };
-    $("cfg-count").onchange = event => Hypotheses.setOption({ count: Number(event.target.value) });
+    $("cfg-count").onchange = event => { Hypotheses.setOption({ count: Number(event.target.value) }); event.target.value = Hypotheses.wanted(); };
     $("cfg-listen").onchange = event => Hypotheses.setOption({ listen: event.target.checked });
   }
   function show() { status(); describeVoice(); }

@@ -67,3 +67,29 @@ def test_the_judges_are_told_what_the_dictionary_should_make_of_the_text():
     assert other["account"] == "second" and other["dictionary_owner"] == "first" and other["id_altered"]
     assert updated["text_with_dictionary"] == "hello earth" and gone["dictionary_deleted"]
     assert judge.applied("helloworld, hello!", {"hi-IN": {"hello": "namaste"}}) == "helloworld, namaste!"
+
+
+def test_an_indian_word_is_taken_whole():
+    assert judge.applied("कमी। कम।", {"hi-IN": {"कम": "बस"}}) == "कमी। बस।"
+    assert judge.applied("కమ్. కమ్లో", {"te-IN": {"కమ్": "బస్"}}) == "బస్. కమ్లో"
+
+
+def test_the_judges_are_told_that_tags_are_not_meant_to_be_heard_and_which_clip_is_the_control():
+    step = judge.evidence([{"op": "speak", "account": "first", "request": {"text": "<sad> Hello [SIGH] there"}, "response": {}}], [])["requests"][0]
+    assert step["words_to_hear"] == "Hello there" and step["dictionary"] == "none"
+
+
+def test_text_is_normalised_before_it_is_compared():
+    assert judge.applied("e\u0301", {"en-IN": {"\u00e9": "x"}}) == "x"
+
+
+def test_phone_formats_are_turned_into_plain_wav():
+    from offscript import audio
+    for data, codec in ((b"\xff" * 800, "mulaw"), (b"\xd5" * 800, "alaw")):
+        samples, rate = audio.read(audio.as_wav(data, codec, 8000))
+        assert rate == 8000 and len(samples) == 800 and abs(samples).max() < 0.001
+
+
+def test_code_sees_a_dictionary_that_changed_nothing():
+    same = [{"op": "speak", "text": "Beta", "dict_id": "d", "heard": "beta."}, {"op": "speak", "text": "Beta", "dictionary": "none", "heard": "Beta"}]
+    assert judge.had_no_effect({"requests": same}) and not judge.had_no_effect({"requests": same[:1]})

@@ -100,9 +100,9 @@ textarea, select, input:not([type="radio"], [type="checkbox"], [type="range"], [
 #loop .past i { background: var(--tint); color: var(--on-tint); } #loop .past::before, #loop .on::before { background: var(--accent) !important; } #loop .on i { background: var(--accent); color: var(--on); animation: beat 1.6s ease-in-out infinite; }
 .doing { display: grid; gap: 6px; margin-top: 16px; padding: 16px 18px; border: 1px solid var(--accent); border-radius: 12px; } .doing p { margin: 0; } .doing header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; } .doing .says { font-size: 17px; overflow-wrap: anywhere; }
 .doing ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; } .doing li { padding: 2px 12px; border-radius: 99px; background: var(--track); color: var(--soft); font-size: 14px; } .doing li[aria-current] { background: var(--accent); color: var(--on); font-weight: 600; }
-#now { padding-top: 16px; border-top: 1px solid var(--line); text-align: center; font-size: 17px; }
+#now { max-width: none; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; font-size: 17px; }
 .tabs { display: flex; gap: 4px; margin-bottom: 18px; border-bottom: 1px solid var(--line); overflow-x: auto; } .tabs button { flex: none; padding: 10px 16px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); } .tabs button:hover { color: var(--ink); } .tabs button:focus-visible { outline-offset: -3px; } .tabs [aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; } .tabs span { font-weight: 400; }
-.finding .tag { margin-bottom: 8px; } .finding h2 { margin-bottom: 4px; font-size: 20px; }
+.finding .tag { margin-bottom: 8px; } .finding h2 { margin-bottom: 4px; font-size: 20px; } .sent-heard td, .sent-heard th { width: 50%; vertical-align: top; } .sent-heard td { overflow-wrap: anywhere; }
 .levels { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--soft); } .levels li::before { content: "○"; margin-right: 8px; } .levels .yes { color: var(--good); } .levels .yes::before { content: "✓"; } .levels .no { color: var(--bad); } .levels .no::before { content: "✕"; }
 .short:not(:empty) { margin: 14px 0; padding: 12px 16px; border-radius: 12px; background: var(--hover); } .short span { display: block; font-size: 14px; color: var(--soft); } .short code { overflow-wrap: anywhere; }
 .ask { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; } .ask li { margin-bottom: 8px; }
@@ -334,9 +334,14 @@ table.grid .badge { padding: 2px 7px; font-size: 12px; } table.grid tbody th { w
   body { display: block; font-size: 11pt; } .side, footer, #view-report > :not(#report-page), .clip { display: none !important; } main { max-width: none; padding: 0; } #report-page { padding: 0; border: 0; }
   .finding-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0; } h2, h3, h4 { break-after: avoid; } .take, tr, li { break-inside: avoid; } .scroll { overflow: visible; } #report-page table { font-size: 9pt; } #report-page :is(td, th) { padding: 5px 6px; }
 }
-#voice-ideas .pair-line select { width: auto; }
-#voice-ideas .pair-wish { display: block; } #voice-ideas .pair-wish input { display: block; width: 100%; margin-top: 6px; }
+.how-many { display: inline-flex; align-items: center; gap: 8px; } .how-many input { width: 88px; } .hyp-scout .switch { margin-top: 12px; }
 
 /* The team's runs look like your own list above them. */
 #runs-team > h2 { margin-top: 28px; } #runs-team .scroll { border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 #runs-team td:first-child { min-width: 220px; } #runs-team td:first-child small { display: block; } #runs-team td:last-child { width: 1%; white-space: nowrap; }
+
+/* How far the whole test is */
+.suite { display: grid; gap: 8px; margin: 0 0 18px; } .suite[hidden] { display: none; } .suite small, .part-of { color: var(--soft); } .part-of { display: block; margin: 4px 0; }
+
+/* The part of the test an idea runs in, and the parts to tick */
+#parts-note { margin-top: 16px; } .runs-in { display: block; margin-top: 4px; color: var(--soft); } #parts label:has(:disabled) { opacity: .5; cursor: default; }

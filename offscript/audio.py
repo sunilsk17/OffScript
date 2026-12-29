@@ -13,8 +13,43 @@ def read(wav):
         if clip.getsampwidth() != 2:
             raise ValueError("expected 16-bit audio")
         rate, channels = clip.getframerate(), clip.getnchannels()
-        data = np.frombuffer(clip.readframes(clip.getnframes()), dtype="<i2").astype(np.float32) / 32768
+        # A streamed clip is sent before its length is known, so its header claims gigabytes. The page's 32-bit Python cannot even ask for that many.
+        size = 2 * channels
+        raw = clip.readframes(min(clip.getnframes(), len(wav) // size))
+        data = np.frombuffer(raw[: len(raw) // size * size], dtype="<i2").astype(np.float32) / 32768
     return (data.reshape(-1, channels).mean(axis=1) if channels > 1 else data), rate
+
+
+def _g711(data, law):
+    """8-bit mu-law (7) or A-law (6), as phone lines carry it, back to plain samples."""
+    code = np.frombuffer(data, dtype=np.uint8).astype(np.int32) ^ (0xFF if law == 7 else 0x55)
+    exponent, mantissa = (code >> 4) & 7, code & 15
+    if law == 7:
+        value, sign = ((mantissa * 8 + 132) << exponent) - 132, np.where(code & 0x80, -1, 1)
+    else:
+        value = np.where(exponent == 0, mantissa * 16 + 8, (mantissa * 16 + 264) << np.maximum(exponent - 1, 0))
+        sign = np.where(code & 0x80, 1, -1)
+    return (sign * value).astype(np.float32) / 32768
+
+
+def as_wav(data, codec, rate):
+    """What came back for a phone format, as 16-bit wav, so it can be measured, played and listened to. Other formats pass through."""
+    law = {"mulaw": 7, "alaw": 6}.get(codec)
+    if data[:4] == b"RIFF":
+        at, kind = 12, 1
+        while at + 8 <= len(data):
+            name, size = data[at : at + 4], int.from_bytes(data[at + 4 : at + 8], "little")
+            if name == b"fmt ":
+                kind, rate = int.from_bytes(data[at + 8 : at + 10], "little"), int.from_bytes(data[at + 12 : at + 16], "little")
+            elif name == b"data" and kind in (6, 7):
+                return write(_g711(data[at + 8 : at + 8 + size], kind), rate)
+            at += 8 + size + size % 2
+        return data
+    if law:
+        return write(_g711(data, law), rate)
+    if codec == "linear16":
+        return write(np.frombuffer(data[: len(data) // 2 * 2], dtype="<i2").astype(np.float32) / 32767, rate)
+    return data
 
 
 def write(samples, rate):

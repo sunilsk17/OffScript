@@ -120,3 +120,14 @@ def test_no_git_is_an_error_not_a_pass(tmp_path, monkeypatch):
     monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
     with pytest.raises(subprocess.CalledProcessError):
         find_leaks(tmp_path)
+
+
+def test_only_the_clips_of_the_published_findings_may_be_public(repo):
+    folder = repo / "voice-bugs" / "audio"
+    folder.mkdir(parents=True)
+    (folder / "one-clip_1.mp3").write_bytes(b"\xff\xfb\x50\xc4 sound")
+    commit(repo)
+    assert leaks(repo) == []
+    (repo / "voice-bugs" / "other.mp3").write_bytes(b"\xff\xfb\x50\xc4 other")
+    (folder / "two.mp3").write_bytes(b"\xff\xfb\x50\xc4" + KEY.encode())
+    assert leaks(repo) == ["private value in file: voice-bugs/audio/two.mp3", "audio in file: voice-bugs/other.mp3"]

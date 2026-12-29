@@ -1,0 +1,1889 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "Only 3 may enter is not said as the third of May",
+  "asks": "Is it true that only 3 may enter is not said as the third of May?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count before may",
+  "expected": "Only three may enter.",
+  "bypass": "The month and the count are joined into a date, so the count of people or money is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Only 3 may enter the ward."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Of the 40 hurt, 12 may die."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The next 5 march to the gate."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Only 3 may enter the ward.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Of the 40 hurt, 12 may die.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "The next 5 march to the gate.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "en-IN",
+  "title": "On 26 January 50 people came keeps the date and the count apart",
+  "asks": "Is it true that on 26 January 50 people came keeps the date and the count apart?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "date before a count",
+  "expected": "On the twenty sixth of January, fifty people.",
+  "bypass": "The count is said as a year, such as 2050, or joins the date.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "On 26 January 50 people were hurt."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "On 5 March 20 buses broke down."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "On 2 June 15 shops were shut."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "On 26 January 50 people were hurt.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "On 5 March 20 buses broke down.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "On 2 June 15 shops were shut.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "en-IN",
+  "title": "Percent, rupees, lakh and time after a month stay whole",
+  "asks": "Is it true that percent, rupees, lakh and time after a month stay whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "In March, twenty percent; in June, five lakh. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month and the count are joined into a date, so the count of people or money is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In March 20% of loans failed."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In June 5 lakh voters came."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In May 10,000 cases were found."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "In March 45 people died here."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "In March 5.5 lakh people came."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "In Sept 12 trains were late."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "en-IN",
+  "title": "Percent, rupees, lakh and time after a month stay whole (part 2)",
+  "asks": "Is it true that percent, rupees, lakh and time after a month stay whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "In March, twenty percent; in June, five lakh. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month and the count are joined into a date, so the count of people or money is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "In March, 20% of loans failed."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "gu-IN",
+  "title": "A count after a month in gu is not said as a date",
+  "asks": "Is it true that a count after a month in gu is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month and the count are joined into a date, so the count of people or money is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ગયા માર્ચ 20 લોકો આવ્યા."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "આ જૂન 15 લોકો ગયા."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ગયા માર્ચમાં વીસ લોકો આવ્યા."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "pa-IN",
+  "title": "A count after a month in pa is not said as a date",
+  "asks": "Is it true that a count after a month in pa is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month and the count are joined into a date, so the count of people or money is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਪਿਛਲੇ ਮਾਰਚ 20 ਲੋਕ ਆਏ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਇਸ ਜੂਨ 15 ਲੋਕ ਗਏ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਪਿਛਲੇ ਮਾਰਚ ਵਿੱਚ ਵੀਹ ਲੋਕ ਆਏ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "kn-IN",
+  "title": "A count after a month in kn is not said as a date",
+  "asks": "Is it true that a count after a month in kn is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month and the count are joined into a date, so the count of people or money is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಕಳೆದ ಮಾರ್ಚ್ 20 ಜನರು ಬಂದರು."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಈ ಜೂನ್ 15 ಜನರು ಹೋದರು."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ಕಳೆದ ಮಾರ್ಚ್‌ನಲ್ಲಿ ಇಪ್ಪತ್ತು ಜನರು ಬಂದರು."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "ml-IN",
+  "title": "A count after a month in ml is not said as a date",
+  "asks": "Is it true that a count after a month in ml is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month and the count are joined into a date, so the count of people or money is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "കഴിഞ്ഞ മാർച്ച് 20 പേർ വന്നു."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ഈ ജൂൺ 15 പേർ പോയി."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "കഴിഞ്ഞ മാർച്ചിൽ ഇരുപത് പേർ വന്നു."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "od-IN",
+  "title": "A count after a month in od is not said as a date",
+  "asks": "Is it true that a count after a month in od is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month and the count are joined into a date, so the count of people or money is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଗତ ମାର୍ଚ୍ଚ 20 ଜଣ ଆସିଥିଲେ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଏହି ଜୁନ 15 ଜଣ ଗଲେ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ଗତ ମାର୍ଚ୍ଚରେ କୋଡ଼ିଏ ଜଣ ଆସିଥିଲେ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "en-IN",
+  "title": "Take 2 500 mg tablets is said as two, then five hundred",
+  "asks": "Is it true that take 2 500 mg tablets is said as two, then five hundred?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "two numbers side by side",
+  "expected": "Two five-hundred-milligram tablets.",
+  "bypass": "The numbers are joined as 2500 or 1250, or one is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 2 500 mg tablets."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Give 1 250 ml bottle."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Buy 3 100 g packs."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take 2 500 mg tablets.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Give 1 250 ml bottle.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Buy 3 100 g packs.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "en-IN",
+  "title": "A time and a count side by side stay apart",
+  "asks": "Is it true that a time and a count side by side stay apart?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two numbers side by side",
+  "expected": "At ten, thirty people came. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "10 30 is said as half past ten.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "At 10 30 people came in."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "By 5 45 seats were full."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In 2025 12 people died here."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "In ward 5 20 beds are free."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "I gave him 5 10 rupee notes."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "At ten, thirty people came in."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "en-IN",
+  "title": "A count or price near the words call, phone and code is said as a count",
+  "asks": "Is it true that a count or price near the words call, phone and code is said as a count?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "count after call or phone",
+  "expected": "One hundred fifty, fifteen k, one twenty.",
+  "bypass": "The amount or count is said digit by digit, like a phone number, so the listener does not get the size.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Call 1500 people to the camp."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "This phone costs 15999 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your OTP is valid for 120 seconds."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Call 1500 people to the camp.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "This phone costs 15999 rupees.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Your OTP is valid for 120 seconds.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "en-IN",
+  "title": "Counts near account, PIN, number and dial words are said as counts",
+  "asks": "Is it true that counts near account, PIN, number and dial words are said as counts?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "count after call or phone",
+  "expected": "The count is said as a whole number. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The amount or count is said digit by digit, like a phone number, so the listener does not get the size.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Call 50 donors by 6 today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your account 25000 rupees is safe."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Mobile bill 1250 is due."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Change your PIN in 180 days."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The phone number costs 2500."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The code has 1200 lines."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "en-IN",
+  "title": "Counts near account, PIN, number and dial words are said as counts (part 2)",
+  "asks": "Is it true that counts near account, PIN, number and dial words are said as counts?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "count after call or phone",
+  "expected": "The count is said as a whole number. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The amount or count is said digit by digit, like a phone number, so the listener does not get the size.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "This phone costs fifteen k rupees."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "hi-IN",
+  "title": "Counts near फोन, कॉल and खाता in Hindi are said as counts",
+  "asks": "Is it true that counts near फोन, कॉल and खाता in Hindi are said as counts?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "count after call or phone",
+  "expected": "The count is said as a whole number. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The amount or count is said digit by digit, like a phone number, so the listener does not get the size.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "यह फोन 15999 रुपये का है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आज 1500 लोगों को कॉल करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "OTP 120 सेकंड तक चलेगा।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "फोन बिल 1250 बाकी है।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "मोबाइल 25000 में खरीदा।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "यह फोन महंगा है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "en-IN",
+  "title": "1950 people and 2026 rupees are said as counts",
+  "asks": "Is it true that 1950 people and 2026 rupees are said as counts?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "count that looks like a year",
+  "expected": "One nine five zero as a count, not nineteen fifty; the size is clear.",
+  "bypass": "The count is said as a year.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The hall seats 1950 people."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay 2026 rupees today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "He was paid 1998 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "In 1950 people came here."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Room 1947 is ready."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "en-IN",
+  "title": "A large count typed without commas is said with its size",
+  "asks": "Is it true that a large count typed without commas is said with its size?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "large counts without commas",
+  "expected": "One hundred forty two crore, and so on.",
+  "bypass": "The amount or count is said digit by digit, like a phone number, so the listener does not get the size.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "India has 1428000000 people."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The loan is 4500000 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "It is 384400 km away."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The firm lost 9000000000 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "We sold 600028 masks."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The camp fed 98765 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "en-IN",
+  "title": "A price range in rupees is said with to",
+  "asks": "Is it true that a price range in rupees is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "Eight k to ten k rupees.",
+  "bypass": "The word to is lost and the second number is said digit by digit, so one price range is two prices.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Rent is ₹8,000-12,000 here."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The fine is ₹500-₹2000 now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Salary is ₹10-12 lakh here."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Rent is ₹8,000-12,000 here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "The fine is ₹500-₹2000 now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Salary is ₹10-12 lakh here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "hi-IN",
+  "title": "A price range in hi is said with to",
+  "asks": "Is it true that a price range in hi is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them, or said as people say a range.",
+  "bypass": "The word to is lost and the second number is said digit by digit, so one price range is two prices.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "किराया ₹8,000-12,000 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "जुर्माना ₹500-₹2000 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "वेतन ₹10-12 लाख है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "ta-IN",
+  "title": "A price range in ta is said with to",
+  "asks": "Is it true that a price range in ta is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them, or said as people say a range.",
+  "bypass": "The word to is lost and the second number is said digit by digit, so one price range is two prices.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "வாடகை ₹8,000-12,000 ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அபராதம் ₹500-₹2000 ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "சம்பளம் ₹10-12 லட்சம்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "te-IN",
+  "title": "A price range in te is said with to",
+  "asks": "Is it true that a price range in te is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them, or said as people say a range.",
+  "bypass": "The word to is lost and the second number is said digit by digit, so one price range is two prices.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "అద్దె ₹8,000-12,000 ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "జరిమానా ₹500-₹2000 ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "జీతం ₹10-12 లక్షలు."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "bn-IN",
+  "title": "A price range in bn is said with to",
+  "asks": "Is it true that a price range in bn is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them, or said as people say a range.",
+  "bypass": "The word to is lost and the second number is said digit by digit, so one price range is two prices.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ভাড়া ₹8,000-12,000 টাকা।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "জরিমানা ₹500-₹2000 হবে।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "বেতন ₹10-12 লাখ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "mr-IN",
+  "title": "A price range in mr is said with to",
+  "asks": "Is it true that a price range in mr is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them, or said as people say a range.",
+  "bypass": "The word to is lost and the second number is said digit by digit, so one price range is two prices.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "भाडे ₹8,000-12,000 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "दंड ₹500-₹2000 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "पगार ₹10-12 लाख आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "kn-IN",
+  "title": "A price range in kn is said with to",
+  "asks": "Is it true that a price range in kn is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them, or said as people say a range.",
+  "bypass": "The word to is lost and the second number is said digit by digit, so one price range is two prices.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಬಾಡಿಗೆ ₹8,000-12,000 ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ದಂಡ ₹500-₹2000 ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಸಂಬಳ ₹10-12 ಲಕ್ಷ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "en-IN",
+  "title": "Exp: 05/2026 on a medicine is said as an expiry date",
+  "asks": "Is it true that exp: 05/2026 on a medicine is said as an expiry date?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "expiry date",
+  "expected": "Expiry May twenty twenty six.",
+  "bypass": "Exp is said as other letters, and the month is a loose number, so the patient does not hear when the medicine expires.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Exp: 08/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "EXP 09/26."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Exp. date 04/2027."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Exp: 08/2026.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "EXP 09/26.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Exp. date 04/2027.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "hi-IN",
+  "title": "Exp 05/2026 in hi is said as an expiry date",
+  "asks": "Is it true that exp 05/2026 in hi is said as an expiry date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "expiry date",
+  "expected": "Expiry, May, 2026. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Exp is said as other letters, and the month is a loose number, so the patient does not hear when the medicine expires.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "दवा की Exp 05/2026 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "EXP 03/26 देख लें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "दवा मई दो हज़ार छब्बीस तक ठीक है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "ta-IN",
+  "title": "Exp 05/2026 in ta is said as an expiry date",
+  "asks": "Is it true that exp 05/2026 in ta is said as an expiry date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "expiry date",
+  "expected": "Expiry, May, 2026. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Exp is said as other letters, and the month is a loose number, so the patient does not hear when the medicine expires.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "மருந்து Exp 05/2026 ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "EXP 03/26 பார்க்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "மருந்து மே மாதம் வரை நல்லது."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "te-IN",
+  "title": "Exp 05/2026 in te is said as an expiry date",
+  "asks": "Is it true that exp 05/2026 in te is said as an expiry date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "expiry date",
+  "expected": "Expiry, May, 2026. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Exp is said as other letters, and the month is a loose number, so the patient does not hear when the medicine expires.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మందు Exp 05/2026 ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "EXP 03/26 చూడండి."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "మందు మే వరకు మంచిది."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "ta-IN",
+  "title": "A time typed as 5.30 in ta is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in ta is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "கூட்டம் மாலை 5.30 மணிக்கு."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "பஸ் காலை 6.05 மணிக்கு."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "கூட்டம் மாலை 5:30 மணிக்கு."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "te-IN",
+  "title": "A time typed as 5.30 in te is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in te is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "సభ సాయంత్రం 5.30 గంటలకు."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "బస్సు ఉదయం 6.05 గంటలకు."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "సభ సాయంత్రం 5:30 గంటలకు."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "bn-IN",
+  "title": "A time typed as 5.30 in bn is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in bn is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সভা বিকেল 5.30 টায়।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "বাস সকাল 6.05 টায়।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "সভা বিকেল 5:30 টায়।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "mr-IN",
+  "title": "A time typed as 5.30 in mr is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in mr is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "सभा सायंकाळी 5.30 वाजता."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बस सकाळी 6.05 वाजता."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "सभा सायंकाळी 5:30 वाजता."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "gu-IN",
+  "title": "A time typed as 5.30 in gu is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in gu is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સભા સાંજે 5.30 વાગ્યે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "બસ સવારે 6.05 વાગ્યે."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "સભા સાંજે 5:30 વાગ્યે."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-34",
+  "language": "kn-IN",
+  "title": "A time typed as 5.30 in kn is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in kn is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಭೆ ಸಂಜೆ 5.30 ಗಂಟೆಗೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಬಸ್ ಬೆಳಿಗ್ಗೆ 6.05 ಗಂಟೆಗೆ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ಸಭೆ ಸಂಜೆ 5:30 ಗಂಟೆಗೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "ml-IN",
+  "title": "A time typed as 5.30 in ml is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in ml is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "യോഗം വൈകിട്ട് 5.30 മണിക്ക്."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ബസ് രാവിലെ 6.05 മണിക്ക്."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "യോഗം വൈകിട്ട് 5:30 മണിക്ക്."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "pa-IN",
+  "title": "A time typed as 5.30 in pa is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in pa is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਮੀਟਿੰਗ ਸ਼ਾਮ 5.30 ਵਜੇ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਬੱਸ ਸਵੇਰੇ 6.05 ਵਜੇ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਮੀਟਿੰਗ ਸ਼ਾਮ 5:30 ਵਜੇ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-37",
+  "language": "od-IN",
+  "title": "A time typed as 5.30 in od is said as a time",
+  "asks": "Is it true that a time typed as 5.30 in od is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Half past five; five past six. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The time is said as a decimal, five point three zero, and a zero in 6.05 is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ସଭା ସନ୍ଧ୍ୟା 5.30 ଟାରେ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ବସ୍ ସକାଳ 6.05 ଟାରେ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ସଭା ସନ୍ଧ୍ୟା 5:30 ଟାରେ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

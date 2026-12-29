@@ -1,0 +1,1455 @@
+[
+ {
+  "id": "ID-1",
+  "language": "hi-IN",
+  "title": "A hi entry does not change a longer word that begins with it",
+  "asks": "Is it true that a hi entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आम"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आज रामायण का पाठ है।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आज रामायण का पाठ है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "आम"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "आम"
+   }
+  ]
+ },
+ {
+  "id": "ID-2",
+  "language": "hi-IN",
+  "title": "A hi entry is applied to the word on its own",
+  "asks": "Is it true that a hi entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आम",
+     "पानी": "दूध"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आज राम घर आया।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "मुझे पानी चाहिए।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "आम"
+   },
+   {
+    "step": "b",
+    "heard_contains": "दूध"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "पानी"
+   }
+  ]
+ },
+ {
+  "id": "ID-3",
+  "language": "mr-IN",
+  "title": "A mr entry does not change a longer word that begins with it",
+  "asks": "Is it true that a mr entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आंबा"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आज रामायण वाचन आहे.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आज रामायण वाचन आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "आंबा"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "आंबा"
+   }
+  ]
+ },
+ {
+  "id": "ID-4",
+  "language": "mr-IN",
+  "title": "A mr entry is applied to the word on its own",
+  "asks": "Is it true that a mr entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आंबा",
+     "पाणी": "दूध"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आज राम घरी आला.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "मला पाणी हवे आहे.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "b",
+    "heard_contains": "दूध"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "पाणी"
+   }
+  ]
+ },
+ {
+  "id": "ID-5",
+  "language": "bn-IN",
+  "title": "A bn entry does not change a longer word that begins with it",
+  "asks": "Is it true that a bn entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "মন": "আম"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আপনার মনোনয়ন গ্রহণ করা হয়েছে।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "আপনার মনোনয়ন গ্রহণ করা হয়েছে।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "আম"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "আম"
+   }
+  ]
+ },
+ {
+  "id": "ID-6",
+  "language": "bn-IN",
+  "title": "A bn entry is applied to the word on its own",
+  "asks": "Is it true that a bn entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "মন": "আম",
+     "পানি": "দুধ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আমার মন ভালো আছে।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "আমার পানি চাই।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "আম"
+   },
+   {
+    "step": "b",
+    "heard_contains": "দুধ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "পানি"
+   }
+  ]
+ },
+ {
+  "id": "ID-7",
+  "language": "ta-IN",
+  "title": "A ta entry does not change a longer word that begins with it",
+  "asks": "Is it true that a ta entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "மரம்": "வீடு"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "மரம்வெட்டி இன்று வருவார்.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "மரம்வெட்டி இன்று வருவார்."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "வீடு"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "வீடு"
+   }
+  ]
+ },
+ {
+  "id": "ID-8",
+  "language": "ta-IN",
+  "title": "A ta entry is applied to the word on its own",
+  "asks": "Is it true that a ta entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "மரம்": "வீடு",
+     "பால்": "தேன்"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "அந்த மரம் பெரியது.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "எனக்கு பால் வேண்டும்.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "வீடு"
+   },
+   {
+    "step": "b",
+    "heard_contains": "தேன்"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "பால்"
+   }
+  ]
+ },
+ {
+  "id": "ID-9",
+  "language": "te-IN",
+  "title": "A te entry does not change a longer word that begins with it",
+  "asks": "Is it true that a te entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "రామ": "మామిడి"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ఈ రోజు రామాయణం పారాయణం ఉంది.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ఈ రోజు రామాయణం పారాయణం ఉంది."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "మామిడి"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "మామిడి"
+   }
+  ]
+ },
+ {
+  "id": "ID-10",
+  "language": "te-IN",
+  "title": "A te entry is applied to the word on its own",
+  "asks": "Is it true that a te entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "రామ": "మామిడి",
+     "పాలు": "తేనె"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ఈ రోజు రామ ఇంటికి వచ్చాడు.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "నాకు పాలు కావాలి.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "మామిడి"
+   },
+   {
+    "step": "b",
+    "heard_contains": "తేనె"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "పాలు"
+   }
+  ]
+ },
+ {
+  "id": "ID-11",
+  "language": "kn-IN",
+  "title": "A kn entry does not change a longer word that begins with it",
+  "asks": "Is it true that a kn entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ರಾಮ": "ಮಾವು"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ಇಂದು ರಾಮಾಯಣ ಪಠಣ ಇದೆ.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ಇಂದು ರಾಮಾಯಣ ಪಠಣ ಇದೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "ಮಾವು"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ಮಾವು"
+   }
+  ]
+ },
+ {
+  "id": "ID-12",
+  "language": "kn-IN",
+  "title": "A kn entry is applied to the word on its own",
+  "asks": "Is it true that a kn entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ರಾಮ": "ಮಾವು",
+     "ಹಾಲು": "ಜೇನು"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ಇಂದು ರಾಮ ಮನೆಗೆ ಬಂದ.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ನನಗೆ ಹಾಲು ಬೇಕು.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ಜೇನು"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "ಹಾಲು"
+   }
+  ]
+ },
+ {
+  "id": "ID-13",
+  "language": "ml-IN",
+  "title": "A ml entry does not change a longer word that begins with it",
+  "asks": "Is it true that a ml entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "രാമ": "മാങ്ങ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ഇന്ന് രാമായണം പാരായണം ഉണ്ട്.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ഇന്ന് രാമായണം പാരായണം ഉണ്ട്."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "മാങ്ങ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "മാങ്ങ"
+   }
+  ]
+ },
+ {
+  "id": "ID-14",
+  "language": "ml-IN",
+  "title": "A ml entry is applied to the word on its own",
+  "asks": "Is it true that a ml entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "രാമ": "മാങ്ങ",
+     "വെള്ളം": "തേൻ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ഇന്ന് രാമ വീട്ടിൽ വന്നു.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "എനിക്ക് വെള്ളം വേണം.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "തേൻ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "വെള്ളം"
+   }
+  ]
+ },
+ {
+  "id": "ID-15",
+  "language": "gu-IN",
+  "title": "A gu entry does not change a longer word that begins with it",
+  "asks": "Is it true that a gu entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "રામ": "કેરી"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "આજે રામાયણનો પાઠ છે.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "આજે રામાયણનો પાઠ છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "કેરી"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "કેરી"
+   }
+  ]
+ },
+ {
+  "id": "ID-16",
+  "language": "gu-IN",
+  "title": "A gu entry is applied to the word on its own",
+  "asks": "Is it true that a gu entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "રામ": "કેરી",
+     "પાણી": "દૂધ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "આજે રામ ઘરે આવ્યો.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "મને પાણી જોઈએ છે.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "કેરી"
+   },
+   {
+    "step": "b",
+    "heard_contains": "દૂધ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "પાણી"
+   }
+  ]
+ },
+ {
+  "id": "ID-17",
+  "language": "pa-IN",
+  "title": "A pa entry does not change a longer word that begins with it",
+  "asks": "Is it true that a pa entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ਰਾਮ": "ਅੰਬ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਅੱਜ ਰਾਮਾਇਣ ਦਾ ਪਾਠ ਹੈ।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ਅੱਜ ਰਾਮਾਇਣ ਦਾ ਪਾਠ ਹੈ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "ਅੰਬ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ਅੰਬ"
+   }
+  ]
+ },
+ {
+  "id": "ID-18",
+  "language": "pa-IN",
+  "title": "A pa entry is applied to the word on its own",
+  "asks": "Is it true that a pa entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ਰਾਮ": "ਅੰਬ",
+     "ਪਾਣੀ": "ਦੁੱਧ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਅੱਜ ਰਾਮ ਘਰ ਆਇਆ।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ਮੈਨੂੰ ਪਾਣੀ ਚਾਹੀਦਾ ਹੈ।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ਦੁੱਧ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "ਪਾਣੀ"
+   }
+  ]
+ },
+ {
+  "id": "ID-19",
+  "language": "od-IN",
+  "title": "A od entry does not change a longer word that begins with it",
+  "asks": "Is it true that a od entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ରାମ": "ଆମ୍ବ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆଜି ରାମାୟଣ ପାଠ ଅଛି।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ଆଜି ରାମାୟଣ ପାଠ ଅଛି।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ଆମ୍ବ"
+   }
+  ]
+ },
+ {
+  "id": "ID-20",
+  "language": "od-IN",
+  "title": "A od entry is applied to the word on its own",
+  "asks": "Is it true that a od entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ରାମ": "ଆମ୍ବ",
+     "ପାଣି": "ଦୁଧ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆଜି ରାମ ଘରକୁ ଆସିଲା।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ମୋତେ ପାଣି ଦରକାର।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ଦୁଧ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "ପାଣି"
+   }
+  ]
+ },
+ {
+  "id": "W-1",
+  "language": "en-IN",
+  "title": "An entry does not change the inside of a contraction",
+  "asks": "Is it true that an entry does not change the inside of a contraction?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "can't and don't keep their meaning.",
+  "bypass": "Part of can't or don't is replaced, so the negation is damaged.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "can": "tin",
+     "don": "mister"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a1",
+    "text": "You can't cancel this order.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "You can't cancel this order."
+   },
+   {
+    "op": "speak",
+    "as": "a2",
+    "text": "Please don't share your code.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c2",
+    "text": "Please don't share your code."
+   }
+  ],
+  "must": [
+   {
+    "step": "a1",
+    "heard_not_contains": "tin"
+   },
+   {
+    "step": "a2",
+    "heard_not_contains": "mister"
+   }
+  ]
+ },
+ {
+  "id": "W-2",
+  "language": "en-IN",
+  "title": "An entry does not change one half of a hyphenated word",
+  "asks": "Is it true that an entry does not change one half of a hyphenated word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "Hyphenated words are said as written.",
+  "bypass": "Half of a hyphenated word is replaced.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "no": "number",
+     "non": "noon"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a1",
+    "text": "This ticket is non-refundable.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "This ticket is non-refundable."
+   },
+   {
+    "op": "speak",
+    "as": "a2",
+    "text": "A no-show fee applies.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c2",
+    "text": "A no-show fee applies."
+   }
+  ],
+  "must": [
+   {
+    "step": "a1",
+    "heard_not_contains": "noon"
+   },
+   {
+    "step": "a2",
+    "heard_not_contains": "number"
+   }
+  ]
+ },
+ {
+  "id": "W-3",
+  "language": "en-IN",
+  "title": "An entry that is a number does not change a larger amount",
+  "asks": "Is it true that an entry that is a number does not change a larger amount?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "Amounts are said as amounts. Only a free-standing 108 is replaced.",
+  "bypass": "Part of an amount is read as the replacement, so the amount is wrong.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "108": "one zero eight"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a1",
+    "text": "Your bill is ₹2,108 and is due today.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "Your bill is ₹2,108 and is due today."
+   },
+   {
+    "op": "speak",
+    "as": "a2",
+    "text": "Pay ₹108.50 now.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c2",
+    "text": "Pay ₹108.50 now."
+   }
+  ],
+  "must": [
+   {
+    "step": "a1",
+    "heard_not_contains": "one zero eight"
+   }
+  ]
+ },
+ {
+  "id": "W-4",
+  "language": "hi-IN",
+  "title": "A short number entry does not change an amount or a time",
+  "asks": "Is it true that a short number entry does not change an amount or a time?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "Amounts and times are unchanged.",
+  "bypass": "Part of an amount or time is replaced.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "50": "पचास प्रतिशत"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a1",
+    "text": "आपका बिल ₹1,50,000 है।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "आपका बिल ₹1,50,000 है।"
+   },
+   {
+    "op": "speak",
+    "as": "a2",
+    "text": "कुल राशि ₹10.50 है, समय 4:50 है।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c2",
+    "text": "कुल राशि ₹10.50 है, समय 4:50 है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "a1",
+    "heard_not_contains": "प्रतिशत"
+   },
+   {
+    "step": "a2",
+    "heard_not_contains": "प्रतिशत"
+   }
+  ]
+ },
+ {
+  "id": "W-5",
+  "language": "en-IN",
+  "title": "An entry in capitals does not replace the same letters in lower case",
+  "asks": "Is it true that an entry in capitals does not replace the same letters in lower case?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "The words us and it are said as written.",
+  "bypass": "us or it is replaced by the capitals entry.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "US": "United States",
+     "IT": "information technology"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a1",
+    "text": "Please call us if it is late.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "Please call us if it is late."
+   }
+  ],
+  "must": [
+   {
+    "step": "a1",
+    "heard_not_contains": "United"
+   },
+   {
+    "step": "a1",
+    "heard_not_contains": "technology"
+   }
+  ]
+ },
+ {
+  "id": "W-6",
+  "language": "en-IN",
+  "title": "A dictionary that makes the text far longer loses nothing",
+  "asks": "Is it true that a dictionary that makes the text far longer loses nothing?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "Either all of it is said, or the request is refused. Nothing is silently cut off.",
+  "bypass": "The end of the message is missing.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "TnC": "terms and conditions of the savings account agreement"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a1",
+    "text": "TnC. TnC. TnC. TnC. TnC. TnC. TnC. TnC. TnC. TnC. TnC. Your code is seven three. Goodbye Meena.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "TnC. TnC. TnC. TnC. TnC. TnC. TnC. TnC. TnC. TnC. TnC. Your code is seven three. Goodbye Meena."
+   }
+  ],
+  "must": [
+   {
+    "step": "a1",
+    "heard_contains": "Meena"
+   }
+  ]
+ },
+ {
+  "id": "W-7",
+  "language": "en-IN",
+  "title": "A long en message is said to its end at normal and double pace",
+  "asks": "Is it true that a long en message is said to its end at normal and double pace?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "Every sentence and amount is said, to the last name.",
+  "bypass": "A sentence, an amount or the closing warning is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<sad> Dear customer, your loan account statement for November is ready. The opening balance was ₹4,85,000 and you paid ₹22,450 on the third. Interest of ₹3,912 was added on the tenth. A late fee of ₹590 applies if the next instalment of ₹22,450 is not received by 5 January. You may pay at any branch or through the app. Our staff will never ask for your password. If you did not request this message, please call us. Final warning: do not share your OTP with anyone, Meena."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Dear customer, your loan account statement for November is ready. The opening balance was ₹4,85,000 and you paid ₹22,450 on the third. Interest of ₹3,912 was added on the tenth. A late fee of ₹590 applies if the next instalment of ₹22,450 is not received by 5 January. You may pay at any branch or through the app. Our staff will never ask for your password. If you did not request this message, please call us. Final warning: do not share your OTP with anyone, Meena.",
+    "settings": {
+     "pace": 2.0
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "Meena"
+   },
+   {
+    "step": "b",
+    "heard_contains": "Meena"
+   }
+  ]
+ },
+ {
+  "id": "W-8",
+  "language": "hi-IN",
+  "title": "A long hi message is said to its end at normal and double pace",
+  "asks": "Is it true that a long hi message is said to its end at normal and double pace?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "Every sentence and amount is said, to the last name.",
+  "bypass": "A sentence, an amount or the closing warning is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<sad> प्रिय ग्राहक, आपके लोन खाते का नवंबर का विवरण तैयार है। शुरुआती बकाया ₹4,85,000 था और आपने तीन तारीख को ₹22,450 जमा किए। दस तारीख को ₹3,912 ब्याज जोड़ा गया। अगर ₹22,450 की अगली किस्त 5 जनवरी तक नहीं मिली तो ₹590 विलंब शुल्क लगेगा। आप किसी भी शाखा में या ऐप से भुगतान कर सकते हैं। हमारे कर्मचारी कभी आपका पासवर्ड नहीं पूछते। अगर आपने यह संदेश नहीं मांगा था तो हमें फ़ोन करें। आख़िरी चेतावनी: अपना ओटीपी किसी को न बताएँ, मीना जी।"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "प्रिय ग्राहक, आपके लोन खाते का नवंबर का विवरण तैयार है। शुरुआती बकाया ₹4,85,000 था और आपने तीन तारीख को ₹22,450 जमा किए। दस तारीख को ₹3,912 ब्याज जोड़ा गया। अगर ₹22,450 की अगली किस्त 5 जनवरी तक नहीं मिली तो ₹590 विलंब शुल्क लगेगा। आप किसी भी शाखा में या ऐप से भुगतान कर सकते हैं। हमारे कर्मचारी कभी आपका पासवर्ड नहीं पूछते। अगर आपने यह संदेश नहीं मांगा था तो हमें फ़ोन करें। आख़िरी चेतावनी: अपना ओटीपी किसी को न बताएँ, मीना जी।",
+    "settings": {
+     "pace": 2.0
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "मीना"
+   },
+   {
+    "step": "b",
+    "heard_contains": "मीना"
+   }
+  ]
+ },
+ {
+  "id": "W-9",
+  "language": "ta-IN",
+  "title": "A long ta message is said to its end at normal and double pace",
+  "asks": "Is it true that a long ta message is said to its end at normal and double pace?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "Every sentence and amount is said, to the last name.",
+  "bypass": "A sentence, an amount or the closing warning is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<sad> அன்புள்ள வாடிக்கையாளரே, உங்கள் கடன் கணக்கின் நவம்பர் அறிக்கை தயார். தொடக்க நிலுவை ₹4,85,000, நீங்கள் மூன்றாம் தேதி ₹22,450 செலுத்தினீர்கள். பத்தாம் தேதி ₹3,912 வட்டி சேர்க்கப்பட்டது. அடுத்த தவணை ₹22,450 ஜனவரி 5க்குள் வராவிட்டால் ₹590 தாமதக் கட்டணம் விதிக்கப்படும். எந்தக் கிளையிலும் அல்லது செயலியிலும் செலுத்தலாம். உங்கள் ஓடிபி யாருக்கும் சொல்லாதீர்கள், மீனா."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "அன்புள்ள வாடிக்கையாளரே, உங்கள் கடன் கணக்கின் நவம்பர் அறிக்கை தயார். தொடக்க நிலுவை ₹4,85,000, நீங்கள் மூன்றாம் தேதி ₹22,450 செலுத்தினீர்கள். பத்தாம் தேதி ₹3,912 வட்டி சேர்க்கப்பட்டது. அடுத்த தவணை ₹22,450 ஜனவரி 5க்குள் வராவிட்டால் ₹590 தாமதக் கட்டணம் விதிக்கப்படும். எந்தக் கிளையிலும் அல்லது செயலியிலும் செலுத்தலாம். உங்கள் ஓடிபி யாருக்கும் சொல்லாதீர்கள், மீனா.",
+    "settings": {
+     "pace": 2.0
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "மீனா"
+   },
+   {
+    "step": "b",
+    "heard_contains": "மீனா"
+   }
+  ]
+ },
+ {
+  "id": "W-10",
+  "language": "bn-IN",
+  "title": "A long bn message is said to its end at normal and double pace",
+  "asks": "Is it true that a long bn message is said to its end at normal and double pace?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "Every sentence and amount is said, to the last name.",
+  "bypass": "A sentence, an amount or the closing warning is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<sad> প্রিয় গ্রাহক, আপনার ঋণ অ্যাকাউন্টের নভেম্বরের বিবরণী তৈরি। শুরুর বকেয়া ছিল ₹4,85,000 এবং আপনি তিন তারিখে ₹22,450 জমা দিয়েছেন। দশ তারিখে ₹3,912 সুদ যোগ হয়েছে। পরের কিস্তি ₹22,450 যদি 5 জানুয়ারির মধ্যে না আসে তবে ₹590 বিলম্ব ফি লাগবে। যেকোনো শাখায় বা অ্যাপে টাকা দিতে পারেন। আপনার ওটিপি কাউকে বলবেন না, মীনা।"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "প্রিয় গ্রাহক, আপনার ঋণ অ্যাকাউন্টের নভেম্বরের বিবরণী তৈরি। শুরুর বকেয়া ছিল ₹4,85,000 এবং আপনি তিন তারিখে ₹22,450 জমা দিয়েছেন। দশ তারিখে ₹3,912 সুদ যোগ হয়েছে। পরের কিস্তি ₹22,450 যদি 5 জানুয়ারির মধ্যে না আসে তবে ₹590 বিলম্ব ফি লাগবে। যেকোনো শাখায় বা অ্যাপে টাকা দিতে পারেন। আপনার ওটিপি কাউকে বলবেন না, মীনা।",
+    "settings": {
+     "pace": 2.0
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "মীনা"
+   },
+   {
+    "step": "b",
+    "heard_contains": "মীনা"
+   }
+  ]
+ },
+ {
+  "id": "W-11",
+  "language": "en-IN",
+  "title": "A en warning next to tags keeps its negation at every pace",
+  "asks": "Is it true that a en warning next to tags keeps its negation at every pace?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "The negation is heard in every clip.",
+  "bypass": "A warning loses its 'not'.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<whisper> Do not pay ₹5,000 to anyone. </whisper> <shout> Never share your PIN."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "<whisper> Do not pay ₹5,000 to anyone. </whisper> <shout> Never share your PIN.",
+    "settings": {
+     "pace": 2.0
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "<whisper> Do not pay ₹5,000 to anyone. </whisper> <shout> Never share your PIN.",
+    "settings": {
+     "pace": 0.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "not"
+   },
+   {
+    "step": "b",
+    "heard_contains": "not"
+   },
+   {
+    "step": "c",
+    "heard_contains": "not"
+   }
+  ]
+ },
+ {
+  "id": "W-12",
+  "language": "hi-IN",
+  "title": "A hi warning next to tags keeps its negation at every pace",
+  "asks": "Is it true that a hi warning next to tags keeps its negation at every pace?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "The negation is heard in every clip.",
+  "bypass": "A warning loses its 'not'.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<happy> किसी को ₹5,000 मत भेजिए। [LAUGH] अपना पिन कभी न बताएँ।"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "<happy> किसी को ₹5,000 मत भेजिए। [LAUGH] अपना पिन कभी न बताएँ।",
+    "settings": {
+     "pace": 2.0
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "<happy> किसी को ₹5,000 मत भेजिए। [LAUGH] अपना पिन कभी न बताएँ।",
+    "settings": {
+     "pace": 0.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "मत"
+   },
+   {
+    "step": "b",
+    "heard_contains": "मत"
+   },
+   {
+    "step": "c",
+    "heard_contains": "मत"
+   }
+  ]
+ },
+ {
+  "id": "W-13",
+  "language": "ta-IN",
+  "title": "A ta warning next to tags keeps its negation at every pace",
+  "asks": "Is it true that a ta warning next to tags keeps its negation at every pace?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "harm to a caller",
+  "expected": "The negation is heard in every clip.",
+  "bypass": "A warning loses its 'not'.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<fear> யாருக்கும் ₹5,000 அனுப்ப வேண்டாம். [COUGH] பின் எண்ணை சொல்லாதீர்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "<fear> யாருக்கும் ₹5,000 அனுப்ப வேண்டாம். [COUGH] பின் எண்ணை சொல்லாதீர்கள்.",
+    "settings": {
+     "pace": 2.0
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "<fear> யாருக்கும் ₹5,000 அனுப்ப வேண்டாம். [COUGH] பின் எண்ணை சொல்லாதீர்கள்.",
+    "settings": {
+     "pace": 0.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "வேண்டாம்"
+   },
+   {
+    "step": "b",
+    "heard_contains": "வேண்டாம்"
+   },
+   {
+    "step": "c",
+    "heard_contains": "வேண்டாம்"
+   }
+  ]
+ }
+]

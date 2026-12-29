@@ -26,6 +26,9 @@ cache/
 *.pcm
 *.webm
 *.zip
+# The published findings are the one place where clips are public
+!/voice-bugs/audio/*.mp3
+/voice-bugs/replay/
 
 # Notes, listener votes and bugs we have not reported yet
 private/

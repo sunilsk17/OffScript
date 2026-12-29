@@ -29,10 +29,11 @@ const Server = (() => {
     $("team-box").hidden = !URL_;
     $("mode-house").hidden = !may.tests;
     $("cfg-house").hidden = $("cfg-house").disabled = !may.tests;
-    if (!may.tests && f.mode.value === "house") { f.mode.value = "sim"; Hypotheses.refresh(); }
+    if (!may.tests && f.mode.value === "house") { f.mode.value = "live"; Hypotheses.refresh(); }
     $("team-state").textContent = !typed() && !may.team ? "" : may.team ? "✓ This code works. Runs can be stored, and real tests need no key." : "The server did not accept this code.";
-    if (may.tests && !settled) { settled = true; if (Config.wanted() === "house") { f.mode.value = "house"; Hypotheses.refresh(); } }      // chosen before this page was reloaded
+    if (may.tests && !settled) { settled = true; if (Config.wanted() === "house" || (Config.wanted() !== "sim" && f.mode.value !== "sim" && !f.key.value.trim())) { f.mode.value = "house"; Hypotheses.refresh(); } }      // chosen before this page was reloaded, or there is no key for the real model
     $("nav-shared").hidden = !(may.results || opened);
+    if (typeof about !== "undefined" && about?.hypotheses) Hypotheses.draw();      // the team may ask for more ideas
     if (typeof setupReady === "function") setupReady();
   }
   let settled = false;
@@ -72,6 +73,8 @@ const Server = (() => {
 // Which voice a run uses: "sim" is pretend, "live" is the visitor's own key, "house" is our key through the server.
 const isHouse = () => setup().mode.value === "house";
 const isReal = () => setup().mode.value !== "sim";
+// What one test may spend. Our server stops a guest at the daily amount, so a guest's test is planned for no more than that.
+const mostSpent = () => { const typed = Number(setup().limit.value), may = Server.may(); return isHouse() && !may.team && may.limit ? Math.min(typed, may.limit) : typed; };
 const sarvamKey = (house = isHouse()) => house ? Server.key() : setup().key.value.trim();
 // DeepSeek runs on a Sarvam key too, through Sarvam. So it needs no key of its own, and the team code is enough.
 const ideaKey = () => setup().key.value.trim() || (Server.may().team ? Server.key() : "");

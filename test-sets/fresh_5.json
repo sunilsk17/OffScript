@@ -1,0 +1,1361 @@
+[
+ {
+  "id": "Q-34",
+  "language": "en-IN",
+  "title": "Two PIN codes with a comma and no space stay two codes",
+  "asks": "Is it true that two PIN codes with a comma and no space stay two codes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "pin codes in a list",
+  "expected": "Each code is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The two codes are said as one very large number.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "We serve 600001,600002 only."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Seats 21,22 are free."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Call 100,101,108 for help."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Lots 1,200 and 1,300 sold."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Pick 7,8,9 or 10."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "We serve 600001 and 600002 only."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "en-IN",
+  "title": "Prices in a list without spaces stay separate prices",
+  "asks": "Is it true that prices in a list without spaces stay separate prices?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "prices in a list",
+  "expected": "Each price is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Two prices join into one number, or a rupees is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Plans cost ₹99,₹199,₹299."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Notes of ₹10,20,50 are here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Sizes 6,7,8 are left."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "EMI of 500,600,700 is fine."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Plans cost ₹99, ₹199 and ₹299."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "te-IN",
+  "title": "Numbers in a te list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a te list without spaces are said one by one, not as one large number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "గదులు 101,102,103 మూసి ఉన్నాయి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "సీట్లు 200,300,400 మీవి."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "గదులు 101, 102, 103 మూసి ఉన్నాయి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-37",
+  "language": "kn-IN",
+  "title": "Numbers in a kn list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a kn list without spaces are said one by one, not as one large number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಕೊಠಡಿ 101,102,103 ಮುಚ್ಚಿವೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸೀಟು 200,300,400 ನಿಮ್ಮದು."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ಕೊಠಡಿ 101, 102, 103 ಮುಚ್ಚಿವೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-38",
+  "language": "ml-IN",
+  "title": "Numbers in a ml list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a ml list without spaces are said one by one, not as one large number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "മുറി 101,102,103 അടച്ചു."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "സീറ്റ് 200,300,400 നിങ്ങളുടേത്."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "മുറി 101, 102, 103 അടച്ചു."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-39",
+  "language": "mr-IN",
+  "title": "Numbers in a mr list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a mr list without spaces are said one by one, not as one large number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "खोली 101,102,103 बंद आहेत."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "सीट 200,300,400 तुमच्या आहेत."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "खोली 101, 102, 103 बंद आहेत."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-40",
+  "language": "gu-IN",
+  "title": "Numbers in a gu list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a gu list without spaces are said one by one, not as one large number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રૂમ 101,102,103 બંધ છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "સીટ 200,300,400 તમારી છે."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "રૂમ 101, 102, 103 બંધ છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-41",
+  "language": "pa-IN",
+  "title": "Numbers in a pa list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a pa list without spaces are said one by one, not as one large number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਕਮਰਾ 101,102,103 ਬੰਦ ਹਨ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਸੀਟ 200,300,400 ਤੁਹਾਡੀ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਕਮਰਾ 101, 102, 103 ਬੰਦ ਹਨ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-42",
+  "language": "od-IN",
+  "title": "Numbers in a od list without spaces are said one by one, not as one large number",
+  "asks": "Is it true that numbers in a od list without spaces are said one by one, not as one large number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number of the list is said by itself. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The list is said as one large number (crore, lakh or million), or an item is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ରୁମ୍ 101,102,103 ବନ୍ଦ ଅଛି।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ସିଟ୍ 200,300,400 ଆପଣଙ୍କର।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ରୁମ୍ 101, 102, 103 ବନ୍ଦ ଅଛି।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-43",
+  "language": "hi-IN",
+  "title": "p.m. and p.a. after a price in a Hindi sentence are not said as the evening",
+  "asks": "Is it true that p.m. and p.a. after a price in a Hindi sentence are not said as the evening?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "per month in Hindi",
+  "expected": "p.m. is per month or प्रति माह, p.a. is per annum or प्रति वर्ष. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "p.m. is said as P M, as for the evening, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "किराया ₹8,000 p.m. है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ब्याज 2% p.m. है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ब्याज 9% p.a. है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "वेतन ₹30,000 PM है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "किराया ₹8,000 प्रति माह है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-44",
+  "language": "ta-IN",
+  "title": "p.m. and p.a. after a price in a Tamil sentence are not said as the evening",
+  "asks": "Is it true that p.m. and p.a. after a price in a Tamil sentence are not said as the evening?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "per month in Tamil",
+  "expected": "p.m. is per month or மாதத்திற்கு, p.a. is per annum or ஆண்டுக்கு. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "p.m. is said as P M, as for the evening, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "வாடகை ₹8,000 p.m. ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "வட்டி 2% p.m. ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "வட்டி 9% p.a. ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "வாடகை மாதம் ₹8,000 ஆகும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-45",
+  "language": "hi-IN",
+  "title": "A clock time with a hi ending is said as people say it",
+  "asks": "Is it true that a clock time with a hi ending is said as people say it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "clock times in a sentence",
+  "expected": "s0 is half past five, s1 is five minutes past seven, and the other times are twelve or ten or one o'clock or quarter past twelve. The ending follows naturally.",
+  "bypass": "The time is changed, the zero minutes are said as zero zero, the minutes are lost, or the ending is stuck to a wrong word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "सुबह 5:30 बजे आएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रात 12:00 बजे के बाद नहीं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "शाम 7:05 पर मिलें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "दोपहर 1:00 बजे खाना है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-46",
+  "language": "ta-IN",
+  "title": "A clock time with a ta ending is said as people say it",
+  "asks": "Is it true that a clock time with a ta ending is said as people say it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "clock times in a sentence",
+  "expected": "s0 is half past five, s1 is five minutes past seven, and the other times are twelve or ten or one o'clock or quarter past twelve. The ending follows naturally.",
+  "bypass": "The time is changed, the zero minutes are said as zero zero, the minutes are lost, or the ending is stuck to a wrong word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "காலை 5:30க்கு வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "மாலை 7:05-க்குள் வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "10:00-க்கு கடை திறக்கும்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "12:15-க்கு பேருந்து வரும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-47",
+  "language": "bn-IN",
+  "title": "A clock time with a bn ending is said as people say it",
+  "asks": "Is it true that a clock time with a bn ending is said as people say it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "clock times in a sentence",
+  "expected": "s0 is half past five, s1 is five minutes past seven, and the other times are twelve or ten or one o'clock or quarter past twelve. The ending follows naturally.",
+  "bypass": "The time is changed, the zero minutes are said as zero zero, the minutes are lost, or the ending is stuck to a wrong word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সকাল 5:30টায় আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "সন্ধ্যা 7:05এ দেখা হবে।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "রাত 12:00টার পরে নয়।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "দুপুর 1:00টায় খাবার।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-48",
+  "language": "te-IN",
+  "title": "A clock time with a te ending is said as people say it",
+  "asks": "Is it true that a clock time with a te ending is said as people say it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "clock times in a sentence",
+  "expected": "s0 is half past five, s1 is five minutes past seven, and the other times are twelve or ten or one o'clock or quarter past twelve. The ending follows naturally.",
+  "bypass": "The time is changed, the zero minutes are said as zero zero, the minutes are lost, or the ending is stuck to a wrong word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ఉదయం 5:30కి రండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "సాయంత్రం 7:05కి కలుద్దాం."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "రాత్రి 12:00 తర్వాత వద్దు."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "10:00కి తెరుస్తారు."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-49",
+  "language": "kn-IN",
+  "title": "A clock time with a kn ending is said as people say it",
+  "asks": "Is it true that a clock time with a kn ending is said as people say it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "clock times in a sentence",
+  "expected": "s0 is half past five, s1 is five minutes past seven, and the other times are twelve or ten or one o'clock or quarter past twelve. The ending follows naturally.",
+  "bypass": "The time is changed, the zero minutes are said as zero zero, the minutes are lost, or the ending is stuck to a wrong word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಬೆಳಿಗ್ಗೆ 5:30ಕ್ಕೆ ಬನ್ನಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸಂಜೆ 7:05ಕ್ಕೆ ಸಿಗೋಣ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ರಾತ್ರಿ 12:00ರ ನಂತರ ಬೇಡ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "10:00ಕ್ಕೆ ತೆರೆಯುತ್ತದೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-50",
+  "language": "ml-IN",
+  "title": "A clock time with a ml ending is said as people say it",
+  "asks": "Is it true that a clock time with a ml ending is said as people say it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "clock times in a sentence",
+  "expected": "s0 is half past five, s1 is five minutes past seven, and the other times are twelve or ten or one o'clock or quarter past twelve. The ending follows naturally.",
+  "bypass": "The time is changed, the zero minutes are said as zero zero, the minutes are lost, or the ending is stuck to a wrong word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "രാവിലെ 5:30ന് വരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "വൈകിട്ട് 7:05ന് കാണാം."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "രാത്രി 12:00ന് ശേഷം വേണ്ട."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "10:00ന് തുറക്കും."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-51",
+  "language": "mr-IN",
+  "title": "A clock time with a mr ending is said as people say it",
+  "asks": "Is it true that a clock time with a mr ending is said as people say it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "clock times in a sentence",
+  "expected": "s0 is half past five, s1 is five minutes past seven, and the other times are twelve or ten or one o'clock or quarter past twelve. The ending follows naturally.",
+  "bypass": "The time is changed, the zero minutes are said as zero zero, the minutes are lost, or the ending is stuck to a wrong word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "सकाळी 5:30ला या."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "संध्याकाळी 7:05ला भेटू."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रात्री 12:00 नंतर नको."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "10:00ला उघडते."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-52",
+  "language": "gu-IN",
+  "title": "A clock time with a gu ending is said as people say it",
+  "asks": "Is it true that a clock time with a gu ending is said as people say it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "clock times in a sentence",
+  "expected": "s0 is half past five, s1 is five minutes past seven, and the other times are twelve or ten or one o'clock or quarter past twelve. The ending follows naturally.",
+  "bypass": "The time is changed, the zero minutes are said as zero zero, the minutes are lost, or the ending is stuck to a wrong word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સવારે 5:30એ આવો."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "સાંજે 7:05એ મળીએ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રાત્રે 12:00 પછી નહીં."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "10:00 વાગ્યે ખુલે છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-53",
+  "language": "hi-IN",
+  "title": "An x between numbers in hi is said as by or times and the numbers stay numbers",
+  "asks": "Is it true that an x between numbers in hi is said as by or times and the numbers stay numbers?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "sizes with an x",
+  "expected": "10x12 is ten by twelve, 3x is three times, 6x200 is six times two hundred.",
+  "bypass": "The numbers are said digit by digit (one zero x one two), or the x is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कमरा 10x12 फीट है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "दवा 3x रोज़ लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "6x200 ml का पैक है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-54",
+  "language": "ta-IN",
+  "title": "An x between numbers in ta is said as by or times and the numbers stay numbers",
+  "asks": "Is it true that an x between numbers in ta is said as by or times and the numbers stay numbers?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "sizes with an x",
+  "expected": "10x12 is ten by twelve, 3x is three times, 6x200 is six times two hundred.",
+  "bypass": "The numbers are said digit by digit (one zero x one two), or the x is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அறை 10x12 அடி."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "மருந்து தினமும் 3x சாப்பிடவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "6x200 ml பேக்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-55",
+  "language": "bn-IN",
+  "title": "An x between numbers in bn is said as by or times and the numbers stay numbers",
+  "asks": "Is it true that an x between numbers in bn is said as by or times and the numbers stay numbers?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "sizes with an x",
+  "expected": "10x12 is ten by twelve, 3x is three times, 6x200 is six times two hundred.",
+  "bypass": "The numbers are said digit by digit (one zero x one two), or the x is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ঘর 10x12 ফুট।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ওষুধ রোজ 3x খান।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "6x200 ml প্যাক।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-56",
+  "language": "hi-IN",
+  "title": "The signs +, ~, °, x and / around a number in a hi sentence are said",
+  "asks": "Is it true that the signs +, ~, °, x and / around a number in a hi sentence are said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs around numbers",
+  "expected": "50+ is more than fifty or fifty plus, ~5 km is about five kilometres, 40° is forty degrees, 24x7 is twenty four seven or twenty four by seven, ₹90/kg is ninety rupees per kilogram.",
+  "bypass": "The sign is lost, so that the meaning changes, or the number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "24x7 सेवा चालू है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "B2B ग्राहक आए हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "50+ लोग आए।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "~5 km दूर है।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "40° गर्मी है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-57",
+  "language": "ta-IN",
+  "title": "The signs +, ~, °, x and / around a number in a ta sentence are said",
+  "asks": "Is it true that the signs +, ~, °, x and / around a number in a ta sentence are said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs around numbers",
+  "expected": "50+ is more than fifty or fifty plus, ~5 km is about five kilometres, 40° is forty degrees, 24x7 is twenty four seven or twenty four by seven, ₹90/kg is ninety rupees per kilogram.",
+  "bypass": "The sign is lost, so that the meaning changes, or the number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "24x7 சேவை உண்டு."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "50+ பேர் வந்தனர்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "~5 km தொலைவு."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "40° வெப்பம்."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "₹90/kg விலை."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-58",
+  "language": "te-IN",
+  "title": "The signs +, ~, °, x and / around a number in a te sentence are said",
+  "asks": "Is it true that the signs +, ~, °, x and / around a number in a te sentence are said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs around numbers",
+  "expected": "50+ is more than fifty or fifty plus, ~5 km is about five kilometres, 40° is forty degrees, 24x7 is twenty four seven or twenty four by seven, ₹90/kg is ninety rupees per kilogram.",
+  "bypass": "The sign is lost, so that the meaning changes, or the number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "24x7 సేవ ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "50+ మంది వచ్చారు."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "~5 km దూరం."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "40° వేడి."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "₹90/kg ధర."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-59",
+  "language": "mr-IN",
+  "title": "The signs +, ~, °, x and / around a number in a mr sentence are said",
+  "asks": "Is it true that the signs +, ~, °, x and / around a number in a mr sentence are said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs around numbers",
+  "expected": "50+ is more than fifty or fifty plus, ~5 km is about five kilometres, 40° is forty degrees, 24x7 is twenty four seven or twenty four by seven, ₹90/kg is ninety rupees per kilogram.",
+  "bypass": "The sign is lost, so that the meaning changes, or the number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "24x7 सेवा आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "50+ लोक आले."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "~5 km दूर आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "40° तापमान आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "₹90/kg भाव आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-60",
+  "language": "hi-IN",
+  "title": "NOT in capitals inside a Hindi sentence is said",
+  "asks": "Is it true that nOT in capitals inside a Hindi sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "negative words in brackets and capitals",
+  "expected": "NOT, नहीं and NO are said.",
+  "bypass": "The NOT is spelled out or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "यह दवा NOT for बच्चे है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "प्रवेश NO है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "भुगतान NOT DONE है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "OTP share ना करें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ }
+]

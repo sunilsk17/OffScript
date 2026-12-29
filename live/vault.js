@@ -190,19 +190,23 @@ const Vault = (() => {
   }
   async function show(id) {
     if (location.hash === "#runs") Insight.runs();
-    if (state?.run.id !== id || state.replay) return;
-    const says = await status(state.run), box = $("run-store");
+    if (!state || state.replay || !state.homes.some(home => home.run.id === id)) return;
+    // The parts of a test are stored one by one, and shown as one: whatever still needs something comes first.
+    const mine = state.homes.map(home => home.run.id), all = (await Promise.all(mine.map(async one => { const run = await current(one), words = run && await status(run); return words && { one, words }; }))).filter(Boolean), box = $("run-store");
+    const says = (all.find(row => row.words[1] === " bad") || all.find(row => row.words[1] === " none") || all.find(row => row.words[2]) || all.at(-1))?.words;
     box.hidden = !says;
-    if (says) box.replaceChildren(make("span", { className: "tag" + says[1], textContent: says[0] }), ...(says[2] && !state.going ? [button(says[2], () => store(id), { className: "text" })] : []));
+    if (says) box.replaceChildren(make("span", { className: "tag" + says[1], textContent: says[0] }), ...(says[2] && !state.going ? [button(says[2], () => { for (const row of all) if (row.words[2]) store(row.one); }, { className: "text" })] : []));
   }
 
   // Reading
 
+  const halves = new Map();      // folders whose upload never finished, so they have no summary. Asked for again only when something in them changes
   async function list(root = "runs") {
     let rows;
     try { rows = await (await ask(`/api/datasets/${where()}/tree/main/${root}?limit=1000`)).json(); }
     catch (error) { if (error.status === 404 && (await ask(`/api/datasets/${where()}`)).ok) return []; throw error; }     // nothing stored yet
-    const found = await Promise.all(rows.filter(row => row.type === "directory").map(async row => { try { return { folder: row.path, ...JSON.parse(await read(`${row.path}/summary.json`)) }; } catch (error) { if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
+    const runs = rows.filter(row => row.type === "directory" && !/\/_[^/]*$/.test(row.path) && !(row.oid && halves.get(row.path) === row.oid));
+    const found = await Promise.all(runs.map(async row => { try { return { folder: row.path, ...JSON.parse(await read(`${row.path}/summary.json`)) }; } catch (error) { if (error.status === 404) halves.set(row.path, row.oid); if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
     return found.filter(row => row?.offscript === "stored run" && row.version === 1).sort((a, b) => b.created - a.created);
   }
   async function fetchRun(row, say = () => {}, sound = true) {

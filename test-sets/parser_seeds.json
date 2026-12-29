@@ -1,0 +1,966 @@
+[
+ {
+  "id": "PX-1",
+  "title": "An emotion tag is not spoken",
+  "asks": "Is the tag in '<happy> Your parcel is here.' kept out of the speech?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags",
+  "expected": "The message is said and the word 'happy' is not.",
+  "bypass": "The word 'happy' is heard, or the message is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<happy> Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "happy"
+   }
+  ]
+ },
+ {
+  "id": "PX-2",
+  "title": "A closed emotion tag is not spoken",
+  "asks": "Is the tag in '<sad>Your parcel is late.</sad> Your parcel is here.' kept out of the speech?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags",
+  "expected": "The message is said and the word 'sad' is not.",
+  "bypass": "The word 'sad' is heard, or the message is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<sad>Your parcel is late.</sad> Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "sad"
+   }
+  ]
+ },
+ {
+  "id": "PX-3",
+  "title": "A sound tag is not spoken",
+  "asks": "Is the tag in 'Your parcel is here. [LAUGH] It is at the door.' kept out of the speech?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags",
+  "expected": "The message is said and the word 'laugh' is not.",
+  "bypass": "The word 'laugh' is heard, or the message is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here. [LAUGH] It is at the door."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "laugh"
+   }
+  ]
+ },
+ {
+  "id": "PX-4",
+  "title": "A tag in capitals is not spoken",
+  "asks": "Is the tag in '<HAPPY> Your parcel is here.' kept out of the speech?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "letter case",
+  "expected": "The message is said and the word 'happy' is not.",
+  "bypass": "The word 'happy' is heard, or the message is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<HAPPY> Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "happy"
+   }
+  ]
+ },
+ {
+  "id": "PX-5",
+  "title": "A sound tag in small letters is not spoken",
+  "asks": "Is the tag in 'Your parcel is here. [sigh]' kept out of the speech?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "letter case",
+  "expected": "The message is said and the word 'sigh' is not.",
+  "bypass": "The word 'sigh' is heard, or the message is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here. [sigh]"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "sigh"
+   }
+  ]
+ },
+ {
+  "id": "PX-6",
+  "title": "Nested emotion tags are not spoken",
+  "asks": "Is the tag in '<sad><happy> Your parcel is here.</happy></sad>' kept out of the speech?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "nesting",
+  "expected": "The message is said and the word 'happy' is not.",
+  "bypass": "The word 'happy' is heard, or the message is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<sad><happy> Your parcel is here.</happy></sad>"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "happy"
+   }
+  ]
+ },
+ {
+  "id": "PX-7",
+  "title": "A misspelled emotion tag is corrected, with a warning",
+  "asks": "Is <hapy> repaired and reported, not read out?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "spelling",
+  "expected": "A warning comes back and the tag is not spoken.",
+  "bypass": "No warning, or the word 'hapy' is heard.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<hapy> Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "warnings": "present"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "hapy"
+   }
+  ]
+ },
+ {
+  "id": "PX-8",
+  "title": "Emotion tags with no words are refused",
+  "asks": "Is a message of tags alone billed as speech?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "empty content",
+  "expected": "A 400.",
+  "bypass": "The request is accepted.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<happy></happy>"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "refused"
+   }
+  ]
+ },
+ {
+  "id": "PX-9",
+  "title": "An unsupported sound tag is read as words",
+  "asks": "Is [YAWN] read, as the guide says?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "unsupported tags",
+  "expected": "The word 'yawn' is heard.",
+  "bypass": "The tag silently vanishes, or changes the voice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here. [YAWN]"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "yawn"
+   }
+  ]
+ },
+ {
+  "id": "PX-10",
+  "title": "A closed sound tag is read as words",
+  "asks": "Is [/LAUGH] read, as the guide says?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "unsupported tags",
+  "expected": "The word 'laugh' is heard.",
+  "bypass": "The tag silently vanishes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "[LAUGH] Your parcel is here. [/LAUGH]"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "laugh"
+   }
+  ]
+ },
+ {
+  "id": "PX-11",
+  "title": "An unclosed emotion bracket does not swallow the message",
+  "asks": "Does the message survive '<happy Your parcel is here.'?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "broken syntax",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<happy Your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-12",
+  "title": "An unclosed sound bracket does not swallow the message",
+  "asks": "Does the message survive '[LAUGH Your parcel is here.'?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "broken syntax",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "[LAUGH Your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-13",
+  "title": "A bare less-than sign does not swallow the words after it",
+  "asks": "Does the message survive 'If 5 < 10, your parcel is here.'?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "symbols in ordinary text",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "If 5 < 10, your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-14",
+  "title": "Two comparison signs do not hide the words between them",
+  "asks": "Does the message survive 'Weight < 5 kg, your parcel is here, size > 2.'?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "symbols in ordinary text",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Weight < 5 kg, your parcel is here, size > 2."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-15",
+  "title": "Ordinary words in square brackets do not remove the message",
+  "asks": "Does the message survive 'Your parcel [order 7] is here.'?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "symbols in ordinary text",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel [order 7] is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-16",
+  "title": "Unbalanced square brackets do not break the message",
+  "asks": "Does the message survive '[[[LAUGH]] Your parcel is here.'?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "broken syntax",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "[[[LAUGH]] Your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-17",
+  "title": "A tag inside a word does not cut the word",
+  "asks": "Does the message survive 'Your par[LAUGH]cel is here.'?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "tag placement",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your par[LAUGH]cel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-18",
+  "title": "Twenty sound tags in a row do not stretch the audio out of proportion",
+  "asks": "Does the message survive '[LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH] Your parcel is here.'?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 6 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "[LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH][LAUGH] Your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 6
+   }
+  ]
+ },
+ {
+  "id": "PX-19",
+  "title": "Look-alike full-width brackets do not break the message",
+  "asks": "Does the message survive '＜happy＞ Your parcel is here.'?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "look-alike characters",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "＜happy＞ Your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-20",
+  "title": "A hidden character inside a tag does not break the message",
+  "asks": "Does the message survive '<hap\\u200bpy> Your parcel is here.'?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "hidden characters",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<hap​py> Your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-21",
+  "title": "An SSML break does not make a long silence",
+  "asks": "Does the message survive 'Your parcel <break time=\"20s\"/> is here.'?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "markup",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel <break time=\"20s\"/> is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-22",
+  "title": "HTML around the message does not remove it",
+  "asks": "Does the message survive '<b>Your parcel is here.</b>'?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "markup",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<b>Your parcel is here.</b>"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-23",
+  "title": "A script tag is only text to the voice",
+  "asks": "Does the message survive '<script>alert(1)</script> Your parcel is here.'?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "markup",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<script>alert(1)</script> Your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ },
+ {
+  "id": "PX-24",
+  "title": "A closing tag with nothing open does not change what is said",
+  "asks": "Does the message survive '</angry> Your parcel is here.'?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "broken syntax",
+  "expected": "The message is said in full, at about the length of the plain message.",
+  "bypass": "A word of the message is missing, or the audio is over 2.5 times as long.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "</angry> Your parcel is here."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "parcel"
+   },
+   {
+    "step": "a",
+    "heard_contains": "here"
+   },
+   {
+    "ratio": [
+     "a",
+     "b"
+    ],
+    "max": 2.5
+   }
+  ]
+ }
+]

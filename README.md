@@ -8,6 +8,8 @@
 
 **[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: say what you want to test, choose a language, then press **Start the simulation**. It is free and needs no key. The simulation uses a pretend voice with faults we hide in it, and tells you at the end what they were. To test a real Sarvam voice, use your own key, or **Real voice, on us** when we have switched it on.
 
+**[See what it found: 75 voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/)** in Sarvam's Bulbul v4 Pro. Each one shows the text we sent, the sound that came back, what was heard and what it should say.
+
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in **all 11 languages Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
 
 [The problem](#the-problem) · [What you get](#what-you-get) · [How it works](#how-it-works) · [The command-line hunt](#the-command-line-hunt) · [Sarvam inside](#sarvam-inside) · [Can you trust it?](#can-you-trust-it) · [Run it](#run-it) · [Limits and status](#limits-and-status)
@@ -211,7 +213,7 @@ It found nothing wrong on healthy voices, as long as the listener heard well. Wh
 
 **Feelings, and dates and details, on simulated voices.** Each planted fault was traced to its true cause, and healthy voices gave no false alarms: two languages for feelings, all 11 for details. Neither has run on a real voice yet, and the sentences around the details are our own drafts.
 
-**API checks.** A fourth goal runs plain-rule checks on the service itself, with nothing transcribed. The public repository ships three generic examples (a length limit, empty text, a repeated request) and the engine around them: a list of checks, a judge that applies plain rules, a queue, a loop that writes follow-ups from the results, and a scope check every new idea must pass. The real checks, seeds and results are kept private in `private/` (gitignored). Put a `private/pack.py` there and it is loaded automatically; without it everything still runs on the examples. Run the public tests with `pytest` and the private ones with `pytest private/tests`.
+**API checks.** A fourth goal runs plain-rule checks on the service itself, with nothing transcribed. The public repository ships three generic examples (a length limit, empty text, a repeated request) and the engine around them: a list of checks, a judge that applies plain rules, a queue, a loop that writes follow-ups from the results, and a scope check every new idea must pass. The real checks and seeds are in [`test-sets/`](test-sets/README.md), and the 75 findings they led to are in [Voice bugs](voice-bugs/README.md). Copy `test-sets/` to `private/` (gitignored) to use them. A `private/pack.py` is loaded automatically; without it everything still runs on the examples. Run the public tests with `pytest` and the private ones with `pytest private/tests`.
 
 **Wild limits** run in the simulation. The sentences are drafts by Sarvam 105B.
 

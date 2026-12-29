@@ -4,7 +4,7 @@
 const Board = (() => {
   const NEEDS = { "second key": "A second key", feelings: "Feelings in the voice settings", flash: "A Flash voice", owner: "The owner's OK", websocket: "The command line" };
   const GOOD = ["held", "noted", "survived"], FEW = 3, MOST = 8, picks = { text: "", seed: "", origin: "", status: "", queue: "" };
-  let cache = { rows: [], past: [] }, note = "", busy = false, all = false;
+  let cache = { rows: [], past: [] }, note = "", busy = false, all = false, progress = null;
   const { toggle, queueable, scoutNow, importScout, statusOf, tone, setOption, options, count } = Hypotheses;
   const unpick = () => { for (const key of Object.keys(picks)) picks[key] = ""; };
   const change = () => { Hypotheses.draw(); setupReady(); };
@@ -28,28 +28,33 @@ const Board = (() => {
 
   // Who writes new ideas, and how
   function scoutPanel() {
-    const typing = document.activeElement?.id === "focus-text", at = typing && document.activeElement.selectionStart;
-    const o = options(), f = setup(), live = isReal(), api = f.goal.value === "api", auto = o.mode === "auto";
+    const typing = document.activeElement?.id === "focus-text", at = typing && document.activeElement.selectionStart, counting = document.activeElement?.id === "scout-count";
+    const o = options(), f = setup(), live = isReal(), auto = o.mode === "auto", voice = Hypotheses.voicePanel();
     const engine = f.ideas.value.trim() ? "DeepSeek" : ideaKey() ? "DeepSeek via Sarvam" : "Built-in code";
     const seg = (label, on, pick) => make("button", { type: "button", ariaPressed: String(on), textContent: label, onclick: pick });
     const target = value => () => { const radio = [...document.querySelectorAll('#start [name="mode"]')].find(node => node.value === value); radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); };
-    const picker = make("select", { ariaLabel: "How many ideas", onchange: event => setOption({ count: Number(event.target.value) }) }, [3, 5, 10].map(n => make("option", { value: n, textContent: `${n} ideas`, selected: n === o.count })));
-    const ready = make("button", { className: "go", type: "button", textContent: "Set up an auto run", onclick: () => { f.goal.value = "api"; drawPlan(); goTo("set-review"); } });
-    const copy = !auto ? `Writes new ideas from the ${Object.keys(about.seeds || {}).length} seeds and ${about.hypotheses.length} built-in checks${f.share.checked || engine === "Built-in code" ? `, and what ${many(cache.past.length, "earlier test")} found` : ""}. They are added below, already ticked. Nothing runs until you press Start.`
-      : `The agent writes ideas, tests them, judges the results and follows up, until you press Stop or it reaches your limit.${api ? " Press Start below." : " It needs the kind “The service only”."}`;
+    // The team may type any number. Nothing is redrawn while typing, or the button would move away under the pointer.
+    const team = Server.may().team, picker = make("input", { id: "scout-count", type: "number", min: 1, ...(team ? {} : { max: 10 }), value: Hypotheses.wanted(), ariaLabel: "How many ideas", title: team ? "Any number. They are written ten at a time." : "Up to 10. The team code lifts this limit.",
+      oninput: () => { Hypotheses.keepCount(picker.value); }, onkeydown: event => { if (event.key === "Enter") event.preventDefault(); } });      // Enter would start a run
+    const write = make("button", { className: "go", type: "button", textContent: !progress ? "Write new ideas" : progress?.of > 10 ? `Writing, ${progress.made} of ${progress.of}…` : "Writing…", disabled: Boolean(progress), onclick: scoutNow });
+    const stop = progress?.of > 10 ? button(progress.stop ? "Stopping after this batch…" : "Stop", () => Hypotheses.stopWriting(), { className: "text", disabled: progress.stop }) : "";
+    const copy = !auto ? `Writes new ideas from the ${Object.keys(about.seeds || {}).length} seeds and ${about.hypotheses.length} built-in checks${f.share.checked || engine === "Built-in code" ? `, and what ${many(cache.past.length, "earlier test")} found` : ""}. Half are checks with steps, half are one thing written two ways, for areas that research lists. They are added below, already ticked. Nothing runs until you press Start.`
+      : "In the first part of the test the agent writes checks, tests them, judges the results and follows up, until its share of your limit is used. Then the other parts run. Press Start below.";
     $("hyp-scout").replaceChildren(
       make("div", {}, make("b", {}, "Scout ", make("span", { className: "engine", textContent: engine })), make("p", { className: "soft", textContent: copy }),
         engine === "Built-in code" ? make("p", { className: "soft" }, "Built-in code only knows a few ideas. ", make("a", { href: "#settings", textContent: "Add a key" }), " and DeepSeek writes them.") : make("p", { className: "soft", textContent: `Each burst costs a few paise of your ${engine === "DeepSeek" ? "DeepSeek" : "Sarvam"} credits${live ? "" : ", also while testing a simulation"}.` }),
         intent,
         make("p", { className: "soft", textContent: engine === "Built-in code" ? "Only DeepSeek can follow what you type here. Built-in code ignores it." : "New ideas follow what you type here. It is sent to DeepSeek, so leave out keys and private details." }),
-        note ? make("p", { className: "scouted", role: "status", textContent: note }) : ""),
+        voice.papers,
+        note || voice.note ? make("p", { className: "scouted", role: "status", textContent: [note && `Checks: ${note}`, voice.note && `Written two ways: ${voice.note}`].filter(Boolean).join(" ") }) : ""),
       make("div", { className: "scout-side" },
         make("div", { className: "line" },
           make("div", { className: "seg-field" }, make("span", { className: "seg-label", textContent: "How Scout works" }), make("div", { className: "seg", role: "group", ariaLabel: "How Scout works" }, seg("Manual (burst)", !auto, () => setOption({ mode: "manual" })), seg("Auto", auto, () => setOption({ mode: "auto" })))),
           make("div", { className: "seg-field" }, make("span", { className: "seg-label", textContent: "Test on" }), make("div", { className: "seg", role: "group", ariaLabel: "Test on" }, seg("Simulation", !live, target("sim")), Server.may().tests ? seg("Real voice, on us", isHouse(), target("house")) : "", seg("Real Sarvam models", live && !isHouse(), target("live"))))),
-        make("div", { className: "scout-actions" }, ...(auto ? [api ? "" : ready] : [picker, make("button", { className: "go", type: "button", textContent: busy ? "Writing…" : "Write new ideas", disabled: busy, onclick: scoutNow })]),
+        make("div", { className: "scout-actions" }, ...(auto ? [] : [make("label", { className: "how-many" }, picker, "ideas"), write, stop]),
           make("label", { className: "text file" }, "Add ideas from a file", make("input", { type: "file", accept: ".json,application/json", onchange: importScout }))),
         make("label", { className: "tick" }, make("input", { type: "checkbox", checked: o.listen, onchange: event => setOption({ listen: event.target.checked }) }), "Judge with Sarvam 105B and Prism (Saaras transcribes every clip)")));
+    if (counting) $("scout-count")?.focus();
     if (typing) { $("focus-text").focus(); $("focus-text").setSelectionRange(at, at); }
   }
 
@@ -65,6 +70,7 @@ const Board = (() => {
   }
 
   // The plain-language category and the raw internal code, so a reader is not left decoding "C1-x1".
+  function sayRuns() { const says = Hypotheses.sayTicked(Suite.parts()); $("svc-about").textContent = says ? `Will run: ${says}.` : "None of these will run."; }
   const catOf = row => about.categories?.[row.seed] || (row.seed === "new" ? "New idea" : row.seed);
   const codeOf = row => row.id && !["New", "Cause"].includes(row.id) ? row.id : row.seed;
   // One short verdict line for a tested idea, so the result reads as a sentence, not a status word.
@@ -98,7 +104,7 @@ const Board = (() => {
     const main = make("tr", { className: "row", tabIndex: 0, ariaExpanded: String(Boolean(open[row.key])) },
       make("td", { className: "q" }, queueable(row) ? make("input", { type: "checkbox", checked: queued.has(row.key), ariaLabel: `Test: ${row.title}`, onclick: event => event.stopPropagation(), onchange: event => { toggle(row, event.target.checked); change(); } }) : ""),
       make("td", { className: "name" }, make("b", {}, row.title), make("span", { textContent: row.asks }), make("small", { className: isNew(row) ? "from new" : "from", textContent: fromOf(row) }), verdict ? make("small", { className: "verdict", textContent: verdict }) : ""),
-      make("td", { className: "cat" }, make("span", { className: "badge", textContent: catOf(row) }), make("small", { className: "code", title: idHint(row) }, make("span", { className: "info", textContent: "\u24D8 " }), code)),
+      make("td", { className: "cat" }, make("span", { className: "badge", textContent: catOf(row) }), Hypotheses.queueable(row) && make("small", { className: "runs-in", textContent: `Part: ${GOALS[row.pair ? "pairs" : "api"]}` }), make("small", { className: "code", title: idHint(row) }, make("span", { className: "info", textContent: "\u24D8 " }), code)),
       make("td", {}, make("span", { className: `badge ${result.mood}`, textContent: result.text + (row.last?.sim ? ", simulated" : "") }), waits ? make("small", { textContent: "Fixed, not run again yet" }) : "", row.last?.judge?.runs > 1 ? make("small", { textContent: `${row.last.judge.runs} fresh runs` }) : "", row.last?.all?.length > 1 ? make("small", { textContent: row.last.status === "broke" ? brokeIn(row.last.all) : many(row.last.all.length, "language") }) : "", row.last?.review ? make("small", { textContent: `You: ${row.last.review.verdict}` }) : ""),
       make("td", {}, row.severity ? make("span", { className: `sev ${row.severity}`, textContent: row.severity }) : ""));
     const detail = () => {
@@ -183,6 +189,8 @@ const Board = (() => {
   }
 
   function moreOf(row) {
+    if (row.pair) return make("tr", { className: "more" }, make("td", { colSpan: 5 }, make("p", {}, make("b", { textContent: "Should sound the same: " }), row.pair.pairs.map(([one, two]) => `“${one}” and “${two}”`).join("; ")), soft(row.pair.asks || ""),
+      row.pair.paper ? make("p", { className: "soft" }, "From a new paper, not checked by us: ", Hypotheses.paperLink(row.pair.paper), `, which says “${row.pair.paper.quote}”`) : "", soft(row.last ? `Last result: ${row.last.detail} The clips are in the run, under Saved runs.` : "Not tested yet.")));
     const last = row.last, agent = row.origin === "Agent", proof = last && !agent ? evidence(row) : null;
     const show = part => () => { proof.open = true; setTimeout(() => { const node = proof.querySelector(part); if (!node) return; if (node.tagName === "DETAILS") node.open = true; node.scrollIntoView({ behavior: "smooth", block: "center" }); }, 500); };
     const banner = last?.status === "broke" ? make("p", { className: "finding-link" }, last.sim ? "This broke in a simulation, so it says nothing about the real voice. " : "This reproduced on the real service and is logged as a finding. ", make("a", { href: "#findings", textContent: "Open in Findings \u2192" })) : null;
@@ -209,13 +217,12 @@ const Board = (() => {
 
   function render() {
     if (!about.hypotheses) return;
-    const data = Hypotheses.board(), queued = data.queued, rows = data.rows, api = setup().goal.value === "api", ticked = rows.filter(row => queued.has(row.key)).length;
-    ({ past: cache.past, busy, note } = { past: data.past, busy: data.busy, note: data.note });
-    const auto = options().mode === "auto" && api;
+    const data = Hypotheses.board(), queued = data.queued, rows = data.rows, ticked = rows.filter(row => queued.has(row.key)).length;
+    ({ past: cache.past, busy, note, progress } = data);
+    const auto = options().mode === "auto";
     $("service-ideas").hidden = false;
     $("ideas-count").textContent = `The ideas · ${many(rows.length, "idea")}${ticked ? `, ${ticked} ticked` : ""}`;
-    $("svc-about").textContent = auto ? "Auto mode runs the loop itself."
-      : count() ? `${api ? "Only the ticked ideas run." : "Ticked ideas run before the voice test, inside the same limit."}` : api ? "Nothing ticked, so only the ideas not tested yet run." : "Nothing ticked, so this run only tests the voice.";
+    sayRuns();
     // (b) In Auto, Scout writes and tests by itself, so the whole list collapses to one note.
     $("hyp-body").hidden = auto;
     $("hyp-auto-note").hidden = !auto;
@@ -235,10 +242,10 @@ const Board = (() => {
     $("hyp-list").replaceChildren(...shown.flatMap(row => line(row, queued)));
     $("hyp-empty").hidden = shown.length > 0;
     $("svc-more").replaceChildren(...(rows.length > FEW ? [button(all ? "Show fewer" : `Show all ${rows.length}, with filters`, () => { all = !all; unpick(); render(); }, { className: "text" })] : []),
-      ...(count() ? [button("Untick all", () => { Hypotheses.clear(); change(); }, { className: "text" })] : []));
+      ...(ticked ? [button("Untick all", () => { Hypotheses.clear(); change(); }, { className: "text" })] : []));
   }
 
   // Enter in a box of this list must not send the form it sits in.
   document.getElementById("ideas").addEventListener("keydown", event => { if (event.key === "Enter" && event.target.matches("input:not([type=checkbox])")) event.preventDefault(); });
-  return { render };
+  return { sayRuns, render };
 })();

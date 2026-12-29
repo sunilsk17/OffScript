@@ -3,7 +3,7 @@ import { existsSync, cpSync, mkdirSync, rmSync } from "node:fs";
 
 rmSync("public", { recursive: true, force: true });
 mkdirSync("public");
-for (const item of ["index.html", "tools.html", "listen.html", "live", "lines", "offscript", "voices.example.toml"]) {
+for (const item of ["index.html", "tools.html", "listen.html", "live", "lines", "offscript", "voice-bugs", "voices.example.toml"]) {
   cpSync(item, `public/${item}`, { recursive: true, filter: path => !path.includes("__pycache__") });
 }
 // "node build.mjs --local" also adds your private voice settings. Never put that copy online.

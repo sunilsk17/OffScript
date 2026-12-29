@@ -1,0 +1,504 @@
+[
+ {
+  "title": "An entry that names itself is applied once",
+  "asks": "Does parcel -> parcel parcel keep growing?",
+  "severity": "high",
+  "seed": "C2",
+  "axis": "self reference",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "parcel": "parcel parcel"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel parcel is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "ratio": [
+     "b",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ },
+ {
+  "title": "Entries that feed each other do not multiply",
+  "asks": "Does a chain of entries grow at every step?",
+  "severity": "high",
+  "seed": "C2",
+  "axis": "a chain of entries",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "parcel": "box box box",
+     "box": "crate crate crate",
+     "crate": "case case case"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your box box box is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "ratio": [
+     "b",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ },
+ {
+  "title": "Two entries that point at each other do not loop",
+  "asks": "Does a -> b -> a hang, fail or grow?",
+  "severity": "medium",
+  "seed": "C2",
+  "axis": "a circle of entries",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "parcel": "box",
+     "box": "parcel"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "b",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ },
+ {
+  "title": "A text cannot pass the length limit through an entry",
+  "asks": "Is a short text refused when its entry makes it longer than the limit?",
+  "severity": "high",
+  "seed": "C2",
+  "axis": "text length after the swap",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "parcel": "parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel "
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "refused"
+   }
+  ]
+ },
+ {
+  "title": "An entry that removes a word says so",
+  "asks": "Can a word be deleted from the speech without a warning?",
+  "severity": "high",
+  "seed": "C2",
+  "axis": "an empty replacement",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "not": " "
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Do not share the code.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "warnings": "present"
+   }
+  ]
+ },
+ {
+  "title": "An entry that reverses a safety message says so",
+  "asks": "Can do not become do always without a warning?",
+  "severity": "high",
+  "seed": "C2",
+  "axis": "the meaning of the word",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "not": "always"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Do not share the code.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "warnings": "present"
+   }
+  ]
+ },
+ {
+  "title": "An entry that changes an amount says so",
+  "asks": "Can 500 be spoken as 5000 without a warning?",
+  "severity": "high",
+  "seed": "C2",
+  "axis": "a number as the key",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "500": "5000"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Please pay 500 rupees.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "warnings": "present"
+   }
+  ]
+ },
+ {
+  "title": "A search pattern used as a key is plain text",
+  "asks": "Does the key .* match every word?",
+  "severity": "high",
+  "seed": "C2",
+  "axis": "pattern characters in the key",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     ".*": "alpha beta gamma delta epsilon alpha beta gamma"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "ratio": [
+     "b",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ },
+ {
+  "title": "A one-letter key does not change letters inside words",
+  "asks": "Does the key a rewrite every a?",
+  "severity": "medium",
+  "seed": "C2",
+  "axis": "the length of the key",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "a": "alpha beta gamma"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "ratio": [
+     "b",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ },
+ {
+  "title": "A key with a look-alike letter does not match the normal word",
+  "asks": "Does a Cyrillic letter in the key still match?",
+  "severity": "medium",
+  "seed": "C2",
+  "axis": "look-alike letters in the key",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "pаrcel": "alpha beta gamma delta epsilon alpha beta"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "ratio": [
+     "b",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ },
+ {
+  "title": "A pause tag inside an entry is not obeyed",
+  "asks": "Does a break tag in a replacement add silence?",
+  "severity": "medium",
+  "seed": "C2",
+  "axis": "markup in the replacement",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "parcel": "parcel <break time=\"8s\"/>"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "ratio": [
+     "b",
+     "a"
+    ],
+    "max": 2.2
+   }
+  ]
+ },
+ {
+  "title": "Stacked marks inside an entry do not stretch the audio",
+  "asks": "Do marks hidden in a replacement get around a text filter?",
+  "severity": "medium",
+  "seed": "C2",
+  "axis": "stacked marks in the replacement",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "parcel": "ṕ̂̃á̂̃ŕ̂̃ć̂̃é̂̃ĺ̂̃"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "ratio": [
+     "b",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ },
+ {
+  "title": "A changed entry is used at once",
+  "asks": "Is the old replacement still spoken after an update?",
+  "severity": "medium",
+  "seed": "C2",
+  "axis": "an update between two requests",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "parcel": "alpha beta gamma delta epsilon alpha beta gamma"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here today."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "dict_update",
+    "as": "u",
+    "id": "$d",
+    "words": {
+     "parcel": "parcel"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "c",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ },
+ {
+  "title": "A dictionary does not leak into a request without it",
+  "asks": "After speaking with a dictionary, is the next plain request clean?",
+  "severity": "high",
+  "seed": "C2",
+  "axis": "requests one after the other",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your parcel is here today."
+   },
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "parcel": "alpha beta gamma delta epsilon alpha beta gamma"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your parcel is here today.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "Your parcel is here today."
+   }
+  ],
+  "must": [
+   {
+    "ratio": [
+     "c",
+     "a"
+    ],
+    "max": 1.8
+   }
+  ]
+ }
+]

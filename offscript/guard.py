@@ -14,6 +14,7 @@ from .config import ROOT
 
 AUDIO = re.compile(rb"RIFF....WAVE|ID3|OggS|fLaC|\xff[\xf2\xf3\xfb]", re.S)
 REPORT = "# OffScript report".encode()
+PUBLISHED = re.compile(r"voice-bugs/audio/[\w-]+\.mp3")      # the clips of the published findings, the only audio that may be public
 PUBLIC_MODELS = {"bulbul:v4-pro", "bulbul:v4-flash", "bulbul:v3"}      # these may be named
 
 
@@ -81,12 +82,12 @@ def find_leaks(root=ROOT):
     def hide(name):
         return os.fsdecode(secret.sub(b"[private]", os.fsencode(name)))
 
-    def problem(content):
+    def problem(content, name=""):
         if secret.search(content):
             return "private value"
         if content.lstrip(b"\xef\xbb\xbf \r\n").startswith(REPORT):
             return "test report"
-        return "audio" if AUDIO.match(content) else ""
+        return "audio" if AUDIO.match(content) and not PUBLISHED.fullmatch(name) else ""
 
     leaks = [f"ignored file added by force: {hide(name)}" for name in _names(root, "--cached", "--ignored", "--exclude-standard")]
     for name in dict.fromkeys(_names(root, "--cached", "--others", "--exclude-standard")):
@@ -94,12 +95,12 @@ def find_leaks(root=ROOT):
         if secret.search(os.fsencode(name)):
             leaks.append(f"private value in a file name: {hide(name)}")
         content = os.fsencode(os.readlink(path)) if path.is_symlink() else path.read_bytes() if path.is_file() else b""
-        if found := problem(content):
+        if found := problem(content, name):
             leaks.append(f"{found} in file: {hide(name)}")
     paths = dict(line.split(b" ", 1) for line in _git(root, "rev-list", "--all", "--objects").splitlines() if b" " in line)
     for name, kind, content in _objects(root):
-        if found := problem(content):
-            place = paths.get(name.encode())
+        place = paths.get(name.encode())
+        if found := problem(content, os.fsdecode(place or b"")):
             place = f" ({hide(os.fsdecode(place))})" if place else ""
             leaks.append(f"{found} in git history: {kind} {name[:10]}{place}")
     if secret.search(_git(root, "for-each-ref", "--format=%(refname)")):
