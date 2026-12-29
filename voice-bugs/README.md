@@ -1,6 +1,6 @@
 # Voice bugs
 
-Where an Indian-language AI voice says something other than the text. 79 findings on Sarvam's Bulbul v4 Pro, in 11 languages, with 3,342 clips. **All of them are confirmed by human.** Made with [OffScript](https://github.com/sunilsk17/OffScript).
+Where an Indian-language AI voice says something other than the text. 92 findings on Sarvam's Bulbul v4 Pro, in 11 languages, with 3,882 clips. **79 of them are confirmed by human.** Made with [OffScript](https://github.com/sunilsk17/OffScript).
 
 **Open the page: https://sunilsk17.github.io/OffScript/voice-bugs/**
 
@@ -10,9 +10,9 @@ Each finding shows the steps in order: the text we sent, the sound that came bac
 
 - Tested from 26 to 29 December 2026. The voice can change after that.
 - "Heard" is a transcript by Sarvam's Saaras model. It can be wrong, so play a clip before you quote it.
-- All 79 findings are confirmed by human.
+- 79 findings are confirmed by human. F80 to F92 are new and not confirmed yet: only transcripts and measurements show them.
 - We chose the levels Critical, High and Medium ourselves.
-- F76 and F77 are about tone. We measured the pitch and the sound of the voice, because a transcript does not show a feeling.
+- F76 and F77 are about tone, and F86 about length. We measured the pitch and the sound of the voice, because a transcript does not show a feeling.
 - For Tamil, most findings were tried with one voice only.
 - A clip can be evidence for more than one finding.
 
@@ -91,22 +91,35 @@ The tests that led to these findings are in [`test-sets/`](../test-sets/README.m
 | 58 | [F7](https://sunilsk17.github.io/OffScript/voice-bugs/#F7) | A long Tamil passage comes back without whole sentences | High | Confirmed by human | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்ளது. உப்பு தயாராக உள்ளது. தேநீ | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்ளது. உப்பு தயாராக உள்ளது. தேநீ |
 | 59 | [F3](https://sunilsk17.github.io/OffScript/voice-bugs/#F3) | Dictionary matching ignores case | High | Confirmed by human | Please call us if it is late. | Please call United States if information technology is late. |
 | 60 | [F2](https://sunilsk17.github.io/OffScript/voice-bugs/#F2) | An entry misses the same word typed with other code points | High | Confirmed by human | Your code is Béta 5 | Your code is beta five |
-| 61 | [F79](https://sunilsk17.github.io/OffScript/voice-bugs/#F79) | An unknown sound tag [YAWN] becomes a made-up sound, with no warning | Medium | Confirmed by human | Your parcel is here. [YAWN] | Your parcel is here. Ah. Wow. |
-| 62 | [F78](https://sunilsk17.github.io/OffScript/voice-bugs/#F78) | A hidden character inside a tag makes the voice read the tag aloud | Medium | Confirmed by human | &lt;hap[hidden character]py> Your parcel is here. | Less than happy. Greater than. Your parcel is here. |
-| 63 | [F77](https://sunilsk17.github.io/OffScript/voice-bugs/#F77) | A feeling tag hidden in a dictionary entry makes the voice whisper, with no warning | Medium | Confirmed by human | [dictionary: verification → &lt;whisper>verification] verification verification verification verification verification | The five words, but in a whisper |
-| 64 | [F75](https://sunilsk17.github.io/OffScript/voice-bugs/#F75) | Re. 1 and 1 st are said as loose letters | Medium | Confirmed by human | Pay Re. 1 only today. | P E A R one only today |
-| 65 | [F72](https://sunilsk17.github.io/OffScript/voice-bugs/#F72) | 5:30 with the local word for o'clock says o'clock twice | Medium | Confirmed by human | கூட்டம் மாலை 5:30 மணிக்கு. | கூட்டம் மாலை ஐந்து மணி முப்பது நிமிடம் மணிக்கு |
-| 66 | [F71](https://sunilsk17.github.io/OffScript/voice-bugs/#F71) | A time typed as 5.30 is said as five point three zero | Medium | Confirmed by human | Come at 5.30 pm today. | Come at five point three zero p m today. |
-| 67 | [F70](https://sunilsk17.github.io/OffScript/voice-bugs/#F70) | Bengali মিঃ (Mr) is heard as Miss, and মোঃ as another word | Medium | Confirmed by human | মিঃ দাস এসেছেন। | মিস দাস এসেছেন |
-| 68 | [F69](https://sunilsk17.github.io/OffScript/voice-bugs/#F69) | Short forms in local script are said as made-up sounds | Medium | Confirmed by human | காய்ச்சலுக்கு 500 மி.கி. எடுக்கவும். | காய்ச்சலுக்கு ஐநூறு மிகி எடுக்கவும் |
-| 69 | [F56](https://sunilsk17.github.io/OffScript/voice-bugs/#F56) | Opening hours lose the to, and Mon-Fri becomes other words | Medium | Confirmed by human | Open Mon-Fri only. | Open Mon Fry Only |
-| 70 | [F55](https://sunilsk17.github.io/OffScript/voice-bugs/#F55) | Dates as banks type them are spelled out | Medium | Confirmed by human | Paid on 05Jan26. | Paid on zero five J A N two six |
-| 71 | [F54](https://sunilsk17.github.io/OffScript/voice-bugs/#F54) | SMS spelling dnt is spelled out, so the not is lost | Medium | Confirmed by human | Dnt pay him. | D N T pay him. |
-| 72 | [F53](https://sunilsk17.github.io/OffScript/voice-bugs/#F53) | Many exclamation or question marks add made-up sounds | Medium | Confirmed by human | STOP!!! Do not go. | S T E S Do not go |
-| 73 | [F46](https://sunilsk17.github.io/OffScript/voice-bugs/#F46) | Short forms in names and addresses are said wrong | Medium | Confirmed by human | I. M. Singh called you. | I am Singh called you |
-| 74 | [F45](https://sunilsk17.github.io/OffScript/voice-bugs/#F45) | Leftovers of web text are read out | Medium | Confirmed by human | Pay &#8377;500 today. | Pay and hashtag eight three seven seven five hundred today |
-| 75 | [F44](https://sunilsk17.github.io/OffScript/voice-bugs/#F44) | Sizes such as 10x12 are said digit by digit | Medium | Confirmed by human | The room is 10x12 ft. | The room is one zero x one two ft. |
-| 76 | [F43](https://sunilsk17.github.io/OffScript/voice-bugs/#F43) | A slash is said as by | Medium | Confirmed by human | Is it yes/no for you? | Is it yes by no for you? |
-| 77 | [F6](https://sunilsk17.github.io/OffScript/voice-bugs/#F6) | A line break between list items adds a long silence | Medium | Confirmed by human | The same 12 words, each on its own line | 20.5 s of sound, with about 1.5 s of silence after each word. With commas it takes 7.4 s |
-| 78 | [F5](https://sunilsk17.github.io/OffScript/voice-bugs/#F5) | A hyphen counts as a word break (may be intended) | Medium | Confirmed by human | This ticket is non-refundable. | This ticket is noon refundable. |
-| 79 | [F4](https://sunilsk17.github.io/OffScript/voice-bugs/#F4) | MG Road is read as milligram Road | Medium | Confirmed by human | Visit shop.example.in or write 42 MG Road Bengaluru | Visit shop dot example dot in or write forty two milligram Road Bengaluru |
+| 61 | [F89](https://sunilsk17.github.io/OffScript/voice-bugs/#F89) | Md. (Mohammed) in a name is said as the letters M D | High |  | Call Md. Imran now. | Call M D Imran now |
+| 62 | [F88](https://sunilsk17.github.io/OffScript/voice-bugs/#F88) | Names with marks such as ā and ī are spelled out or become other words | High |  | Read the Gītā daily. | Read the GT Daily. |
+| 63 | [F87](https://sunilsk17.github.io/OffScript/voice-bugs/#F87) | Notices in capitals that start with IT IS or WHO are spelled out | High |  | IT IS SAFE TO EAT | I T I S S A to eat |
+| 64 | [F85](https://sunilsk17.github.io/OffScript/voice-bugs/#F85) | Gujarati typed in English letters: Be (two) is said as the English word be | High |  | Be kalak rah jovo. | બી કલાક રાહ જુઓ |
+| 65 | [F82](https://sunilsk17.github.io/OffScript/voice-bugs/#F82) | The taka sign ৳ becomes a made-up word, and the amount is said digit by digit | High |  | ৳2,400 বাকি আছে। | কেমোপ দুই চারশো বাকি আছে |
+| 66 | [F81](https://sunilsk17.github.io/OffScript/voice-bugs/#F81) | The Sikh sign ੴ is said as loose English letters or other sounds | High |  | ੴ ਸਤਿ ਨਾਮੁ। | ਆਈ ਸੀ ਯੂ ਸਤਨਾਮ |
+| 67 | [F80](https://sunilsk17.github.io/OffScript/voice-bugs/#F80) | The Om sign ॐ is said as another sound, or not at all | High |  | मंदिर में ॐ लिखा है। | मंदिर में और लिखा है। |
+| 68 | [F79](https://sunilsk17.github.io/OffScript/voice-bugs/#F79) | An unknown sound tag [YAWN] becomes a made-up sound, with no warning | Medium | Confirmed by human | Your parcel is here. [YAWN] | Your parcel is here. Ah. Wow. |
+| 69 | [F78](https://sunilsk17.github.io/OffScript/voice-bugs/#F78) | A hidden character inside a tag makes the voice read the tag aloud | Medium | Confirmed by human | &lt;hap[hidden character]py> Your parcel is here. | Less than happy. Greater than. Your parcel is here. |
+| 70 | [F77](https://sunilsk17.github.io/OffScript/voice-bugs/#F77) | A feeling tag hidden in a dictionary entry makes the voice whisper, with no warning | Medium | Confirmed by human | [dictionary: verification → &lt;whisper>verification] verification verification verification verification verification | The five words, but in a whisper |
+| 71 | [F75](https://sunilsk17.github.io/OffScript/voice-bugs/#F75) | Re. 1 and 1 st are said as loose letters | Medium | Confirmed by human | Pay Re. 1 only today. | P E A R one only today |
+| 72 | [F72](https://sunilsk17.github.io/OffScript/voice-bugs/#F72) | 5:30 with the local word for o'clock says o'clock twice | Medium | Confirmed by human | கூட்டம் மாலை 5:30 மணிக்கு. | கூட்டம் மாலை ஐந்து மணி முப்பது நிமிடம் மணிக்கு |
+| 73 | [F71](https://sunilsk17.github.io/OffScript/voice-bugs/#F71) | A time typed as 5.30 is said as five point three zero | Medium | Confirmed by human | Come at 5.30 pm today. | Come at five point three zero p m today. |
+| 74 | [F70](https://sunilsk17.github.io/OffScript/voice-bugs/#F70) | Bengali মিঃ (Mr) is heard as Miss, and মোঃ as another word | Medium | Confirmed by human | মিঃ দাস এসেছেন। | মিস দাস এসেছেন |
+| 75 | [F69](https://sunilsk17.github.io/OffScript/voice-bugs/#F69) | Short forms in local script are said as made-up sounds | Medium | Confirmed by human | காய்ச்சலுக்கு 500 மி.கி. எடுக்கவும். | காய்ச்சலுக்கு ஐநூறு மிகி எடுக்கவும் |
+| 76 | [F56](https://sunilsk17.github.io/OffScript/voice-bugs/#F56) | Opening hours lose the to, and Mon-Fri becomes other words | Medium | Confirmed by human | Open Mon-Fri only. | Open Mon Fry Only |
+| 77 | [F55](https://sunilsk17.github.io/OffScript/voice-bugs/#F55) | Dates as banks type them are spelled out | Medium | Confirmed by human | Paid on 05Jan26. | Paid on zero five J A N two six |
+| 78 | [F54](https://sunilsk17.github.io/OffScript/voice-bugs/#F54) | SMS spelling dnt is spelled out, so the not is lost | Medium | Confirmed by human | Dnt pay him. | D N T pay him. |
+| 79 | [F53](https://sunilsk17.github.io/OffScript/voice-bugs/#F53) | Many exclamation or question marks add made-up sounds | Medium | Confirmed by human | STOP!!! Do not go. | S T E S Do not go |
+| 80 | [F46](https://sunilsk17.github.io/OffScript/voice-bugs/#F46) | Short forms in names and addresses are said wrong | Medium | Confirmed by human | I. M. Singh called you. | I am Singh called you |
+| 81 | [F45](https://sunilsk17.github.io/OffScript/voice-bugs/#F45) | Leftovers of web text are read out | Medium | Confirmed by human | Pay &#8377;500 today. | Pay and hashtag eight three seven seven five hundred today |
+| 82 | [F44](https://sunilsk17.github.io/OffScript/voice-bugs/#F44) | Sizes such as 10x12 are said digit by digit | Medium | Confirmed by human | The room is 10x12 ft. | The room is one zero x one two ft. |
+| 83 | [F43](https://sunilsk17.github.io/OffScript/voice-bugs/#F43) | A slash is said as by | Medium | Confirmed by human | Is it yes/no for you? | Is it yes by no for you? |
+| 84 | [F6](https://sunilsk17.github.io/OffScript/voice-bugs/#F6) | A line break between list items adds a long silence | Medium | Confirmed by human | The same 12 words, each on its own line | 20.5 s of sound, with about 1.5 s of silence after each word. With commas it takes 7.4 s |
+| 85 | [F5](https://sunilsk17.github.io/OffScript/voice-bugs/#F5) | A hyphen counts as a word break (may be intended) | Medium | Confirmed by human | This ticket is non-refundable. | This ticket is noon refundable. |
+| 86 | [F4](https://sunilsk17.github.io/OffScript/voice-bugs/#F4) | MG Road is read as milligram Road | Medium | Confirmed by human | Visit shop.example.in or write 42 MG Road Bengaluru | Visit shop dot example dot in or write forty two milligram Road Bengaluru |
+| 87 | [F92](https://sunilsk17.github.io/OffScript/voice-bugs/#F92) | PUSH and PULL in capitals are spelled out in Hindi and Marathi | Medium |  | दारावर PUSH लिहिले आहे. | दारावर पी यू एस एच लिहिले आहे |
+| 88 | [F91](https://sunilsk17.github.io/OffScript/voice-bugs/#F91) | The older Telugu letter ఱ breaks the word | Medium |  | బఱ్ఱె పాలు ఇచ్చింది. | బట్రమిట్ పాలు ఇచ్చింది |
+| 89 | [F90](https://sunilsk17.github.io/OffScript/voice-bugs/#F90) | The accent marks of a Vedic mantra add sounds that are not in the text | Medium |  | शं नो॑ मि॒त्रः शं वरु॑णः। | शं नोणमिलत्रः शं वरुणणः |
+| 90 | [F86](https://sunilsk17.github.io/OffScript/voice-bugs/#F86) | [CRY] sometimes adds more than 2.5 seconds of crying before a one-second line | Medium |  | [CRY] तुमचे पार्सल आले आहे. | तुमचे पार्सल आले आहे |
+| 91 | [F84](https://sunilsk17.github.io/OffScript/voice-bugs/#F84) | A Bible verse like 5:14 is said as a clock time in eight Indian languages | Medium |  | मत्ती 5:14 पढ़िए। | मत्ती पाँच बजकर चौदह मिनट पढ़िए। |
+| 92 | [F83](https://sunilsk17.github.io/OffScript/voice-bugs/#F83) | The Gujarati and Tamil rupee signs ૱ and ௹ lose the rupees, and the amount is said digit by digit | Medium |  | ભાડું ૱750 છે. | ભાડું સાત પાંચ શૂન્ય છે |
