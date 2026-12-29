@@ -4,18 +4,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="75 cases where an Indian-language AI voice says something other than the text, each with the sound, the request and the reply.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; media-src 'self'; img-src data:">
-<title>Voice bugs: where an Indian-language voice says the wrong thing</title>
+<title>OffScript voice bugs: where an Indian-language voice says the wrong thing</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="app.css">
 <body>
-<header class="top" id="top"><b>Voice bugs</b><nav aria-label="Links"><a href="../">Try OffScript</a><a href="https://github.com/sunilsk17/OffScript/tree/main/voice-bugs">All the evidence on GitHub</a></nav></header>
+<svg class="sprite" aria-hidden="true"><symbol id="i-live" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></symbol><symbol id="i-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-runs" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol><symbol id="i-learn" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol><symbol id="i-sim" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol></svg>
+<aside class="side">
+  <a class="brand" href="../"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg>OffScript</a>
+  <nav aria-label="Main">
+    <a href="../#new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New test</a>
+    <a href="../#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
+    <a href="../#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
+    <a href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Voice bugs</a>
+    <a href="../#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
+    <a href="../#analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="../#report"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Report for Sarvam</a>
+    <a href="../#settings"><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg>Settings</a>
+    <a href="../#debug"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Debug log</a>
+  </nav>
+  <a class="minor" href="../tools.html"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Older tools</a>
+</aside>
 <main>
 <section id="home"><h1>Where an Indian-language voice says the wrong thing</h1>
 <p>We sent text to Sarvam Bulbul v4 Pro and checked what came back. Pick a finding to see what happened, step by step.</p>
 <p class="soft" id="facts"></p>
+<p class="soft"><a href="https://github.com/sunilsk17/OffScript/tree/main/voice-bugs">All the evidence on GitHub</a></p>
 <div class="tools"><div class="line"><input id="q" type="search" placeholder="Search: dose, ₹, vaccine, Tamil" aria-label="Search the findings"><select id="topic" aria-label="Topic"><option value="">All topics</option></select><select id="lang" aria-label="Language"><option value="">All languages</option></select></div><div class="line" id="sev"></div></div>
 <p class="soft" id="count" role="status">Loading the findings.</p><div id="list"></div></section>
 <section id="one" hidden></section>
+<footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
 <noscript>This page needs JavaScript. The same evidence is on GitHub, in the data folder.</noscript>
 <script src="app.js"></script>
