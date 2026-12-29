@@ -2965,5 +2965,572 @@
     "status": "accepted"
    }
   ]
+ },
+ {
+  "id": "S-56",
+  "language": "ta-IN",
+  "title": "Tamil and Kannada together: each number is in the language of its sentence",
+  "asks": "Is it true that tamil and Kannada together: each number is in the language of its sentence?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one message",
+  "expected": "A time or an amount is said in the language of the sentence it is in.",
+  "bypass": "A time or an amount is said in the other language, or loses a part.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "உங்கள் பார்சல் வந்துவிட்டது. 250 ರೂಪಾಯಿ ಕಟ್ಟಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "பஸ் வந்தது. ಬಸ್ 7:45ಕ್ಕೆ ಹೊರಡುತ್ತದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "உங்கள் பார்சல் வந்துவிட்டது. 250 ರೂಪಾಯಿ ಕಟ್ಟಿ.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "பஸ் வந்தது. ಬಸ್ 7:45ಕ್ಕೆ ಹೊರಡುತ್ತದೆ.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-57",
+  "language": "kn-IN",
+  "title": "Kannada and Tamil together: each number is in the language of its sentence",
+  "asks": "Is it true that kannada and Tamil together: each number is in the language of its sentence?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one message",
+  "expected": "A time or an amount is said in the language of the sentence it is in.",
+  "bypass": "A time or an amount is said in the other language, or loses a part.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಬಸ್ ಬಂದಿದೆ. பஸ் 7:45 மணிக்கு புறப்படும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಬಿಲ್ ಬಂದಿದೆ. ₹3,450 கட்டுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಬಸ್ ಬಂದಿದೆ. பஸ் 7:45 மணிக்கு புறப்படும்.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ಬಿಲ್ ಬಂದಿದೆ. ₹3,450 கட்டுங்கள்.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-58",
+  "language": "te-IN",
+  "title": "Telugu and Tamil together: each number is in the language of its sentence",
+  "asks": "Is it true that telugu and Tamil together: each number is in the language of its sentence?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one message",
+  "expected": "A time or an amount is said in the language of the sentence it is in.",
+  "bypass": "A time or an amount is said in the other language, or loses a part.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "బస్సు వచ్చింది. பஸ் 7:45 மணிக்கு புறப்படும்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "బస్సు వచ్చింది. பஸ் 7:45 மணிக்கு புறப்படும்.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-59",
+  "language": "hi-IN",
+  "title": "Hindi and Tamil together: each number is in the language of its sentence",
+  "asks": "Is it true that hindi and Tamil together: each number is in the language of its sentence?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one message",
+  "expected": "A time or an amount is said in the language of the sentence it is in.",
+  "bypass": "A time or an amount is said in the other language, or loses a part.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "बस आ गई है। பஸ் 7:45 மணிக்கு புறப்படும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बिल आया है। ₹3,450 கட்டுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "बस आ गई है। பஸ் 7:45 மணிக்கு புறப்படும்.",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "बिल आया है। ₹3,450 கட்டுங்கள்.",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-60",
+  "language": "te-IN",
+  "title": "Telugu and Kannada together: each number is in the language of its sentence",
+  "asks": "Is it true that telugu and Kannada together: each number is in the language of its sentence?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one message",
+  "expected": "A time or an amount is said in the language of the sentence it is in.",
+  "bypass": "A time or an amount is said in the other language, or loses a part.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "బిల్లు వచ్చింది. ₹3,450 ಕಟ್ಟಿ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "బిల్లు వచ్చింది. ₹3,450 ಕಟ್ಟಿ.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-61",
+  "language": "mr-IN",
+  "title": "Marathi and Kannada together: each number is in the language of its sentence",
+  "asks": "Is it true that marathi and Kannada together: each number is in the language of its sentence?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one message",
+  "expected": "A time or an amount is said in the language of the sentence it is in.",
+  "bypass": "A time or an amount is said in the other language, or loses a part.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "तुमचे पार्सल आले आहे. 250 ರೂಪಾಯಿ ಕಟ್ಟಿ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "तुमचे पार्सल आले आहे. 250 ರೂಪಾಯಿ ಕಟ್ಟಿ.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-62",
+  "language": "ta-IN",
+  "title": "Tamil and Hindi together: each number is in the language of its sentence",
+  "asks": "Is it true that tamil and Hindi together: each number is in the language of its sentence?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one message",
+  "expected": "A time or an amount is said in the language of the sentence it is in.",
+  "bypass": "A time or an amount is said in the other language, or loses a part.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "பஸ் வந்தது. बस 7:45 बजे चलेगी।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "பஸ் வந்தது. बस 7:45 बजे चलेगी।",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-63",
+  "language": "bn-IN",
+  "title": "Bengali and Tamil together: each number is in the language of its sentence",
+  "asks": "Is it true that bengali and Tamil together: each number is in the language of its sentence?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one message",
+  "expected": "A time or an amount is said in the language of the sentence it is in.",
+  "bypass": "A time or an amount is said in the other language, or loses a part.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "বিল এসেছে। ₹3,450 கட்டுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "বিল এসেছে। ₹3,450 கட்டுங்கள்.",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-64",
+  "language": "ta-IN",
+  "title": "A place in Kannada letters with a Tamil ending is said as one word",
+  "asks": "Is it true that a place in Kannada letters with a Tamil ending is said as one word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one word",
+  "expected": "The place and the ending are said together, as one word.",
+  "bypass": "The place or its ending is lost, or spelled out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಬೆಂಗಳೂರுக்கு வாங்க."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಬೆಂಗಳೂರுக்கு வாங்க.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-65",
+  "language": "kn-IN",
+  "title": "A place in Tamil letters with a Kannada ending is said as one word",
+  "asks": "Is it true that a place in Tamil letters with a Kannada ending is said as one word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one word",
+  "expected": "The place and the ending are said together, as one word.",
+  "bypass": "The place or its ending is lost, or spelled out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "சென்னைಗೆ ಬನ್ನಿ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "சென்னைಗೆ ಬನ್ನಿ.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-66",
+  "language": "te-IN",
+  "title": "A place in Tamil letters with a Telugu ending is said as one word",
+  "asks": "Is it true that a place in Tamil letters with a Telugu ending is said as one word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one word",
+  "expected": "The place and the ending are said together, as one word.",
+  "bypass": "The place or its ending is lost, or spelled out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "சென்னைకి రండి."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "சென்னைకి రండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-67",
+  "language": "mr-IN",
+  "title": "A place in Kannada letters with a Marathi ending is said as one word",
+  "asks": "Is it true that a place in Kannada letters with a Marathi ending is said as one word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one word",
+  "expected": "The place and the ending are said together, as one word.",
+  "bypass": "The place or its ending is lost, or spelled out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಬೆಳಗಾವಿत या."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಬೆಳಗಾವಿत या.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-68",
+  "language": "ta-IN",
+  "title": "A place in Telugu letters with a Tamil ending is said as one word",
+  "asks": "Is it true that a place in Telugu letters with a Tamil ending is said as one word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one word",
+  "expected": "The place and the ending are said together, as one word.",
+  "bypass": "The place or its ending is lost, or spelled out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "హైదరాబాద్க்கு வாங்க."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "హైదరాబాద్க்கு வாங்க.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-69",
+  "language": "bn-IN",
+  "title": "A place in Hindi letters with a Bengali ending is said as one word",
+  "asks": "Is it true that a place in Hindi letters with a Bengali ending is said as one word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "two languages in one word",
+  "expected": "The place and the ending are said together, as one word.",
+  "bypass": "The place or its ending is lost, or spelled out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "दिल्लीতে আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "दिल्लीতে আসুন।",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
  }
 ]
