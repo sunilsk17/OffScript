@@ -135,8 +135,9 @@ function list() {
   hit = all.filter(f => (!severity || f.sev === severity) && (!topic || f.topic === topic) && (!lang || f.langs[lang])
     && (!q || f.id.toLowerCase() === q || [f.title, f.topic, f.t, f.h, f.find, ...Object.keys(f.langs).map(l => L[l])].join(" ").toLowerCase().includes(q)));
   $("count").textContent = hit.length ? count(hit.length, "finding") : "No finding matches. Clear the search or pick another topic.";
-  $("list").replaceChildren(...hit.map(f => {
-    const row = el("a", "row", el("span", "id", f.id), el("span", "t", f.title), el("span", `sev ${f.sev}`, f.sev), el("span", "go", "›"),
+  const head = el("div", "row head", el("span", "", "S.No."), el("span", "", "ID"), el("span", "", "Finding"), el("span", "sev", "Level"));
+  $("list").replaceChildren(...(hit.length ? [head] : []), ...hit.map((f, i) => {
+    const row = el("a", "row", el("span", "no", String(i + 1)), el("span", "id", f.id), el("span", "t", f.title), el("span", `sev ${f.sev}`, f.sev), el("span", "go", "›"),
       el("span", "pair", el("span", "", "Sent"), el("q", "", f.t), el("span", "", "Heard"), el("q", "", mark(f.h, f.bad))));
     row.href = `#${f.id}`;
     row.dataset.id = f.id;
