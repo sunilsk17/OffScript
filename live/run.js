@@ -165,7 +165,8 @@ function firstPass() {
 function sizeOf(goal) {
   const languages = swept().length, voice = goal !== "api", picked = goal === "pairs" ? Hypotheses.chosenPairs().length : voice && plan?.goal === goal ? plan[goal === "feelings" ? "styles" : "kinds"].length : 0, ideas = voice ? picked || voiceRows(goal).length : 0;
   const services = voice || (isHouse() && !Server.may().team) ? 0 : Hypotheses.running(), clips = voice ? languages * (ideas * (["feelings", "mirror", "pairs"].includes(goal) ? 2 : 1) + 1 + (LEARN_CLIPS[goal] || 0)) : 0;
-  return { languages, ideas, services, squares: (ideas + services) * languages, clips, cost: clips * CLIP_COST + services * languages * SERVICE_COST, time: (clips + services * languages * 2) * CLIP_TIME };
+  const listed = services ? Hypotheses.load(swept()) : { squares: 0, clips: 0 };
+  return { languages, ideas, services, squares: ideas * languages + listed.squares, clips, cost: clips * CLIP_COST + listed.clips * SERVICE_COST, time: (clips + listed.clips * 2) * CLIP_TIME };
 }
 function sweepNote() {
   const size = firstPass(), limit = Number(setup().limit.value), live = isReal(), minutes = Math.max(1, Math.round(size.time / 60));
@@ -173,7 +174,7 @@ function sweepNote() {
   const what = [size.ideas && many(size.ideas, "idea"), size.services && many(size.services, "listed check")].filter(Boolean).join(" and ");
   if (!what) return "No idea is ticked, so there is nothing to run yet.";
   const said = `${what} in ${many(size.languages, "language")}: ${many(size.squares, "square")}, each tried once. What fails is repeated, tried next in related languages, and explained.`;
-  const text = size.services ? " Listed checks keep their own text, usually English. Only the language setting and the speaker change." : "";
+  const text = size.services ? " Listed checks keep their own text, usually English. Only the language setting and the speaker change. One written for a single language runs only in that one." : "";
   if (!live) return `${said} Free.${text}`;
   const all = Math.ceil(size.cost), proof = Math.ceil(size.cost + (size.ideas ? PROOF_CLIPS * CLIP_COST : 0));
   return `${said} The first pass costs about ${rupees(all)} and takes about ${many(minutes, "minute")} (estimates).${limit < all ? ` Your ${rupees(limit)} limit covers about ${percent(limit / size.cost)} of it.${all > 50 ? " The highest limit is \u20b950, so untick some languages or ideas to see every square." : ""}` : limit < proof ? ` Your ${rupees(limit)} limit covers that, but may not be enough to prove a cause. About ${rupees(Math.min(50, proof))} is.` : ""}${text}`;

@@ -77,6 +77,16 @@ const Hypotheses = (() => {
   }
   const count = () => queue().keys.length;
   const running = () => count() || (options().mode === "auto" ? 0 : cache.rows.filter(queueable).length);      // how many ideas about the service a run would test
+  // How big those are in these languages. An idea written for one language runs only there, and one idea can ask for several clips.
+  function load(languages) {
+    const { ids, specs, seeds } = onlyFresh(), rest = (ids.length + seeds.length) * languages.length, size = { squares: rest, clips: rest };
+    for (const spec of specs) {
+      const squares = languages.filter(code => !spec.language || spec.language === code).length;
+      size.squares += squares;
+      size.clips += squares * Math.max(1, (spec.steps || []).filter(step => step.op === "speak").length);
+    }
+    return size;
+  }
   // Not tested yet. A simulation does not count as a test of the real voice.
   const untested = row => !row.last || (isReal() && row.last.sim) || (row.last.status === "skipped" && /limit/i.test(row.last.detail));     // one that cannot run here is not tried again
   const fresh = () => cache.rows.filter(row => queueable(row) && untested(row));
@@ -174,6 +184,14 @@ const Hypotheses = (() => {
   function keepCount(value) { save(OPTIONS, { ...options(), count: Math.max(1, Math.floor(Number(value)) || 5) }); $("cfg-count").value = wanted(); }
   function setOption(change) { save(OPTIONS, { ...options(), ...change }); draw(); }
 
+  // Whole checks written as data, from a file or from our own newest set. They are vetted when they run, like every idea.
+  const written = items => Array.isArray(items) && items.length && items.every(item => item && item.title && Array.isArray(item.steps) && Array.isArray(item.must));
+  const addWritten = items => scouted({ ideas: items.map(item => ({ asks: "", severity: "low", ...item })), by: "a file", dropped: [] });
+  async function addNewest() {
+    const items = await fetch("test-sets/fresh_21.json").then(reply => reply.ok ? reply.json() : null).catch(() => null);
+    if (written(items)) return save(OPTIONS, { ...options(), listen: true }), addWritten(items);      // they are about what the voice says, so someone has to listen
+    return problem("hyp-problem", "Our newest checks did not load. Check your connection and try again.");
+  }
   // Import what `harness scout --out` wrote, or whole checks written as data. Ideas no check covers go straight into the queue.
   async function importScout(event) {
     const [file] = event.target.files;
@@ -181,9 +199,7 @@ const Hypotheses = (() => {
     if (!file) return;
     let items;
     try { items = JSON.parse(await file.text()); } catch { items = null; }
-    if (Array.isArray(items) && items.length && items.every(item => item && item.title && Array.isArray(item.steps) && Array.isArray(item.must))) {
-      return scouted({ ideas: items.map(item => ({ asks: "", severity: "low", ...item })), by: "a file", dropped: [] });      // vetted when they run, like every idea
-    }
+    if (written(items)) return addWritten(items);
     if (!Array.isArray(items) || !items.every(item => item && item.id && item.mechanism)) return problem("hyp-problem", "That is not a file of ideas.");
     problem("hyp-problem");
     const have = new Map(get(IMPORTED, []).map(item => [item.id, item]));
@@ -374,5 +390,5 @@ const Hypotheses = (() => {
   function tick(ids) { for (const row of cache.rows) if (ids.includes(row.key)) toggle(row, true); }
 
   async function refresh() { cache.rows = await rows(); cache.past = pastOf(cache.rows, isReal()); cache.pairs = await pairPast(); untick(); draw(); }
-  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, tickArea, statusOf, tone, count, ticked, running, sayTicked, fresh, queueText, options, setOption, keepCount, wanted, stopWriting, voicePanel, paperLink, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
+  return { show: refresh, refresh, draw, tryWeak: () => tryWeak, tick, clear, verify, exact: () => exact, board, toggle, queueable, scoutNow, importScout, addNewest, load, tickArea, statusOf, tone, count, ticked, running, sayTicked, fresh, queueText, options, setOption, keepCount, wanted, stopWriting, voicePanel, paperLink, note: draw, scouted, scoutFailed, pairs, chosenPairs, paired, pairFailed, fixes, specOf, saveFix, dropFix };
 })();

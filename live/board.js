@@ -5,7 +5,7 @@ const Board = (() => {
   const NEEDS = { "second key": "A second key", feelings: "Feelings in the voice settings", flash: "A Flash voice", owner: "The owner's OK", websocket: "The command line" };
   const GOOD = ["held", "noted", "survived"], FEW = 3, MOST = 8, picks = { text: "", seed: "", origin: "", status: "", queue: "" };
   let cache = { rows: [], past: [] }, note = "", busy = false, all = false, progress = null;
-  const { toggle, queueable, scoutNow, importScout, statusOf, tone, setOption, options, count } = Hypotheses;
+  const { toggle, queueable, scoutNow, importScout, addNewest, statusOf, tone, setOption, options, count } = Hypotheses;
   const unpick = () => { for (const key of Object.keys(picks)) picks[key] = ""; };
   const change = () => { Hypotheses.draw(); setupReady(); };
 
@@ -52,7 +52,8 @@ const Board = (() => {
           make("div", { className: "seg-field" }, make("span", { className: "seg-label", textContent: "How Scout works" }), make("div", { className: "seg", role: "group", ariaLabel: "How Scout works" }, seg("Manual (burst)", !auto, () => setOption({ mode: "manual" })), seg("Auto", auto, () => setOption({ mode: "auto" })))),
           make("div", { className: "seg-field" }, make("span", { className: "seg-label", textContent: "Test on" }), make("div", { className: "seg", role: "group", ariaLabel: "Test on" }, seg("Simulation", !live, target("sim")), Server.may().tests ? seg("Real voice, on us", isHouse(), target("house")) : "", seg("Real Sarvam models", live && !isHouse(), target("live"))))),
         make("div", { className: "scout-actions" }, ...(auto ? [] : [make("label", { className: "how-many" }, picker, "ideas"), write, stop]),
-          make("label", { className: "text file" }, "Add ideas from a file", make("input", { type: "file", accept: ".json,application/json", onchange: importScout }))),
+          make("label", { className: "text file" }, "Add ideas from a file", make("input", { type: "file", accept: ".json,application/json", onchange: importScout })),
+          button("Add our newest checks", addNewest, { className: "text", title: "Signs, verses, names, notices and two languages in one message, in nine languages" })),
         make("label", { className: "tick" }, make("input", { type: "checkbox", checked: o.listen, onchange: event => setOption({ listen: event.target.checked }) }), "Judge with Sarvam 105B and Prism (Saaras transcribes every clip)")));
     if (counting) $("scout-count")?.focus();
     if (typing) { $("focus-text").focus(); $("focus-text").setSelectionRange(at, at); }
