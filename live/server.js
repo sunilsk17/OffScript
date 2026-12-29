@@ -61,7 +61,9 @@ const Server = (() => {
     memory = "";
     try { localStorage.removeItem(TEAM); sessionStorage.removeItem(LINK); } catch { /* ignore */ }
   }
-  return {
+  // Do visitors without any code see the stored runs? Asked without the code, so the answer is the same for everyone.
+  const isOpen = () => URL_ ? fetch(`${URL_}/may`, { cache: "no-store", credentials: "omit" }).then(async reply => reply.ok && (await reply.json()).results === true).catch(() => false) : Promise.resolve(false);
+  return { isOpen,
     papers,
     check, enter, join, leave, code, url: URL_, may: () => may, ready: () => asked,
     show(open) { opened = open; draw(); },

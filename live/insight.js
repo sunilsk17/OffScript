@@ -248,7 +248,7 @@ const Insight = (() => {
     let rows;
     try { rows = await Vault.list(); }
     catch (error) { return shut([401, 403, 404].includes(error.status) ? `These results are not open yet.${Vault.canStore() ? " Your code or token cannot read them. Check it in Settings." : ""}` : error.message); }
-    about.textContent = rows.length ? `${many(rows.length, "real run")}, with every clip and log. ${await Vault.isOpen() ? "Anyone with this page can see them." : "Only people with a code or a token can see them."}` : "No runs are stored yet.";
+    about.textContent = rows.length ? `${many(rows.length, "real run")}, with every clip and log. ${await Server.isOpen() || await Vault.isOpen() ? "Anyone with this page can see them." : "Only people with a code or a token can see them."}` : "No runs are stored yet.";
     $("shared-tools").hidden = !rows.length;
     $("shared-write").onclick = () => combined(rows);
     Learn.team(rows);
