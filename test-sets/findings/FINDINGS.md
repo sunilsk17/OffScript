@@ -1,6 +1,6 @@
-# Bulbul v4 Pro findings (private: goes to Sarvam first)
+# The first log of F1 to F75
 
-Replay: `python private/findings/replay.py F1` (needs SARVAM_API_KEY; costs money).
+This is the long log as it was first written. **The current list of all findings is [BUGS.md](../../BUGS.md)**, and the clips are on the [Voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/) page. The links to `evidence.json` and `out/` below point to folders on our own computers. The same requests and replies are in [`voice-bugs/data`](../../voice-bugs/data).
 
 ## F1. A vowel sign or virama is treated as the end of a word
 
@@ -179,7 +179,7 @@ Source runs: `skill-1798448839473-1` (2026-12-28-143719-api-live), `skill-179844
 
 ## F7. A long Tamil passage comes back without whole sentences (listen to confirm)
 
-**Severity: High.** At about 250 and 500 characters, sentences in the text are missing from the transcript, with no warning. Not yet checked by ear.
+**Severity: High.** At about 250 and 500 characters, sentences in the text are missing from the transcript, with no warning. Later confirmed by human.
 
 Source runs: `skill-1798449308487-1` (2026-12-28-144508-api-live). Every request and reply: [F7/evidence.json](F7/evidence.json). Audio: run `build.py --unpack` first.
 
