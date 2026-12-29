@@ -1,8 +1,16 @@
 # Ear check
 
-Help us confirm the [75 voice bugs](../voice-bugs/README.md) by ear. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key and nothing to install except Python 3.9 or newer.
+Help us confirm the [75 voice bugs](../voice-bugs/README.md) by ear. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
 
-## Start
+## The easy way
+
+Open **https://sunilsk17.github.io/OffScript/ear_check/**. There is nothing to install, and it works on a phone.
+
+Your answers stay in your browser. When you finish, press **Download the results** (or **Send the results** on a phone) and send us the file. Do not clear your browser before that.
+
+## On your own computer
+
+This way needs Python 3.9 or newer. Your answers go into a file, so you can push them.
 
 ```
 git clone https://github.com/sunilsk17/OffScript
@@ -14,14 +22,16 @@ Open http://127.0.0.1:8020/ in your browser.
 
 ## Check a finding
 
-1. Write your name or a nickname at the top. **It becomes public when you push your answers.**
+1. Write your name or a nickname at the top. **It becomes public when your answers go into this repository.**
 2. Read the input text, play the clip, and write what you hear.
 3. Pick **Bug confirmed**, **Not a bug** or **Not sure**.
 4. Press **Save and open the next one**.
 
 Please check only languages that you speak well. You can choose another language and another clip at the top of each finding. Write what you hear before you press **Show what Saaras heard**, because it is easy to hear what you expect.
 
-## Send your answers
+## Push your answers
+
+This is for people who run it on their own computer.
 
 Your answers are in `ear_check/results/<your name>.json`. Nobody else writes to that file, so there are no conflicts.
 
@@ -32,4 +42,4 @@ git pull --rebase
 git push
 ```
 
-If you cannot push, press **Download the results** and send us the file. After a `git pull`, the page also shows everybody else's answers. If two people disagree, it says so.
+If you cannot push, press **Download the results** and send us the file. We put it in `ear_check/results/`. After a `git pull`, the page also shows everybody else's answers. If two people disagree, it says so.

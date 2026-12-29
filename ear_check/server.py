@@ -14,7 +14,7 @@ HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 
 def answers():
     """Everybody's answers, from every file."""
-    return [row for file in sorted(RESULTS.glob("*.json")) for row in json.loads(file.read_text(encoding="utf8"))]
+    return [row for file in sorted([*RESULTS.glob("*.json"), *RESULTS.glob("*.txt")]) for row in json.loads(file.read_text(encoding="utf8"))]
 
 
 def save(row):
@@ -50,7 +50,7 @@ class Page(SimpleHTTPRequestHandler):
         if self.headers.get("Host") not in HOSTS:
             return self.send(403, {"error": "local only"})
         if path == "/":
-            return self.send(200, (HERE / "page.html").read_bytes(), "text/html")
+            return self.send(200, (HERE / "index.html").read_bytes().replace(b'<html lang="en">', b'<html lang="en" data-server>', 1), "text/html")
         if path == "/results":
             return self.send(200, answers())
         if re.fullmatch(r"/data/(index|F\d+)\.json|/audio/[\w-]+\.mp3", path):
