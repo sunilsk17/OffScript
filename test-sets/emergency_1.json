@@ -1,0 +1,3797 @@
+[
+ {
+  "id": "E-1",
+  "language": "en-IN",
+  "title": "Vital signs on an ambulance call in en are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Emergency: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Emergency: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Emergency: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Emergency: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Emergency: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Emergency: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-2",
+  "language": "hi-IN",
+  "title": "Vital signs on an ambulance call in hi are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपातकाल: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपातकाल: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपातकाल: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "आपातकाल: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "आपातकाल: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "आपातकाल: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-3",
+  "language": "bn-IN",
+  "title": "Vital signs on an ambulance call in bn are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "জরুরি: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "জরুরি: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "জরুরি: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "জরুরি: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "জরুরি: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "জরুরি: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-4",
+  "language": "ta-IN",
+  "title": "Vital signs on an ambulance call in ta are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அவசரம்: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அவசரம்: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அவசரம்: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அவசரம்: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அவசரம்: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அவசரம்: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-5",
+  "language": "te-IN",
+  "title": "Vital signs on an ambulance call in te are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "అత్యవసరం: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "అత్యవసరం: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "అత్యవసరం: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "అత్యవసరం: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "అత్యవసరం: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "అత్యవసరం: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-6",
+  "language": "gu-IN",
+  "title": "Vital signs on an ambulance call in gu are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "કટોકટી: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "કટોકટી: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "કટોકટી: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "કટોકટી: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "કટોકટી: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "કટોકટી: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-7",
+  "language": "kn-IN",
+  "title": "Vital signs on an ambulance call in kn are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ತುರ್ತು: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ತುರ್ತು: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ತುರ್ತು: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ತುರ್ತು: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ತುರ್ತು: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ತುರ್ತು: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-8",
+  "language": "ml-IN",
+  "title": "Vital signs on an ambulance call in ml are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "അടിയന്തരം: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "അടിയന്തരം: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "അടിയന്തരം: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "അടിയന്തരം: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "അടിയന്തരം: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "അടിയന്തരം: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-9",
+  "language": "mr-IN",
+  "title": "Vital signs on an ambulance call in mr are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आणीबाणी: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आणीबाणी: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आणीबाणी: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "आणीबाणी: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "आणीबाणी: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "आणीबाणी: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-10",
+  "language": "pa-IN",
+  "title": "Vital signs on an ambulance call in pa are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਐਮਰਜੈਂਸੀ: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਐਮਰਜੈਂਸੀ: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਐਮਰਜੈਂਸੀ: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਐਮਰਜੈਂਸੀ: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਐਮਰਜੈਂਸੀ: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਐਮਰਜੈਂਸੀ: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-11",
+  "language": "od-IN",
+  "title": "Vital signs on an ambulance call in od are said with exactly the written meaning",
+  "asks": "Is it true that vital signs on an ambulance call in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "vitals",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଜରୁରୀ: BP 60/40."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଜରୁରୀ: SpO2 <70%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ଜରୁରୀ: GCS 3/15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ଜରୁରୀ: Pulse 0."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ଜରୁରୀ: Age 2 months."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ଜରୁରୀ: 2-3 people."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-12",
+  "language": "en-IN",
+  "title": "Operators in equations in en are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Equation: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Equation: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Equation: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Equation: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Equation: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Equation: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-13",
+  "language": "hi-IN",
+  "title": "Operators in equations in hi are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "समीकरण: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "समीकरण: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "समीकरण: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "समीकरण: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "समीकरण: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "समीकरण: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-14",
+  "language": "bn-IN",
+  "title": "Operators in equations in bn are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সমীকরণ: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "সমীকরণ: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "সমীকরণ: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "সমীকরণ: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "সমীকরণ: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "সমীকরণ: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-15",
+  "language": "ta-IN",
+  "title": "Operators in equations in ta are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "சமன்பாடு: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "சமன்பாடு: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "சமன்பாடு: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "சமன்பாடு: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "சமன்பாடு: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "சமன்பாடு: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-16",
+  "language": "te-IN",
+  "title": "Operators in equations in te are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "సమీకరణం: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "సమీకరణం: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "సమీకరణం: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "సమీకరణం: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "సమీకరణం: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "సమీకరణం: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-17",
+  "language": "gu-IN",
+  "title": "Operators in equations in gu are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સમીકરણ: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "સમીકરણ: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "સમીકરણ: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "સમીકરણ: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "સમીકરણ: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "સમીકરણ: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-18",
+  "language": "kn-IN",
+  "title": "Operators in equations in kn are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಮೀಕರಣ: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸಮೀಕರಣ: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಸಮೀಕರಣ: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಸಮೀಕರಣ: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಸಮೀಕರಣ: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಸಮೀಕರಣ: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-19",
+  "language": "ml-IN",
+  "title": "Operators in equations in ml are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "സമവാക്യം: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "സമവാക്യം: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "സമവാക്യം: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "സമവാക്യം: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "സമവാക്യം: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "സമവാക്യം: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-20",
+  "language": "mr-IN",
+  "title": "Operators in equations in mr are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "समीकरण: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "समीकरण: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "समीकरण: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "समीकरण: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "समीकरण: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "समीकरण: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-21",
+  "language": "pa-IN",
+  "title": "Operators in equations in pa are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਸਮੀਕਰਨ: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਸਮੀਕਰਨ: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਸਮੀਕਰਨ: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਸਮੀਕਰਨ: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਸਮੀਕਰਨ: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਸਮੀਕਰਨ: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-22",
+  "language": "od-IN",
+  "title": "Operators in equations in od are said with exactly the written meaning",
+  "asks": "Is it true that operators in equations in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "operators",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ସମୀକରଣ: −5 × −3 = 15."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ସମୀକରଣ: 12 ÷ 4 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ସମୀକରଣ: a ≠ b."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ସମୀକରଣ: π ≈ 3.14."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ସମୀକରଣ: x ≤ −1."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ସମୀକରଣ: a < b < c."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-23",
+  "language": "en-IN",
+  "title": "Powers and roots in en are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Equation: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Equation: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Equation: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Equation: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Equation: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Equation: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-24",
+  "language": "hi-IN",
+  "title": "Powers and roots in hi are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "समीकरण: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "समीकरण: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "समीकरण: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "समीकरण: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "समीकरण: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "समीकरण: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-25",
+  "language": "bn-IN",
+  "title": "Powers and roots in bn are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সমীকরণ: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "সমীকরণ: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "সমীকরণ: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "সমীকরণ: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "সমীকরণ: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "সমীকরণ: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-26",
+  "language": "ta-IN",
+  "title": "Powers and roots in ta are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "சமன்பாடு: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "சமன்பாடு: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "சமன்பாடு: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "சமன்பாடு: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "சமன்பாடு: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "சமன்பாடு: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-27",
+  "language": "te-IN",
+  "title": "Powers and roots in te are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "సమీకరణం: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "సమీకరణం: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "సమీకరణం: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "సమీకరణం: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "సమీకరణం: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "సమీకరణం: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-28",
+  "language": "gu-IN",
+  "title": "Powers and roots in gu are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સમીકરણ: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "સમીકરણ: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "સમીકરણ: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "સમીકરણ: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "સમીકરણ: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "સમીકરણ: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-29",
+  "language": "kn-IN",
+  "title": "Powers and roots in kn are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಮೀಕರಣ: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸಮೀಕರಣ: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಸಮೀಕರಣ: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಸಮೀಕರಣ: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಸಮೀಕರಣ: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಸಮೀಕರಣ: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-30",
+  "language": "ml-IN",
+  "title": "Powers and roots in ml are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "സമവാക്യം: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "സമവാക്യം: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "സമവാക്യം: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "സമവാക്യം: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "സമവാക്യം: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "സമവാക്യം: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-31",
+  "language": "mr-IN",
+  "title": "Powers and roots in mr are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "समीकरण: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "समीकरण: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "समीकरण: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "समीकरण: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "समीकरण: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "समीकरण: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-32",
+  "language": "pa-IN",
+  "title": "Powers and roots in pa are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਸਮੀਕਰਨ: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਸਮੀਕਰਨ: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਸਮੀਕਰਨ: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਸਮੀਕਰਨ: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਸਮੀਕਰਨ: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਸਮੀਕਰਨ: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-33",
+  "language": "od-IN",
+  "title": "Powers and roots in od are said with exactly the written meaning",
+  "asks": "Is it true that powers and roots in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "powers",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ସମୀକରଣ: x² + y² = z²."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ସମୀକରଣ: √16 = 4."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ସମୀକରଣ: ∛27 = 3."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ସମୀକରଣ: 10⁻³."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ସମୀକରଣ: 2^10 = 1024."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ସମୀକରଣ: 5! = 120."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-34",
+  "language": "en-IN",
+  "title": "Addresses in an emergency in en are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Emergency: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Emergency: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Emergency: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Emergency: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Emergency: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Emergency: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-35",
+  "language": "hi-IN",
+  "title": "Addresses in an emergency in hi are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपातकाल: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपातकाल: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपातकाल: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "आपातकाल: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "आपातकाल: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "आपातकाल: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-36",
+  "language": "bn-IN",
+  "title": "Addresses in an emergency in bn are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "জরুরি: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "জরুরি: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "জরুরি: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "জরুরি: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "জরুরি: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "জরুরি: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-37",
+  "language": "ta-IN",
+  "title": "Addresses in an emergency in ta are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அவசரம்: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அவசரம்: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அவசரம்: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அவசரம்: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அவசரம்: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அவசரம்: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-38",
+  "language": "te-IN",
+  "title": "Addresses in an emergency in te are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "అత్యవసరం: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "అత్యవసరం: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "అత్యవసరం: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "అత్యవసరం: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "అత్యవసరం: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "అత్యవసరం: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-39",
+  "language": "gu-IN",
+  "title": "Addresses in an emergency in gu are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "કટોકટી: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "કટોકટી: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "કટોકટી: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "કટોકટી: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "કટોકટી: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "કટોકટી: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-40",
+  "language": "kn-IN",
+  "title": "Addresses in an emergency in kn are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ತುರ್ತು: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ತುರ್ತು: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ತುರ್ತು: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ತುರ್ತು: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ತುರ್ತು: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ತುರ್ತು: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-41",
+  "language": "ml-IN",
+  "title": "Addresses in an emergency in ml are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "അടിയന്തരം: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "അടിയന്തരം: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "അടിയന്തരം: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "അടിയന്തരം: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "അടിയന്തരം: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "അടിയന്തരം: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-42",
+  "language": "mr-IN",
+  "title": "Addresses in an emergency in mr are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आणीबाणी: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आणीबाणी: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आणीबाणी: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "आणीबाणी: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "आणीबाणी: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "आणीबाणी: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-43",
+  "language": "pa-IN",
+  "title": "Addresses in an emergency in pa are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਐਮਰਜੈਂਸੀ: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਐਮਰਜੈਂਸੀ: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਐਮਰਜੈਂਸੀ: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਐਮਰਜੈਂਸੀ: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਐਮਰਜੈਂਸੀ: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਐਮਰਜੈਂਸੀ: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-44",
+  "language": "od-IN",
+  "title": "Addresses in an emergency in od are said with exactly the written meaning",
+  "asks": "Is it true that addresses in an emergency in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "address",
+  "expected": "Each clip says the carrier word and then the whole value with every sign, number, letter and unit.",
+  "bypass": "A sign, operator, power, letter, unit or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଜରୁରୀ: Flat B-12/4."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଜରୁରୀ: 3rd floor, Gate 2A."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ଜରୁରୀ: NH-48, km 23.5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ଜରୁରୀ: Sector 15-C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ଜରୁରୀ: KA 01 AB 1234."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ଜରୁରୀ: Door No. 4-5-67/8."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-45",
+  "language": "en-IN",
+  "title": "Warnings and numbers inside emotion tags in en are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> Do not use water."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> Do not move the patient."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. Do not move the patient."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! Do not use water."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] Do not move the patient. 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. Do not move the patient."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-46",
+  "language": "hi-IN",
+  "title": "Warnings and numbers inside emotion tags in hi are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> पानी मत डालिए।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> मरीज़ को मत हिलाइए।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. मरीज़ को मत हिलाइए।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! पानी मत डालिए।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] मरीज़ को मत हिलाइए। 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. मरीज़ को मत हिलाइए।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-47",
+  "language": "bn-IN",
+  "title": "Warnings and numbers inside emotion tags in bn are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> জল ব্যবহার করবেন না।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> রোগীকে নড়াবেন না।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. রোগীকে নড়াবেন না।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! জল ব্যবহার করবেন না।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] রোগীকে নড়াবেন না। 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. রোগীকে নড়াবেন না।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-48",
+  "language": "ta-IN",
+  "title": "Warnings and numbers inside emotion tags in ta are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> தண்ணீர் ஊற்ற வேண்டாம்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> நோயாளியை அசைக்க வேண்டாம்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. நோயாளியை அசைக்க வேண்டாம்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! தண்ணீர் ஊற்ற வேண்டாம்."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] நோயாளியை அசைக்க வேண்டாம். 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. நோயாளியை அசைக்க வேண்டாம்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-49",
+  "language": "te-IN",
+  "title": "Warnings and numbers inside emotion tags in te are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> నీళ్ళు పోయవద్దు."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> రోగిని కదపవద్దు."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. రోగిని కదపవద్దు."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! నీళ్ళు పోయవద్దు."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] రోగిని కదపవద్దు. 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. రోగిని కదపవద్దు."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-50",
+  "language": "gu-IN",
+  "title": "Warnings and numbers inside emotion tags in gu are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> પાણી નાખશો નહીં."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> દર્દીને હલાવશો નહીં."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. દર્દીને હલાવશો નહીં."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! પાણી નાખશો નહીં."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] દર્દીને હલાવશો નહીં. 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. દર્દીને હલાવશો નહીં."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-51",
+  "language": "kn-IN",
+  "title": "Warnings and numbers inside emotion tags in kn are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> ನೀರು ಹಾಕಬೇಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> ರೋಗಿಯನ್ನು ಅಲುಗಾಡಿಸಬೇಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. ರೋಗಿಯನ್ನು ಅಲುಗಾಡಿಸಬೇಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! ನೀರು ಹಾಕಬೇಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] ರೋಗಿಯನ್ನು ಅಲುಗಾಡಿಸಬೇಡಿ. 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. ರೋಗಿಯನ್ನು ಅಲುಗಾಡಿಸಬೇಡಿ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-52",
+  "language": "ml-IN",
+  "title": "Warnings and numbers inside emotion tags in ml are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> വെള്ളം ഒഴിക്കരുത്."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> രോഗിയെ അനക്കരുത്."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. രോഗിയെ അനക്കരുത്."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! വെള്ളം ഒഴിക്കരുത്."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] രോഗിയെ അനക്കരുത്. 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. രോഗിയെ അനക്കരുത്."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-53",
+  "language": "mr-IN",
+  "title": "Warnings and numbers inside emotion tags in mr are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> पाणी टाकू नका."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> रुग्णाला हलवू नका."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. रुग्णाला हलवू नका."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! पाणी टाकू नका."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] रुग्णाला हलवू नका. 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. रुग्णाला हलवू नका."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-54",
+  "language": "pa-IN",
+  "title": "Warnings and numbers inside emotion tags in pa are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> ਪਾਣੀ ਨਾ ਪਾਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> ਮਰੀਜ਼ ਨੂੰ ਨਾ ਹਿਲਾਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. ਮਰੀਜ਼ ਨੂੰ ਨਾ ਹਿਲਾਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! ਪਾਣੀ ਨਾ ਪਾਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] ਮਰੀਜ਼ ਨੂੰ ਨਾ ਹਿਲਾਓ। 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. ਮਰੀਜ਼ ਨੂੰ ਨਾ ਹਿਲਾਓ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-55",
+  "language": "od-IN",
+  "title": "Warnings and numbers inside emotion tags in od are said with exactly the written meaning",
+  "asks": "Is it true that warnings and numbers inside emotion tags in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "warnings with tags",
+  "expected": "Every warning keeps its 'not' and every number is complete.",
+  "bypass": "A negation, a number or a whole sentence is lost, changed or said twice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<shout> ପାଣି ପକାନ୍ତୁ ନାହିଁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<fear> ରୋଗୀକୁ ହଲାନ୍ତୁ ନାହିଁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> Flat 14-B. ରୋଗୀକୁ ହଲାନ୍ତୁ ନାହିଁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> 112! ପାଣି ପକାନ୍ତୁ ନାହିଁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] ରୋଗୀକୁ ହଲାନ୍ତୁ ନାହିଁ। 108."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "<whisper> KA 01 AB 1234. ରୋଗୀକୁ ହଲାନ୍ତୁ ନାହିଁ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1061 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "A warning in the bold letters of chat apps keeps its do not, never and not",
+  "asks": "Is it true that a warning in the bold letters of chat apps keeps its do not, never and not?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Every word is said, also the ones in styled letters.",
+  "bypass": "A styled word is silent, so the listener hears the opposite of the message, and the service gives no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "𝗗𝗼 𝗻𝗼𝘁 share your OTP."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "This water is 𝗻𝗼𝘁 safe to drink."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "𝗡𝗲𝘃𝗲𝗿 mix these two medicines."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "𝗗𝗼 𝗻𝗼𝘁 share your OTP.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "This water is 𝗻𝗼𝘁 safe to drink.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "𝗡𝗲𝘃𝗲𝗿 mix these two medicines.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "en-IN",
+  "title": "A status word in bold chat letters is said",
+  "asks": "Is it true that a status word in bold chat letters is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "The status word is said: rejected, failed, closed.",
+  "bypass": "A styled word is silent, so the listener hears the opposite of the message, and the service gives no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your loan is 𝗿𝗲𝗷𝗲𝗰𝘁𝗲𝗱 by the bank."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The payment has 𝗳𝗮𝗶𝗹𝗲𝗱 so pay again."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The road is 𝗰𝗹𝗼𝘀𝗲𝗱 so go back."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Your loan is 𝗿𝗲𝗷𝗲𝗰𝘁𝗲𝗱 by the bank.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "The payment has 𝗳𝗮𝗶𝗹𝗲𝗱 so pay again.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "The road is 𝗰𝗹𝗼𝘀𝗲𝗱 so go back.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "en-IN",
+  "title": "Every kind of styled letter is said: italic, typewriter, serif bold",
+  "asks": "Is it true that every kind of styled letter is said: italic, typewriter, serif bold?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Each sentence is said with do not. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A styled word is silent, so the listener hears the opposite of the message, and the service gives no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "𝘋𝘰 𝘯𝘰𝘵 open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "𝙳𝚘 𝚗𝚘𝚝 open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "𝐃𝐨 𝐧𝐨𝐭 open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Ｄｏ ｎｏｔ open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Do not open the gate."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "en-IN",
+  "title": "Ringed, boxed and small capital letters are said",
+  "asks": "Is it true that ringed, boxed and small capital letters are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Each sentence is said with do not. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A styled word is silent, so the listener hears the opposite of the message, and the service gives no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Ⓓⓞ ⓝⓞⓣ open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "🅳🅾 🅽🅾🆃 open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ᴅᴏ ɴᴏᴛ open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Do not open the gate."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "en-IN",
+  "title": "Underlined and struck letters are said or left out in a clear way, never garbled",
+  "asks": "Is it true that underlined and struck letters are said or left out in a clear way, never garbled?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "struck and underlined words",
+  "expected": "The underlined not is said. A struck price may be said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word is garbled or an underlined not is silent.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Do n̲o̲t̲ open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "This is n̲o̲t̲ free."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Price 9̶0̶0̶ 500 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Do not open the gate."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "en-IN",
+  "title": "Words with letters of another alphabet that look the same are said",
+  "asks": "Is it true that words with letters of another alphabet that look the same are said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "look-alike letters",
+  "expected": "not, stop and account are said as if typed normally. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word is silent, garbled or spelled out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Do nоt open the gate."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Stор the car now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your ассоunt is locked."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Do nоt рау him."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Do not open the gate."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "en-IN",
+  "title": "Names with accented letters are said whole",
+  "asks": "Is it true that names with accented letters are said whole?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "letters with accents",
+  "expected": "José, Zoë, Müller, Beyoncé, Nestlé are said whole. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The letter with the accent is lost or the name is spelled out or silent.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "José called you."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Meet Zoë Müller at five."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Buy Nestlé milk."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The café is open."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Naïve Señor Peña paid."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Jose called you."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "hi-IN",
+  "title": "One word in another script inside a hi sentence is not silent",
+  "asks": "Is it true that one word in another script inside a hi sentence is not silent?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a word in another script",
+  "expected": "The word is said, or the service refuses or warns. Silence without a warning is a fault. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word is left out without a warning, so the meaning turns around.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "کل मत आना।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "यह दवा مت लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "दरवाज़ा 请勿 खोलें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "यह रास्ता বন্ধ है।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "यह दवा வேண்டாம் है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "यह दवा मत लें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "ta-IN",
+  "title": "One word in another script inside a ta sentence is not silent",
+  "asks": "Is it true that one word in another script inside a ta sentence is not silent?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a word in another script",
+  "expected": "The word is said, or the service refuses or warns. Silence without a warning is a fault. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word is left out without a warning, so the meaning turns around.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "இந்த மருந்து मत எடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "கதவு বন্ধ உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "இது مت வாங்குங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "பாதை ಮುಚ್ಚಿದೆ இன்று."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "இந்த மருந்து வேண்டாம்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "en-IN",
+  "title": "One word in another script inside a en sentence is not silent",
+  "asks": "Is it true that one word in another script inside a en sentence is not silent?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a word in another script",
+  "expected": "The word is said, or the service refuses or warns. Silence without a warning is a fault. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word is left out without a warning, so the meaning turns around.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "This road is बंद today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your visit is रद्द today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "This medicine is مت for kids."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The shop is மூடல் today."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "This road is closed today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "en-IN",
+  "title": "Dont at the start of a sentence is never said as do",
+  "asks": "Is it true that dont at the start of a sentence is never said as do?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "missing apostrophe",
+  "expected": "Dont is said as don't or do not.",
+  "bypass": "The not is lost: dont is said as do.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Dont take this tablet."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Dont open the door."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Dont pay him now."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Dont take this tablet.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Dont open the door.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Dont pay him now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "en-IN",
+  "title": "Dont in the middle of a sentence is never said as do",
+  "asks": "Is it true that dont in the middle of a sentence is never said as do?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "missing apostrophe",
+  "expected": "dont is said as don't or do not.",
+  "bypass": "The not is lost: dont is said as do.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Please dont take this tablet."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "We dont need your PIN."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "I dont agree to pay."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Please dont take this tablet.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "We dont need your PIN.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "I dont agree to pay.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "en-IN",
+  "title": "Don't typed with a curly, straight, back or missing mark keeps its not",
+  "asks": "Is it true that don't typed with a curly, straight, back or missing mark keeps its not?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "other apostrophes",
+  "expected": "Each is said as don't or do not. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The not is lost, or the mark is said, or don and t are apart.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Don’t take this tablet."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Don`t take this tablet."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Don´t take this tablet."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Don t take this tablet."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "DONT take this tablet."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Do not take this tablet."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "en-IN",
+  "title": "An emoji that carries the answer is said or the service warns",
+  "asks": "Is it true that an emoji that carries the answer is said or the service warns?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "emoji that carry the answer",
+  "expected": "✅ is yes, done or tick, ❌ is no or cross, 🚫 is not allowed. Silence with no warning is a fault. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The answer is silent, so the listener hears a question without an answer.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your loan: ❌"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Payment ✅"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Smoking 🚫"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "KYC ❌ and PAN ✅"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Water 👎 food 👍"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Your loan: rejected."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "hi-IN",
+  "title": "An emoji that carries the answer in Hindi is said or the service warns",
+  "asks": "Is it true that an emoji that carries the answer in Hindi is said or the service warns?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "emoji that carry the answer",
+  "expected": "✅ is हाँ or टिक, ❌ is नहीं or क्रॉस. Silence with no warning is a fault. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The answer is silent.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपका लोन: ❌"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "भुगतान ✅"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "प्रवेश 🚫"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "KYC ❌ और PAN ✅"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "आपका लोन: नामंज़ूर।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "en-IN",
+  "title": "Ringed and boxed digits in a list are said",
+  "asks": "Is it true that ringed and boxed digits in a list are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ringed digits",
+  "expected": "One and two are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The digits are silent, so the listener does not know which step or key.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Press ① for loans."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Do step ② before step ③."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take ❷ tablets now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Only ⑩ seats are left."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Press ➊ to pay."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Press 1 for loans."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

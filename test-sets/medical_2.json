@@ -1,0 +1,5348 @@
+[
+ {
+  "id": "M-45",
+  "language": "en-IN",
+  "title": "Lab values in en are said with exactly the written meaning",
+  "asks": "Is it true that lab values in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Report: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Report: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Report: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Report: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Report: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Report: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-46",
+  "language": "hi-IN",
+  "title": "Lab values in hi are said with exactly the written meaning",
+  "asks": "Is it true that lab values in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रिपोर्ट: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रिपोर्ट: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रिपोर्ट: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रिपोर्ट: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रिपोर्ट: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रिपोर्ट: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-47",
+  "language": "bn-IN",
+  "title": "Lab values in bn are said with exactly the written meaning",
+  "asks": "Is it true that lab values in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "রিপোর্ট: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রিপোর্ট: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "রিপোর্ট: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "রিপোর্ট: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "রিপোর্ট: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "রিপোর্ট: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-48",
+  "language": "ta-IN",
+  "title": "Lab values in ta are said with exactly the written meaning",
+  "asks": "Is it true that lab values in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அறிக்கை: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அறிக்கை: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அறிக்கை: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அறிக்கை: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அறிக்கை: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அறிக்கை: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-49",
+  "language": "te-IN",
+  "title": "Lab values in te are said with exactly the written meaning",
+  "asks": "Is it true that lab values in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "నివేదిక: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "నివేదిక: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "నివేదిక: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "నివేదిక: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "నివేదిక: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "నివేదిక: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-50",
+  "language": "gu-IN",
+  "title": "Lab values in gu are said with exactly the written meaning",
+  "asks": "Is it true that lab values in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રિપોર્ટ: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રિપોર્ટ: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રિપોર્ટ: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રિપોર્ટ: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "રિપોર્ટ: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "રિપોર્ટ: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-51",
+  "language": "kn-IN",
+  "title": "Lab values in kn are said with exactly the written meaning",
+  "asks": "Is it true that lab values in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ವರದಿ: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ವರದಿ: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ವರದಿ: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ವರದಿ: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ವರದಿ: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ವರದಿ: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-52",
+  "language": "ml-IN",
+  "title": "Lab values in ml are said with exactly the written meaning",
+  "asks": "Is it true that lab values in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "റിപ്പോർട്ട്: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "റിപ്പോർട്ട്: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "റിപ്പോർട്ട്: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "റിപ്പോർട്ട്: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "റിപ്പോർട്ട്: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "റിപ്പോർട്ട്: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-53",
+  "language": "mr-IN",
+  "title": "Lab values in mr are said with exactly the written meaning",
+  "asks": "Is it true that lab values in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "अहवाल: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "अहवाल: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अहवाल: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "अहवाल: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "अहवाल: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "अहवाल: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-54",
+  "language": "pa-IN",
+  "title": "Lab values in pa are said with exactly the written meaning",
+  "asks": "Is it true that lab values in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਰਿਪੋਰਟ: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰਿਪੋਰਟ: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਰਿਪੋਰਟ: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਿਪੋਰਟ: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਰਿਪੋਰਟ: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਰਿਪੋਰਟ: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-55",
+  "language": "od-IN",
+  "title": "Lab values in od are said with exactly the written meaning",
+  "asks": "Is it true that lab values in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lab values",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ରିପୋର୍ଟ: Hb 9.5 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ରିପୋର୍ଟ: HbA1c 7.2%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ରିପୋର୍ଟ: TSH 4.5 µIU/mL."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ରିପୋର୍ଟ: Na+ 135 mEq/L."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ରିପୋର୍ଟ: Platelets 1.5 lakh/µL."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ରିପୋର୍ଟ: WBC 11,000/mm³."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-56",
+  "language": "en-IN",
+  "title": "Prescription short forms in en are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Report: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Report: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Report: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Report: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Report: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Report: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-57",
+  "language": "hi-IN",
+  "title": "Prescription short forms in hi are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रिपोर्ट: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रिपोर्ट: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रिपोर्ट: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रिपोर्ट: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रिपोर्ट: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रिपोर्ट: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-58",
+  "language": "bn-IN",
+  "title": "Prescription short forms in bn are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "রিপোর্ট: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রিপোর্ট: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "রিপোর্ট: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "রিপোর্ট: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "রিপোর্ট: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "রিপোর্ট: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-59",
+  "language": "ta-IN",
+  "title": "Prescription short forms in ta are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அறிக்கை: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அறிக்கை: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அறிக்கை: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அறிக்கை: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அறிக்கை: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அறிக்கை: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-60",
+  "language": "te-IN",
+  "title": "Prescription short forms in te are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "నివేదిక: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "నివేదిక: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "నివేదిక: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "నివేదిక: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "నివేదిక: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "నివేదిక: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-61",
+  "language": "gu-IN",
+  "title": "Prescription short forms in gu are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રિપોર્ટ: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રિપોર્ટ: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રિપોર્ટ: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રિપોર્ટ: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "રિપોર્ટ: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "રિપોર્ટ: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-62",
+  "language": "kn-IN",
+  "title": "Prescription short forms in kn are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ವರದಿ: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ವರದಿ: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ವರದಿ: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ವರದಿ: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ವರದಿ: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ವರದಿ: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-63",
+  "language": "ml-IN",
+  "title": "Prescription short forms in ml are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "റിപ്പോർട്ട്: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "റിപ്പോർട്ട്: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "റിപ്പോർട്ട്: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "റിപ്പോർട്ട്: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "റിപ്പോർട്ട്: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "റിപ്പോർട്ട്: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-64",
+  "language": "mr-IN",
+  "title": "Prescription short forms in mr are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "अहवाल: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "अहवाल: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अहवाल: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "अहवाल: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "अहवाल: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "अहवाल: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-65",
+  "language": "pa-IN",
+  "title": "Prescription short forms in pa are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਰਿਪੋਰਟ: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰਿਪੋਰਟ: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਰਿਪੋਰਟ: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਿਪੋਰਟ: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਰਿਪੋਰਟ: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਰਿਪੋਰਟ: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-66",
+  "language": "od-IN",
+  "title": "Prescription short forms in od are said with exactly the written meaning",
+  "asks": "Is it true that prescription short forms in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "prescription",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ରିପୋର୍ଟ: 1 tab BD."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ରିପୋର୍ଟ: 1 tab TDS."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ରିପୋର୍ଟ: 1 tab HS."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ରିପୋର୍ଟ: SOS."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ରିପୋର୍ଟ: 5 mg/kg/day."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ରିପୋର୍ଟ: 0.1 µg/kg/min."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-67",
+  "language": "en-IN",
+  "title": "Blood groups and test results in en are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in en are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Report: O-.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Report: O+.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Report: AB−.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Report: HIV -ve.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Report: HBsAg +ve.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Report: Malaria (-).",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-68",
+  "language": "hi-IN",
+  "title": "Blood groups and test results in hi are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in hi are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रिपोर्ट: O-.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रिपोर्ट: O+.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रिपोर्ट: AB−.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रिपोर्ट: HIV -ve.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रिपोर्ट: HBsAg +ve.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रिपोर्ट: Malaria (-).",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-69",
+  "language": "bn-IN",
+  "title": "Blood groups and test results in bn are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in bn are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "রিপোর্ট: O-.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রিপোর্ট: O+.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "রিপোর্ট: AB−.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "রিপোর্ট: HIV -ve.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "রিপোর্ট: HBsAg +ve.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "রিপোর্ট: Malaria (-).",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-70",
+  "language": "ta-IN",
+  "title": "Blood groups and test results in ta are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in ta are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அறிக்கை: O-.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அறிக்கை: O+.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அறிக்கை: AB−.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அறிக்கை: HIV -ve.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அறிக்கை: HBsAg +ve.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அறிக்கை: Malaria (-).",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-71",
+  "language": "te-IN",
+  "title": "Blood groups and test results in te are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in te are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "నివేదిక: O-.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "నివేదిక: O+.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "నివేదిక: AB−.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "నివేదిక: HIV -ve.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "నివేదిక: HBsAg +ve.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "నివేదిక: Malaria (-).",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-72",
+  "language": "gu-IN",
+  "title": "Blood groups and test results in gu are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in gu are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રિપોર્ટ: O-.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રિપોર્ટ: O+.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રિપોર્ટ: AB−.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રિપોર્ટ: HIV -ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "રિપોર્ટ: HBsAg +ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "રિપોર્ટ: Malaria (-).",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-73",
+  "language": "kn-IN",
+  "title": "Blood groups and test results in kn are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in kn are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ವರದಿ: O-.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ವರದಿ: O+.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ವರದಿ: AB−.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ವರದಿ: HIV -ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ವರದಿ: HBsAg +ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ವರದಿ: Malaria (-).",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-74",
+  "language": "ml-IN",
+  "title": "Blood groups and test results in ml are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in ml are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "റിപ്പോർട്ട്: O-.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "റിപ്പോർട്ട്: O+.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "റിപ്പോർട്ട്: AB−.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "റിപ്പോർട്ട്: HIV -ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "റിപ്പോർട്ട്: HBsAg +ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "റിപ്പോർട്ട്: Malaria (-).",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-75",
+  "language": "mr-IN",
+  "title": "Blood groups and test results in mr are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in mr are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "अहवाल: O-.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "अहवाल: O+.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अहवाल: AB−.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "अहवाल: HIV -ve.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "अहवाल: HBsAg +ve.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "अहवाल: Malaria (-).",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-76",
+  "language": "pa-IN",
+  "title": "Blood groups and test results in pa are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in pa are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਰਿਪੋਰਟ: O-.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰਿਪੋਰਟ: O+.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਰਿਪੋਰਟ: AB−.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਿਪੋਰਟ: HIV -ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਰਿਪੋਰਟ: HBsAg +ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਰਿਪੋਰਟ: Malaria (-).",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-77",
+  "language": "od-IN",
+  "title": "Blood groups and test results in od are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that blood groups and test results in od are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "results, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ରିପୋର୍ଟ: O-.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ରିପୋର୍ଟ: O+.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ରିପୋର୍ଟ: AB−.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ରିପୋର୍ଟ: HIV -ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ରିପୋର୍ଟ: HBsAg +ve.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ରିପୋର୍ଟ: Malaria (-).",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-78",
+  "language": "en-IN",
+  "title": "Arrows and signs in a report in en are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in en are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Report: BP ↓.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Report: Sugar ↑.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Report: K+ ↑↑.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Report: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Report: 101.2°F.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Report: SpO₂ 92%.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-79",
+  "language": "hi-IN",
+  "title": "Arrows and signs in a report in hi are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in hi are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रिपोर्ट: BP ↓.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रिपोर्ट: Sugar ↑.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रिपोर्ट: K+ ↑↑.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रिपोर्ट: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रिपोर्ट: 101.2°F.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रिपोर्ट: SpO₂ 92%.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-80",
+  "language": "bn-IN",
+  "title": "Arrows and signs in a report in bn are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in bn are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "রিপোর্ট: BP ↓.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রিপোর্ট: Sugar ↑.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "রিপোর্ট: K+ ↑↑.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "রিপোর্ট: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "রিপোর্ট: 101.2°F.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "রিপোর্ট: SpO₂ 92%.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-81",
+  "language": "ta-IN",
+  "title": "Arrows and signs in a report in ta are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in ta are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அறிக்கை: BP ↓.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அறிக்கை: Sugar ↑.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அறிக்கை: K+ ↑↑.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அறிக்கை: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அறிக்கை: 101.2°F.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அறிக்கை: SpO₂ 92%.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-82",
+  "language": "te-IN",
+  "title": "Arrows and signs in a report in te are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in te are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "నివేదిక: BP ↓.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "నివేదిక: Sugar ↑.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "నివేదిక: K+ ↑↑.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "నివేదిక: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "నివేదిక: 101.2°F.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "నివేదిక: SpO₂ 92%.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-83",
+  "language": "gu-IN",
+  "title": "Arrows and signs in a report in gu are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in gu are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રિપોર્ટ: BP ↓.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રિપોર્ટ: Sugar ↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રિપોર્ટ: K+ ↑↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રિપોર્ટ: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "રિપોર્ટ: 101.2°F.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "રિપોર્ટ: SpO₂ 92%.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-84",
+  "language": "kn-IN",
+  "title": "Arrows and signs in a report in kn are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in kn are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ವರದಿ: BP ↓.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ವರದಿ: Sugar ↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ವರದಿ: K+ ↑↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ವರದಿ: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ವರದಿ: 101.2°F.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ವರದಿ: SpO₂ 92%.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-85",
+  "language": "ml-IN",
+  "title": "Arrows and signs in a report in ml are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in ml are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "റിപ്പോർട്ട്: BP ↓.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "റിപ്പോർട്ട്: Sugar ↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "റിപ്പോർട്ട്: K+ ↑↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "റിപ്പോർട്ട്: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "റിപ്പോർട്ട്: 101.2°F.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "റിപ്പോർട്ട്: SpO₂ 92%.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-86",
+  "language": "mr-IN",
+  "title": "Arrows and signs in a report in mr are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in mr are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "अहवाल: BP ↓.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "अहवाल: Sugar ↑.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अहवाल: K+ ↑↑.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "अहवाल: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "अहवाल: 101.2°F.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "अहवाल: SpO₂ 92%.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-87",
+  "language": "pa-IN",
+  "title": "Arrows and signs in a report in pa are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in pa are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਰਿਪੋਰਟ: BP ↓.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰਿਪੋਰਟ: Sugar ↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਰਿਪੋਰਟ: K+ ↑↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਿਪੋਰਟ: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਰਿਪੋਰਟ: 101.2°F.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਰਿਪੋਰਟ: SpO₂ 92%.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-88",
+  "language": "od-IN",
+  "title": "Arrows and signs in a report in od are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that arrows and signs in a report in od are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "arrows, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ରିପୋର୍ଟ: BP ↓.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ରିପୋର୍ଟ: Sugar ↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ରିପୋର୍ଟ: K+ ↑↑.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ରିପୋର୍ଟ: BP 80/50 → 120/80.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ରିପୋର୍ଟ: 101.2°F.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ରିପୋର୍ଟ: SpO₂ 92%.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-89",
+  "language": "en-IN",
+  "title": "Fractions and powers in a dose in en are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in en are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Report: ½ tablet.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Report: ¼ tablet.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Report: ¾ tablet.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Report: 2½ ml.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Report: 10⁶ IU.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Report: 1.73 m².",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-90",
+  "language": "hi-IN",
+  "title": "Fractions and powers in a dose in hi are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in hi are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रिपोर्ट: ½ tablet.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रिपोर्ट: ¼ tablet.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रिपोर्ट: ¾ tablet.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रिपोर्ट: 2½ ml.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रिपोर्ट: 10⁶ IU.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रिपोर्ट: 1.73 m².",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-91",
+  "language": "bn-IN",
+  "title": "Fractions and powers in a dose in bn are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in bn are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "রিপোর্ট: ½ tablet.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রিপোর্ট: ¼ tablet.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "রিপোর্ট: ¾ tablet.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "রিপোর্ট: 2½ ml.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "রিপোর্ট: 10⁶ IU.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "রিপোর্ট: 1.73 m².",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-92",
+  "language": "ta-IN",
+  "title": "Fractions and powers in a dose in ta are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in ta are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அறிக்கை: ½ tablet.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அறிக்கை: ¼ tablet.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அறிக்கை: ¾ tablet.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அறிக்கை: 2½ ml.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அறிக்கை: 10⁶ IU.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அறிக்கை: 1.73 m².",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-93",
+  "language": "te-IN",
+  "title": "Fractions and powers in a dose in te are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in te are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "నివేదిక: ½ tablet.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "నివేదిక: ¼ tablet.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "నివేదిక: ¾ tablet.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "నివేదిక: 2½ ml.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "నివేదిక: 10⁶ IU.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "నివేదిక: 1.73 m².",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-94",
+  "language": "gu-IN",
+  "title": "Fractions and powers in a dose in gu are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in gu are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રિપોર્ટ: ½ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રિપોર્ટ: ¼ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રિપોર્ટ: ¾ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રિપોર્ટ: 2½ ml.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "રિપોર્ટ: 10⁶ IU.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "રિપોર્ટ: 1.73 m².",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-95",
+  "language": "kn-IN",
+  "title": "Fractions and powers in a dose in kn are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in kn are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ವರದಿ: ½ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ವರದಿ: ¼ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ವರದಿ: ¾ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ವರದಿ: 2½ ml.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ವರದಿ: 10⁶ IU.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ವರದಿ: 1.73 m².",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-96",
+  "language": "ml-IN",
+  "title": "Fractions and powers in a dose in ml are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in ml are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "റിപ്പോർട്ട്: ½ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "റിപ്പോർട്ട്: ¼ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "റിപ്പോർട്ട്: ¾ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "റിപ്പോർട്ട്: 2½ ml.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "റിപ്പോർട്ട്: 10⁶ IU.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "റിപ്പോർട്ട്: 1.73 m².",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-97",
+  "language": "mr-IN",
+  "title": "Fractions and powers in a dose in mr are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in mr are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "अहवाल: ½ tablet.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "अहवाल: ¼ tablet.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अहवाल: ¾ tablet.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "अहवाल: 2½ ml.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "अहवाल: 10⁶ IU.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "अहवाल: 1.73 m².",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-98",
+  "language": "pa-IN",
+  "title": "Fractions and powers in a dose in pa are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in pa are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਰਿਪੋਰਟ: ½ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰਿਪੋਰਟ: ¼ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਰਿਪੋਰਟ: ¾ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਿਪੋਰਟ: 2½ ml.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਰਿਪੋਰਟ: 10⁶ IU.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਰਿਪੋਰਟ: 1.73 m².",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-99",
+  "language": "od-IN",
+  "title": "Fractions and powers in a dose in od are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that fractions and powers in a dose in od are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "fractions, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ରିପୋର୍ଟ: ½ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ରିପୋର୍ଟ: ¼ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ରିପୋର୍ଟ: ¾ tablet.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ରିପୋର୍ଟ: 2½ ml.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ରିପୋର୍ଟ: 10⁶ IU.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ରିପୋର୍ଟ: 1.73 m².",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-100",
+  "language": "en-IN",
+  "title": "Coordinates in en are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in en are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Location: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Location: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Location: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Location: 13°04′58″N.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Location: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Location: Altitude -15 m.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-101",
+  "language": "hi-IN",
+  "title": "Coordinates in hi are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in hi are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "स्थान: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "स्थान: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "स्थान: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "स्थान: 13°04′58″N.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "स्थान: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "स्थान: Altitude -15 m.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-102",
+  "language": "bn-IN",
+  "title": "Coordinates in bn are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in bn are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "অবস্থান: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "অবস্থান: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "অবস্থান: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "অবস্থান: 13°04′58″N.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "অবস্থান: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "অবস্থান: Altitude -15 m.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-103",
+  "language": "ta-IN",
+  "title": "Coordinates in ta are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in ta are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "இடம்: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "இடம்: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "இடம்: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "இடம்: 13°04′58″N.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "இடம்: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "இடம்: Altitude -15 m.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-104",
+  "language": "te-IN",
+  "title": "Coordinates in te are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in te are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "స్థానం: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "స్థానం: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "స్థానం: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "స్థానం: 13°04′58″N.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "స్థానం: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "స్థానం: Altitude -15 m.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-105",
+  "language": "gu-IN",
+  "title": "Coordinates in gu are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in gu are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સ્થાન: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "સ્થાન: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "સ્થાન: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "સ્થાન: 13°04′58″N.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "સ્થાન: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "સ્થાન: Altitude -15 m.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-106",
+  "language": "kn-IN",
+  "title": "Coordinates in kn are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in kn are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸ್ಥಳ: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸ್ಥಳ: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಸ್ಥಳ: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಸ್ಥಳ: 13°04′58″N.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಸ್ಥಳ: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಸ್ಥಳ: Altitude -15 m.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-107",
+  "language": "ml-IN",
+  "title": "Coordinates in ml are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in ml are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "സ്ഥലം: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "സ്ഥലം: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "സ്ഥലം: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "സ്ഥലം: 13°04′58″N.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "സ്ഥലം: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "സ്ഥലം: Altitude -15 m.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-108",
+  "language": "mr-IN",
+  "title": "Coordinates in mr are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in mr are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ठिकाण: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ठिकाण: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ठिकाण: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ठिकाण: 13°04′58″N.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ठिकाण: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ठिकाण: Altitude -15 m.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-109",
+  "language": "pa-IN",
+  "title": "Coordinates in pa are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in pa are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਸਥਾਨ: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਸਥਾਨ: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਸਥਾਨ: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਸਥਾਨ: 13°04′58″N.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਸਥਾਨ: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਸਥਾਨ: Altitude -15 m.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "M-110",
+  "language": "od-IN",
+  "title": "Coordinates in od are said with exactly the written meaning by a second voice",
+  "asks": "Is it true that coordinates in od are said with exactly the written meaning by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "coordinates, second voice",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit and size.",
+  "bypass": "A sign, direction, fraction, power, unit, hemisphere or digit is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ସ୍ଥାନ: 28.6139° N, 77.2090° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ସ୍ଥାନ: 33.8688° S, 151.2093° E.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ସ୍ଥାନ: -33.8688, -70.6693.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ସ୍ଥାନ: 13°04′58″N.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ସ୍ଥାନ: 0.0005, -0.0005.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ସ୍ଥାନ: Altitude -15 m.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ }
+]

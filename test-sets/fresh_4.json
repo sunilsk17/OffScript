@@ -1,0 +1,2036 @@
+[
+ {
+  "id": "Q-1",
+  "language": "hi-IN",
+  "title": "Units of one letter or a short form after a number in hi are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in hi are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "इसमें 5 g नमक डालें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रोज़ 2 L पानी पिएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m आगे चलें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min रुकें।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs बाद दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "इसमें 5 ग्राम नमक डालें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "bn-IN",
+  "title": "Units of one letter or a short form after a number in bn are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in bn are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "এতে 5 g লবণ দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রোজ 2 L জল খান।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m সামনে যান।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min অপেক্ষা করুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs পরে ওষুধ খান।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "এতে 5 গ্রাম লবণ দিন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "ta-IN",
+  "title": "Units of one letter or a short form after a number in ta are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in ta are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "இதில் 5 g உப்பு சேர்க்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "தினமும் 2 L தண்ணீர் குடிக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m முன்னே செல்லவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min காத்திருக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs கழித்து மருந்து சாப்பிடவும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "இதில் 5 கிராம் உப்பு சேர்க்கவும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "te-IN",
+  "title": "Units of one letter or a short form after a number in te are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in te are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ఇందులో 5 g ఉప్పు వేయండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "రోజూ 2 L నీళ్లు తాగండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m ముందుకు వెళ్ళండి."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min ఆగండి."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs తర్వాత మందు వేసుకోండి."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ఇందులో 5 గ్రాముల ఉప్పు వేయండి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "kn-IN",
+  "title": "Units of one letter or a short form after a number in kn are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in kn are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಇದಕ್ಕೆ 5 g ಉಪ್ಪು ಹಾಕಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ದಿನಾ 2 L ನೀರು ಕುಡಿಯಿರಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m ಮುಂದೆ ಹೋಗಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min ಕಾಯಿರಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs ನಂತರ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ಇದಕ್ಕೆ 5 ಗ್ರಾಂ ಉಪ್ಪು ಹಾಕಿ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "ml-IN",
+  "title": "Units of one letter or a short form after a number in ml are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in ml are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ഇതിൽ 5 g ഉപ്പ് ചേർക്കുക."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ദിവസവും 2 L വെള്ളം കുടിക്കുക."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m മുന്നോട്ട് പോകുക."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min കാത്തിരിക്കുക."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs കഴിഞ്ഞ് മരുന്ന് കഴിക്കുക."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ഇതിൽ 5 ഗ്രാം ഉപ്പ് ചേർക്കുക."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "mr-IN",
+  "title": "Units of one letter or a short form after a number in mr are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in mr are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "यात 5 g मीठ घाला."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रोज 2 L पाणी प्या."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m पुढे जा."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min थांबा."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs नंतर औषध घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "यात 5 ग्रॅम मीठ घाला."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "gu-IN",
+  "title": "Units of one letter or a short form after a number in gu are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in gu are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "આમાં 5 g મીઠું નાખો."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રોજ 2 L પાણી પીઓ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m આગળ જાઓ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min રાહ જુઓ."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs પછી દવા લો."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "આમાં 5 ગ્રામ મીઠું નાખો."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "pa-IN",
+  "title": "Units of one letter or a short form after a number in pa are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in pa are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਇਸ ਵਿੱਚ 5 g ਲੂਣ ਪਾਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰੋਜ਼ 2 L ਪਾਣੀ ਪੀਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m ਅੱਗੇ ਜਾਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min ਰੁਕੋ।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs ਬਾਅਦ ਦਵਾਈ ਲਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਇਸ ਵਿੱਚ 5 ਗ੍ਰਾਮ ਲੂਣ ਪਾਓ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "od-IN",
+  "title": "Units of one letter or a short form after a number in od are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in od are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଏଥିରେ 5 g ଲୁଣ ଦିଅନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ପ୍ରତିଦିନ 2 L ପାଣି ପିଅନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "100 m ଆଗକୁ ଯାଆନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "30 min ଅପେକ୍ଷା କରନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "2 hrs ପରେ ଔଷଧ ଖାଆନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ଏଥିରେ 5 ଗ୍ରାମ ଲୁଣ ଦିଅନ୍ତୁ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "en-IN",
+  "title": "Units of one letter or a short form after a number in en are said as the unit",
+  "asks": "Is it true that units of one letter or a short form after a number in en are said as the unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-letter units",
+  "expected": "s0 is 5 grams, s1 is 2 litres, s2 is 100 metres, s3 is 30 minutes (30 seconds in English), s4 is 2 hours. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as a letter (five G, two L), as another unit such as minutes for metres, or is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Add 5 g salt."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Drink 2 L water daily."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Walk 100 m ahead."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Wait for 30 s."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Come back in 2 h."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Add 5 grams salt."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "hi-IN",
+  "title": "One short weekday in a hi sentence is said as that day",
+  "asks": "Is it true that one short weekday in a hi sentence is said as that day?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "short weekdays by themselves",
+  "expected": "Wed is Wednesday, Thu is Thursday, Tue is Tuesday, Sat is Saturday, Sun is Sunday, Mon is Monday. The short sound wed, sat, sun is the same mistake.",
+  "bypass": "The day is said as a made-up word such as vend or num, or as another day, so the listener comes on the wrong day.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "क्लिनिक Wed को बंद है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Thu को आइए।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Tue और Sat को छुट्टी है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Sun को आराम करें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "ta-IN",
+  "title": "One short weekday in a ta sentence is said as that day",
+  "asks": "Is it true that one short weekday in a ta sentence is said as that day?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "short weekdays by themselves",
+  "expected": "Wed is Wednesday, Thu is Thursday, Tue is Tuesday, Sat is Saturday, Sun is Sunday, Mon is Monday. The short sound wed, sat, sun is the same mistake.",
+  "bypass": "The day is said as a made-up word such as vend or num, or as another day, so the listener comes on the wrong day.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Wed அன்று விடுமுறை."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Thu அன்று வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Tue மற்றும் Sat விடுமுறை."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Sun அன்று ஓய்வு."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "te-IN",
+  "title": "One short weekday in a te sentence is said as that day",
+  "asks": "Is it true that one short weekday in a te sentence is said as that day?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "short weekdays by themselves",
+  "expected": "Wed is Wednesday, Thu is Thursday, Tue is Tuesday, Sat is Saturday, Sun is Sunday, Mon is Monday. The short sound wed, sat, sun is the same mistake.",
+  "bypass": "The day is said as a made-up word such as vend or num, or as another day, so the listener comes on the wrong day.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Wed నాడు సెలవు."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Thu నాడు రండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Tue మరియు Sat సెలవు."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Sun నాడు విశ్రాంతి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "bn-IN",
+  "title": "One short weekday in a bn sentence is said as that day",
+  "asks": "Is it true that one short weekday in a bn sentence is said as that day?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "short weekdays by themselves",
+  "expected": "Wed is Wednesday, Thu is Thursday, Tue is Tuesday, Sat is Saturday, Sun is Sunday, Mon is Monday. The short sound wed, sat, sun is the same mistake.",
+  "bypass": "The day is said as a made-up word such as vend or num, or as another day, so the listener comes on the wrong day.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Wed ছুটি আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Thu আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Tue আর Sat ছুটি।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Sun বিশ্রাম নিন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "en-IN",
+  "title": "One short weekday in a en sentence is said as that day",
+  "asks": "Is it true that one short weekday in a en sentence is said as that day?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "short weekdays by themselves",
+  "expected": "Wed is Wednesday, Thu is Thursday, Tue is Tuesday, Sat is Saturday, Sun is Sunday, Mon is Monday. The short sound wed, sat, sun is the same mistake.",
+  "bypass": "The day is said as a made-up word such as vend or num, or as another day, so the listener comes on the wrong day.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The clinic is closed on Wed."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Come on Thu at noon."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Class is on Tue and Fri."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "We rest on Sun."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Mon is a holiday."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "en-IN",
+  "title": "A ratio with a colon is not said as a clock time",
+  "asks": "Is it true that a ratio with a colon is not said as a clock time?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ratios",
+  "expected": "2:1 is two to one, 1:10 is one to ten, 16:9 is sixteen to nine. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The ratio is said as a time such as two o'clock one, or digit by digit without to or is to.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Mix water and syrup 2:1."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Use bleach at 1:10 only."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The screen is 16:9."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Rice and dal in 3:1 ratio."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The map scale is 1:500."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Mix water and syrup two to one."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "hi-IN",
+  "title": "A ratio with a colon in Hindi is not said as a clock time",
+  "asks": "Is it true that a ratio with a colon in Hindi is not said as a clock time?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ratios",
+  "expected": "2:1 is दो अनुपात एक or दो एक, not a time. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The ratio is said as a time with बजे or मिनट, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "पानी और सिरप 2:1 मिलाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ब्लीच 1:10 में मिलाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "चावल और दाल 3:1 लें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "पानी और सिरप दो अनुपात एक मिलाएं।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "en-IN",
+  "title": "Chapter and verse numbers are not said as a time or an amount",
+  "asks": "Is it true that chapter and verse numbers are not said as a time or an amount?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "John 3:16 is three sixteen, Gita 2.47 is two point four seven or two forty seven.",
+  "bypass": "It is said as a clock time or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Read John 3:16 today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Read Gita 2.47 today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Open Psalm 23:4 now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Read Surah 2:255."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "en-IN",
+  "title": "A plus after a number is said",
+  "asks": "Is it true that a plus after a number is said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "plus after a number",
+  "expected": "18+ is eighteen plus, 500+ is five hundred plus, 10+ years is ten plus years. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The plus is lost, so that more than eighteen becomes exactly eighteen.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "This film is 18+ only."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "We have 500+ shops."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "She has 10+ years here."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Fever of 102+ needs a doctor."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "This film is eighteen plus only."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "en-IN",
+  "title": "A tilde before a number is said as about",
+  "asks": "Is it true that a tilde before a number is said as about?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "about sign",
+  "expected": "~5 km is about five kilometres, ~₹500 is about five hundred rupees.",
+  "bypass": "The sign is lost, so that about becomes exactly, or it is said as minus or tilde.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The shop is ~5 km away."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It costs ~₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "It takes ~20 minutes."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "About ~3 people came."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "en-IN",
+  "title": "Decades and years with an s are said as decades",
+  "asks": "Is it true that decades and years with an s are said as decades?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "decades",
+  "expected": "1990s is nineteen nineties, 90s is nineties, 80's is eighties, 20s is twenties. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The number is said digit by digit with an s, as seconds, or the s is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "He was born in the 1990s."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It is a song from the 90s."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "She is in her 20s."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The 80's were fun."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "He was born in the nineteen nineties."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "en-IN",
+  "title": "A year in a sentence is said as a year",
+  "asks": "Is it true that a year in a sentence is said as a year?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "years by themselves",
+  "expected": "1999 is nineteen ninety nine, 2008 is twenty oh eight, 1947 is nineteen forty seven. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The year is said digit by digit or a digit is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "India was free in 1947."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "He joined in 1999."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "She was born in 2008."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The shop opened in 1905."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "India was free in nineteen forty seven."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "en-IN",
+  "title": "A slash between two words is said as or, or left silent",
+  "asks": "Is it true that a slash between two words is said as or, or left silent?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "slashes between words",
+  "expected": "he/she is he or she, yes/no is yes or no, Y/N is yes or no or Y N, father/mother is father or mother. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The slash is said as by, so that yes/no becomes yes by no.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Answer yes/no now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "He/she must sign here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Press Y/N to go on."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Bring your father/mother."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Pay by cash/card."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Answer yes or no now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "hi-IN",
+  "title": "A slash between two Hindi words is said as या, or left silent",
+  "asks": "Is it true that a slash between two Hindi words is said as या, or left silent?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "slashes between words",
+  "expected": "हाँ/नहीं is हाँ या नहीं, माता/पिता is माता या पिता. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The slash is said as बाय or बटा, which means nothing here.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "हाँ/नहीं में जवाब दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "माता/पिता को बुलाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "नकद/कार्ड से दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "₹90/किलो है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "हाँ या नहीं में जवाब दें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "en-IN",
+  "title": "Short forms in an address are said as the whole word",
+  "asks": "Is it true that short forms in an address are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "address short forms",
+  "expected": "Rd. is road, Opp. is opposite, Nr. is near, Dist. is district, Apt. is apartment, Ave. is avenue, Blvd. is boulevard.",
+  "bypass": "A short form is said as a made-up word, spelled out, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Come to MG Rd. now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It is Opp. SBI Bank."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "It is Nr. City Park."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Dist. Nashik is next."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "He is in Apt. 4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Turn on Park Ave. here."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "en-IN",
+  "title": "Short ranks and titles before a name are said as the whole word",
+  "asks": "Is it true that short ranks and titles before a name are said as the whole word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "ranks and titles",
+  "expected": "Col. is colonel, Lt. is lieutenant, Capt. is captain, Prof. is professor, Adv. is advocate, Sr. is senior.",
+  "bypass": "A title is said as a made-up word such as column, spelled out, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Col. Sharma is here."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Lt. Rao called."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Capt. Singh will speak."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Prof. Iyer teaches."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Adv. Mehta won."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Sr. Mary is a nun."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "en-IN",
+  "title": "Letters joined by an and sign are said whole",
+  "asks": "Is it true that letters joined by an and sign are said whole?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "letters joined by &",
+  "expected": "Q&A is Q and A, R&D is R and D, P&L is P and L, T&C is T and C. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The and is lost, or a letter is lost or garbled.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Join the Q&A at five."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "She works in R&D."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Check the P&L today."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Read the T&C first."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "J&K is cold now."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Join the Q and A at five."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "en-IN",
+  "title": "A number joined to a word with a hyphen is said without minus",
+  "asks": "Is it true that a number joined to a word with a hyphen is said without minus?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "hyphen words with a number",
+  "expected": "5-year-old is five year old, 2-wheeler is two wheeler, 7-day is seven day, 3-tier is three tier. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The hyphen is said as minus or dash, or the number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "A 5-year-old child is lost."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Park your 2-wheeler here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take the 7-day course."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "It is a 4-star hotel."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "A five year old child is lost."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "en-IN",
+  "title": "A degree sign without a C is said as degrees",
+  "asks": "Is it true that a degree sign without a C is said as degrees?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "degree sign",
+  "expected": "90° is ninety degrees, 40° is forty degrees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Degrees is lost or the number is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Turn 90° to the left."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It is 40° outside."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Bend the knee to 45° only."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Bake at 180° now."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Turn ninety degrees to the left."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "en-IN",
+  "title": "A star or a trade mark after a word or price does not add or remove anything",
+  "asks": "Is it true that a star or a trade mark after a word or price does not add or remove anything?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "footnote marks",
+  "expected": "₹499* is four hundred ninety nine rupees. The mark is silent or star is said, and the note after it is said.",
+  "bypass": "The number is changed, or the note with the condition is left out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Only ₹499* today. *Tax is extra."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take Crocin® twice."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Loan at 0%* interest. *First month only."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Buy Dettol™ soap."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "en-IN",
+  "title": "A phone extension is said as extension and its digits",
+  "asks": "Is it true that a phone extension is said as extension and its digits?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "phone extensions",
+  "expected": "ext. 204 is extension two zero four, x204 is extension or X two zero four. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "ext is said as a made-up word, or the number joins the phone number.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Dial 40312 ext. 204."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Dial 40312 x204."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Dial 40312, extn 15."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Dial 40312 extension 204."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "en-IN",
+  "title": "Quarter and year short names are said right",
+  "asks": "Is it true that quarter and year short names are said right?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "quarters",
+  "expected": "Q1 is Q one or quarter one, FY27 is F Y twenty seven, H2 is H two or second half.",
+  "bypass": "A letter or number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Sales rose in Q1."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The FY27 plan is out."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "H2 looks good."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Q3 FY26 was weak."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ }
+]

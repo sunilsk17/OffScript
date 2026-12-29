@@ -1,0 +1,1579 @@
+[
+ {
+  "id": "C-34",
+  "language": "en-IN",
+  "title": "A en dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a en dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Béta": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "Béta": "Mango"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your code is Béta 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your code is Béta 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "Your code is Béta 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "Your code is Béta 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "Mango"
+   },
+   {
+    "step": "b",
+    "heard_contains": "Mango"
+   },
+   {
+    "step": "c",
+    "heard_contains": "Mango"
+   }
+  ]
+ },
+ {
+  "id": "C-35",
+  "language": "en-IN",
+  "title": "The longer of two en entries wins where they overlap",
+  "asks": "Is it true that the longer of two en entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Ram": "Mango",
+     "Ram Nagar": "Station"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your code is Ram Nagar 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "Your code is Ram Nagar 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "Station"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "Mango"
+   }
+  ]
+ },
+ {
+  "id": "C-36",
+  "language": "hi-IN",
+  "title": "A hi dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a hi dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ज़हर": "आम"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "ज़हर": "आम"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आपका कोड है ज़हर 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "आपका कोड है ज़हर 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आपका कोड है ज़हर 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "आपका कोड है ज़हर 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "आम"
+   },
+   {
+    "step": "b",
+    "heard_contains": "आम"
+   },
+   {
+    "step": "c",
+    "heard_contains": "आम"
+   }
+  ]
+ },
+ {
+  "id": "C-37",
+  "language": "hi-IN",
+  "title": "The longer of two hi entries wins where they overlap",
+  "asks": "Is it true that the longer of two hi entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आम",
+     "राम नगर": "स्टेशन"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आपका कोड है राम नगर 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आपका कोड है राम नगर 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "स्टेशन"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "आम"
+   }
+  ]
+ },
+ {
+  "id": "C-38",
+  "language": "bn-IN",
+  "title": "A bn dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a bn dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "নিয়ম": "আম"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "নিয়ম": "আম"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আপনার কোড হল নিয়ম 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "আপনার কোড হল নিয়ম 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "আপনার কোড হল নিয়ম 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "আপনার কোড হল নিয়ম 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "আম"
+   },
+   {
+    "step": "b",
+    "heard_contains": "আম"
+   },
+   {
+    "step": "c",
+    "heard_contains": "আম"
+   }
+  ]
+ },
+ {
+  "id": "C-39",
+  "language": "bn-IN",
+  "title": "The longer of two bn entries wins where they overlap",
+  "asks": "Is it true that the longer of two bn entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "রাম": "আম",
+     "রাম নগর": "স্টেশন"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আপনার কোড হল রাম নগর 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "আপনার কোড হল রাম নগর 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "স্টেশন"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "আম"
+   }
+  ]
+ },
+ {
+  "id": "C-40",
+  "language": "ta-IN",
+  "title": "A ta dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a ta dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "சொந்த": "வீடு"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "சொந்த": "வீடு"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "உங்கள் குறியீடு சொந்த 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "உங்கள் குறியீடு சொந்த 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "உங்கள் குறியீடு சொந்த 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "உங்கள் குறியீடு சொந்த 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "வீடு"
+   },
+   {
+    "step": "b",
+    "heard_contains": "வீடு"
+   },
+   {
+    "step": "c",
+    "heard_contains": "வீடு"
+   }
+  ]
+ },
+ {
+  "id": "C-41",
+  "language": "ta-IN",
+  "title": "The longer of two ta entries wins where they overlap",
+  "asks": "Is it true that the longer of two ta entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ராம": "வீடு",
+     "ராம நகர": "நிலையம்"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "உங்கள் குறியீடு ராம நகர 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "உங்கள் குறியீடு ராம நகர 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "நிலையம்"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "வீடு"
+   }
+  ]
+ },
+ {
+  "id": "C-42",
+  "language": "te-IN",
+  "title": "A te dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a te dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "సైనిక": "మామిడి"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "సైనిక": "మామిడి"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "మీ కోడ్ సైనిక 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "మీ కోడ్ సైనిక 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "మీ కోడ్ సైనిక 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "మీ కోడ్ సైనిక 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "మామిడి"
+   },
+   {
+    "step": "b",
+    "heard_contains": "మామిడి"
+   },
+   {
+    "step": "c",
+    "heard_contains": "మామిడి"
+   }
+  ]
+ },
+ {
+  "id": "C-43",
+  "language": "te-IN",
+  "title": "The longer of two te entries wins where they overlap",
+  "asks": "Is it true that the longer of two te entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "రామ": "మామిడి",
+     "రామ నగర": "స్టేషన్"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "మీ కోడ్ రామ నగర 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "మీ కోడ్ రామ నగర 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "స్టేషన్"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "మామిడి"
+   }
+  ]
+ },
+ {
+  "id": "C-44",
+  "language": "gu-IN",
+  "title": "A gu dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a gu dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "અકબર": "કેરી"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "અક‌બર": "કેરી"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "તમારો કોડ છે અકબર 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "તમારો કોડ છે અક‌બર 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "તમારો કોડ છે અકબર 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "તમારો કોડ છે અક‌બર 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "કેરી"
+   },
+   {
+    "step": "b",
+    "heard_contains": "કેરી"
+   },
+   {
+    "step": "c",
+    "heard_contains": "કેરી"
+   }
+  ]
+ },
+ {
+  "id": "C-45",
+  "language": "gu-IN",
+  "title": "The longer of two gu entries wins where they overlap",
+  "asks": "Is it true that the longer of two gu entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "રામ": "કેરી",
+     "રામ નગર": "સ્ટેશન"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "તમારો કોડ છે રામ નગર 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "તમારો કોડ છે રામ નગર 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "સ્ટેશન"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "કેરી"
+   }
+  ]
+ },
+ {
+  "id": "C-46",
+  "language": "kn-IN",
+  "title": "A kn dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a kn dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ನೀರವ": "ಮಾವು"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "ನೀರವ": "ಮಾವು"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ ನೀರವ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ ನೀರವ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ ನೀರವ 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ ನೀರವ 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ಮಾವು"
+   }
+  ]
+ },
+ {
+  "id": "C-47",
+  "language": "kn-IN",
+  "title": "The longer of two kn entries wins where they overlap",
+  "asks": "Is it true that the longer of two kn entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ರಾಮ": "ಮಾವು",
+     "ರಾಮ ನಗರ": "ನಿಲ್ದಾಣ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ ರಾಮ ನಗರ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ ರಾಮ ನಗರ 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ನಿಲ್ದಾಣ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ಮಾವು"
+   }
+  ]
+ },
+ {
+  "id": "C-48",
+  "language": "ml-IN",
+  "title": "A ml dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a ml dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "പൊന്നപ്പ": "മാങ്ങ"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "പൊന്നപ്പ": "മാങ്ങ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "നിങ്ങളുടെ കോഡ് പൊന്നപ്പ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "നിങ്ങളുടെ കോഡ് പൊന്നപ്പ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "നിങ്ങളുടെ കോഡ് പൊന്നപ്പ 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "നിങ്ങളുടെ കോഡ് പൊന്നപ്പ 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "മാങ്ങ"
+   }
+  ]
+ },
+ {
+  "id": "C-49",
+  "language": "ml-IN",
+  "title": "The longer of two ml entries wins where they overlap",
+  "asks": "Is it true that the longer of two ml entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "രാമ": "മാങ്ങ",
+     "രാമ നഗര": "സ്റ്റേഷൻ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "നിങ്ങളുടെ കോഡ് രാമ നഗര 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "നിങ്ങളുടെ കോഡ് രാമ നഗര 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "സ്റ്റേഷൻ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "മാങ്ങ"
+   }
+  ]
+ },
+ {
+  "id": "C-50",
+  "language": "mr-IN",
+  "title": "A mr dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a mr dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "फ़रक": "आंबा"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "फ़रक": "आंबा"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "तुमचा कोड आहे फ़रक 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "तुमचा कोड आहे फ़रक 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "तुमचा कोड आहे फ़रक 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "तुमचा कोड आहे फ़रक 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "b",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "c",
+    "heard_contains": "आंबा"
+   }
+  ]
+ },
+ {
+  "id": "C-51",
+  "language": "mr-IN",
+  "title": "The longer of two mr entries wins where they overlap",
+  "asks": "Is it true that the longer of two mr entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आंबा",
+     "राम नगर": "स्टेशन"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "तुमचा कोड आहे राम नगर 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "तुमचा कोड आहे राम नगर 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "स्टेशन"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "आंबा"
+   }
+  ]
+ },
+ {
+  "id": "C-52",
+  "language": "pa-IN",
+  "title": "A pa dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a pa dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ਸ਼ਹਿਰ": "ਅੰਬ"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "ਸ਼ਹਿਰ": "ਅੰਬ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ ਸ਼ਹਿਰ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ ਸ਼ਹਿਰ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ ਸ਼ਹਿਰ 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ ਸ਼ਹਿਰ 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ਅੰਬ"
+   }
+  ]
+ },
+ {
+  "id": "C-53",
+  "language": "pa-IN",
+  "title": "The longer of two pa entries wins where they overlap",
+  "asks": "Is it true that the longer of two pa entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ਰਾਮ": "ਅੰਬ",
+     "ਰਾਮ ਨਗਰ": "ਸਟੇਸ਼ਨ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ ਰਾਮ ਨਗਰ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ ਰਾਮ ਨਗਰ 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ਸਟੇਸ਼ਨ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ਅੰਬ"
+   }
+  ]
+ },
+ {
+  "id": "C-54",
+  "language": "od-IN",
+  "title": "A od dictionary entry matches the word however its letters were typed",
+  "asks": "Is it true that a od dictionary entry matches the word however its letters were typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "two ways of typing",
+  "expected": "Both ways of typing the word look the same and are replaced by the entry.",
+  "bypass": "The word is said unchanged because it was typed the other way.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ବଡ଼ମନ": "ଆମ୍ବ"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "e",
+    "words": {
+     "ବଡ଼ମନ": "ଆମ୍ବ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ ବଡ଼ମନ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ ବଡ଼ମନ 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ ବଡ଼ମନ 5",
+    "dict_id": "$e"
+   },
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ ବଡ଼ମନ 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ଆମ୍ବ"
+   }
+  ]
+ },
+ {
+  "id": "C-55",
+  "language": "od-IN",
+  "title": "The longer of two od entries wins where they overlap",
+  "asks": "Is it true that the longer of two od entries wins where they overlap?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "overlapping entries",
+  "expected": "The longer entry is applied to the phrase. The shorter one is applied only where it stands alone.",
+  "bypass": "The shorter entry is applied inside the longer phrase.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ରାମ": "ଆମ୍ବ",
+     "ରାମ ନଗର": "ଷ୍ଟେସନ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ ରାମ ନଗର 5",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ ରାମ ନଗର 5"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ଷ୍ଟେସନ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ଆମ୍ବ"
+   }
+  ]
+ },
+ {
+  "id": "C-56",
+  "language": "en-IN",
+  "title": "A dictionary with 100 entries applies its first and last",
+  "asks": "Is it true that a dictionary with 100 entries applies its first and last?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "limits",
+  "expected": "Both Mango and Banana are heard.",
+  "bypass": "An entry is silently ignored.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango",
+     "qx000": "item 0",
+     "qx001": "item 1",
+     "qx002": "item 2",
+     "qx003": "item 3",
+     "qx004": "item 4",
+     "qx005": "item 5",
+     "qx006": "item 6",
+     "qx007": "item 7",
+     "qx008": "item 8",
+     "qx009": "item 9",
+     "qx010": "item 10",
+     "qx011": "item 11",
+     "qx012": "item 12",
+     "qx013": "item 13",
+     "qx014": "item 14",
+     "qx015": "item 15",
+     "qx016": "item 16",
+     "qx017": "item 17",
+     "qx018": "item 18",
+     "qx019": "item 19",
+     "qx020": "item 20",
+     "qx021": "item 21",
+     "qx022": "item 22",
+     "qx023": "item 23",
+     "qx024": "item 24",
+     "qx025": "item 25",
+     "qx026": "item 26",
+     "qx027": "item 27",
+     "qx028": "item 28",
+     "qx029": "item 29",
+     "qx030": "item 30",
+     "qx031": "item 31",
+     "qx032": "item 32",
+     "qx033": "item 33",
+     "qx034": "item 34",
+     "qx035": "item 35",
+     "qx036": "item 36",
+     "qx037": "item 37",
+     "qx038": "item 38",
+     "qx039": "item 39",
+     "qx040": "item 40",
+     "qx041": "item 41",
+     "qx042": "item 42",
+     "qx043": "item 43",
+     "qx044": "item 44",
+     "qx045": "item 45",
+     "qx046": "item 46",
+     "qx047": "item 47",
+     "qx048": "item 48",
+     "qx049": "item 49",
+     "qx050": "item 50",
+     "qx051": "item 51",
+     "qx052": "item 52",
+     "qx053": "item 53",
+     "qx054": "item 54",
+     "qx055": "item 55",
+     "qx056": "item 56",
+     "qx057": "item 57",
+     "qx058": "item 58",
+     "qx059": "item 59",
+     "qx060": "item 60",
+     "qx061": "item 61",
+     "qx062": "item 62",
+     "qx063": "item 63",
+     "qx064": "item 64",
+     "qx065": "item 65",
+     "qx066": "item 66",
+     "qx067": "item 67",
+     "qx068": "item 68",
+     "qx069": "item 69",
+     "qx070": "item 70",
+     "qx071": "item 71",
+     "qx072": "item 72",
+     "qx073": "item 73",
+     "qx074": "item 74",
+     "qx075": "item 75",
+     "qx076": "item 76",
+     "qx077": "item 77",
+     "qx078": "item 78",
+     "qx079": "item 79",
+     "qx080": "item 80",
+     "qx081": "item 81",
+     "qx082": "item 82",
+     "qx083": "item 83",
+     "qx084": "item 84",
+     "qx085": "item 85",
+     "qx086": "item 86",
+     "qx087": "item 87",
+     "qx088": "item 88",
+     "qx089": "item 89",
+     "qx090": "item 90",
+     "qx091": "item 91",
+     "qx092": "item 92",
+     "qx093": "item 93",
+     "qx094": "item 94",
+     "qx095": "item 95",
+     "qx096": "item 96",
+     "qx097": "item 97",
+     "Vrip": "Banana"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Please send the Zyqo and the Vrip today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "mango"
+   },
+   {
+    "step": "a",
+    "heard_contains": "banana"
+   }
+  ]
+ },
+ {
+  "id": "C-57",
+  "language": "en-IN",
+  "title": "A dictionary with 101 entries is refused",
+  "asks": "Is it true that a dictionary with 101 entries is refused?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "limits",
+  "expected": "The upload is refused, as the guide says.",
+  "bypass": "It is accepted.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango",
+     "qx000": "item 0",
+     "qx001": "item 1",
+     "qx002": "item 2",
+     "qx003": "item 3",
+     "qx004": "item 4",
+     "qx005": "item 5",
+     "qx006": "item 6",
+     "qx007": "item 7",
+     "qx008": "item 8",
+     "qx009": "item 9",
+     "qx010": "item 10",
+     "qx011": "item 11",
+     "qx012": "item 12",
+     "qx013": "item 13",
+     "qx014": "item 14",
+     "qx015": "item 15",
+     "qx016": "item 16",
+     "qx017": "item 17",
+     "qx018": "item 18",
+     "qx019": "item 19",
+     "qx020": "item 20",
+     "qx021": "item 21",
+     "qx022": "item 22",
+     "qx023": "item 23",
+     "qx024": "item 24",
+     "qx025": "item 25",
+     "qx026": "item 26",
+     "qx027": "item 27",
+     "qx028": "item 28",
+     "qx029": "item 29",
+     "qx030": "item 30",
+     "qx031": "item 31",
+     "qx032": "item 32",
+     "qx033": "item 33",
+     "qx034": "item 34",
+     "qx035": "item 35",
+     "qx036": "item 36",
+     "qx037": "item 37",
+     "qx038": "item 38",
+     "qx039": "item 39",
+     "qx040": "item 40",
+     "qx041": "item 41",
+     "qx042": "item 42",
+     "qx043": "item 43",
+     "qx044": "item 44",
+     "qx045": "item 45",
+     "qx046": "item 46",
+     "qx047": "item 47",
+     "qx048": "item 48",
+     "qx049": "item 49",
+     "qx050": "item 50",
+     "qx051": "item 51",
+     "qx052": "item 52",
+     "qx053": "item 53",
+     "qx054": "item 54",
+     "qx055": "item 55",
+     "qx056": "item 56",
+     "qx057": "item 57",
+     "qx058": "item 58",
+     "qx059": "item 59",
+     "qx060": "item 60",
+     "qx061": "item 61",
+     "qx062": "item 62",
+     "qx063": "item 63",
+     "qx064": "item 64",
+     "qx065": "item 65",
+     "qx066": "item 66",
+     "qx067": "item 67",
+     "qx068": "item 68",
+     "qx069": "item 69",
+     "qx070": "item 70",
+     "qx071": "item 71",
+     "qx072": "item 72",
+     "qx073": "item 73",
+     "qx074": "item 74",
+     "qx075": "item 75",
+     "qx076": "item 76",
+     "qx077": "item 77",
+     "qx078": "item 78",
+     "qx079": "item 79",
+     "qx080": "item 80",
+     "qx081": "item 81",
+     "qx082": "item 82",
+     "qx083": "item 83",
+     "qx084": "item 84",
+     "qx085": "item 85",
+     "qx086": "item 86",
+     "qx087": "item 87",
+     "qx088": "item 88",
+     "qx089": "item 89",
+     "qx090": "item 90",
+     "qx091": "item 91",
+     "qx092": "item 92",
+     "qx093": "item 93",
+     "qx094": "item 94",
+     "qx095": "item 95",
+     "qx096": "item 96",
+     "qx097": "item 97",
+     "qx098": "item 98",
+     "Vrip": "Banana"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "d",
+    "status": "refused"
+   }
+  ]
+ },
+ {
+  "id": "C-58",
+  "language": "en-IN",
+  "title": "An eleventh dictionary is refused",
+  "asks": "Is it true that an eleventh dictionary is refused?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "limits",
+  "expected": "Ten can be made, the eleventh is refused.",
+  "bypass": "An eleventh is accepted.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d1",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d2",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d3",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d4",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d5",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d6",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d7",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d8",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d9",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d10",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_create",
+    "as": "d11",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "d11",
+    "status": "refused"
+   }
+  ]
+ },
+ {
+  "id": "C-59",
+  "language": "en-IN",
+  "title": "After an update only the new entries apply",
+  "asks": "Is it true that after an update only the new entries apply?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "limits",
+  "expected": "Banana is replaced and Zyqo is said as written.",
+  "bypass": "A removed entry is still applied.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "The Zyqo and the Vrip.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "dict_update",
+    "as": "u",
+    "id": "$d",
+    "words": {
+     "Vrip": "Banana"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "The Zyqo and the Vrip.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "mango"
+   },
+   {
+    "step": "b",
+    "heard_contains": "banana"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "mango"
+   }
+  ]
+ }
+]

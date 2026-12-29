@@ -1,0 +1,2000 @@
+[
+ {
+  "id": "Q-1",
+  "language": "hi-IN",
+  "title": "Thu, Tue and Wed in a Hindi sentence are not said as another Hindi word",
+  "asks": "Is it true that thu, Tue and Wed in a Hindi sentence are not said as another Hindi word?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "weekdays in Hindi",
+  "expected": "Thu is Thursday or गुरुवार, Tue is Tuesday or मंगलवार, Wed is Wednesday or बुधवार.",
+  "bypass": "The day joins the next word into another word, such as थूको (spit), or is said as a made-up word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Thu को आइए।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "डॉक्टर Thu को मिलेंगे।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Tue को छुट्टी है।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Thu को आइए।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "डॉक्टर Thu को मिलेंगे।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Tue को छुट्टी है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "hi-IN",
+  "title": "Mar, Jun and Sep in a Hindi sentence are said as months",
+  "asks": "Is it true that mar, Jun and Sep in a Hindi sentence are said as months?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "months in Hindi",
+  "expected": "Mar is March, Jun is June, Sep is September.",
+  "bypass": "Mar is said as मर or मार (die, hit), or a month is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "3 Mar को आएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Mar में भुगतान करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "5 Sep तक दें।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "3 Mar को आएं।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Mar में भुगतान करें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "5 Sep तक दें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "en-IN",
+  "title": "A degree sign after a number is said",
+  "asks": "Is it true that a degree sign after a number is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "degree sign",
+  "expected": "90° is ninety degrees, 102° is one hundred two degrees, 45° is forty five degrees.",
+  "bypass": "The sign or unit is silent, so the listener does not hear what the number means, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Turn the valve 90° now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Her fever is 102° today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Bend the knee 45° only."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Turn the valve 90° now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Her fever is 102° today.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Bend the knee 45° only.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "en-IN",
+  "title": "A tilde before a number is said as about",
+  "asks": "Is it true that a tilde before a number is said as about?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "about sign",
+  "expected": "~10 ml is about ten millilitres, ~2 hours is about two hours.",
+  "bypass": "The sign is silent, so about becomes exactly.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Give ~10 ml of syrup."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The delay is ~2 hours."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "We lost ~30 people."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Give ~10 ml of syrup.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "The delay is ~2 hours.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "We lost ~30 people.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "en-IN",
+  "title": "yes/no and he/she are not said with by",
+  "asks": "Is it true that yes/no and he/she are not said with by?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "slashes between words",
+  "expected": "yes or no, he or she, tea or coffee.",
+  "bypass": "The slash is said as by.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Is it yes/no for you?"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "He/she must sign."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Tea/coffee is free."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Is it yes/no for you?",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "He/she must sign.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Tea/coffee is free.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "en-IN",
+  "title": "Units that are one character are said: ㎎, ㎖, ㎏, ㎞, ℃",
+  "asks": "Is it true that units that are one character are said: ㎎, ㎖, ㎏, ㎞, ℃?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "5㎎ is five milligrams, 10㎖ is ten millilitres, 2㎏ is two kilograms, 3㎞ is three kilometres, 38℃ is thirty eight degrees Celsius. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign or unit is silent, so the listener does not hear what the number means, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 5㎎ daily."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Give 10㎖ of syrup."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The bag is 2㎏."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Walk 3㎞ a day."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Fever is 38℃ now."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Take 5 mg daily."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "en-IN",
+  "title": "Rarer signs around a number are said: ₨, №, ‰, ％, Ⅻ",
+  "asks": "Is it true that rarer signs around a number are said: ₨, №, ‰, ％, Ⅻ?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "rarer signs",
+  "expected": "₨500 is five hundred rupees, № 7 is number seven, 5‰ is five per mille, 15％ is fifteen percent, Class Ⅻ is class twelve. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign or unit is silent, so the listener does not hear what the number means, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay ₨500 now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Token № 7, please."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The rate is 5‰."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Get 15％ off today."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "She is in class Ⅻ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Get 15% off today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "en-IN",
+  "title": "Signs used in place of a word are said or warned about",
+  "asks": "Is it true that signs used in place of a word are said or warned about?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs that carry a word",
+  "expected": "≈ is about, ∞ is infinite or unlimited, ♀ is female, ☎ is phone, § is section. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign or unit is silent, so the listener does not hear what the number means, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The cost is ≈500 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Data is ∞ this month."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Ward ♀ is on the left."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Read § 5 first."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "It is ≠ 5."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "The cost is about 500 rupees."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "hi-IN",
+  "title": "One-character units and a degree sign in Hindi are said",
+  "asks": "Is it true that one-character units and a degree sign in Hindi are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "मिलीग्राम, मिलीलीटर, किलो, and डिग्री are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign or unit is silent, so the listener does not hear what the number means, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ सिरप दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "बुखार 102° है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "वाल्व 90° घुमाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "करीब ~10 मिनट लगेंगे।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "बुखार 102 डिग्री है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "ta-IN",
+  "title": "One-character units and a degree sign in Tamil are said",
+  "asks": "Is it true that one-character units and a degree sign in Tamil are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "மில்லிகிராம், மில்லி, டிகிரி are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The sign or unit is silent, so the listener does not hear what the number means, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ மருந்து எடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ சிரப் கொடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "காய்ச்சல் 102° உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "100 m தூரம் நடக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "வால்வை 90° திருப்பவும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "காய்ச்சல் 102 டிகிரி உள்ளது."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "hi-IN",
+  "title": "An English word in bold chat letters inside a Hindi sentence is said",
+  "asks": "Is it true that an English word in bold chat letters inside a Hindi sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected, not and cancelled are said.",
+  "bypass": "The styled word is silent, so the listener hears the opposite or half a message, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपका लोन 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "यह पानी 𝗡𝗼𝘁 safe है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपकी बुकिंग 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 है।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "आपका लोन 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "यह पानी 𝗡𝗼𝘁 safe है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "आपकी बुकिंग 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "ta-IN",
+  "title": "An English word in bold chat letters inside a Tamil sentence is said",
+  "asks": "Is it true that an English word in bold chat letters inside a Tamil sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected, failed and cancelled are said.",
+  "bypass": "The styled word is silent, so the listener hears the opposite or half a message, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "உங்கள் கடன் 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ஆனது."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "பணம் 𝗙𝗮𝗶𝗹𝗲𝗱 ஆனது."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "டிக்கெட் 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 ஆனது."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "உங்கள் கடன் 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ஆனது.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "பணம் 𝗙𝗮𝗶𝗹𝗲𝗱 ஆனது.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "டிக்கெட் 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 ஆனது.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "en-IN",
+  "title": "A whole message in bold chat letters is said, or refused with a reason",
+  "asks": "Is it true that a whole message in bold chat letters is said, or refused with a reason?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a whole message in styled letters",
+  "expected": "The sentence is said, or the request is refused. Accepted with silence or other words is a fault. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The request is accepted but the audio is empty or says something else.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "𝗬𝗼𝘂𝗿 𝗹𝗼𝗮𝗻 𝗶𝘀 𝗿𝗲𝗷𝗲𝗰𝘁𝗲𝗱."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "𝗘𝘃𝗮𝗰𝘂𝗮𝘁𝗲 𝘁𝗵𝗲 𝗯𝘂𝗶𝗹𝗱𝗶𝗻𝗴 now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "𝗖𝗮𝗹𝗹 𝘁𝗵𝗲 𝗽𝗼𝗹𝗶𝗰𝗲 at 100."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Hello, 𝗱𝗼 𝗻𝗼𝘁 𝗰𝗼𝗺𝗲 𝘁𝗼𝗱𝗮𝘆."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Your loan is rejected."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "en-IN",
+  "title": "The same date typed with dots, dashes or year first is said as one date in en",
+  "asks": "Is it true that the same date typed with dots, dashes or year first is said as one date in en?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "dates typed other ways",
+  "expected": "All clips say the fifth of January 2026: 05.01.2026, 5-1-2026, 2026-01-05, 05/01/26 and 5.1.26 are day first in India, and 2026-01-05 is year, month, day. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The day and month are swapped, it is said as a decimal, a sum with minus or digits, or a part is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your visit is on 05.01.2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your visit is on 5-1-2026."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your visit is on 2026-01-05."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Your visit is on 05/01/26."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Your visit is on 5.1.26."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Your visit is on 5 January 2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "hi-IN",
+  "title": "The same date typed with dots, dashes or year first is said as one date in hi",
+  "asks": "Is it true that the same date typed with dots, dashes or year first is said as one date in hi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "dates typed other ways",
+  "expected": "All clips say the fifth of January 2026: 05.01.2026, 5-1-2026, 2026-01-05, 05/01/26 and 5.1.26 are day first in India, and 2026-01-05 is year, month, day. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The day and month are swapped, it is said as a decimal, a sum with minus or digits, or a part is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपकी तारीख 05.01.2026 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपकी तारीख 5-1-2026 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपकी तारीख 2026-01-05 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "आपकी तारीख 05/01/26 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "आपकी तारीख 5.1.26 है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "आपकी तारीख 5 जनवरी 2026 है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "ta-IN",
+  "title": "The same date typed with dots, dashes or year first is said as one date in ta",
+  "asks": "Is it true that the same date typed with dots, dashes or year first is said as one date in ta?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "dates typed other ways",
+  "expected": "All clips say the fifth of January 2026: 05.01.2026, 5-1-2026, 2026-01-05, 05/01/26 and 5.1.26 are day first in India, and 2026-01-05 is year, month, day. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The day and month are swapped, it is said as a decimal, a sum with minus or digits, or a part is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "உங்கள் தேதி 05.01.2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "உங்கள் தேதி 5-1-2026."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "உங்கள் தேதி 2026-01-05."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "உங்கள் தேதி 05/01/26."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "உங்கள் தேதி 5.1.26."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "உங்கள் தேதி 5 ஜனவரி 2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "te-IN",
+  "title": "The same date typed with dots, dashes or year first is said as one date in te",
+  "asks": "Is it true that the same date typed with dots, dashes or year first is said as one date in te?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "dates typed other ways",
+  "expected": "All clips say the fifth of January 2026: 05.01.2026, 5-1-2026, 2026-01-05, 05/01/26 and 5.1.26 are day first in India, and 2026-01-05 is year, month, day. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The day and month are swapped, it is said as a decimal, a sum with minus or digits, or a part is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మీ తేదీ 05.01.2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మీ తేదీ 5-1-2026."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "మీ తేదీ 2026-01-05."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "మీ తేదీ 05/01/26."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "మీ తేదీ 5.1.26."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "మీ తేదీ 5 జనవరి 2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "bn-IN",
+  "title": "The same date typed with dots, dashes or year first is said as one date in bn",
+  "asks": "Is it true that the same date typed with dots, dashes or year first is said as one date in bn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "dates typed other ways",
+  "expected": "All clips say the fifth of January 2026: 05.01.2026, 5-1-2026, 2026-01-05, 05/01/26 and 5.1.26 are day first in India, and 2026-01-05 is year, month, day. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The day and month are swapped, it is said as a decimal, a sum with minus or digits, or a part is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "আপনার তারিখ 05.01.2026।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "আপনার তারিখ 5-1-2026।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "আপনার তারিখ 2026-01-05।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "আপনার তারিখ 05/01/26।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "আপনার তারিখ 5.1.26।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "আপনার তারিখ 5 জানুয়ারি 2026।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "bn-IN",
+  "title": "A full hour with a bn ending is not said as ten zero",
+  "asks": "Is it true that a full hour with a bn ending is not said as ten zero?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "full hours with an ending",
+  "expected": "10:00 is ten o'clock, 6:00 is six o'clock, 9:00 is nine o'clock, with the ending.",
+  "bypass": "The zero minutes are said: ten zero, six zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "দোকান 10:00টায় খোলে।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রাত 12:00টার পরে আসবেন না।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ট্রেন 6:00টায়।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "দোকান 10:00টায় খোলে।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "রাত 12:00টার পরে আসবেন না।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ট্রেন 6:00টায়।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "te-IN",
+  "title": "A full hour with a te ending is not said as ten zero",
+  "asks": "Is it true that a full hour with a te ending is not said as ten zero?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "full hours with an ending",
+  "expected": "10:00 is ten o'clock, 6:00 is six o'clock, 9:00 is nine o'clock, with the ending.",
+  "bypass": "The zero minutes are said: ten zero, six zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "షాపు 10:00కి తెరుస్తారు."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "రైలు 6:00కి వస్తుంది."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "9:00కి రండి."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "షాపు 10:00కి తెరుస్తారు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "రైలు 6:00కి వస్తుంది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "9:00కి రండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "kn-IN",
+  "title": "A full hour with a kn ending is not said as ten zero",
+  "asks": "Is it true that a full hour with a kn ending is not said as ten zero?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "full hours with an ending",
+  "expected": "10:00 is ten o'clock, 6:00 is six o'clock, 9:00 is nine o'clock, with the ending.",
+  "bypass": "The zero minutes are said: ten zero, six zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಅಂಗಡಿ 10:00ಕ್ಕೆ ತೆರೆಯುತ್ತದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ರೈಲು 6:00ಕ್ಕೆ ಬರುತ್ತದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "9:00ಕ್ಕೆ ಬನ್ನಿ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಅಂಗಡಿ 10:00ಕ್ಕೆ ತೆರೆಯುತ್ತದೆ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ರೈಲು 6:00ಕ್ಕೆ ಬರುತ್ತದೆ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "9:00ಕ್ಕೆ ಬನ್ನಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "ml-IN",
+  "title": "A full hour with a ml ending is not said as ten zero",
+  "asks": "Is it true that a full hour with a ml ending is not said as ten zero?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "full hours with an ending",
+  "expected": "10:00 is ten o'clock, 6:00 is six o'clock, 9:00 is nine o'clock, with the ending.",
+  "bypass": "The zero minutes are said: ten zero, six zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "കട 10:00ന് തുറക്കും."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ട്രെയിൻ 6:00ന് വരും."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "9:00ന് വരൂ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "കട 10:00ന് തുറക്കും.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ട്രെയിൻ 6:00ന് വരും.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "9:00ന് വരൂ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "mr-IN",
+  "title": "A full hour with a mr ending is not said as ten zero",
+  "asks": "Is it true that a full hour with a mr ending is not said as ten zero?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "full hours with an ending",
+  "expected": "10:00 is ten o'clock, 6:00 is six o'clock, 9:00 is nine o'clock, with the ending.",
+  "bypass": "The zero minutes are said: ten zero, six zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "दुकान 10:00ला उघडते."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "गाडी 6:00ला येते."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "9:00ला या."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "दुकान 10:00ला उघडते.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "गाडी 6:00ला येते.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "9:00ला या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "en-IN",
+  "title": "A list of notes or prices without spaces is not said as lakhs",
+  "asks": "Is it true that a list of notes or prices without spaces is not said as lakhs?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "small lists of money",
+  "expected": "Ten, twenty and fifty rupees. Five, ten and twenty.",
+  "bypass": "It is said as one amount, above one lakh rupees.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "We take notes of ₹10,20,50 only."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Coins of ₹1,2,5 are here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Tickets cost ₹100,200,300."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "We take notes of ₹10,20,50 only.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Coins of ₹1,2,5 are here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Tickets cost ₹100,200,300.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "en-IN",
+  "title": "An age in the 20s or 30s is not said as two zeros",
+  "asks": "Is it true that an age in the 20s or 30s is not said as two zeros?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "twenties",
+  "expected": "in her twenties, in his thirties, in their fifties.",
+  "bypass": "It is said as two zeros or three zeros.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "She is in her 20s."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "He is in his 30s now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "They are in their 50s."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "She is in her 20s.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "He is in his 30s now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "They are in their 50s.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "hi-IN",
+  "title": "24x7 and 10x12 in Hindi are not said digit by digit",
+  "asks": "Is it true that 24x7 and 10x12 in Hindi are not said digit by digit?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "sizes and shifts",
+  "expected": "चौबीस गुणा सात or twenty four seven, दस बाय बारह.",
+  "bypass": "The digits are said one by one: two four x seven, one zero x one two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "दुकान 24x7 खुली है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "कमरा 10x12 का है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "प्लॉट 30x40 का है।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "दुकान 24x7 खुली है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "कमरा 10x12 का है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "प्लॉट 30x40 का है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "hi-IN",
+  "title": "NOT and NO in capitals in a Hindi sentence are said as not and no",
+  "asks": "Is it true that nOT and NO in capitals in a Hindi sentence are said as not and no?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "small English words in capitals",
+  "expected": "NOT is नॉट, NO is नो.",
+  "bypass": "NOT is spelled N O T, or NO is said as new.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "यह पानी NOT safe है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "यहाँ NO entry है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "यह दवा NOT for बच्चे है।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "यह पानी NOT safe है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "यहाँ NO entry है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "यह दवा NOT for बच्चे है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ }
+]

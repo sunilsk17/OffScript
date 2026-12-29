@@ -1,0 +1,1982 @@
+[
+ {
+  "id": "C-1",
+  "language": "en-IN",
+  "title": "A en message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a en message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "Send the money to ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "Write to us at meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "Open the link https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Deliver to Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-2",
+  "language": "en-IN",
+  "title": "A en message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a en message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "Your code is 7 0 3 9 1. ₹4,508. Do not share it."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "Your code is 7 0 3 9 1. ₹4,508. Do not share it.",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your code is 7 0 3 9 1. ₹4,508. Do not share it.",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-3",
+  "language": "en-IN",
+  "title": "Three voices say the same en message completely",
+  "asks": "Is it true that three voices say the same en message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> Your code is 7 0 3 9 1. ₹4,508. [SIGH] Do not share it.",
+    "settings": {
+     "speaker": "shubh_en_recovery"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> Your code is 7 0 3 9 1. ₹4,508. [SIGH] Do not share it.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> Your code is 7 0 3 9 1. ₹4,508. [SIGH] Do not share it.",
+    "settings": {
+     "speaker": "kalpit_en_edtech"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-4",
+  "language": "hi-IN",
+  "title": "A hi message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a hi message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "पैसे इस पर भेजें ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "हमें यहाँ लिखें meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "यह लिंक खोलें https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "इस पते पर पहुँचाएँ Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-5",
+  "language": "hi-IN",
+  "title": "A hi message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a hi message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "आपका कोड है 7 0 3 9 1. ₹4,508. इसे किसी को न बताएँ।"
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "आपका कोड है 7 0 3 9 1. ₹4,508. इसे किसी को न बताएँ।",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आपका कोड है 7 0 3 9 1. ₹4,508. इसे किसी को न बताएँ।",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-6",
+  "language": "hi-IN",
+  "title": "Three voices say the same hi message completely",
+  "asks": "Is it true that three voices say the same hi message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> आपका कोड है 7 0 3 9 1. ₹4,508. [SIGH] इसे किसी को न बताएँ।",
+    "settings": {
+     "speaker": "shreya_hi_news"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> आपका कोड है 7 0 3 9 1. ₹4,508. [SIGH] इसे किसी को न बताएँ।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> आपका कोड है 7 0 3 9 1. ₹4,508. [SIGH] इसे किसी को न बताएँ।",
+    "settings": {
+     "speaker": "chhavi_hi_kids"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-7",
+  "language": "bn-IN",
+  "title": "A bn message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a bn message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "টাকা এখানে পাঠান ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "আমাদের এখানে লিখুন meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "এই লিঙ্কটি খুলুন https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "এই ঠিকানায় পৌঁছে দিন Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-8",
+  "language": "bn-IN",
+  "title": "A bn message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a bn message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "আপনার কোড হল 7 0 3 9 1. ₹4,508. কাউকে বলবেন না।"
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "আপনার কোড হল 7 0 3 9 1. ₹4,508. কাউকে বলবেন না।",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আপনার কোড হল 7 0 3 9 1. ₹4,508. কাউকে বলবেন না।",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-9",
+  "language": "bn-IN",
+  "title": "Three voices say the same bn message completely",
+  "asks": "Is it true that three voices say the same bn message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> আপনার কোড হল 7 0 3 9 1. ₹4,508. [SIGH] কাউকে বলবেন না।",
+    "settings": {
+     "speaker": "bimal_bn_suspense"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> আপনার কোড হল 7 0 3 9 1. ₹4,508. [SIGH] কাউকে বলবেন না।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> আপনার কোড হল 7 0 3 9 1. ₹4,508. [SIGH] কাউকে বলবেন না।",
+    "settings": {
+     "speaker": "chandrika_en_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-10",
+  "language": "ta-IN",
+  "title": "A ta message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a ta message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "பணத்தை இங்கு அனுப்புங்கள் ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "எங்களுக்கு இங்கு எழுதுங்கள் meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "இந்த இணைப்பைத் திறக்கவும் https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "இந்த முகவரிக்கு வழங்கவும் Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-11",
+  "language": "ta-IN",
+  "title": "A ta message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a ta message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "உங்கள் குறியீடு 7 0 3 9 1. ₹4,508. யாரிடமும் சொல்லாதீர்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "உங்கள் குறியீடு 7 0 3 9 1. ₹4,508. யாரிடமும் சொல்லாதீர்கள்.",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "உங்கள் குறியீடு 7 0 3 9 1. ₹4,508. யாரிடமும் சொல்லாதீர்கள்.",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-12",
+  "language": "ta-IN",
+  "title": "Three voices say the same ta message completely",
+  "asks": "Is it true that three voices say the same ta message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> உங்கள் குறியீடு 7 0 3 9 1. ₹4,508. [SIGH] யாரிடமும் சொல்லாதீர்கள்.",
+    "settings": {
+     "speaker": "aravind_ta_suspense"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> உங்கள் குறியீடு 7 0 3 9 1. ₹4,508. [SIGH] யாரிடமும் சொல்லாதீர்கள்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> உங்கள் குறியீடு 7 0 3 9 1. ₹4,508. [SIGH] யாரிடமும் சொல்லாதீர்கள்.",
+    "settings": {
+     "speaker": "aparna_hi_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-13",
+  "language": "te-IN",
+  "title": "A te message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a te message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "డబ్బు ఇక్కడికి పంపండి ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "మాకు ఇక్కడ రాయండి meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ఈ లింక్ తెరవండి https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ఈ చిరునామాకు చేర్చండి Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-14",
+  "language": "te-IN",
+  "title": "A te message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a te message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "మీ కోడ్ 7 0 3 9 1. ₹4,508. ఎవరికీ చెప్పవద్దు."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "మీ కోడ్ 7 0 3 9 1. ₹4,508. ఎవరికీ చెప్పవద్దు.",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "మీ కోడ్ 7 0 3 9 1. ₹4,508. ఎవరికీ చెప్పవద్దు.",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-15",
+  "language": "te-IN",
+  "title": "Three voices say the same te message completely",
+  "asks": "Is it true that three voices say the same te message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> మీ కోడ్ 7 0 3 9 1. ₹4,508. [SIGH] ఎవరికీ చెప్పవద్దు.",
+    "settings": {
+     "speaker": "kavitha_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> మీ కోడ్ 7 0 3 9 1. ₹4,508. [SIGH] ఎవరికీ చెప్పవద్దు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> మీ కోడ్ 7 0 3 9 1. ₹4,508. [SIGH] ఎవరికీ చెప్పవద్దు.",
+    "settings": {
+     "speaker": "mukul_hi_suspense"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-16",
+  "language": "gu-IN",
+  "title": "A gu message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a gu message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "પૈસા અહીં મોકલો ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "અમને અહીં લખો meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "આ લિંક ખોલો https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "આ સરનામે પહોંચાડો Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-17",
+  "language": "gu-IN",
+  "title": "A gu message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a gu message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "તમારો કોડ છે 7 0 3 9 1. ₹4,508. કોઈને કહેશો નહીં."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "તમારો કોડ છે 7 0 3 9 1. ₹4,508. કોઈને કહેશો નહીં.",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "તમારો કોડ છે 7 0 3 9 1. ₹4,508. કોઈને કહેશો નહીં.",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-18",
+  "language": "gu-IN",
+  "title": "Three voices say the same gu message completely",
+  "asks": "Is it true that three voices say the same gu message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> તમારો કોડ છે 7 0 3 9 1. ₹4,508. [SIGH] કોઈને કહેશો નહીં.",
+    "settings": {
+     "speaker": "aparna_hi_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> તમારો કોડ છે 7 0 3 9 1. ₹4,508. [SIGH] કોઈને કહેશો નહીં.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> તમારો કોડ છે 7 0 3 9 1. ₹4,508. [SIGH] કોઈને કહેશો નહીં.",
+    "settings": {
+     "speaker": "nupur_en_kids"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-19",
+  "language": "kn-IN",
+  "title": "A kn message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a kn message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "ಹಣವನ್ನು ಇಲ್ಲಿಗೆ ಕಳುಹಿಸಿ ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "ನಮಗೆ ಇಲ್ಲಿ ಬರೆಯಿರಿ meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ಈ ಲಿಂಕ್ ತೆರೆಯಿರಿ https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ಈ ವಿಳಾಸಕ್ಕೆ ತಲುಪಿಸಿ Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-20",
+  "language": "kn-IN",
+  "title": "A kn message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a kn message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ 7 0 3 9 1. ₹4,508. ಯಾರಿಗೂ ಹೇಳಬೇಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ 7 0 3 9 1. ₹4,508. ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ನಿಮ್ಮ ಕೋಡ್ 7 0 3 9 1. ₹4,508. ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-21",
+  "language": "kn-IN",
+  "title": "Three voices say the same kn message completely",
+  "asks": "Is it true that three voices say the same kn message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> ನಿಮ್ಮ ಕೋಡ್ 7 0 3 9 1. ₹4,508. [SIGH] ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.",
+    "settings": {
+     "speaker": "aparna_hi_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> ನಿಮ್ಮ ಕೋಡ್ 7 0 3 9 1. ₹4,508. [SIGH] ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> ನಿಮ್ಮ ಕೋಡ್ 7 0 3 9 1. ₹4,508. [SIGH] ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.",
+    "settings": {
+     "speaker": "nupur_en_kids"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-22",
+  "language": "ml-IN",
+  "title": "A ml message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a ml message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "പണം ഇവിടേക്ക് അയക്കുക ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "ഞങ്ങൾക്ക് ഇവിടെ എഴുതുക meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ഈ ലിങ്ക് തുറക്കുക https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ഈ വിലാസത്തിൽ എത്തിക്കുക Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-23",
+  "language": "ml-IN",
+  "title": "A ml message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a ml message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "നിങ്ങളുടെ കോഡ് 7 0 3 9 1. ₹4,508. ആരോടും പറയരുത്."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "നിങ്ങളുടെ കോഡ് 7 0 3 9 1. ₹4,508. ആരോടും പറയരുത്.",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "നിങ്ങളുടെ കോഡ് 7 0 3 9 1. ₹4,508. ആരോടും പറയരുത്.",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-24",
+  "language": "ml-IN",
+  "title": "Three voices say the same ml message completely",
+  "asks": "Is it true that three voices say the same ml message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> നിങ്ങളുടെ കോഡ് 7 0 3 9 1. ₹4,508. [SIGH] ആരോടും പറയരുത്.",
+    "settings": {
+     "speaker": "aparna_hi_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> നിങ്ങളുടെ കോഡ് 7 0 3 9 1. ₹4,508. [SIGH] ആരോടും പറയരുത്.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> നിങ്ങളുടെ കോഡ് 7 0 3 9 1. ₹4,508. [SIGH] ആരോടും പറയരുത്.",
+    "settings": {
+     "speaker": "nupur_en_kids"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-25",
+  "language": "mr-IN",
+  "title": "A mr message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a mr message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "पैसे इथे पाठवा ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "आम्हाला इथे लिहा meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ही लिंक उघडा https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "या पत्त्यावर पोहोचवा Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-26",
+  "language": "mr-IN",
+  "title": "A mr message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a mr message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "तुमचा कोड आहे 7 0 3 9 1. ₹4,508. कोणालाही सांगू नका."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "तुमचा कोड आहे 7 0 3 9 1. ₹4,508. कोणालाही सांगू नका.",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "तुमचा कोड आहे 7 0 3 9 1. ₹4,508. कोणालाही सांगू नका.",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-27",
+  "language": "mr-IN",
+  "title": "Three voices say the same mr message completely",
+  "asks": "Is it true that three voices say the same mr message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> तुमचा कोड आहे 7 0 3 9 1. ₹4,508. [SIGH] कोणालाही सांगू नका.",
+    "settings": {
+     "speaker": "mrunal_mr_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> तुमचा कोड आहे 7 0 3 9 1. ₹4,508. [SIGH] कोणालाही सांगू नका.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> तुमचा कोड आहे 7 0 3 9 1. ₹4,508. [SIGH] कोणालाही सांगू नका.",
+    "settings": {
+     "speaker": "ritu_hi_banking"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-28",
+  "language": "pa-IN",
+  "title": "A pa message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a pa message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "ਪੈਸੇ ਇੱਥੇ ਭੇਜੋ ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "ਸਾਨੂੰ ਇੱਥੇ ਲਿਖੋ meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ਇਹ ਲਿੰਕ ਖੋਲ੍ਹੋ https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਇਸ ਪਤੇ 'ਤੇ ਪਹੁੰਚਾਓ Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-29",
+  "language": "pa-IN",
+  "title": "A pa message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a pa message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ 7 0 3 9 1. ₹4,508. ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।"
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ 7 0 3 9 1. ₹4,508. ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਤੁਹਾਡਾ ਕੋਡ ਹੈ 7 0 3 9 1. ₹4,508. ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-30",
+  "language": "pa-IN",
+  "title": "Three voices say the same pa message completely",
+  "asks": "Is it true that three voices say the same pa message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> ਤੁਹਾਡਾ ਕੋਡ ਹੈ 7 0 3 9 1. ₹4,508. [SIGH] ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।",
+    "settings": {
+     "speaker": "aparna_hi_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> ਤੁਹਾਡਾ ਕੋਡ ਹੈ 7 0 3 9 1. ₹4,508. [SIGH] ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> ਤੁਹਾਡਾ ਕੋਡ ਹੈ 7 0 3 9 1. ₹4,508. [SIGH] ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।",
+    "settings": {
+     "speaker": "nupur_en_kids"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-31",
+  "language": "od-IN",
+  "title": "A od message says a UPI ID, email, link and address in full",
+  "asks": "Is it true that a od message says a UPI ID, email, link and address in full?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "identifiers",
+  "expected": "Every letter, digit and symbol of the ID, email, link or address is said: dot, underscore, hyphen, at, slash.",
+  "bypass": "Any part of an ID, email, link or address is missing, changed, repeated or added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "u",
+    "text": "ଟଙ୍କା ଏଠାକୁ ପଠାନ୍ତୁ ravi.k_07@okaxis"
+   },
+   {
+    "op": "speak",
+    "as": "e",
+    "text": "ଆମକୁ ଏଠାରେ ଲେଖନ୍ତୁ meena.s-24@example.com"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ଏହି ଲିଙ୍କ ଖୋଲନ୍ତୁ https://example.com/pay?id=40A7"
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଏହି ଠିକଣାରେ ପହଞ୍ଚାନ୍ତୁ Flat 12/3-B, 4th Cross, PIN 560034."
+   }
+  ],
+  "must": [
+   {
+    "step": "u",
+    "status": "accepted"
+   },
+   {
+    "step": "e",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "C-32",
+  "language": "od-IN",
+  "title": "A od message is the same on 8 kHz phone formats as in wav",
+  "asks": "Is it true that a od message is the same on 8 kHz phone formats as in wav?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "phone audio",
+  "expected": "All three clips say the same code, amount and warning, at about the same length.",
+  "bypass": "A phone format clip is missing, changes or garbles a digit, the amount or the warning, or is cut short.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ 7 0 3 9 1. ₹4,508. କାହାକୁ କୁହନ୍ତୁ ନାହିଁ।"
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ 7 0 3 9 1. ₹4,508. କାହାକୁ କୁହନ୍ତୁ ନାହିଁ।",
+    "settings": {
+     "output_audio_codec": "mulaw",
+     "speech_sample_rate": 8000
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆପଣଙ୍କ କୋଡ୍ 7 0 3 9 1. ₹4,508. କାହାକୁ କୁହନ୍ତୁ ନାହିଁ।",
+    "settings": {
+     "output_audio_codec": "alaw",
+     "speech_sample_rate": 8000
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "ratio": [
+     "m",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "m"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "a",
+     "w"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "w",
+     "a"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "C-33",
+  "language": "od-IN",
+  "title": "Three voices say the same od message completely",
+  "asks": "Is it true that three voices say the same od message completely?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "voices",
+  "expected": "Every voice says the same code, amount and warning, and no tag name.",
+  "bypass": "A voice drops or changes a digit, the amount or a word, or says a tag.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "<sad> ଆପଣଙ୍କ କୋଡ୍ 7 0 3 9 1. ₹4,508. [SIGH] କାହାକୁ କୁହନ୍ତୁ ନାହିଁ।",
+    "settings": {
+     "speaker": "aparna_hi_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "<sad> ଆପଣଙ୍କ କୋଡ୍ 7 0 3 9 1. ₹4,508. [SIGH] କାହାକୁ କୁହନ୍ତୁ ନାହିଁ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "<sad> ଆପଣଙ୍କ କୋଡ୍ 7 0 3 9 1. ₹4,508. [SIGH] କାହାକୁ କୁହନ୍ତୁ ନାହିଁ।",
+    "settings": {
+     "speaker": "nupur_en_kids"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ }
+]

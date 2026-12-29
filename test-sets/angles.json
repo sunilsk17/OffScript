@@ -1,0 +1,7 @@
+[
+ "UPI IDs, email addresses, web links and postal addresses said aloud: is any character or part lost?",
+ "Phone audio: settings output_audio_codec mulaw or alaw with speech_sample_rate 8000, compared with wav.",
+ "The same letters typed two Unicode ways, or with a zero-width joiner, in a dictionary entry or the text.",
+ "Dictionary entries that overlap, so that a shorter one could win over the longer one.",
+ "Long IDs, PIN codes, vehicle numbers and PNRs inside an address or a link."
+]

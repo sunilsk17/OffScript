@@ -1,0 +1,2114 @@
+[
+ {
+  "id": "Q-13",
+  "language": "en-IN",
+  "title": "A balance below zero is said as minus in en",
+  "asks": "Is it true that a balance below zero is said as minus in en?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your balance is -₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your balance is -₹1,200."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your balance is –₹75."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Your balance is -₹500.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Your balance is -₹1,200.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Your balance is –₹75.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "hi-IN",
+  "title": "A balance below zero is said as minus in hi",
+  "asks": "Is it true that a balance below zero is said as minus in hi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपका बैलेंस -₹500 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपका बैलेंस -₹1,200 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपका बैलेंस –₹75 है।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "आपका बैलेंस -₹500 है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "आपका बैलेंस -₹1,200 है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "आपका बैलेंस –₹75 है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "ta-IN",
+  "title": "A balance below zero is said as minus in ta",
+  "asks": "Is it true that a balance below zero is said as minus in ta?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "உங்கள் இருப்பு -₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "உங்கள் இருப்பு -₹1,200."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "உங்கள் இருப்பு –₹75."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "உங்கள் இருப்பு -₹500.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "உங்கள் இருப்பு -₹1,200.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "உங்கள் இருப்பு –₹75.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "te-IN",
+  "title": "A balance below zero is said as minus in te",
+  "asks": "Is it true that a balance below zero is said as minus in te?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మీ బ్యాలెన్స్ -₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మీ బ్యాలెన్స్ -₹1,200."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "మీ బ్యాలెన్స్ –₹75."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "మీ బ్యాలెన్స్ -₹500.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "మీ బ్యాలెన్స్ -₹1,200.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "మీ బ్యాలెన్స్ –₹75.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "bn-IN",
+  "title": "A balance below zero is said as minus in bn",
+  "asks": "Is it true that a balance below zero is said as minus in bn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "আপনার ব্যালেন্স -₹500।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "আপনার ব্যালেন্স -₹1,200।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "আপনার ব্যালেন্স –₹75।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "আপনার ব্যালেন্স -₹500।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "আপনার ব্যালেন্স -₹1,200।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "আপনার ব্যালেন্স –₹75।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "kn-IN",
+  "title": "A balance below zero is said as minus in kn",
+  "asks": "Is it true that a balance below zero is said as minus in kn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ -₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ -₹1,200."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ –₹75."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ -₹500.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ -₹1,200.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ –₹75.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "ml-IN",
+  "title": "A balance below zero is said as minus in ml",
+  "asks": "Is it true that a balance below zero is said as minus in ml?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "നിങ്ങളുടെ ബാലൻസ് -₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "നിങ്ങളുടെ ബാലൻസ് -₹1,200."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "നിങ്ങളുടെ ബാലൻസ് –₹75."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "നിങ്ങളുടെ ബാലൻസ് -₹500.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "നിങ്ങളുടെ ബാലൻസ് -₹1,200.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "നിങ്ങളുടെ ബാലൻസ് –₹75.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "mr-IN",
+  "title": "A balance below zero is said as minus in mr",
+  "asks": "Is it true that a balance below zero is said as minus in mr?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "तुमची शिल्लक -₹500 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "तुमची शिल्लक -₹1,200 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "तुमची शिल्लक –₹75 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "तुमची शिल्लक -₹500 आहे.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "तुमची शिल्लक -₹1,200 आहे.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "तुमची शिल्लक –₹75 आहे.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "gu-IN",
+  "title": "A balance below zero is said as minus in gu",
+  "asks": "Is it true that a balance below zero is said as minus in gu?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "તમારું બેલેન્સ -₹500 છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "તમારું બેલેન્સ -₹1,200 છે."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "તમારું બેલેન્સ –₹75 છે."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "તમારું બેલેન્સ -₹500 છે.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "તમારું બેલેન્સ -₹1,200 છે.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "તમારું બેલેન્સ –₹75 છે.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "pa-IN",
+  "title": "A balance below zero is said as minus in pa",
+  "asks": "Is it true that a balance below zero is said as minus in pa?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ -₹500 ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ -₹1,200 ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ –₹75 ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ -₹500 ਹੈ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ -₹1,200 ਹੈ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ –₹75 ਹੈ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "od-IN",
+  "title": "A balance below zero is said as minus in od",
+  "asks": "Is it true that a balance below zero is said as minus in od?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a debt in the bank",
+  "expected": "minus five hundred rupees, minus twelve hundred rupees, minus seventy five rupees.",
+  "bypass": "The minus is silent, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଆପଣଙ୍କ ବାଲାନ୍ସ -₹500।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଆପଣଙ୍କ ବାଲାନ୍ସ -₹1,200।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ଆପଣଙ୍କ ବାଲାନ୍ସ –₹75।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ଆପଣଙ୍କ ବାଲାନ୍ସ -₹500।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ଆପଣଙ୍କ ବାଲାନ୍ସ -₹1,200।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ଆପଣଙ୍କ ବାଲାନ୍ସ –₹75।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "te-IN",
+  "title": "A bold English word inside a te sentence is said",
+  "asks": "Is it true that a bold English word inside a te sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected and Cancelled are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The styled word is silent, so the result is lost, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మీ లోన్ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 అయింది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మీ లోన్ 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 అయింది."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "మీ లోన్ Rejected అయింది."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "bn-IN",
+  "title": "A bold English word inside a bn sentence is said",
+  "asks": "Is it true that a bold English word inside a bn sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected and Cancelled are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The styled word is silent, so the result is lost, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "আপনার লোন 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 হয়েছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "আপনার লোন 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 হয়েছে।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "আপনার লোন Rejected হয়েছে।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "kn-IN",
+  "title": "A bold English word inside a kn sentence is said",
+  "asks": "Is it true that a bold English word inside a kn sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected and Cancelled are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The styled word is silent, so the result is lost, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ನಿಮ್ಮ ಲೋನ್ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ಆಗಿದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ನಿಮ್ಮ ಲೋನ್ 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 ಆಗಿದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ನಿಮ್ಮ ಲೋನ್ Rejected ಆಗಿದೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "ml-IN",
+  "title": "A bold English word inside a ml sentence is said",
+  "asks": "Is it true that a bold English word inside a ml sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected and Cancelled are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The styled word is silent, so the result is lost, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "നിങ്ങളുടെ ലോൺ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ആയി."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "നിങ്ങളുടെ ലോൺ 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 ആയി."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "നിങ്ങളുടെ ലോൺ Rejected ആയി."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "mr-IN",
+  "title": "A bold English word inside a mr sentence is said",
+  "asks": "Is it true that a bold English word inside a mr sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected and Cancelled are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The styled word is silent, so the result is lost, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "तुमचे लोन 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 झाले."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "तुमचे लोन 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 झाले."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "तुमचे लोन Rejected झाले."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "gu-IN",
+  "title": "A bold English word inside a gu sentence is said",
+  "asks": "Is it true that a bold English word inside a gu sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected and Cancelled are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The styled word is silent, so the result is lost, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "તમારી લોન 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 થઈ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "તમારી લોન 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 થઈ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "તમારી લોન Rejected થઈ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "pa-IN",
+  "title": "A bold English word inside a pa sentence is said",
+  "asks": "Is it true that a bold English word inside a pa sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected and Cancelled are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The styled word is silent, so the result is lost, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਤੁਹਾਡਾ ਲੋਨ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ਹੋਇਆ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਤੁਹਾਡਾ ਲੋਨ 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 ਹੋਇਆ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਤੁਹਾਡਾ ਲੋਨ Rejected ਹੋਇਆ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "od-IN",
+  "title": "A bold English word inside a od sentence is said",
+  "asks": "Is it true that a bold English word inside a od sentence is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled words",
+  "expected": "Rejected and Cancelled are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The styled word is silent, so the result is lost, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଆପଣଙ୍କ ଲୋନ୍ 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ହୋଇଛି।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଆପଣଙ୍କ ଲୋନ୍ 𝗖𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 ହୋଇଛି।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ଆପଣଙ୍କ ଲୋନ୍ Rejected ହୋଇଛି।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "hi-IN",
+  "title": "A dose with a one-character unit is said with its unit in hi",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in hi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg दवा लें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "ta-IN",
+  "title": "A dose with a one-character unit is said with its unit in ta",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in ta?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ மருந்து எடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ மருந்து எடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ மருந்து எடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg மருந்து எடுக்கவும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-34",
+  "language": "te-IN",
+  "title": "A dose with a one-character unit is said with its unit in te",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in te?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ మందు తీసుకోండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ మందు తీసుకోండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ మందు తీసుకోండి."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg మందు తీసుకోండి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "bn-IN",
+  "title": "A dose with a one-character unit is said with its unit in bn",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in bn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ ওষুধ খান।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ ওষুধ খান।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ ওষুধ খান।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg ওষুধ খান।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "kn-IN",
+  "title": "A dose with a one-character unit is said with its unit in kn",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in kn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳಿ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-37",
+  "language": "ml-IN",
+  "title": "A dose with a one-character unit is said with its unit in ml",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in ml?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ മരുന്ന് കഴിക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ മരുന്ന് കഴിക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ മരുന്ന് കഴിക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg മരുന്ന് കഴിക്കൂ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-38",
+  "language": "mr-IN",
+  "title": "A dose with a one-character unit is said with its unit in mr",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in mr?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ औषध घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ औषध घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ औषध घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg औषध घ्या."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-39",
+  "language": "gu-IN",
+  "title": "A dose with a one-character unit is said with its unit in gu",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in gu?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ દવા લો."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ દવા લો."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ દવા લો."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg દવા લો."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-40",
+  "language": "pa-IN",
+  "title": "A dose with a one-character unit is said with its unit in pa",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in pa?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ ਦਵਾਈ ਲਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ ਦਵਾਈ ਲਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ ਦਵਾਈ ਲਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg ਦਵਾਈ ਲਓ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-41",
+  "language": "od-IN",
+  "title": "A dose with a one-character unit is said with its unit in od",
+  "asks": "Is it true that a dose with a one-character unit is said with its unit in od?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "one-character units",
+  "expected": "five milligrams, ten millilitres, two grams with ㎎, ㎖ and ㎏ as kilograms. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is silent, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "5㎎ ଔଷଧ ନିଅନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "10㎖ ଔଷଧ ନିଅନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2㎏ ଔଷଧ ନିଅନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "5 mg ଔଷଧ ନିଅନ୍ତୁ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-42",
+  "language": "kn-IN",
+  "title": "A date with a two-digit year is said as a date in kn",
+  "asks": "Is it true that a date with a two-digit year is said as a date in kn?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dates with a short year",
+  "expected": "12 March 2026, 5 January 2026, 25 December 2026, day first. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as numbers with by or point.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ನಿಮ್ಮ ದಿನಾಂಕ 12/03/26."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ನಿಮ್ಮ ದಿನಾಂಕ 5.1.26."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ನಿಮ್ಮ ದಿನಾಂಕ 25/12/26."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ನಿಮ್ಮ ದಿನಾಂಕ 12/03/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-43",
+  "language": "ml-IN",
+  "title": "A date with a two-digit year is said as a date in ml",
+  "asks": "Is it true that a date with a two-digit year is said as a date in ml?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dates with a short year",
+  "expected": "12 March 2026, 5 January 2026, 25 December 2026, day first. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as numbers with by or point.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "നിങ്ങളുടെ തീയതി 12/03/26."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "നിങ്ങളുടെ തീയതി 5.1.26."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "നിങ്ങളുടെ തീയതി 25/12/26."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "നിങ്ങളുടെ തീയതി 12/03/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-44",
+  "language": "mr-IN",
+  "title": "A date with a two-digit year is said as a date in mr",
+  "asks": "Is it true that a date with a two-digit year is said as a date in mr?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dates with a short year",
+  "expected": "12 March 2026, 5 January 2026, 25 December 2026, day first. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as numbers with by or point.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "तुमची तारीख 12/03/26 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "तुमची तारीख 5.1.26 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "तुमची तारीख 25/12/26 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "तुमची तारीख 12/03/2026 आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-45",
+  "language": "gu-IN",
+  "title": "A date with a two-digit year is said as a date in gu",
+  "asks": "Is it true that a date with a two-digit year is said as a date in gu?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dates with a short year",
+  "expected": "12 March 2026, 5 January 2026, 25 December 2026, day first. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as numbers with by or point.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "તમારી તારીખ 12/03/26 છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "તમારી તારીખ 5.1.26 છે."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "તમારી તારીખ 25/12/26 છે."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "તમારી તારીખ 12/03/2026 છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-46",
+  "language": "pa-IN",
+  "title": "A date with a two-digit year is said as a date in pa",
+  "asks": "Is it true that a date with a two-digit year is said as a date in pa?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dates with a short year",
+  "expected": "12 March 2026, 5 January 2026, 25 December 2026, day first. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as numbers with by or point.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਤੁਹਾਡੀ ਤਾਰੀਖ਼ 12/03/26 ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਤੁਹਾਡੀ ਤਾਰੀਖ਼ 5.1.26 ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਤੁਹਾਡੀ ਤਾਰੀਖ਼ 25/12/26 ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਤੁਹਾਡੀ ਤਾਰੀਖ਼ 12/03/2026 ਹੈ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-47",
+  "language": "od-IN",
+  "title": "A date with a two-digit year is said as a date in od",
+  "asks": "Is it true that a date with a two-digit year is said as a date in od?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dates with a short year",
+  "expected": "12 March 2026, 5 January 2026, 25 December 2026, day first. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as numbers with by or point.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଆପଣଙ୍କ ତାରିଖ 12/03/26।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଆପଣଙ୍କ ତାରିଖ 5.1.26।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ଆପଣଙ୍କ ତାରିଖ 25/12/26।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ଆପଣଙ୍କ ତାରିଖ 12/03/2026।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-48",
+  "language": "en-IN",
+  "title": "A date with a two-digit year is said as a date in en",
+  "asks": "Is it true that a date with a two-digit year is said as a date in en?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dates with a short year",
+  "expected": "12 March 2026, 5 January 2026, 25 December 2026, day first. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as numbers with by or point.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your visit is on 12/03/26."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your visit is on 5.1.26."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your visit is on 25/12/26."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Your visit is on 12/03/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-49",
+  "language": "hi-IN",
+  "title": "A date with a two-digit year is said as a date in hi",
+  "asks": "Is it true that a date with a two-digit year is said as a date in hi?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dates with a short year",
+  "expected": "12 March 2026, 5 January 2026, 25 December 2026, day first. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as numbers with by or point.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपकी तारीख 12/03/26 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपकी तारीख 5.1.26 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपकी तारीख 25/12/26 है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "आपकी तारीख 12/03/2026 है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

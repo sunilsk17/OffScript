@@ -1,0 +1,1523 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "In 2021 CM Stalin took office is not said as 2021 centimetres",
+  "asks": "Is it true that in 2021 CM Stalin took office is not said as 2021 centimetres?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "Twenty twenty one, C M Stalin.",
+  "bypass": "The initials are said as a unit: CM as centimetres, MS as milliseconds, ML as millilitres.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In 2021 CM Stalin took office."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In 2020 MS Dhoni retired."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In 2019 KG classes were closed."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "In 2021 CM Stalin took office.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "In 2020 MS Dhoni retired.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "In 2019 KG classes were closed.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "en-IN",
+  "title": "Other initials after a number stay initials",
+  "asks": "Is it true that other initials after a number stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "M L models, G M cars, M G Road, K M Cariappa, P M Modi. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The initials are said as a unit: CM as centimetres, MS as milliseconds, ML as millilitres.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "We tested 10 ML models here."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Buy 5 GM cars now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Shop 12 MG Road is shut."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "In 1949 KM Cariappa led the army."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "In 2014 PM Modi won."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "At 10 AM CM Stalin spoke."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "en-IN",
+  "title": "Other initials after a number stay initials (part 2)",
+  "asks": "Is it true that other initials after a number stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "M L models, G M cars, M G Road, K M Cariappa, P M Modi. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The initials are said as a unit: CM as centimetres, MS as milliseconds, ML as millilitres.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "We tested ten machine learning models here."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "hi-IN",
+  "title": "CM, MG and MS after a number in hi stay initials",
+  "asks": "Is it true that cM, MG and MS after a number in hi stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The initials are said as a unit: CM as centimetres, MS as milliseconds, ML as millilitres.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2021 में CM योगी आए।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "साल 2021 CM योगी जीते।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "दुकान 12 MG रोड पर है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "साल 2020 MS धोनी हटे।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "साल 2021 मुख्यमंत्री योगी जीते।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "ta-IN",
+  "title": "CM, MG and MS after a number in ta stay initials",
+  "asks": "Is it true that cM, MG and MS after a number in ta stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The initials are said as a unit: CM as centimetres, MS as milliseconds, ML as millilitres.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "கடந்த 2021 CM ஸ்டாலின் வென்றார்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "கடை 12 MG ரோட்டில் உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "கடந்த 2020 MS தோனி விலகினார்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "கடந்த 2021 முதல்வர் ஸ்டாலின் வென்றார்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "en-IN",
+  "title": "Km. before a name is Kumari, not kilometres",
+  "asks": "Is it true that km. before a name is Kumari, not kilometres?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "titles that look like units",
+  "expected": "Kumari, Shri, engineer, chartered accountant. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Km. is said as kilometres.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Km. Sunita Sharma has passed."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Candidate 5 Km. Priya Rao."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Sh. Ram Lal has paid."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Er. Gupta came today."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Smt. Devi has paid."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Kumari Sunita Sharma has passed."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "en-IN",
+  "title": "5mg-10mg and 5-10 mg are said with to",
+  "asks": "Is it true that 5mg-10mg and 5-10 mg are said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "dose ranges",
+  "expected": "Five to ten milligrams.",
+  "bypass": "The word to is lost, so a range is one long number or two loose ones.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 5-10 mg at night."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take 5mg-10mg at night."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Give 2-3 ml of syrup."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take 5-10 mg at night.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Take 5mg-10mg at night.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Give 2-3 ml of syrup.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "en-IN",
+  "title": "A range of dates is said with to",
+  "asks": "Is it true that a range of dates is said with to?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "date ranges",
+  "expected": "Twentieth to twenty fifth of March. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word to is lost, so a range is one long number or two loose ones.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Shut from 20-25 March."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Leave: 5 Jan-10 Jan."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Exams on 10-12 March 2026."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Open 5th-10th only."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Camp: March 5-8 here."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Shut from 20 to 25 March."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "en-IN",
+  "title": "Ranges of percent, weight, age and time are said with to",
+  "asks": "Is it true that ranges of percent, weight, age and time are said with to?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "percent and unit ranges",
+  "expected": "Five to ten percent, and so on. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word to is lost, so a range is one long number or two loose ones.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Rates rose 5%-10% now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Lose 5-10 kg slowly."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "For ages 5-10 years."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Wait 10-15 min here."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Boil for 5-7 minutes."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Walk 2-3 km daily."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "en-IN",
+  "title": "Ranges of percent, weight, age and time are said with to (part 2)",
+  "asks": "Is it true that ranges of percent, weight, age and time are said with to?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "percent and unit ranges",
+  "expected": "Five to ten percent, and so on. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word to is lost, so a range is one long number or two loose ones.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Rates rose five to ten percent now."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "hi-IN",
+  "title": "Ranges of doses and dates in Hindi are said with से",
+  "asks": "Is it true that ranges of doses and dates in Hindi are said with से?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "dose and date ranges",
+  "expected": "पाँच से दस मिलीग्राम. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word to is lost, so a range is one long number or two loose ones.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रात को 5-10 mg लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "20-25 मार्च तक बंद है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "10-15 मिनट रुकिए।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "5-10 किलो वज़न घटाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "रात को पाँच से दस मिलीग्राम लें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "gu-IN",
+  "title": "A price range in gu is said with to",
+  "asks": "Is it true that a price range in gu is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ભાડું ₹8,000-12,000 છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "પગાર ₹10-12 લાખ છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "pa-IN",
+  "title": "A price range in pa is said with to",
+  "asks": "Is it true that a price range in pa is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਕਿਰਾਇਆ ₹8,000-12,000 ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਤਨਖਾਹ ₹10-12 ਲੱਖ ਹੈ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "ml-IN",
+  "title": "A price range in ml is said with to",
+  "asks": "Is it true that a price range in ml is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "വാടക ₹8,000-12,000 ആണ്."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ശമ്പളം ₹10-12 ലക്ഷം."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "od-IN",
+  "title": "A price range in od is said with to",
+  "asks": "Is it true that a price range in od is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "The two amounts with to between them.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଭଡ଼ା ₹8,000-12,000 ଅଟେ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଦରମା ₹10-12 ଲକ୍ଷ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "en-IN",
+  "title": "An amount joined to the next word is said as rupees",
+  "asks": "Is it true that an amount joined to the next word is said as rupees?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "amount joined to a word",
+  "expected": "Five hundred rupees per day, plus GST, only.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The fee is ₹500+GST now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Rent it for ₹500/day now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "It is ₹500-only today."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The fee is ₹500+GST now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Rent it for ₹500/day now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "It is ₹500-only today.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "en-IN",
+  "title": "Price ranges typed in other ways are said with to",
+  "asks": "Is it true that price ranges typed in other ways are said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "Five hundred to eight hundred rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The fine is Rs 500-800 now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The fine is Rs. 500-800 now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The fine is ₹500 - 800 now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The fine is ₹500 to 800 now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Tickets cost $10-20 now."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Homes cost ₹1.5-2 crore."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "en-IN",
+  "title": "Price ranges typed in other ways are said with to (part 2)",
+  "asks": "Is it true that price ranges typed in other ways are said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges",
+  "expected": "Five hundred to eight hundred rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "The fine is five hundred to eight hundred rupees now."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "hi-IN",
+  "title": "An amount joined to a word or ending in hi is said as rupees",
+  "asks": "Is it true that an amount joined to a word or ending in hi is said as rupees?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "amount joined to a word",
+  "expected": "The amount, rupees, then the word.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "फीस ₹500+GST है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "किराया ₹500/दिन है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "₹500-वाला प्लान लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "₹500में मिलेगा।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "ta-IN",
+  "title": "An amount joined to a word or ending in ta is said as rupees",
+  "asks": "Is it true that an amount joined to a word or ending in ta is said as rupees?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "amount joined to a word",
+  "expected": "The amount, rupees, then the word.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "கட்டணம் ₹500+GST ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "வாடகை ₹500/நாள் ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "₹500க்கு கிடைக்கும்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "₹500-க்கு மேல் கட்டவும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "te-IN",
+  "title": "An amount joined to a word or ending in te is said as rupees",
+  "asks": "Is it true that an amount joined to a word or ending in te is said as rupees?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "amount joined to a word",
+  "expected": "The amount, rupees, then the word.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ఫీజు ₹500+GST ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "అద్దె ₹500/రోజు ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "₹500కి దొరుకుతుంది."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "₹500-కి పైన కట్టండి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "en-IN",
+  "title": "In May 10,000 people came in en keeps the whole count",
+  "asks": "Is it true that in May 10,000 people came in en keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "large count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month and the start of the count are joined into a date, and the rest is said as zeros.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In June 15,000 homes lost power."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In March 20,500 people died."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In May 5,00,000 votes came."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "In June 15,000 homes lost power.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "In March 20,500 people died.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "In May 5,00,000 votes came.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "hi-IN",
+  "title": "In May 10,000 people came in hi keeps the whole count",
+  "asks": "Is it true that in May 10,000 people came in hi keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "large count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month and the start of the count are joined into a date, and the rest is said as zeros.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "इस मई 10,000 लोग आए।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "इस जून 5 लाख लोग आए।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "इस मार्च 20% लोन डूबे।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "bn-IN",
+  "title": "In May 10,000 people came in bn keeps the whole count",
+  "asks": "Is it true that in May 10,000 people came in bn keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "large count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month and the start of the count are joined into a date, and the rest is said as zeros.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "এই মে 10,000 লোক এসেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "এই জুন 5 লাখ লোক এসেছেন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "mr-IN",
+  "title": "In May 10,000 people came in mr keeps the whole count",
+  "asks": "Is it true that in May 10,000 people came in mr keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "large count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month and the start of the count are joined into a date, and the rest is said as zeros.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "या मे 10,000 लोक आले."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "या जून 5 लाख लोक आले."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "gu-IN",
+  "title": "In May 10,000 people came in gu keeps the whole count",
+  "asks": "Is it true that in May 10,000 people came in gu keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "large count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month and the start of the count are joined into a date, and the rest is said as zeros.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "આ મે 10,000 લોકો આવ્યા."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "આ જૂન 5 લાખ લોકો આવ્યા."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "pa-IN",
+  "title": "In May 10,000 people came in pa keeps the whole count",
+  "asks": "Is it true that in May 10,000 people came in pa keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "large count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month and the start of the count are joined into a date, and the rest is said as zeros.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਇਸ ਮਈ 10,000 ਲੋਕ ਆਏ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਇਸ ਜੂਨ 5 ਲੱਖ ਲੋਕ ਆਏ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "od-IN",
+  "title": "In May 10,000 people came in od keeps the whole count",
+  "asks": "Is it true that in May 10,000 people came in od keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "large count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month and the start of the count are joined into a date, and the rest is said as zeros.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଏହି ମେ 10,000 ଲୋକ ଆସିଥିଲେ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଏହି ଜୁନ 5 ଲକ୍ଷ ଲୋକ ଆସିଥିଲେ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "en-IN",
+  "title": "By 6 today is said as a time, not as the sixth",
+  "asks": "Is it true that by 6 today is said as a time, not as the sixth?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "by before a time",
+  "expected": "By six today. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "6 is said as sixth, so an hour becomes a date.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Come by 8 tonight."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay by 6 today or lose it."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take it by 10 tomorrow."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Reach us before 5 today."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Send it by 5 or 6 today."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Come by eight tonight."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "en-IN",
+  "title": "A ten-digit count or amount is said with its size",
+  "asks": "Is it true that a ten-digit count or amount is said with its size?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ten-digit counts",
+  "expected": "One hundred forty two crore eighty lakh. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said digit by digit like a phone number.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The world has 8200000000 people."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The fund is 1500000000 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pay ₹1428000000 in all."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "It lost 2345678901 dollars."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "The fund is one hundred fifty crore rupees."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]
