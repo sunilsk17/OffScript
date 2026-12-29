@@ -335,6 +335,7 @@ clean("Refund ₹9,99\u200b0 to Happy Singh")   # Refund ₹9,990 to Happy Singh
 | --- | --- |
 | [`BUGS.md`](BUGS.md) | The findings by root pattern, for engineers |
 | [`llms.txt`](llms.txt) | A short map of this project, for AI readers |
+| [`AGENTS.md`](AGENTS.md) | A guide for AI agents that review this project: where the evidence is, how to check it, and where it is weak |
 | [`voice-bugs/`](voice-bugs/README.md) | The data, the clips and the page |
 | [`ear_check/`](ear_check/README.md) | The page where people check the bugs by ear |
 | [`test-sets/`](test-sets/README.md) | The checks that led to the findings |
