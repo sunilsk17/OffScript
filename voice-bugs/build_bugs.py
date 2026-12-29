@@ -37,10 +37,10 @@ PATTERNS = {
 # name, what we see, likely cause (our inference), suggested fix (our inference), short fix for the table
 ABOUT = {
     "medical": ("Medical words said as other words",
-                "Long medical words lose or swap their parts, so a listener hears a made-up word, another medicine or the opposite condition. In the same tests the older voice, Bulbul v4 Flash, said most of these words right.",
-                "The voice may have heard these long words too rarely, above all as English words inside an Indian-language sentence. Since the older voice says most of them right, this may be a step back in the new one. For F107 and F108 the older voice was not heard right either, so the transcriber may find those words hard.",
-                "Add a list of medicine and condition names to the tests before each release, and compare with the voice before it. Until then, write the word in the letters of the language: in Hindi that was right in the few takes we tried (F101 and F102).",
-                "Test medicine and condition names before each release, against the older voice"),
+                "Long medical words lose or swap their parts, so a listener hears a made-up word, another medicine or the opposite condition.",
+                "The voice may have heard these long words too rarely, above all as English words inside an Indian-language sentence. For F107 and F108, the transcriber may also find the words hard.",
+                "Add a list of medicine and condition names to the tests before each release. Until then, write the word in the letters of the language: in Hindi that was right in the few takes we tried (F101 and F102).",
+                "Test a list of medicine and condition names before each release"),
     "signs": ("Signs that are silent or read as something else",
               "A sign that changes the meaning (½, µ, −, ↓, ², ①) makes no sound. The rest of the sentence sounds normal, so the listener does not know that something is missing. A few signs are said as another word.",
               "The step that turns text into words may have no entry for these characters and may drop them.",

@@ -23,7 +23,7 @@
 | [Signs that are silent or read as something else](#signs) | 18 | 13 | 3 | 2 | Add spoken forms for signs, and warn when a character is dropped |
 | [Ranges, points, commas and spaces inside numbers](#numbers) | 16 | 8 | 6 | 2 | Read number, range and unit as one item |
 | [Digits, tens or whole sentences missing from the sound](#lost) | 7 | 4 | 2 | 1 | Check the sound against the text, and look at Kannada tens |
-| [Medical words said as other words](#medical) | 11 | 4 | 3 | 4 | Test medicine and condition names before each release, against the older voice |
+| [Medical words said as other words](#medical) | 11 | 4 | 3 | 4 | Test a list of medicine and condition names before each release |
 | [Dates and times guessed from nearby words](#dates) | 10 | 2 | 4 | 4 | Check the words after the number before making a date |
 | [Words in capitals or without an apostrophe](#capitals) | 8 | 2 | 3 | 3 | Look words up before spelling them out, and protect the not |
 | [Matching in the pronunciation dictionary](#dictionary) | 5 | 2 | 2 | 1 | Count vowel signs as part of a word, and use NFC on both sides |
@@ -113,10 +113,10 @@ The text is ordinary, but part of it is not heard: the fifty in a Kannada amount
 
 ## Medical words said as other words
 
-Long medical words lose or swap their parts, so a listener hears a made-up word, another medicine or the opposite condition. In the same tests the older voice, Bulbul v4 Flash, said most of these words right.
+Long medical words lose or swap their parts, so a listener hears a made-up word, another medicine or the opposite condition.
 
-- **Likely cause (our inference):** The voice may have heard these long words too rarely, above all as English words inside an Indian-language sentence. Since the older voice says most of them right, this may be a step back in the new one. For F107 and F108 the older voice was not heard right either, so the transcriber may find those words hard.
-- **Suggested fix (our inference):** Add a list of medicine and condition names to the tests before each release, and compare with the voice before it. Until then, write the word in the letters of the language: in Hindi that was right in the few takes we tried (F101 and F102).
+- **Likely cause (our inference):** The voice may have heard these long words too rarely, above all as English words inside an Indian-language sentence. For F107 and F108, the transcriber may also find the words hard.
+- **Suggested fix (our inference):** Add a list of medicine and condition names to the tests before each release. Until then, write the word in the letters of the language: in Hindi that was right in the few takes we tried (F101 and F102).
 
 | Finding | Level | Sent | Heard | Should say | Similar text that is right | Languages tested | Clips |
 |---|---|---|---|---|---|---|---:|

@@ -65,17 +65,17 @@ Click a number to hear it.
 
 The counts add up several voices and wordings of the same fault. "The voice said" is a transcript by Saaras, so play the clip too.
 
-### Where the new voice is worse than the old one
+### Medical words, where one sound matters
 
-*Hyperglycemia* means high blood sugar. *Hypoglycemia* means low. They need opposite treatment. We sent both words, and a few medicine names, to the new voice and to the older Bulbul v4 Flash:
+*Hyperglycemia* means high blood sugar. *Hypoglycemia* means low. They need opposite treatment, so a voice for clinics and pharmacies has to say them clearly:
 
-| Finding | We sent | The new voice said | New voice | Older voice |
-| --- | --- | --- | --- | --- |
-| [F101](https://sunilsk17.github.io/OffScript/voice-bugs/#F101) | रिपोर्ट में **hyperglycemia** लिखा है। | रिपोर्ट में **आपसलीमिया** लिखा है। | wrong in **26 of 26** takes, in ten Indian languages | right in **8 of 8**, in the four we compared |
-| [F102](https://sunilsk17.github.io/OffScript/voice-bugs/#F102) | रिपोर्ट में **hypoglycemia** लिखा है। | रिपोर्ट में **हाइपरग्लीमिया** लिखा है। (*hyper*, the opposite) | the opposite in 2 of 5, garbled in the other 3 | right in 2 of 2 |
-| [F105](https://sunilsk17.github.io/OffScript/voice-bugs/#F105) | The label says **prednisone**. | The label says, **Nendinum**. | wrong in 7 of 7 | right in 3 of 3 |
+| Finding | We sent | We heard | How often |
+| --- | --- | --- | --- |
+| [F101](https://sunilsk17.github.io/OffScript/voice-bugs/#F101) | रिपोर्ट में **hyperglycemia** लिखा है। | रिपोर्ट में **आपसलीमिया** लिखा है। | 26 of 26 takes, in ten Indian languages |
+| [F102](https://sunilsk17.github.io/OffScript/voice-bugs/#F102) | रिपोर्ट में **hypoglycemia** लिखा है। | रिपोर्ट में **हाइपरग्लीमिया** लिखा है। (*hyper*, the opposite) | 2 of 5 takes, and the other 3 were garbled |
+| [F105](https://sunilsk17.github.io/OffScript/voice-bugs/#F105) | The label says **prednisone**. | The label says, **Nendinum**. | 7 of 7 takes |
 
-A check like this, run before each release, shows what a new voice has lost. The clips of the new voice are public. Those of the older voice are counted in each finding, but not stored with it. In Hindi, writing the word in Hindi letters was right in the few takes we tried.
+**A way round it today:** in Hindi, writing the word in Hindi letters was right in the few takes we tried. A short list of medical words, tested before each release, would catch these early.
 
 ## The patterns behind the bugs
 
@@ -92,7 +92,7 @@ More than a hundred separate bugs are a long list. Ten groups are a plan. [**BUG
 | [Units and short forms](BUGS.md#short) | 18 | 0 | Use the nearby words and the case to choose the full form |
 | [Indian signs, spellings and mixed languages](BUGS.md#native) | 9 | 0 | Add these signs, and use the ₹ number rules for ৳, ૱ and ௹ |
 | [Feeling tags, sound tags and words that show feeling](BUGS.md#tags) | 9 | 1 | Let developers switch tags off, and warn on unknown tags |
-| [Medical words said as other words](BUGS.md#medical) | 11 | 4 | Test medicine and condition names before each release, against the older voice |
+| [Medical words said as other words](BUGS.md#medical) | 11 | 4 | Test a list of medicine and condition names before each release |
 | **Total** | **111** | **36** |  |
 
 ### Why these bugs are easy to miss
