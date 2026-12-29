@@ -67,7 +67,7 @@ The counts add up several voices and wordings of the same fault. "The voice said
 | [F102](https://sunilsk17.github.io/OffScript/voice-bugs/#F102) | रिपोर्ट में **hypoglycemia** लिखा है। | रिपोर्ट में **हाइपरग्लीमिया** लिखा है। (*hyper*, the opposite) | the opposite in 2 of 5, garbled in the other 3 | right in 2 of 2 |
 | [F105](https://sunilsk17.github.io/OffScript/voice-bugs/#F105) | The label says **prednisone**. | The label says, **Nendinum**. | wrong in 7 of 7 | right in 3 of 3 |
 
-A check like this, run before each release, shows what a new voice has lost. In Hindi, writing the word in Hindi letters was right in the few takes we tried.
+A check like this, run before each release, shows what a new voice has lost. The clips of the new voice are public. Those of the older voice are counted in each finding, but not stored with it. In Hindi, writing the word in Hindi letters was right in the few takes we tried.
 
 ## The patterns behind the bugs
 
