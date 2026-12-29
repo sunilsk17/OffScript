@@ -178,7 +178,7 @@ It found nothing wrong on healthy voices, as long as the listener heard well. Wh
 
 ## The command-line hunt
 
-The `offscript run` command is our first tool, and it goes deeper on one set of lines. It splits the work between three agents: one looks, one tests, one judges. **The agent that finds a problem never decides if it is real.**
+The `offscript run` command is our first tool, and it goes deeper on one set of lines. It splits the work into three roles: one looks, one tests, one judges. **Finding a problem and deciding if it is real are separate steps.**
 
 ![The Scout sends ideas to the Testers. The Testers send evidence to the Evaluator, which asks for more takes, checks with native listeners, and reports only what holds up.](architecture.svg)
 
@@ -194,7 +194,7 @@ Every result says how far it got:
 | --- | --- |
 | **Suspicion** | One clip sounds wrong next to the plain version of the same line |
 | **Problem** | It comes back in new takes, too often to be luck. The clip that raised the alarm never counts, and we allow for how many things we tried |
-| **Bug** | People who speak the language hear it too. They listen in random order and are not told which clips we suspect |
+| **Bug** | People who speak the language hear it too. In the blind listening files the order is random, and they are not told which clips we suspect |
 
 The agents are plain Python with two small libraries. Models only do language work, and code and people make the decisions.
 
