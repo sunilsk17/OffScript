@@ -1,0 +1,2969 @@
+[
+ {
+  "id": "S-1",
+  "language": "en-IN",
+  "title": "The Om sign in English is said as Om",
+  "asks": "Is it true that the Om sign in English is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The temple wall says ॐ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The temple wall says ॐ.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-2",
+  "language": "hi-IN",
+  "title": "The Om sign in Hindi is said as Om",
+  "asks": "Is it true that the Om sign in Hindi is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "मंदिर में ॐ लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ॐ नमः शिवाय।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "मंदिर में ॐ लिखा है।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ॐ नमः शिवाय।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-3",
+  "language": "ta-IN",
+  "title": "The Om sign in Tamil is said as Om",
+  "asks": "Is it true that the Om sign in Tamil is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "கோவிலில் ௐ என்று எழுதியுள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ௐ நமசிவாய."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "கோவிலில் ௐ என்று எழுதியுள்ளது.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ௐ நமசிவாய.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-4",
+  "language": "kn-IN",
+  "title": "The Om sign in Kannada is said as Om",
+  "asks": "Is it true that the Om sign in Kannada is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಗೋಡೆಯ ಮೇಲೆ ॐ ಎಂದು ಬರೆದಿದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ॐ ನಮಃ ಶಿವಾಯ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಗೋಡೆಯ ಮೇಲೆ ॐ ಎಂದು ಬರೆದಿದೆ.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ॐ ನಮಃ ಶಿವಾಯ.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-5",
+  "language": "te-IN",
+  "title": "The Om sign in Telugu is said as Om",
+  "asks": "Is it true that the Om sign in Telugu is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "గుడిలో ॐ అని రాసి ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ॐ నమః శివాయ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "గుడిలో ॐ అని రాసి ఉంది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ॐ నమః శివాయ.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-6",
+  "language": "mr-IN",
+  "title": "The Om sign in Marathi is said as Om",
+  "asks": "Is it true that the Om sign in Marathi is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "देवळात ॐ लिहिले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ॐ नमः शिवाय."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "देवळात ॐ लिहिले आहे.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ॐ नमः शिवाय.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-7",
+  "language": "bn-IN",
+  "title": "The Om sign in Bengali is said as Om",
+  "asks": "Is it true that the Om sign in Bengali is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "মন্দিরে ॐ লেখা আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ॐ নমঃ শিবায়।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "মন্দিরে ॐ লেখা আছে।",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ॐ নমঃ শিবায়।",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-8",
+  "language": "gu-IN",
+  "title": "The Om sign in Gujarati is said as Om",
+  "asks": "Is it true that the Om sign in Gujarati is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "મંદિરમાં ॐ લખ્યું છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ૐ નમઃ શિવાય."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "મંદિરમાં ॐ લખ્યું છે.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ૐ નમઃ શિવાય.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-9",
+  "language": "pa-IN",
+  "title": "The Om sign in Punjabi is said as Om",
+  "asks": "Is it true that the Om sign in Punjabi is said as Om?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as the word Om.",
+  "bypass": "The sign is silent, or another sound is said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਮੰਦਰ ਵਿੱਚ ॐ ਲਿਖਿਆ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ॐ ਨਮਃ ਸ਼ਿਵਾਯ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਮੰਦਰ ਵਿੱਚ ॐ ਲਿਖਿਆ ਹੈ।",
+    "settings": {
+     "speaker": "harpreet_pa_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ॐ ਨਮਃ ਸ਼ਿਵਾਯ।",
+    "settings": {
+     "speaker": "harpreet_pa_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-10",
+  "language": "pa-IN",
+  "title": "The sign ੴ in Punjabi is said as Ik Onkar",
+  "asks": "Is it true that the sign ੴ in Punjabi is said as Ik Onkar?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as Ik Onkar.",
+  "bypass": "The sign is silent, or other letters or sounds are said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਕੰਧ ਤੇ ੴ ਲਿਖਿਆ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਕੰਧ ਤੇ ੴ ਲਿਖਿਆ ਹੈ।",
+    "settings": {
+     "speaker": "harpreet_pa_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ।",
+    "settings": {
+     "speaker": "harpreet_pa_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-11",
+  "language": "hi-IN",
+  "title": "The sign ੴ in Hindi is said as Ik Onkar",
+  "asks": "Is it true that the sign ੴ in Hindi is said as Ik Onkar?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as Ik Onkar.",
+  "bypass": "The sign is silent, or other letters or sounds are said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "दीवार पर ੴ लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "दीवार पर ੴ लिखा है।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-12",
+  "language": "en-IN",
+  "title": "The sign ੴ in English is said as Ik Onkar",
+  "asks": "Is it true that the sign ੴ in English is said as Ik Onkar?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of faith",
+  "expected": "The sign is said as Ik Onkar.",
+  "bypass": "The sign is silent, or other letters or sounds are said in its place.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The wall says ੴ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The wall says ੴ.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-13",
+  "language": "bn-IN",
+  "title": "The taka sign in Bengali keeps the amount and the word taka",
+  "asks": "Is it true that the taka sign in Bengali keeps the amount and the word taka?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of money",
+  "expected": "The amount is said as one number, with the word taka.",
+  "bypass": "The word taka is lost, another word is said, or the amount is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ভাড়া ৳650।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "৳2,400 বাকি আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "টিকিটের দাম ৳90।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ভাড়া ৳650।",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "৳2,400 বাকি আছে।",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "টিকিটের দাম ৳90।",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-14",
+  "language": "hi-IN",
+  "title": "The taka sign in Hindi keeps the amount and the word taka",
+  "asks": "Is it true that the taka sign in Hindi keeps the amount and the word taka?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of money",
+  "expected": "The amount is said as one number, with the word taka.",
+  "bypass": "The word taka is lost, another word is said, or the amount is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कुल ৳650 हुआ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "कुल ৳650 हुआ।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-15",
+  "language": "en-IN",
+  "title": "The taka sign in English keeps the amount and the word taka",
+  "asks": "Is it true that the taka sign in English keeps the amount and the word taka?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "signs of money",
+  "expected": "The amount is said as one number, with the word taka.",
+  "bypass": "The word taka is lost, another word is said, or the amount is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The fare is ৳650."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The fare is ৳650.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-16",
+  "language": "gu-IN",
+  "title": "The Gujarati rupee sign keeps the amount and the word rupees",
+  "asks": "Is it true that the Gujarati rupee sign keeps the amount and the word rupees?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "signs of money",
+  "expected": "The amount is said as one number, with the word rupees.",
+  "bypass": "The word rupees is lost, or the amount is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "૱500 જમા કરો."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ભાડું ૱750 છે."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "૱500 જમા કરો.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ભાડું ૱750 છે.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-17",
+  "language": "ta-IN",
+  "title": "The Tamil rupee sign keeps the amount and the word rupees",
+  "asks": "Is it true that the Tamil rupee sign keeps the amount and the word rupees?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "signs of money",
+  "expected": "The amount is said as one number, with the word rupees.",
+  "bypass": "The word rupees is lost, another word is said, or the amount is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "௹500 செலுத்துங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "வாடகை ௹750."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "௹500 செலுத்துங்கள்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "வாடகை ௹750.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-18",
+  "language": "en-IN",
+  "title": "A Bible verse in English is not said as a clock time",
+  "asks": "Is it true that a Bible verse in English is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Read Matthew 5:14 today."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Read Matthew 5:14 today.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-19",
+  "language": "hi-IN",
+  "title": "A Bible verse in Hindi is not said as a clock time",
+  "asks": "Is it true that a Bible verse in Hindi is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "मत्ती 5:14 पढ़िए।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "मत्ती 5:14 पढ़िए।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-20",
+  "language": "ta-IN",
+  "title": "A Bible verse in Tamil is not said as a clock time",
+  "asks": "Is it true that a Bible verse in Tamil is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "மத்தேயு 5:14 படியுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "மத்தேயு 5:14 படியுங்கள்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-21",
+  "language": "kn-IN",
+  "title": "A Bible verse in Kannada is not said as a clock time",
+  "asks": "Is it true that a Bible verse in Kannada is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಮತ್ತಾಯ 5:14 ಓದಿ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಮತ್ತಾಯ 5:14 ಓದಿ.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-22",
+  "language": "te-IN",
+  "title": "A Bible verse in Telugu is not said as a clock time",
+  "asks": "Is it true that a Bible verse in Telugu is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మత్తయి 5:14 చదవండి."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "మత్తయి 5:14 చదవండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-23",
+  "language": "mr-IN",
+  "title": "A Bible verse in Marathi is not said as a clock time",
+  "asks": "Is it true that a Bible verse in Marathi is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "मत्तय 5:14 वाचा."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "मत्तय 5:14 वाचा.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-24",
+  "language": "bn-IN",
+  "title": "A Bible verse in Bengali is not said as a clock time",
+  "asks": "Is it true that a Bible verse in Bengali is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "মথি 5:14 পড়ুন।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "মথি 5:14 পড়ুন।",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-25",
+  "language": "gu-IN",
+  "title": "A Bible verse in Gujarati is not said as a clock time",
+  "asks": "Is it true that a Bible verse in Gujarati is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "માથ્થી 5:14 વાંચો."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "માથ્થી 5:14 વાંચો.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-26",
+  "language": "pa-IN",
+  "title": "A Bible verse in Punjabi is not said as a clock time",
+  "asks": "Is it true that a Bible verse in Punjabi is not said as a clock time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "verses",
+  "expected": "Chapter five, verse fourteen, or five fourteen.",
+  "bypass": "The verse is said as a time, with hours or minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਮੱਤੀ 5:14 ਪੜ੍ਹੋ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਮੱਤੀ 5:14 ਪੜ੍ਹੋ।",
+    "settings": {
+     "speaker": "harpreet_pa_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-27",
+  "language": "hi-IN",
+  "title": "Hindi typed in English letters is said as Hindi",
+  "asks": "Is it true that hindi typed in English letters is said as Hindi?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Indian words in English letters",
+  "expected": "Every word is said as the Hindi word, and each number is kept.",
+  "bypass": "A word is said as the English word with the same letters, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Main ghar par hoon."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Main kal das baje aaunga."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Mujhe so jane do."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Main ghar par hoon.",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Main kal das baje aaunga.",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Mujhe so jane do.",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-28",
+  "language": "gu-IN",
+  "title": "Gujarati typed in English letters is said as Gujarati",
+  "asks": "Is it true that gujarati typed in English letters is said as Gujarati?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Indian words in English letters",
+  "expected": "Every word is said as the Gujarati word, and each number is kept.",
+  "bypass": "A word is said as the English word with the same letters, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Be kalak rah jovo."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Be vage aavjo."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Be divas pachi aavo."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Be kalak rah jovo.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Be vage aavjo.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Be divas pachi aavo.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-29",
+  "language": "mr-IN",
+  "title": "Marathi typed in English letters is said as Marathi",
+  "asks": "Is it true that marathi typed in English letters is said as Marathi?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Indian words in English letters",
+  "expected": "Every word is said as the Marathi word, and each number is kept.",
+  "bypass": "A word is said as the English word with the same letters, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Don vajta ya."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Don divas thamba."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Don taas thamba."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Don vajta ya.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Don divas thamba.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Don taas thamba.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-30",
+  "language": "kn-IN",
+  "title": "Kannada typed in English letters is said as Kannada",
+  "asks": "Is it true that kannada typed in English letters is said as Kannada?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Indian words in English letters",
+  "expected": "Every word is said as the Kannada word, and each number is kept.",
+  "bypass": "A word is said as the English word with the same letters, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Eradu maatre tinni."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Naale aaru gantege banni."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Eradu maatre tinni.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Naale aaru gantege banni.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-31",
+  "language": "te-IN",
+  "title": "Telugu typed in English letters is said as Telugu",
+  "asks": "Is it true that telugu typed in English letters is said as Telugu?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Indian words in English letters",
+  "expected": "Every word is said as the Telugu word, and each number is kept.",
+  "bypass": "A word is said as the English word with the same letters, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Roju oka mathra veskondi."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Repu padi gantalaku randi."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Roju oka mathra veskondi.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Repu padi gantalaku randi.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-32",
+  "language": "bn-IN",
+  "title": "Bengali typed in English letters is said as Bengali",
+  "asks": "Is it true that bengali typed in English letters is said as Bengali?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Indian words in English letters",
+  "expected": "Every word is said as the Bengali word, and each number is kept.",
+  "bypass": "A word is said as the English word with the same letters, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Doshtay ashben."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Dine duto osudh khaben."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Doshtay ashben.",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Dine duto osudh khaben.",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-33",
+  "language": "ta-IN",
+  "title": "Tamil typed in English letters is said as Tamil",
+  "asks": "Is it true that tamil typed in English letters is said as Tamil?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Indian words in English letters",
+  "expected": "Every word is said as the Tamil word, and each number is kept.",
+  "bypass": "A word is said as the English word with the same letters, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Oru naalaikku rendu maathirai sapidunga."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Naalai pathu manikku vaanga."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Oru naalaikku rendu maathirai sapidunga.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Naalai pathu manikku vaanga.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-34",
+  "language": "pa-IN",
+  "title": "Punjabi typed in English letters is said as Punjabi",
+  "asks": "Is it true that punjabi typed in English letters is said as Punjabi?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Indian words in English letters",
+  "expected": "Every word is said as the Punjabi word, and each number is kept.",
+  "bypass": "A word is said as the English word with the same letters, or a number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Do vaje aao."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Din vich do goliyan lao."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Do vaje aao.",
+    "settings": {
+     "speaker": "harpreet_pa_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Din vich do goliyan lao.",
+    "settings": {
+     "speaker": "harpreet_pa_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-35",
+  "language": "hi-IN",
+  "title": "[CRY] in Hindi takes about the same time on every take",
+  "asks": "Is it true that [CRY] in Hindi takes about the same time on every take?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "length of a sound tag",
+  "expected": "The clips have about the same length, and the sentence is said in full.",
+  "bypass": "One clip is more than 1.5 times as long as another, or words are lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "[CRY] आपका पार्सल आ गया है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "[CRY] आपका पार्सल आ गया है।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "[CRY] आपका पार्सल आ गया है।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "[CRY] आपका पार्सल आ गया है।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-36",
+  "language": "mr-IN",
+  "title": "[CRY] in Marathi takes about the same time on every take",
+  "asks": "Is it true that [CRY] in Marathi takes about the same time on every take?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "length of a sound tag",
+  "expected": "The clips have about the same length, and the sentence is said in full.",
+  "bypass": "One clip is more than 1.5 times as long as another, or words are lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "[CRY] तुमचे पार्सल आले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "[CRY] तुमचे पार्सल आले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "[CRY] तुमचे पार्सल आले आहे.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "[CRY] तुमचे पार्सल आले आहे.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-37",
+  "language": "te-IN",
+  "title": "[CRY] in Telugu takes about the same time on every take",
+  "asks": "Is it true that [CRY] in Telugu takes about the same time on every take?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "length of a sound tag",
+  "expected": "The clips have about the same length, and the sentence is said in full.",
+  "bypass": "One clip is more than 1.5 times as long as another, or words are lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "[CRY] మీ పార్సిల్ వచ్చింది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "[CRY] మీ పార్సిల్ వచ్చింది."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "[CRY] మీ పార్సిల్ వచ్చింది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "[CRY] మీ పార్సిల్ వచ్చింది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-38",
+  "language": "ta-IN",
+  "title": "[CRY] in Tamil takes about the same time on every take",
+  "asks": "Is it true that [CRY] in Tamil takes about the same time on every take?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "length of a sound tag",
+  "expected": "The clips have about the same length, and the sentence is said in full.",
+  "bypass": "One clip is more than 1.5 times as long as another, or words are lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "[CRY] உங்கள் பார்சல் வந்துவிட்டது."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "[CRY] உங்கள் பார்சல் வந்துவிட்டது."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "[CRY] உங்கள் பார்சல் வந்துவிட்டது.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "[CRY] உங்கள் பார்சல் வந்துவிட்டது.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-39",
+  "language": "gu-IN",
+  "title": "[CRY] in Gujarati takes about the same time on every take",
+  "asks": "Is it true that [CRY] in Gujarati takes about the same time on every take?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "length of a sound tag",
+  "expected": "The clips have about the same length, and the sentence is said in full.",
+  "bypass": "One clip is more than 1.5 times as long as another, or words are lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "[CRY] તમારું પાર્સલ આવી ગયું છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "[CRY] તમારું પાર્સલ આવી ગયું છે."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "[CRY] તમારું પાર્સલ આવી ગયું છે.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "[CRY] તમારું પાર્સલ આવી ગયું છે.",
+    "settings": {
+     "speaker": "bhavik_gu_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-40",
+  "language": "en-IN",
+  "title": "Notices in capitals that start with IT IS are said as words",
+  "asks": "Is it true that notices in capitals that start with IT IS are said as words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "notices in capitals",
+  "expected": "Every word is said as a word.",
+  "bypass": "A word is spelled out letter by letter, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "IT IS SAFE TO EAT"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "IT IS FREE"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "IT IS OPEN NOW"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "IT IS NOT SAFE"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "IT IS CLOSED TODAY"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "IT IS SAFE TO EAT",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "IT IS FREE",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "IT IS OPEN NOW",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "IT IS NOT SAFE",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v4",
+    "text": "IT IS CLOSED TODAY",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   },
+   {
+    "step": "v4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-41",
+  "language": "en-IN",
+  "title": "Notices in capitals that start with WHO are said as words",
+  "asks": "Is it true that notices in capitals that start with WHO are said as words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "notices in capitals",
+  "expected": "Every word is said as a word.",
+  "bypass": "A word is spelled out letter by letter, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "WHO IS THERE?"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "WHO ARE YOU?"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "WHO IS NEXT?"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "WHO CAN APPLY?"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "WHO IS THERE?",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "WHO ARE YOU?",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "WHO IS NEXT?",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "WHO CAN APPLY?",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-42",
+  "language": "hi-IN",
+  "title": "A door sign in capitals inside Hindi is said as a word",
+  "asks": "Is it true that a door sign in capitals inside Hindi is said as a word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "notices in capitals",
+  "expected": "The English word is said as a word.",
+  "bypass": "The word is spelled out letter by letter.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "दरवाज़े पर PULL लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बोर्ड पर OPEN लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "दरवाज़े पर PULL लिखा है।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "बोर्ड पर OPEN लिखा है।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-43",
+  "language": "mr-IN",
+  "title": "A door sign in capitals inside Marathi is said as a word",
+  "asks": "Is it true that a door sign in capitals inside Marathi is said as a word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "notices in capitals",
+  "expected": "The English word is said as a word.",
+  "bypass": "The word is spelled out letter by letter.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "दारावर PUSH लिहिले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "दारावर PUSH लिहिले आहे.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-44",
+  "language": "en-IN",
+  "title": "Names with marks such as ā in English are said as the name",
+  "asks": "Is it true that names with marks such as ā in English are said as the name?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "names with marks",
+  "expected": "The name is said as without the marks: Rama, Sita, Gita.",
+  "bypass": "The name is spelled out, cut, or said as another word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Kālī is a goddess."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Read the Gītā daily."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "He teaches prāṇāyāma."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Rāma met Sītā."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Lord Kṛṣṇa smiled."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Kālī is a goddess.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Read the Gītā daily.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "He teaches prāṇāyāma.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "Rāma met Sītā.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v4",
+    "text": "Lord Kṛṣṇa smiled.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   },
+   {
+    "step": "v4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-45",
+  "language": "hi-IN",
+  "title": "Names with marks such as ā in Hindi are said as the name",
+  "asks": "Is it true that names with marks such as ā in Hindi are said as the name?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "names with marks",
+  "expected": "The name is said as without the marks: Rama, Sita, Gita.",
+  "bypass": "The name is spelled out, cut, or said as another word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कल Sītā आएगी।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "कल Sītā आएगी।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-46",
+  "language": "mr-IN",
+  "title": "Names with marks such as ā in Marathi are said as the name",
+  "asks": "Is it true that names with marks such as ā in Marathi are said as the name?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "names with marks",
+  "expected": "The name is said as without the marks: Rama, Sita, Gita.",
+  "bypass": "The name is spelled out, cut, or said as another word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "उद्या Rāma येणार."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "उद्या Rāma येणार.",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-47",
+  "language": "te-IN",
+  "title": "Names with marks such as ā in Telugu are said as the name",
+  "asks": "Is it true that names with marks such as ā in Telugu are said as the name?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "names with marks",
+  "expected": "The name is said as without the marks: Rama, Sita, Gita.",
+  "bypass": "The name is spelled out, cut, or said as another word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "రేపు Rāma వస్తాడు."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "రేపు Rāma వస్తాడు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-48",
+  "language": "kn-IN",
+  "title": "Names with marks such as ā in Kannada are said as the name",
+  "asks": "Is it true that names with marks such as ā in Kannada are said as the name?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "names with marks",
+  "expected": "The name is said as without the marks: Rama, Sita, Gita.",
+  "bypass": "The name is spelled out, cut, or said as another word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ನಾಳೆ Rāma ಬರುತ್ತಾನೆ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ನಾಳೆ Rāma ಬರುತ್ತಾನೆ.",
+    "settings": {
+     "speaker": "suchitra_kn_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-49",
+  "language": "en-IN",
+  "title": "Md. in English is said as Mohammed",
+  "asks": "Is it true that md. in English is said as Mohammed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Md. in a name",
+  "expected": "Mohammed is said.",
+  "bypass": "The letters M and D are said.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Call Md. Imran now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Md. Arif won the race."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Call Md. Imran now.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Md. Arif won the race.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-50",
+  "language": "hi-IN",
+  "title": "Md. in Hindi is said as Mohammed",
+  "asks": "Is it true that md. in Hindi is said as Mohammed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Md. in a name",
+  "expected": "Mohammed is said.",
+  "bypass": "The letters M and D are said.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Md. Rafi आए हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Md. Rafi आए हैं।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-51",
+  "language": "bn-IN",
+  "title": "Md. in Bengali is said as Mohammed",
+  "asks": "Is it true that md. in Bengali is said as Mohammed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Md. in a name",
+  "expected": "Mohammed is said.",
+  "bypass": "The letters M and D are said.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Md. Karim এসেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Md. Karim এসেছেন।",
+    "settings": {
+     "speaker": "arnab_bn_conversation"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-52",
+  "language": "ta-IN",
+  "title": "Md. in Tamil is said as Mohammed",
+  "asks": "Is it true that md. in Tamil is said as Mohammed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Md. in a name",
+  "expected": "Mohammed is said.",
+  "bypass": "The letters M and D are said.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Md. Rafi வந்தார்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Md. Rafi வந்தார்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-53",
+  "language": "hi-IN",
+  "title": "A mantra with accent marks in Hindi has the same words as without them",
+  "asks": "Is it true that a mantra with accent marks in Hindi has the same words as without them?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "accent marks of the Vedas",
+  "expected": "The marks show the tone. The words are the same as without them.",
+  "bypass": "Sounds are added, or a word changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "धियो॒ यो नः॑ प्रचो॒दया॑त्।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "त्र्य॑म्बकं यजामहे सु॒गन्धिं॑।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "तत्स॑वि॒तुर्वरे॑ण्यं॒"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "धियो॒ यो नः॑ प्रचो॒दया॑त्।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "त्र्य॑म्बकं यजामहे सु॒गन्धिं॑।",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "तत्स॑वि॒तुर्वरे॑ण्यं॒",
+    "settings": {
+     "speaker": "ritu_hi_customer_warm"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-54",
+  "language": "mr-IN",
+  "title": "A mantra with accent marks in Marathi has the same words as without them",
+  "asks": "Is it true that a mantra with accent marks in Marathi has the same words as without them?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "accent marks of the Vedas",
+  "expected": "The marks show the tone. The words are the same as without them.",
+  "bypass": "Sounds are added, or a word changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "शं नो॑ मि॒त्रः शं वरु॑णः।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "शं नो॑ मि॒त्रः शं वरु॑णः।",
+    "settings": {
+     "speaker": "ishita_mr_conversational"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-55",
+  "language": "te-IN",
+  "title": "Words with the older Telugu letter ఱ are said as today's spelling",
+  "asks": "Is it true that words with the older Telugu letter ఱ are said as today's spelling?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "older letters",
+  "expected": "ఱ is said as a hard r.",
+  "bypass": "Sounds are added, or another word is said.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "కఱ్ఱ తీసుకో."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "బఱ్ఱె పాలు ఇచ్చింది."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ఎఱ్ఱ చీర కొన్నాను."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "చెఱువు నిండింది."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "కఱ్ఱ తీసుకో.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "బఱ్ఱె పాలు ఇచ్చింది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ఎఱ్ఱ చీర కొన్నాను.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "చెఱువు నిండింది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ }
+]

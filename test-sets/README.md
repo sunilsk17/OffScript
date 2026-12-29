@@ -1,11 +1,11 @@
 # Test sets
 
-These are the real checks, test sets and scripts that led to the [79 voice bugs](../voice-bugs/README.md). They were private during the hackathon.
+These are the real checks, test sets and scripts that led to the [92 voice bugs](../voice-bugs/README.md). They were private during the hackathon.
 
 | Path | What it is |
 |---|---|
 | `pack.py` | The real checks on the service, their seeds, and the faults the pretend voice can plant for them |
-| `*_1.json`, `fresh_1.json` to `fresh_20.json`, `*_seeds.json` | The test sets we ran: each check with its text, its steps and what must be true |
+| `*_1.json`, `fresh_1.json` to `fresh_21.json`, `*_seeds.json` | The test sets we ran: each check with its text, its steps and what must be true |
 | `make_*.py` | The scripts that write those sets |
 | `findings/FINDINGS.md` | All findings in one long text, with the requests and replies |
 | `findings/build.py` | Collects the evidence for each finding from the saved runs |
