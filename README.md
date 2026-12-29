@@ -2,7 +2,7 @@
 
 **We tested Sarvam's latest TTS model in 11 languages of India and found 95+ voice bugs, and counting. You can hear every one.**
 
-A loan reminder, a medicine dose or a one time code is only useful if the voice says it right. OffScript is a testing agent that pushes an expressive voice until it says something else, works out why, and keeps the proof. People then check the findings by ear.
+A loan reminder, a medicine dose or a one time code is only useful if the voice says it right. OffScript is a testing agent that pushes an expressive voice until it says something else, works out why, and keeps the proof. Then people decide: **17 native speakers, in all 10 Indian languages we tested, checked the findings by ear.**
 
 > We gave the AI a script. Then we gave it feelings. Does it still say the right words?
 
@@ -25,7 +25,7 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 | What | On 29 December, 11 PM. The badges above show the count now |
 | --- | --- |
 | **Findings** | **99**: 31 critical, 38 high, 30 medium. A bug joins the list only after a person confirms it |
-| **Human check** | **9 native speakers across 8 Indian languages** listened closely with us: Tamil, Kannada, Telugu, Hindi, Marathi, Malayalam, Gujarati and Odia. English and a few Bengali clips were checked too |
+| **Human check** | **17 native speakers, in all 10 Indian languages we tested**, over hours of listening. English was checked too |
 | **Evidence** | **4,084 clips** from the real voice, 4,064 of them with their Sarvam request ID |
 | **Tried** | **2,752 different texts**, 33 speaker voices |
 | **Languages** | **All 11 that Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu |
@@ -103,13 +103,36 @@ All of this sits in one file, [`languages.py`](offscript/languages.py), so addin
 
 ## A human in the loop
 
-**Machines shortlist. People decide.** Nine native speakers listened to clips closely with us, in Tamil, Kannada, Telugu, Hindi, Marathi, Malayalam, Gujarati and Odia. English was checked too, and a few clips in Bengali. A transcript can hide a fault or invent one, and only someone who speaks the language can tell.
+**Machines shortlist. People decide.** 17 native speakers spent hours with these clips, playing them, comparing them with the text, and telling us what they really heard.
 
-<a href="https://sunilsk17.github.io/OffScript/ear_check/"><img src="docs/ear-check.png" width="460" alt="The ear check page. You read the input, play the clip and write what you hear. Only then do you compare it with the transcript and decide if the bug is real."></a>
+| Our human check | |
+| --- | --- |
+| **Who** | 17 native speakers |
+| **Languages** | Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu: every Indian language we tested. English was checked too |
+| **The rule** | A bug joins the list only after a person confirms it |
 
-- **[Ear check](https://sunilsk17.github.io/OffScript/ear_check/)**: play a clip, write what you hear, **then** see the transcript, then choose *Bug confirmed*, *Not a bug* or *Not sure*. It works on a phone, for every finding.
-- **Blind listening files**: clips in random order, for speakers of a language anywhere. They type the amount they hear, and some questions have an answer we already know, so careless answers do not count.
-- **People overrule the agent.** When listeners disagree with a lesson, it is given up. In Analytics, a person can mark a fault as real, only a lead, or our own mistake.
+### Why it needed people
+
+A transcript can hide a fault or invent one, and Indian languages make that harder. This is where ears settled what machines could not:
+
+| Finding | What the machines left open | What a person added |
+| --- | --- | --- |
+| [F15](https://sunilsk17.github.io/OffScript/voice-bugs/#F15) | In Kannada, the tens melt into the hundred when spoken, so the transcriber could have been wrong | A listener heard the fault too |
+| [F96](https://sunilsk17.github.io/OffScript/voice-bugs/#F96) | ₹8,370 written down as 8,300 in Kannada | Two other transcribers agreed, and then a listener heard it |
+| [F7](https://sunilsk17.github.io/OffScript/voice-bugs/#F7) | Sentences missing from the transcript of a long Tamil message | A listener heard that a sentence really is missing |
+| [F97](https://sunilsk17.github.io/OffScript/voice-bugs/#F97) | The words are right, so a transcript shows nothing | A listener heard no confused feeling in it |
+
+We also throw our own alarms away. In [F12](https://sunilsk17.github.io/OffScript/voice-bugs/#F12), 17 mismatches turned out to be mistakes of the transcriber, and we did not count them.
+
+### How a person checks a clip
+
+<a href="https://sunilsk17.github.io/OffScript/ear_check/"><img src="docs/ear-check.png" width="420" alt="The ear check page. You read the input, play the clip and write what you hear. Only then do you compare it with the transcript and decide if the bug is real."></a>
+
+1. **Listen first.** Read the input, play the clip, and write down what you hear.
+2. **Then compare.** Only now open the transcript, because it is easy to hear what you expect.
+3. **Decide.** *Bug confirmed*, *Not a bug* or *Not sure*.
+
+The [ear check](https://sunilsk17.github.io/OffScript/ear_check/) does this for every finding, on a phone too. We also built **blind listening files**: clips in random order, where people type the amount they hear, and some questions have an answer we already know, so careless answers do not count. And **people overrule the agent**: when listeners disagree with a lesson, it is given up.
 
 You do not have to trust our ears. Every clip is public, so use your own.
 
@@ -252,7 +275,7 @@ clean("Refund ₹9,99\u200b0 to Happy Singh")   # Refund ₹9,990 to Happy Singh
 - **These counts are not failure rates.** We went looking for trouble. They do not say how often the voice is wrong in normal use.
 - **Many exact lines have one or two takes in each language.** The larger totals add up voices, languages and wordings. For Tamil, most findings were tried with one voice.
 - **We chose the levels** critical, high and medium ourselves, and the causes in BUGS.md are our inference. We cannot see the model.
-- **The human check is small and simple.** Nine native speakers covered eight languages. Bengali had only a few clips checked, and Punjabi had no native speaker, so listen with extra care to F81 and F95, which are mostly about Punjabi. The data holds one yes or no for each finding, not each person's answers or a score of how well they agreed.
+- **We store one human verdict for each finding.** The data does not hold each listener's own answers, or a score of how well they agreed.
 - **Two findings may be intended:** F5 and F93. We list them because the result can surprise a developer.
 - **The numbers under "Who tests the tester?"** come from practice voices, not from a Sarvam model.
 - **It cannot tell if a voice sounds sad enough.** It measures changes in the sound, and people judge feelings.
