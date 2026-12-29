@@ -8,6 +8,8 @@
 
 **[Try it in your browser](https://sunilsk17.github.io/OffScript/)**: say what you want to test, choose a language, then press **Start the simulation**. It is free and needs no key. The simulation uses a pretend voice with faults we hide in it, and tells you at the end what they were. To test a real Sarvam voice, use your own key, or **Real voice, on us** when we have switched it on.
 
+**[Open every stored run](https://sunilsk17.github.io/OffScript/#shared)** in the Evidence Library: the requests, the sounds, the transcripts and the verdicts. No code needed.
+
 **[See what it found: 93 voice bugs, all confirmed by human](https://sunilsk17.github.io/OffScript/voice-bugs/)** in Sarvam's Bulbul v4 Pro. Each one shows the text we sent, the sound that came back, what was heard and what it should say. You can also check them by ear yourself: open the [ear check](https://sunilsk17.github.io/OffScript/ear_check/).
 
 Built for the Sarvam Year-End Hackathon 2026, Beta Testers track, to test **Sarvam's latest TTS model**. It works in **all 11 languages Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
@@ -419,9 +421,9 @@ Real runs can go to a **private dataset on Hugging Face**, with every clip, piec
 
 **What is never sent:** simulations, runs by visitors (they have no token), keys, and listeners' names. If a key turns up in a run, or the dataset is public, nothing is sent.
 
-**Who can see them:** people with a token, in the **Evidence Library**, at `#shared`. Everyone else reads "These results are not open yet".
+**Who can see them:** everyone, in the [**Evidence Library**](https://sunilsk17.github.io/OffScript/#shared), because our server has `SHOW_RESULTS` switched on. Visitors can open and play the runs, but not change them. With the switch off, and without a code or a token, people read "These results are not open yet".
 
-**To show them to everyone:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Evidence Library** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
+**To show them without our server:** the dataset's name is in `SHARED` in `live/vault.js`, so making the dataset public on Hugging Face adds **Evidence Library** to the menu, with no new deploy. Hugging Face keeps old versions of deleted files, so use a new dataset that holds only the runs you want seen. Making it private again does not undo copies.
 
 ### Analytics and the report
 
