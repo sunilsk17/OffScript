@@ -1,7 +1,7 @@
 # Voice bugs by root pattern
 
 - **Tested:** Sarvam's latest TTS model, from 26 to 29 December 2026. Made with [OffScript](README.md).
-- **Found:** 99 findings: 31 Critical, 38 High, 30 Medium. They fall into 9 patterns.
+- **Found:** 99 findings: 31 Critical, 38 High, 30 Medium. They fall into 9 patterns. We are still testing, so the page below can have newer ones.
 - **Evidence:** 4,084 clips in 11 languages: English, Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Odia.
 - **Listen:** https://sunilsk17.github.io/OffScript/voice-bugs/ has the sound, the request and the reply for every clip.
 - **Repeat one:** `python voice-bugs/replay.py F58 --show` prints the stored texts, free and offline. Without `--show` it sends the requests again, which costs money and needs `SARVAM_API_KEY` and `httpx`. Add `--most 5` to send only 5 clips.

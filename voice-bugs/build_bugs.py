@@ -2,7 +2,8 @@
 
     python voice-bugs/build_bugs.py
 
-It stops with an error if a finding is in no pattern, in two patterns, or in the map but not in the data.
+A finding that is in no pattern yet goes into a last section, "Newest". It stops with an error if a finding is in two
+patterns, or in the map but not in the data.
 """
 import argparse
 import json
@@ -125,9 +126,13 @@ def load(root):
 
 
 def check(found):
+    known = {i for ids in PATTERNS.values() for i in ids}
+    if new := [i for i in found if i not in known]:
+        PATTERNS["newest"] = new
+        ABOUT["newest"] = ("Newest, not sorted into a pattern yet", "We found these after we sorted the others.",
+                           "Not studied yet.", "Not studied yet.", "Not studied yet")
     placed = Counter(i for ids in PATTERNS.values() for i in ids)
     problems = [f"{i} is listed {n} times" for i, n in placed.items() if n > 1]
-    problems += [f"{i} is in no pattern" for i in found if i not in placed]
     problems += [f"{i} is in the map but not in the data" for i in placed if i not in found]
     problems += [f"{i} has the unknown level {x['sev']}" for i, x in found.items() if x["sev"] not in LEVELS]
     if set(PATTERNS) != set(ABOUT):
@@ -158,7 +163,7 @@ def build(clips, found):
     out = [
         "# Voice bugs by root pattern", "",
         "- **Tested:** Sarvam's latest TTS model, from 26 to 29 December 2026. Made with [OffScript](README.md).",
-        f"- **Found:** {len(found)} findings: " + ", ".join(f"{levels[x]} {x}" for x in LEVELS) + f". They fall into {len(PATTERNS)} patterns.",
+        f"- **Found:** {len(found)} findings: " + ", ".join(f"{levels[x]} {x}" for x in LEVELS) + f". They fall into {len(PATTERNS) - ('newest' in PATTERNS)} patterns. We are still testing, so the page below can have newer ones.",
         f"- **Evidence:** {clips:,} clips in {len(names)} languages: {', '.join(LANGS[c] for c in names)}.",
         f"- **Listen:** {PAGE} has the sound, the request and the reply for every clip.",
         "- **Repeat one:** `python voice-bugs/replay.py F58 --show` prints the stored texts, free and offline. Without `--show` it sends the requests again, which costs money and needs `SARVAM_API_KEY` and `httpx`. Add `--most 5` to send only 5 clips.",
