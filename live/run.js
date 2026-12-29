@@ -428,7 +428,7 @@ function draw() {
   const at = PHASES.findIndex(([id]) => id === state.phase), learns = state.meta.book != null || state.dig.recall;
   const suite = state.run.settings?.suite, only = state.meta.goal === "api" && !suite, rules = Object.values(state.checks || {}), judged = rules.filter(row => !["waiting", "skipped"].includes(row.status)).length;
   if (state.grids.voice) state.dig.search = `${state.grids.voice.cells.filter(cell => cell[4] !== "to test").length} of ${state.grids.voice.cells.length} squares`;
-  const squares = state.grids.service?.cells || [], tried = squares.filter(cell => cell[4] !== "to test").length;
+  const squares = (state.grids.service?.cells || []).filter(cell => cell[4] !== "not here"), tried = squares.filter(cell => cell[4] !== "to test").length;
   if (rules.length) state.dig.service = squares.length ? `${tried} of ${squares.length} squares` : `${judged} of ${rules.length} done`;
   const over = state.going ? "" : suite && Suite.going() ? "" : state.meta.goal && (state.cut || !state.run.ended || state.homes.some(home => home.cut)) ? "Not reached" : state.meta.goal ? "Not needed" : "";
   $("loop").replaceChildren(...PHASES.filter(([id]) => suite ? true : only ? id === "service" : id === "recall" ? learns : id !== "service" || rules.length || state.run.settings?.queue).map(([id, name, what]) => {

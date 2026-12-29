@@ -290,7 +290,7 @@ class Surface:
             for code in self.languages:
                 status = self.squares.get((check.id, code))
                 failed, runs = self.tally.get(f"{self.work(check)} {code}", (int(status == "broke"), int(bool(status))))
-                state = states.get(status, "not sure") if status else "to test" if self.fits(check, code) else "left out"
+                state = states.get(status, "not sure") if status else "to test" if self.fits(check, code) else "not here"
                 cells.append([check.id, code, runs if status else 0, failed if status else 0, "passed" if state == "passed once" and runs > 1 else state])
         self.tell("grid", part="service", cards=[{"id": c.id, "title": c.title, "asks": c.asks} for c in self.rows], languages=self.languages, cells=cells)
 

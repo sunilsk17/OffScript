@@ -228,6 +228,8 @@ def test_an_idea_written_for_one_language_runs_only_there(tmp_path, monkeypatch)
     done = {(e["title"], e["language"]) for e in told if e.get("kind") == "check" and e["status"] != "skipped"}
     assert done == {(c["title"], c["language"]) for c in mine[:2]}
     left = [e for e in told if e.get("kind") == "check" and e["status"] == "skipped"]
+    states = [cell[4] for cell in [e for e in told if e.get("kind") == "grid"][-1]["cells"]]
+    assert states.count("not here") == 4, "the other squares are no work to do, and nothing was left out"
     assert [e["title"] for e in left] == [mine[2]["title"]] and "not in this run" in left[0]["detail"]
 
 
