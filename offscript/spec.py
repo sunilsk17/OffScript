@@ -178,6 +178,8 @@ def run(surface, spec):
             op = step["op"]
             if op in ("speak", "stream"):
                 change = dict(step.get("settings", {}))
+                if "speaker" in change and getattr(lab.api, "simulated", False) and not any(r.get("step") == step["as"] and r.get("status") == "refused" for r in spec["must"]):
+                    change["speaker"] = lab.voices["new"].speaker(surface.language, 1)      # the pretend voice does not know the real speakers
                 if step.get("dict_id"):
                     change["dict_id"] = _id(step["dict_id"], ids)
                 if op == "speak":

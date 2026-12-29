@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from offscript import details, digits, grid, odds, sweep
+from offscript import details, digits, grid, odds, spec, sweep
 from offscript.budget import Budget
 from offscript.fake import FakeSarvam, voices
 from offscript.lab import Lab
@@ -211,3 +211,28 @@ def test_a_mistake_that_does_not_come_back_still_has_a_name(tmp_path):
     agent.case = lambda stage, point, clips, check=None, **more: told.append((stage, check, more["back"]))
     fresh, check = agent.come_back({"language": "hi-IN"}, [clip(Flag("lost words", S2, "missing 'x'"))], lambda n: [clip() for _ in range(n)])
     assert fresh and check is None and told == [("again", "lost words", False)]
+
+
+NEWEST = json.loads((Path(__file__).resolve().parent.parent / "test-sets" / "fresh_21.json").read_text(encoding="utf-8"))
+
+
+def test_our_newest_checks_may_run_on_the_page():
+    """The page has a button that loads them, so each one has to pass the rules for ideas."""
+    assert not [(c["id"], why) for c in NEWEST if (why := spec.problems(json.loads(json.dumps(c)), 2000, defined=True))]
+    assert len({c["title"] for c in NEWEST}) == len({c["id"] for c in NEWEST}) == len(NEWEST), "the page tells ideas apart by title"
+
+
+def test_an_idea_written_for_one_language_runs_only_there(tmp_path, monkeypatch):
+    mine = [next(c for c in NEWEST if c["language"] == code) for code in ("hi-IN", "ta-IN", "gu-IN")]
+    told = bridge_run(tmp_path, monkeypatch, "api", "hi-IN,ta-IN", queue=json.dumps({"ids": [], "specs": mine, "seeds": [], "rounds": 1}))
+    done = {(e["title"], e["language"]) for e in told if e.get("kind") == "check" and e["status"] != "skipped"}
+    assert done == {(c["title"], c["language"]) for c in mine[:2]}
+    left = [e for e in told if e.get("kind") == "check" and e["status"] == "skipped"]
+    assert [e["title"] for e in left] == [mine[2]["title"]] and "not in this run" in left[0]["detail"]
+
+
+def test_a_check_that_names_a_real_speaker_is_no_false_alarm_in_the_simulation(tmp_path, monkeypatch):
+    mine = [c for c in NEWEST if c["language"] == "hi-IN"][:4]
+    assert all(any("speaker" in step.get("settings", {}) for step in c["steps"]) for c in mine)
+    told = bridge_run(tmp_path, monkeypatch, "api", "hi-IN", queue=json.dumps({"ids": [], "specs": mine, "seeds": [], "rounds": 1}))
+    assert [e["status"] for e in told if e.get("kind") == "check"] == ["held"] * 4

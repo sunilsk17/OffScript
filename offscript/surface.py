@@ -229,11 +229,15 @@ class Surface:
     def draw(self):
         self.language = self.random.choice(self.languages)
 
+    def fits(self, check, language):
+        """An idea written for one language runs only in that one."""
+        return self.specs.get(check.id, {}).get("language") in (None, "", language)
+
     def sweep(self, checks, attempt, history=None):
         """Every check in every language, one square at a time. One that breaks is tried next in related languages."""
         checks, why = [c for c in checks if self.can(c)], "finished"
         self.rows += checks
-        queue, seen = grid.order(checks, self.languages), {c.id: [] for c in checks}
+        queue, seen = [square for square in grid.order(checks, self.languages) if self.fits(*square)], {c.id: [] for c in checks}
         self.show()
         while queue:
             check, self.language = queue.pop(0)
@@ -262,7 +266,8 @@ class Surface:
             self.show()
         for check in checks:
             if not seen[check.id]:
-                self.report(check, Result("skipped", "It would cost more than your spending limit."))
+                fits = any(self.fits(check, code) for code in self.languages)
+                self.report(check, Result("skipped", "It would cost more than your spending limit." if fits else "It is written for a language that is not in this run."))
             elif history is not None:
                 status, detail = self.together(seen[check.id])
                 history.append((self.specs[check.id], status, check.title, detail))
@@ -285,7 +290,7 @@ class Surface:
             for code in self.languages:
                 status = self.squares.get((check.id, code))
                 failed, runs = self.tally.get(f"{self.work(check)} {code}", (int(status == "broke"), int(bool(status))))
-                state = states.get(status, "not sure") if status else "to test"
+                state = states.get(status, "not sure") if status else "to test" if self.fits(check, code) else "left out"
                 cells.append([check.id, code, runs if status else 0, failed if status else 0, "passed" if state == "passed once" and runs > 1 else state])
         self.tell("grid", part="service", cards=[{"id": c.id, "title": c.title, "asks": c.asks} for c in self.rows], languages=self.languages, cells=cells)
 
