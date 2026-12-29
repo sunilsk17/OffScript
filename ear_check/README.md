@@ -1,6 +1,6 @@
 # Ear check
 
-Check the [voice bugs](../voice-bugs/README.md) by ear. All 93 are confirmed by human. New ones that nobody has checked yet, now F94, F95 and F96, are at the top of the list. They are not on the Voice bugs page until a person confirms them. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
+Check the [voice bugs](../voice-bugs/README.md) by ear. All 96 are confirmed by human. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
 
 ## The easy way
 

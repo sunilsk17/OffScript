@@ -1,6 +1,6 @@
 # Test sets
 
-These are the real checks, test sets and scripts that led to the [93 voice bugs](../voice-bugs/README.md). They were private during the hackathon.
+These are the real checks, test sets and scripts that led to the [voice bugs](../voice-bugs/README.md). They were private during the hackathon.
 
 | Path | What it is |
 |---|---|
