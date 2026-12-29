@@ -119,7 +119,8 @@ def load(root):
     for item in index["findings"]:
         item["full"] = json.loads((data / f"{item['id']}.json").read_text(encoding="utf8"))
         found[item["id"]] = item
-    files = {p.stem for p in data.glob("F*.json")}
+    waiting = {x["id"] for x in json.loads((data / "to-check.json").read_text(encoding="utf8"))["findings"]}  # in the ear check, not confirmed yet
+    files = {p.stem for p in data.glob("F*.json")} - (waiting - set(found))
     if files != set(found):
         sys.exit(f"index.json and the F files differ: {sorted(files ^ set(found))}")
     return index["clips"], found

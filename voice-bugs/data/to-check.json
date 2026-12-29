@@ -1,1 +1,29 @@
-{"findings":[]}
+{
+ "findings": [
+  {
+   "id": "F111",
+   "n": 111,
+   "title": "A feeling or sound tag that touches a number changes the number",
+   "sev": "Critical",
+   "topic": "Feelings and tone",
+   "langs": {
+    "en": 65,
+    "hi": 19,
+    "ta": 19,
+    "te": 19,
+    "bn": 19,
+    "od": 19,
+    "kn": 18,
+    "pa": 18,
+    "mr": 14,
+    "gu": 14,
+    "ml": 14
+   },
+   "clips": 238,
+   "t": "It is -<happy>5</happy> degrees now.",
+   "h": "It is five degrees now.",
+   "bad": "five degrees",
+   "find": "tag inside number decimal point minus rupees dollars percent thousand dose shout happy angry cough laugh emotion 1.5 mg -20 ₹25,000 $500 50%"
+  }
+ ]
+}
