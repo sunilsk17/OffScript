@@ -2040,16 +2040,6 @@
    },
    {
     "op": "speak",
-    "as": "s3",
-    "text": "IT IS NOT SAFE"
-   },
-   {
-    "op": "speak",
-    "as": "s4",
-    "text": "IT IS CLOSED TODAY"
-   },
-   {
-    "op": "speak",
     "as": "v0",
     "text": "IT IS SAFE TO EAT",
     "settings": {
@@ -2071,22 +2061,6 @@
     "settings": {
      "speaker": "ishita_en_customer"
     }
-   },
-   {
-    "op": "speak",
-    "as": "v3",
-    "text": "IT IS NOT SAFE",
-    "settings": {
-     "speaker": "ishita_en_customer"
-    }
-   },
-   {
-    "op": "speak",
-    "as": "v4",
-    "text": "IT IS CLOSED TODAY",
-    "settings": {
-     "speaker": "ishita_en_customer"
-    }
    }
   ],
   "must": [
@@ -2103,14 +2077,6 @@
     "status": "accepted"
    },
    {
-    "step": "s3",
-    "status": "accepted"
-   },
-   {
-    "step": "s4",
-    "status": "accepted"
-   },
-   {
     "step": "v0",
     "status": "accepted"
    },
@@ -2120,14 +2086,6 @@
    },
    {
     "step": "v2",
-    "status": "accepted"
-   },
-   {
-    "step": "v3",
-    "status": "accepted"
-   },
-   {
-    "step": "v4",
     "status": "accepted"
    }
   ]
@@ -2155,16 +2113,6 @@
    },
    {
     "op": "speak",
-    "as": "s2",
-    "text": "WHO IS NEXT?"
-   },
-   {
-    "op": "speak",
-    "as": "s3",
-    "text": "WHO CAN APPLY?"
-   },
-   {
-    "op": "speak",
     "as": "v0",
     "text": "WHO IS THERE?",
     "settings": {
@@ -2175,22 +2123,6 @@
     "op": "speak",
     "as": "v1",
     "text": "WHO ARE YOU?",
-    "settings": {
-     "speaker": "ishita_en_customer"
-    }
-   },
-   {
-    "op": "speak",
-    "as": "v2",
-    "text": "WHO IS NEXT?",
-    "settings": {
-     "speaker": "ishita_en_customer"
-    }
-   },
-   {
-    "op": "speak",
-    "as": "v3",
-    "text": "WHO CAN APPLY?",
     "settings": {
      "speaker": "ishita_en_customer"
     }
@@ -2206,27 +2138,11 @@
     "status": "accepted"
    },
    {
-    "step": "s2",
-    "status": "accepted"
-   },
-   {
-    "step": "s3",
-    "status": "accepted"
-   },
-   {
     "step": "v0",
     "status": "accepted"
    },
    {
     "step": "v1",
-    "status": "accepted"
-   },
-   {
-    "step": "v2",
-    "status": "accepted"
-   },
-   {
-    "step": "v3",
     "status": "accepted"
    }
   ]
@@ -2352,16 +2268,6 @@
    },
    {
     "op": "speak",
-    "as": "s3",
-    "text": "Rāma met Sītā."
-   },
-   {
-    "op": "speak",
-    "as": "s4",
-    "text": "Lord Kṛṣṇa smiled."
-   },
-   {
-    "op": "speak",
     "as": "v0",
     "text": "Kālī is a goddess.",
     "settings": {
@@ -2383,22 +2289,6 @@
     "settings": {
      "speaker": "ishita_en_customer"
     }
-   },
-   {
-    "op": "speak",
-    "as": "v3",
-    "text": "Rāma met Sītā.",
-    "settings": {
-     "speaker": "ishita_en_customer"
-    }
-   },
-   {
-    "op": "speak",
-    "as": "v4",
-    "text": "Lord Kṛṣṇa smiled.",
-    "settings": {
-     "speaker": "ishita_en_customer"
-    }
    }
   ],
   "must": [
@@ -2415,14 +2305,6 @@
     "status": "accepted"
    },
    {
-    "step": "s3",
-    "status": "accepted"
-   },
-   {
-    "step": "s4",
-    "status": "accepted"
-   },
-   {
     "step": "v0",
     "status": "accepted"
    },
@@ -2432,14 +2314,6 @@
    },
    {
     "step": "v2",
-    "status": "accepted"
-   },
-   {
-    "step": "v3",
-    "status": "accepted"
-   },
-   {
-    "step": "v4",
     "status": "accepted"
    }
   ]
@@ -2890,16 +2764,6 @@
    },
    {
     "op": "speak",
-    "as": "s2",
-    "text": "ఎఱ్ఱ చీర కొన్నాను."
-   },
-   {
-    "op": "speak",
-    "as": "s3",
-    "text": "చెఱువు నిండింది."
-   },
-   {
-    "op": "speak",
     "as": "v0",
     "text": "కఱ్ఱ తీసుకో.",
     "settings": {
@@ -2910,22 +2774,6 @@
     "op": "speak",
     "as": "v1",
     "text": "బఱ్ఱె పాలు ఇచ్చింది.",
-    "settings": {
-     "speaker": "tarun_te_narration"
-    }
-   },
-   {
-    "op": "speak",
-    "as": "v2",
-    "text": "ఎఱ్ఱ చీర కొన్నాను.",
-    "settings": {
-     "speaker": "tarun_te_narration"
-    }
-   },
-   {
-    "op": "speak",
-    "as": "v3",
-    "text": "చెఱువు నిండింది.",
     "settings": {
      "speaker": "tarun_te_narration"
     }
@@ -2941,27 +2789,11 @@
     "status": "accepted"
    },
    {
-    "step": "s2",
-    "status": "accepted"
-   },
-   {
-    "step": "s3",
-    "status": "accepted"
-   },
-   {
     "step": "v0",
     "status": "accepted"
    },
    {
     "step": "v1",
-    "status": "accepted"
-   },
-   {
-    "step": "v2",
-    "status": "accepted"
-   },
-   {
-    "step": "v3",
     "status": "accepted"
    }
   ]
@@ -3529,6 +3361,234 @@
    },
    {
     "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-70",
+  "language": "en-IN",
+  "title": "Notices in capitals that start with IT IS are said as words, second part",
+  "asks": "Is it true that notices in capitals that start with IT IS are said as words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "notices in capitals",
+  "expected": "Every word is said as a word.",
+  "bypass": "A word is spelled out letter by letter, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "IT IS NOT SAFE"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "IT IS CLOSED TODAY"
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "IT IS NOT SAFE",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v4",
+    "text": "IT IS CLOSED TODAY",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   },
+   {
+    "step": "v4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-71",
+  "language": "en-IN",
+  "title": "Notices in capitals that start with WHO are said as words, second part",
+  "asks": "Is it true that notices in capitals that start with WHO are said as words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "notices in capitals",
+  "expected": "Every word is said as a word.",
+  "bypass": "A word is spelled out letter by letter, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "WHO IS NEXT?"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "WHO CAN APPLY?"
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "WHO IS NEXT?",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "WHO CAN APPLY?",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-72",
+  "language": "en-IN",
+  "title": "Names with marks such as ā in English are said as the name, second part",
+  "asks": "Is it true that names with marks such as ā in English are said as the name?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "names with marks",
+  "expected": "The name is said as without the marks: Rama, Sita, Gita.",
+  "bypass": "The name is spelled out, cut, or said as another word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Rāma met Sītā."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Lord Kṛṣṇa smiled."
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "Rāma met Sītā.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v4",
+    "text": "Lord Kṛṣṇa smiled.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
+    "status": "accepted"
+   },
+   {
+    "step": "v4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-73",
+  "language": "te-IN",
+  "title": "Words with the older Telugu letter ఱ are said as today's spelling, second part",
+  "asks": "Is it true that words with the older Telugu letter ఱ are said as today's spelling?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "older letters",
+  "expected": "ఱ is said as a hard r.",
+  "bypass": "Sounds are added, or another word is said.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ఎఱ్ఱ చీర కొన్నాను."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "చెఱువు నిండింది."
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ఎఱ్ఱ చీర కొన్నాను.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v3",
+    "text": "చెఱువు నిండింది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   },
+   {
+    "step": "v3",
     "status": "accepted"
    }
   ]
