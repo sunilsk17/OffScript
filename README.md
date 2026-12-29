@@ -2,7 +2,7 @@
 
 **We tested Sarvam's latest TTS model in 11 languages of India and found 95+ voice bugs, and counting. You can hear every one.**
 
-A loan reminder, a medicine dose or a one time code is only useful if the voice says it right. OffScript is a testing agent that pushes an expressive voice until it says something else, works out why, and keeps the proof. People then check the findings by ear.
+A loan reminder, a medicine dose or a one time code is only useful if the voice says it right. OffScript is **an agent harness, not a fixed list of tests**: it writes a hard message, listens to what the voice really said, and uses that to decide what to try next. When something breaks, it works out why and keeps the proof. Then people decide: **17 native speakers, in all 10 Indian languages we tested, checked the findings by ear.**
 
 > We gave the AI a script. Then we gave it feelings. Does it still say the right words?
 
@@ -24,14 +24,14 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 
 **Seven minutes?** Watch the [demo video](https://sunilsk17.github.io/OffScript/demo/). **Two minutes?** Play [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48), look through the [root patterns](BUGS.md#the-patterns), then run `python voice-bugs/facts.py` to count it all again.
 
-[Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Root patterns](#the-patterns-behind-the-bugs) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim)
+[Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Root patterns](#the-patterns-behind-the-bugs) · [The agent harness](#an-agent-harness-not-a-fixed-list) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim)
 
 ## Results at a glance
 
 | What | On 29 December, 11 PM. The badges above show the count now |
 | --- | --- |
 | **Findings** | **99**: 31 critical, 38 high, 30 medium. A bug joins the list only after a person confirms it |
-| **Human check** | **9 native speakers across 8 Indian languages** listened closely with us: Tamil, Kannada, Telugu, Hindi, Marathi, Malayalam, Gujarati and Odia. English and a few Bengali clips were checked too |
+| **Human check** | **17 native speakers, in all 10 Indian languages we tested**, over hours of listening. English was checked too |
 | **Evidence** | **4,084 clips** from the real voice, 4,064 of them with their Sarvam request ID |
 | **Tried** | **2,752 different texts**, 33 speaker voices |
 | **Languages** | **All 11 that Bulbul speaks**: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu |
@@ -81,6 +81,48 @@ Close to a hundred separate bugs are a long list. Nine groups are a plan. [**BUG
 - **They sound fine.** When a sign is dropped, the rest of the sentence is smooth, so it is hard to notice what is missing.
 - **Machines mishear too.** One failed clip does not prove the voice was wrong.
 
+## An agent harness, not a fixed list
+
+A fixed list finds the bugs you already thought of. OffScript uses what it hears to choose the next test.
+
+| | A fixed test list | OffScript |
+| --- | --- | --- |
+| **Next test** | Written in advance | In the full loop, planned from what the last round heard |
+| **A failure** | A red mark | A question: does it come back, is it the voice or the listener, and what causes it? |
+| **The cause** | Left to you | Tested on 8 new messages, with the prediction written down first |
+| **Next run** | Starts from zero | Starts from the lessons in the notebook |
+| **Something new to test** | New code | Plain words, or a JSON file |
+
+### One bug, four rounds
+
+[F58](https://sunilsk17.github.io/OffScript/voice-bugs/#F58) started as one odd sentence. Each round asked how far it reaches:
+
+| Round | What we asked next | We sent | We heard |
+| --- | --- | --- | --- |
+| [1](test-sets/fresh_16.json) | Is a count after a month read as a date? Six languages | `In March 20 people died here.` | "In **twentieth March** people died here" |
+| [2](test-sets/fresh_17.json) | Percentages too? And the other five languages? | `In March 20% of loans failed.` | "In **twentieth March** of loans failed" |
+| [3](test-sets/fresh_18.json) | Large amounts, with a comma? | `In March 20,500 people died.` | "In **twentieth March five hundred** people died" |
+| [4](test-sets/fresh_19.json) | Short month names, and more voices? | `In Dec 5 lakh people came.` | "In **fifth December, lakh** people came" |
+
+One odd sentence became a mapped fault: **106 clips, 11 languages, 14 voices.** Here the harness spoke, listened and measured each round, and we chose where to push next. About half of the findings have clips from more than one set of checks.
+
+### Who does what
+
+| Role | Who plays it | Its job |
+| --- | --- | --- |
+| **Planner** | Sarvam 105B | Writes each round's messages from the results so far. Code checks each one, and plans the round when many languages run together |
+| **Voice** | The model under test | Speaks |
+| **Listener** | Saaras v4 | Writes down every word |
+| **Judge** | Code, then Prism | Code compares amounts, codes and dates. Prism settles what rules cannot |
+| **Cross-examiner** | An older voice, Saaras in another mode, Dictate | Asks if the voice or the listener was wrong |
+| **Detective** | Code, with ideas from 105B | Compares rival causes, "just luck" included, and shortens the text until only the fault is left |
+| **Forecaster** | Prism | Makes its own forecast without seeing our rule, so our prediction has a rival |
+| **Memory** | The notebook | Tests old lessons again, and retires the ones that stop coming true |
+| **Idea writer** | DeepSeek | Writes new checks as data. A scope check in code must pass each one before it runs |
+| **The last word** | People | Confirm, reject or overrule |
+
+**What keeps it in bounds:** a spending limit in rupees, a scope check of every new idea, and saved replies, so repeating a saved run is free.
+
 ## How a wrong word becomes a bug
 
 One bad clip is not enough. Voices vary, and speech recognition mishears too. So the app checks a mistake again and again before it reports one:
@@ -91,9 +133,9 @@ One bad clip is not enough. Voices vary, and speech recognition mishears too. So
 - **Second opinion.** When Saaras hears a mistake, Saaras in another mode and Dictate hear the same clip. Two of three must agree on the same mistake in the same place.
 - **Voice or listener?** An older voice says the same words. If that is heard wrong too, and the other listeners hear nothing wrong, the listener is to blame. If they hear it as well, it is probably an old fault.
 - **Sealed predictions.** The agent writes down which new messages will fail *before* recording them. "Just luck" is always one of the rival causes.
-- **It remembers.** A cause that predicts new messages correctly goes into a notebook, and the next run starts from it. A lesson that stops coming true is dropped.
+- **It remembers.** A cause that predicts new messages correctly goes into a notebook, and the next run starts from it. A lesson that stops coming true is retired.
 
-This is the app's full loop. Most of the findings did not need all of it. They came from our longer lists of checks: [1,479 checks in 40 files](test-sets/README.md), each with a rule for what must be true. The method in detail: [How OffScript works](docs/HOW_IT_WORKS.md).
+This is the full loop, and it runs in the app. Most of the published findings came from the wide sweeps, [1,479 checks in 40 files](test-sets/README.md), each with a rule for what must be true. The harness ran them, and rounds grew from what earlier ones broke, as in F58 above. The method in detail: [How OffScript works](docs/HOW_IT_WORKS.md).
 
 ### It counts the way India speaks
 
@@ -105,17 +147,40 @@ Read "2.5 ml" aloud, and many people in India say "two and a half", which is a s
 
 A checker that only knows "two point five" would call a correct dose wrong. OffScript reads amounts, halves and codes the way people say them, and it knows which small words turn a sentence around. In Bengali, নয় can mean "nine" or "is not".
 
-All of this sits in one file, [`languages.py`](offscript/languages.py), so adding a language does not touch the agents.
+All of this sits in one file, [`languages.py`](offscript/languages.py), so adding a language does not touch the rest of the harness.
 
 ## A human in the loop
 
-**Machines shortlist. People decide.** Nine native speakers listened to clips closely with us, in Tamil, Kannada, Telugu, Hindi, Marathi, Malayalam, Gujarati and Odia. English was checked too, and a few clips in Bengali. A transcript can hide a fault or invent one, and only someone who speaks the language can tell.
+**Machines shortlist. People decide.** 17 native speakers spent hours with these clips, playing them, comparing them with the text, and telling us what they really heard.
 
-<a href="https://sunilsk17.github.io/OffScript/ear_check/"><img src="docs/ear-check.png" width="460" alt="The ear check page. You read the input, play the clip and write what you hear. Only then do you compare it with the transcript and decide if the bug is real."></a>
+| Our human check | |
+| --- | --- |
+| **Who** | 17 native speakers |
+| **Languages** | Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu: every Indian language we tested. English was checked too |
+| **The rule** | A bug joins the list only after a person confirms it |
 
-- **[Ear check](https://sunilsk17.github.io/OffScript/ear_check/)**: play a clip, write what you hear, **then** see the transcript, then choose *Bug confirmed*, *Not a bug* or *Not sure*. It works on a phone, for every finding.
-- **Blind listening files**: clips in random order, for speakers of a language anywhere. They type the amount they hear, and some questions have an answer we already know, so careless answers do not count.
-- **People overrule the agent.** When listeners disagree with a lesson, it is given up. In Analytics, a person can mark a fault as real, only a lead, or our own mistake.
+### Why it needed people
+
+A transcript can hide a fault or invent one, and Indian languages make that harder. This is where ears settled what machines could not:
+
+| Finding | What the machines left open | What a person added |
+| --- | --- | --- |
+| [F15](https://sunilsk17.github.io/OffScript/voice-bugs/#F15) | In Kannada, the tens melt into the hundred when spoken, so the transcriber could have been wrong | A listener heard the fault too |
+| [F96](https://sunilsk17.github.io/OffScript/voice-bugs/#F96) | ₹8,370 written down as 8,300 in Kannada | Two other transcribers agreed, and then a listener heard it |
+| [F7](https://sunilsk17.github.io/OffScript/voice-bugs/#F7) | Sentences missing from the transcript of a long Tamil message | A listener heard that a sentence really is missing |
+| [F97](https://sunilsk17.github.io/OffScript/voice-bugs/#F97) | The words are right, so a transcript shows nothing | A listener heard no confused feeling in it |
+
+We also throw our own alarms away. In [F12](https://sunilsk17.github.io/OffScript/voice-bugs/#F12), 17 mismatches turned out to be mistakes of the transcriber, and we did not count them.
+
+### How a person checks a clip
+
+<a href="https://sunilsk17.github.io/OffScript/ear_check/"><img src="docs/ear-check.png" width="420" alt="The ear check page. You read the input, play the clip and write what you hear. Only then do you compare it with the transcript and decide if the bug is real."></a>
+
+1. **Listen first.** Read the input, play the clip, and write down what you hear.
+2. **Then compare.** Only now open the transcript, because it is easy to hear what you expect.
+3. **Decide.** *Bug confirmed*, *Not a bug* or *Not sure*.
+
+The [ear check](https://sunilsk17.github.io/OffScript/ear_check/) does this for every finding, on a phone too. We also built **blind listening files**: clips in random order, where people type the amount they hear, and some questions have an answer we already know, so careless answers do not count. And **people overrule the agent**: when listeners disagree with a lesson, it is given up.
 
 You do not have to trust our ears. Every clip is public, so use your own.
 
@@ -130,11 +195,11 @@ You do not have to trust our ears. Every clip is public, so use your own.
 | **[Analytics](https://sunilsk17.github.io/OffScript/#analytics)** | One fault seen in ten runs counts once, with how often it came and the range where the true rate probably lies. Our own mistakes stay in sight, listed apart |
 | **[Report for Sarvam](https://sunilsk17.github.io/OffScript/#report)** | Each fault with a rate, a clip that went wrong beside one that was fine, request IDs and the exact request. Saves as PDF |
 | **[The notebook](https://sunilsk17.github.io/OffScript/#learning)** | Keeps the causes that predicted well, tests old lessons first, and lists where we were wrong |
-| **The fault hunt** | A command-line tool with three agents: one looks, one tests, one judges. **The agent that finds a problem never decides if it is real** |
+| **The fault hunt** | A command-line agent that tries things, gets suspicious, digs, and writes up only what comes back in fresh takes. **Finding a problem and deciding if it is real are separate steps** |
 | **Digit rules** | From one wrong amount, works out which other amounts will go wrong, and seals the prediction first |
 | **Night campaigns** | Many runs by themselves, each one starting from what the last one learned |
 | **Fix with AI** | When a test fails because our own request was wrong, it is marked "Test needs fixing" and never counted as a finding |
-| **Testing without a key** | A small server keeps the keys and sets a daily limit, so visitors can test a real voice when we switch it on |
+| **Testing without a key** | A small server keeps the keys and sets a daily limit, so visitors can test a real voice without a key of their own |
 | **Text shield** | Cleans hidden characters and pasted directions before the voice reads them |
 | **Our own checks** | More than 1,500 automatic tests, and a guard that stops keys from reaching the repository |
 
@@ -258,7 +323,7 @@ clean("Refund ₹9,99\u200b0 to Happy Singh")   # Refund ₹9,990 to Happy Singh
 - **These counts are not failure rates.** We went looking for trouble. They do not say how often the voice is wrong in normal use.
 - **Many exact lines have one or two takes in each language.** The larger totals add up voices, languages and wordings. For Tamil, most findings were tried with one voice.
 - **We chose the levels** critical, high and medium ourselves, and the causes in BUGS.md are our inference. We cannot see the model.
-- **The human check is small and simple.** Nine native speakers covered eight languages. Bengali had only a few clips checked, and Punjabi had no native speaker, so listen with extra care to F81 and F95, which are mostly about Punjabi. The data holds one yes or no for each finding, not each person's answers or a score of how well they agreed.
+- **We store one human verdict for each finding.** The data does not hold each listener's own answers, or a score of how well they agreed.
 - **Two findings may be intended:** F5 and F93. We list them because the result can surprise a developer.
 - **The numbers under "Who tests the tester?"** come from practice voices, not from a Sarvam model.
 - **It cannot tell if a voice sounds sad enough.** It measures changes in the sound, and people judge feelings.

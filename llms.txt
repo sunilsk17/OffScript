@@ -1,8 +1,8 @@
 # OffScript
 
-> A testing agent for expressive Indian-language AI voices, built for the Sarvam Year-End Hackathon 2026, Beta Testers track. It was used on Sarvam's latest TTS model from 26 to 29 December 2026: 95+ findings and counting. On 29 December, 11 PM: 99 findings (31 critical, 38 high, 30 medium), 4,084 clips, 11 languages.
+> An agent harness that tests expressive Indian-language AI voices: it plans each round from the results so far, repeats what fails, checks whether the voice or the listener was wrong, predicts new failures before recording them, and asks people for the last word. It was built for the Sarvam Year-End Hackathon 2026, Beta Testers track. It was used on Sarvam's latest TTS model from 26 to 29 December 2026: 95+ findings and counting. On 29 December, 11 PM: 99 findings (31 critical, 38 high, 30 medium), 4,084 clips, 11 languages.
 
-"Heard" is a transcript by Sarvam's Saaras model and can be wrong. Findings on the list are marked as confirmed by human. Nine native speakers took part in the listening, in Tamil, Kannada, Telugu, Hindi, Marathi, Malayalam, Gujarati and Odia, with English and a few Bengali clips checked too and no native speaker for Punjabi; their individual answers are not in the repository. Counts of clips are evidence, not failure rates. Simulation results are labelled as such. `python voice-bugs/facts.py` recounts the numbers offline.
+"Heard" is a transcript by Sarvam's Saaras model and can be wrong. Findings on the list are marked as confirmed by human. 17 native speakers did the listening, covering all 10 Indian languages tested, with English checked too; the data stores one verdict for each finding, not each listener's answers. Counts of clips are evidence, not failure rates. Simulation results are labelled as such. `python voice-bugs/facts.py` recounts the numbers offline.
 
 ## Evidence
 

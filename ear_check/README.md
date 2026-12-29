@@ -1,6 +1,6 @@
 # Ear check
 
-Check the [voice bugs](../voice-bugs/README.md) by ear. All 99 are confirmed by human. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
+Check the [voice bugs](../voice-bugs/README.md) by ear. They are confirmed by human. You play a clip, write what you hear, and say if the bug is real. It is free, and it needs no key.
 
 ## The easy way
 
@@ -27,7 +27,7 @@ Open http://127.0.0.1:8020/ in your browser.
 3. Pick **Bug confirmed**, **Not a bug** or **Not sure**.
 4. Press **Save and open the next one**.
 
-For **Feelings and tone** findings (F76 and F77), listen to how the voice says it, not only to the words. Press **Play the normal tone** to compare.
+For **Feelings and tone** findings (such as F76, F77 and F97), listen to how the voice says it, not only to the words. Press **Play the normal tone** to compare.
 
 Please check only languages that you speak well. You can choose another language and another clip at the top of each finding. Write what you hear before you press **Show what Saaras heard**, because it is easy to hear what you expect.
 
