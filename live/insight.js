@@ -243,7 +243,7 @@ const Insight = (() => {
     const others = run.settings?.suite ? (await Vault.list()).filter(one => one.suite?.id === run.settings.suite.id && one.id !== row.id && !Store.isBorrowed(`shared:${one.id}`)) : [];
     const parts = [run, ...await Promise.all(others.map(lend))];
     await openRun(run.id);
-    [row, ...others].forEach((one, n) => Vault.log(one).then(log => { parts[n].debug = log; }, error => Debug.add("warn", "store", `Could not read the log of ${one.folder}: ${error.message}`)));
+    [row, ...others].forEach((one, n) => Vault.log(one).then(log => { parts[n].debug = log; if (location.hash === "#debug") Debug.show(); }, error => Debug.add("warn", "store", `Could not read the log of ${one.folder}: ${error.message}`)));
   }
   async function shared() {
     const list = $("shared-list"), about = $("shared-about"), shut = text => { about.textContent = text; list.replaceChildren(); };

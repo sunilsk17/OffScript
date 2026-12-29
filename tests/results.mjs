@@ -366,7 +366,7 @@ const TESTS = {
     assert.deepEqual(plain((await Vault.list()).map(row => row.id)).sort(), ["a", "b", "c"]);
     assert.deepEqual(asked.sort(), ["runs/_analytics/list.json", "runs/b/summary.json", "runs/c/summary.json"]);
     asked.length = 0;
-    await Vault.list();
+    await Promise.all([Vault.list(), Vault.list()]);
     assert.deepEqual(asked, [], "nothing is read twice");
   },
 

@@ -211,13 +211,13 @@ const Trail = (() => {
 
   // Everything, with the sounds, as one file the owner can keep or send.
   async function bundle(item, run, title) {
-    const sounds = {};
+    const sounds = {}, missing = [];
     for (const name of new Set((item.evidence || []).map(entry => entry.clip).concat((item.clips || []).map(clip => clip.clip)).filter(Boolean))) {
       const bytes = await Store.sound(run, name).catch(() => null);
-      if (bytes) { let text = ""; for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768)); sounds[name] = btoa(text); }
+      if (bytes) { let text = ""; for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768)); sounds[name] = btoa(text); } else missing.push(name);
     }
     return JSON.stringify({ offscript: "evidence", version: 1, run, hypothesis: { id: item.id, title: title || item.title, asks: item.asks, seed: item.seed }, result: { status: item.status, detail: item.detail, rows: item.rows || [] },
-      judge: item.judge, your_verdict: await find(run).then(kept => kept?.reviews?.[reviewKey(kept, item)]), language: item.language, requests: item.evidence || [], sounds }, null, 2);
+      judge: item.judge, your_verdict: await find(run).then(kept => kept?.reviews?.[reviewKey(kept, item)]), language: item.language, requests: item.evidence || [], sounds, ...(missing.length && { sounds_not_loaded: missing }) }, null, 2);
   }
   async function save(item, run, title) {
     const name = String(item.id || title || "hypothesis").toLowerCase().replace(/[^a-z0-9]+/g, "-");

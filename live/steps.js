@@ -28,7 +28,7 @@ const Steps = (() => {
       const request = take.steps?.speak?.request;
       return { does: "What we sent, and the sound that came back.", parts: [sounds.clip ? sound(sounds.clip) : make("p", { className: "soft", textContent: sounds.late ? "Loading the sound…" : "This clip is not stored here." }),
         make("p", { textContent: `Request ID: ${take.request_id || "none"}. ${take.warnings.length ? `The service warned: ${take.warnings.join("; ")}` : "The service gave no warning."}` }), request ? [make("h3", { textContent: "The exact request" }), pre(request)] : make("p", { className: "soft", textContent: OLD })],
-        again: request && { step: "speak", given: { request }, sound: true, say: data => { worker.postMessage({ type: "loop_clip", name: data.clip }); wanted = make("div"); return [make("p", { textContent: "A fresh take of the same request. Takes always differ a little, so compare the sound and the numbers." }), wanted, compare(data.before, data.measures, ["This take", "Fresh take"]), make("p", { className: "soft", textContent: `Request ID: ${data.request_id || "none"}. ${data.warnings.length ? "Warning: " + data.warnings.join("; ") : "No warning."}` })]; } } };
+        again: request && !sounds.late && { step: "speak", given: { request }, sound: true, say: data => { worker.postMessage({ type: "loop_clip", name: data.clip }); wanted = make("div"); return [make("p", { textContent: "A fresh take of the same request. Takes always differ a little, so compare the sound and the numbers." }), wanted, compare(data.before, data.measures, ["This take", "Fresh take"]), make("p", { className: "soft", textContent: `Request ID: ${data.request_id || "none"}. ${data.warnings.length ? "Warning: " + data.warnings.join("; ") : "No warning."}` })]; } } };
     } },
     sound: { name: "Sound picture", who: () => "Waveform and pitch", body() {
       if (!sounds.clip) return { does: "The same clip, as something you can look at.", parts: [make("p", { textContent: sounds.late ? "Loading the sound…" : "This clip is not stored here, so there is nothing to draw." })] };
@@ -67,7 +67,8 @@ const Steps = (() => {
   const heardIn = () => check.runs[check.run].filter(entry => entry.op === "listen");
   const spoken = () => sentIn().filter(entry => ["speak", "stream"].includes(entry.op));
   const judged = () => (check.item.judge?.judgements || []).find(said => said.run === check.run + 1) || (check.item.judge?.judgements || [])[check.run];
-  const player = name => check.clips[name] ? sound(check.clips[name]) : make("p", { className: "soft", textContent: check.late ? "Loading the sound…" : "This clip is not stored here." });
+  const placed = bytes => bytes ? sound(bytes) : make("p", { className: "soft", textContent: "This clip is not stored here." });
+  const player = name => check.clips[name] instanceof Node ? check.clips[name] : placed(check.clips[name]);
   const shownText = entry => String(entry.request?.text ?? "").replace(/[\u200b-\u200f\u2060\ufeff]/g, c => `[U+${c.charCodeAt(0).toString(16).toUpperCase()}]`);
   const CHECK_STEPS = {
     message: { name: "What we sent", who: () => "The request", body: () => ({ does: "The exact text sent to the voice. Invisible characters are shown as [U+…].",
@@ -102,9 +103,9 @@ const Steps = (() => {
     const here = check = { id, item, runs, run: Math.min(Number(which) || 0, runs.length - 1), clips: {} };
     test = take = null;
     now = CHECK_STEPS[step] ? step : "message";
-    const from = state.checkHome.run.id, names = (item.evidence || []).map(entry => entry.clip).filter(Boolean), fill = async () => { for (const name of names) here.clips[name] = await Store.sound(from, name).catch(() => null); };
-    here.late = names.some(name => Store.isLate(from, name));
-    if (here.late) fill().then(() => { here.late = false; if (here === check) draw(); }); else await fill();
+    // A sound that still has to come from the team's store has its own place on the page, so nothing else is drawn again when it is here.
+    const from = state.checkHome.run.id;
+    for (const { clip } of item.evidence || []) if (clip) here.clips[clip] = Store.isLate(from, clip) ? await drawSound(from, clip, placed) : await Store.sound(from, clip).catch(() => null);
     if (here !== check) return;
     const link = (run, code) => { location.hash = `check/${id}/${run}/${now}/${code || ""}`; };
     $("evidence").replaceChildren(found.results.length > 1 ? languagePicker(found.results, item.language, code => link(0, code)) : "");

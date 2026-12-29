@@ -97,7 +97,7 @@ const Evidence = (() => {
         worker.postMessage({ type: "keep_clip", name: data.clip });
         owners.set(data.clip, homeOf(test).run.id);
         waiting.set(data.clip, () => { row.closest(".evidence")?.replaceWith(slot(test, clip, $("listen-list").contains(row))); keepHome(test); });
-      }, text => { node.disabled = false; node.nextSibling.textContent = text; }));
+      }, text => { node.disabled = false; node.nextSibling.textContent = text; })).catch(error => { node.disabled = false; node.nextSibling.textContent = `The sound could not be loaded. ${error.message}`; });
     }, { className: "text" });
     return make("div", {}, node, make("small", { textContent: live ? "Makes one more clip, which costs a little." : "Free" }));
   }

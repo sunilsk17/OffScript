@@ -204,16 +204,22 @@ const Vault = (() => {
   // anything in it does, so only new and changed runs are read one by one. Whoever may write puts those in for the next visitor.
   const LIST = "runs/_analytics/list.json", seen = new Map();
   const halves = new Map();      // folders whose upload never finished, so they have no summary. Asked for again only when something in them changes
-  async function list(root = "runs") {
+  const asking = new Map();      // several parts of the page ask at the same time, and one answer is enough
+  function list(root = "runs") {
+    const key = `${where()} ${root}`;
+    if (!asking.has(key)) asking.set(key, listed(root).finally(() => asking.delete(key)));
+    return asking.get(key);
+  }
+  async function listed(root) {
     let rows;
     try { rows = await (await ask(`/api/datasets/${where()}/tree/main/${root}?limit=1000`)).json(); }
     catch (error) { if (error.status === 404 && (await ask(`/api/datasets/${where()}`)).ok) return []; throw error; }     // nothing stored yet
     const runs = rows.filter(row => row.type === "directory" && !/\/_[^/]*$/.test(row.path) && !(row.oid && halves.get(row.path) === row.oid));
     const known = row => row.oid && seen.get(`${where()} ${row.path}`)?.seal === row.oid ? seen.get(`${where()} ${row.path}`).summary : null, note = (path, seal, summary) => seen.set(`${where()} ${path}`, { seal, summary });
     if (root === "runs" && runs.some(row => !known(row))) for (const row of (await page(LIST).catch(() => null))?.rows || []) note(row.folder, row.seal, row.summary);
-    const lacking = runs.filter(row => !known(row)).length;
+    const lacking = runs.filter(row => !known(row));
     const found = await Promise.all(runs.map(async row => { try { if (!known(row)) note(row.path, row.oid, JSON.parse(await steady(() => read(`${row.path}/summary.json`)))); return { folder: row.path, ...seen.get(`${where()} ${row.path}`).summary }; } catch (error) { if (error.status === 404) halves.set(row.path, row.oid); if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
-    if (root === "runs" && lacking && canStore()) keep("Update the list of runs", { [LIST]: { offscript: "list of runs", version: 1, at: Date.now(), rows: runs.filter(known).map(row => ({ folder: row.path, seal: row.oid, summary: known(row) })) } }).catch(error => Debug.add("warn", "store", `The list of runs could not be updated: ${error.message}`));
+    if (root === "runs" && lacking.some(known) && ![...doing.values()].some(one => !one.failed) && canStore()) keep("Update the list of runs", { [LIST]: { offscript: "list of runs", version: 1, at: Date.now(), rows: runs.filter(known).map(row => ({ folder: row.path, seal: row.oid, summary: known(row) })) } }).catch(error => Debug.add("warn", "store", `The list of runs could not be updated: ${error.message}`));
     return found.filter(row => row?.offscript === "stored run" && row.version === 1).sort((a, b) => b.created - a.created);
   }
   async function fetchRun(row, say = () => {}, sound = true) {

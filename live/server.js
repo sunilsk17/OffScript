@@ -13,7 +13,8 @@ const Server = (() => {
   function check() {
     if (!URL_) return asked;
     const mine = ++turn;
-    asked = fetch(`${URL_}/may`, { cache: "no-store", credentials: "omit", headers: code() ? { "x-offscript-code": code() } : {} })
+    const headers = code() ? { "x-offscript-code": code() } : {}, get = () => fetch(`${URL_}/may`, { cache: "no-store", credentials: "omit", headers, signal: AbortSignal.timeout(8000) });
+    asked = get().catch(get).catch(get)      // a connection that hangs is tried again, instead of telling a visitor that nothing is open
       .then(reply => reply.ok ? reply.json() : NOTHING, () => NOTHING)
       .then(found => { if (mine === turn) { may = found; draw(); } });
     return asked;
