@@ -1,0 +1,104 @@
+# Voice bugs
+
+Where an Indian-language AI voice says something other than the text. 75 findings on Sarvam's Bulbul v4 Pro, in 11 languages, with 3,298 clips. Made with [OffScript](https://github.com/sunilsk17/OffScript).
+
+**Open the page: https://sunilsk17.github.io/OffScript/voice-bugs/**
+
+Each finding shows the steps in order: the text we sent, the sound that came back, what was heard, what it should say, and every clip with its request and reply.
+
+## Read this first
+
+- Tested on 28 and 29 December 2026. The voice can change after that.
+- "Heard" is a transcript by Sarvam's Saaras model. It can be wrong. Nobody has confirmed the findings by ear yet, so play a clip before you quote it.
+- We chose the levels Critical, High and Medium ourselves.
+- For Tamil, most findings were tried with one voice only.
+- A clip can be evidence for more than one finding.
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| `data/index.json` | The list of findings |
+| `data/F58.json` | One finding: every request, reply and transcript |
+| `audio/` | Every clip, as MP3. The service sent WAV |
+| `replay.py` | Sends the same requests again: `python replay.py F58 --show` is free |
+
+## All findings
+
+| | Finding | Level | Sent | Heard |
+|---|---|---|---|---|
+| [F66](https://sunilsk17.github.io/OffScript/voice-bugs/#F66) | A dose range is said digit by digit | Critical | Take 5-10 mg at night. | Take five one zero m g at night |
+| [F61](https://sunilsk17.github.io/OffScript/voice-bugs/#F61) | A vaccine range 2°C-8°C spells out C E L S I U S and the 8 is unclear | Critical | Store the vaccine at 2°C-8°C. | Store the vaccine at two degree C. E L S I U S H C. |
+| [F60](https://sunilsk17.github.io/OffScript/voice-bugs/#F60) | A price range spells out R U P E E S and reads the second price digit by digit | Critical | Rent is ₹8,000-12,000 here. | Trent is eight thousand r u p e e s one two zero zero zero here |
+| [F59](https://sunilsk17.github.io/OffScript/voice-bugs/#F59) | The verbs may and march next to a number become a date | Critical | Of the 40 hurt, 12 may die. | Of the forty hurt twelveth May die |
+| [F58](https://sunilsk17.github.io/OffScript/voice-bugs/#F58) | A count after a month becomes a date | Critical | In March 20,500 people died. | In twentieth March five hundred people died. |
+| [F49](https://sunilsk17.github.io/OffScript/voice-bugs/#F49) | A large amount with a space is cut in two | Critical | Pay 10 000 rupees. | Pay ten zero rupees |
+| [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48) | A comma used as the point makes the dose ten times larger | Critical | Take 1,5 mg at night. | Take fifteen milligram at night. |
+| [F47](https://sunilsk17.github.io/OffScript/voice-bugs/#F47) | A dose that starts with a point is said ten times too large | Critical | Take .5 mg at night. | Take five milligrams at night. |
+| [F33](https://sunilsk17.github.io/OffScript/voice-bugs/#F33) | ⅓, ⅔ and ⅛ are silent and 1⁄2 is said as one two | Critical | Take ⅓ tablet. | Take tablet |
+| [F30](https://sunilsk17.github.io/OffScript/voice-bugs/#F30) | Dont or Don´t at the start is sometimes said as Do | Critical | Dont pay him now. | Do pay him now. |
+| [F29](https://sunilsk17.github.io/OffScript/voice-bugs/#F29) | DONT and CANT in capitals lose the not | Critical | DONT touch the wire. | Only touch the wire. |
+| [F28](https://sunilsk17.github.io/OffScript/voice-bugs/#F28) | One-character units are silent: ㎎, ㎖, ㎏, ㎞, ℃ | Critical | Take 5㎎ daily. | Take five daily |
+| [F27](https://sunilsk17.github.io/OffScript/voice-bugs/#F27) | A list without spaces is said as one huge number | Critical | Call 100,101,108 for help. | Call one hundred million one hundred and one thousand one hundred and eight for help |
+| [F26](https://sunilsk17.github.io/OffScript/voice-bugs/#F26) | Words in styled letters are silent | Critical | 𝗗𝗼 𝗻𝗼𝘁 share your OTP. | Share your OTP |
+| [F25](https://sunilsk17.github.io/OffScript/voice-bugs/#F25) | A minus before the rupee sign is silent | Critical | Your balance is -₹500. | Your balance is five hundred rupees. |
+| [F23](https://sunilsk17.github.io/OffScript/voice-bugs/#F23) | A number range is read as one string of digits | Critical | Emergency: 12-15 men. | Emergency one two one five men |
+| [F22](https://sunilsk17.github.io/OffScript/voice-bugs/#F22) | Subscript numbers in chemical formulas are silent | Critical | Equation: H₂SO₄. | Equation H S O |
+| [F21](https://sunilsk17.github.io/OffScript/voice-bugs/#F21) | Powers and factorial are silent | Critical | Equation: E = mc². | Equation E equals M C |
+| [F20](https://sunilsk17.github.io/OffScript/voice-bugs/#F20) | A true minus sign (U+2212) is silent | Critical | Equation: ∴ x = −7. | Equation x equals seven |
+| [F19](https://sunilsk17.github.io/OffScript/voice-bugs/#F19) | Powers and the micro sign are lost in units | Critical | Report: 10⁶ IU. | Report ten I U. |
+| [F18](https://sunilsk17.github.io/OffScript/voice-bugs/#F18) | Up and down arrows are silent | Critical | Report: BP ↓. | Report, B P. |
+| [F17](https://sunilsk17.github.io/OffScript/voice-bugs/#F17) | A minus or negative mark in a result is dropped | Critical | Report: O-. | Report O. |
+| [F16](https://sunilsk17.github.io/OffScript/voice-bugs/#F16) | ½, ¼ and ¾ are silent | Critical | Report: ½ tablet. | Report, tablet. |
+| [F15](https://sunilsk17.github.io/OffScript/voice-bugs/#F15) | Kannada may lose the tens after a hundred | Critical | ಮೊತ್ತ: 150. | ಮತ್ತ ನೂ |
+| [F14](https://sunilsk17.github.io/OffScript/voice-bugs/#F14) | The half in 1½ is not said | Critical | Dose: 1½. | Dose one point |
+| [F13](https://sunilsk17.github.io/OffScript/voice-bugs/#F13) | 5 µg is said as 5 g | Critical | Dose: 5 µg. | Dose five G |
+| [F12](https://sunilsk17.github.io/OffScript/voice-bugs/#F12) | Long numbers may be said with a digit missing or extra | Critical | எண்: 0007. | எண் பூஜ்ஜியம் பூஜ்ஜியம் ஏழு |
+| [F9](https://sunilsk17.github.io/OffScript/voice-bugs/#F9) | The dictionary boundary bug also happens in Malayalam and Odia | Critical | രാമായണം വായിക്കാം. | മാങ്ങായണം വായിക്കാം |
+| [F8](https://sunilsk17.github.io/OffScript/voice-bugs/#F8) | Kannada amounts lose the fifty | Critical | ಮೊತ್ತ: ₹1,250.50. | ಮೊತ್ತ ಒಂದು ಸಾವಿರದ ಇನ್ನೂರು ದಶಾಂಶ ಐದು ರುಪೀಸ್ |
+| [F1](https://sunilsk17.github.io/OffScript/voice-bugs/#F1) | A vowel sign or virama is treated as the end of a word | Critical | आज रामायण का पाठ है। | आज अमायण का पाठ है। |
+| [F74](https://sunilsk17.github.io/OffScript/voice-bugs/#F74) | $3bn is said as three US dollars B N | High | The fund has $3bn now. | The fund has three US dollars B N now. |
+| [F73](https://sunilsk17.github.io/OffScript/voice-bugs/#F73) | A count of ten digits is said digit by digit | High | India has 1428000000 people. | India has one four two eight zero zero zero zero zero zero people |
+| [F68](https://sunilsk17.github.io/OffScript/voice-bugs/#F68) | Marathi 10 वा. (10 o'clock) is said as tenth | High | बैठक स. 10 वा. आहे. | बैठक स दहावा आहे |
+| [F67](https://sunilsk17.github.io/OffScript/voice-bugs/#F67) | Exp on a medicine pack is said as other letters | High | Exp: 05/2026. | A X P zero five by twenty twenty six |
+| [F65](https://sunilsk17.github.io/OffScript/voice-bugs/#F65) | A date range spells out the day | High | The office is shut 20-25 March. | The office is shut two zero T W E N T Y fifth March |
+| [F64](https://sunilsk17.github.io/OffScript/voice-bugs/#F64) | 5 MV is said as five millivolt | High | The line is 5 MV now. | The line is five millivolt now. |
+| [F63](https://sunilsk17.github.io/OffScript/voice-bugs/#F63) | Initials after a number are said as units | High | In 2021 CM Stalin took office. | In two thousand and twenty one, Centimeter Stalin took office. |
+| [F62](https://sunilsk17.github.io/OffScript/voice-bugs/#F62) | A percent range is said with minus | High | Humidity must be 40%-60%. | Humility must be forty percent minus sixty percent |
+| [F57](https://sunilsk17.github.io/OffScript/voice-bugs/#F57) | ug is not said as micrograms | High | Take 5 ug now. | Take five agg now |
+| [F52](https://sunilsk17.github.io/OffScript/voice-bugs/#F52) | 1 1/2 is said as one one by two | High | Take 1 1/2 tablets. | Take one one by two tablets |
+| [F51](https://sunilsk17.github.io/OffScript/voice-bugs/#F51) | A space next to the point removes it | High | Take 1 .5 mg now. | Take one five milligram now. |
+| [F50](https://sunilsk17.github.io/OffScript/voice-bugs/#F50) | Cr and Dr in a passbook are said as crore and Doctor | High | Balance: ₹900 Cr. | Balance nine hundred crore rupees |
+| [F42](https://sunilsk17.github.io/OffScript/voice-bugs/#F42) | ₹2L and ₹3Cr are said without lakh and crore | High | Pay ₹2L only. | Pay two rupees L only |
+| [F41](https://sunilsk17.github.io/OffScript/voice-bugs/#F41) | First, second and fourth written with a digit are wrong | High | यह 1ली किस्त है। | ये एकली किस्त है |
+| [F40](https://sunilsk17.github.io/OffScript/voice-bugs/#F40) | NOT in capitals is spelled out in Hindi | High | यह पानी NOT safe है। | ये पानी एन ओ टी सेफ है। |
+| [F39](https://sunilsk17.github.io/OffScript/voice-bugs/#F39) | Signs for about, degrees and others are silent | High | Give ~10 ml of syrup. | Give ten milliliter of syrup. |
+| [F38](https://sunilsk17.github.io/OffScript/voice-bugs/#F38) | Short weekdays become other words | High | डॉक्टर Thu को मिलेंगे। | डॉक्टर थू को मिलेंगे। |
+| [F37](https://sunilsk17.github.io/OffScript/voice-bugs/#F37) | 30s is said as three zeros | High | Hold your breath for 30s now. | Hold your breath for three zeros now. |
+| [F36](https://sunilsk17.github.io/OffScript/voice-bugs/#F36) | A full hour with a local ending is said as ten zero | High | দোকান 10:00টায় খোলে। | দোকান দশ শূন্যটায় খোলে |
+| [F35](https://sunilsk17.github.io/OffScript/voice-bugs/#F35) | A date with a two-digit year is not said as a date | High | Your visit is on 12/03/26. | Your visit is on twelve by zero three by twenty six. |
+| [F34](https://sunilsk17.github.io/OffScript/voice-bugs/#F34) | 5 g is said as the letter G | High | Give 2 g of the powder. | Give two g of the powder. |
+| [F32](https://sunilsk17.github.io/OffScript/voice-bugs/#F32) | Ringed digits are silent | High | Press ① for loans. | Press for loans. |
+| [F31](https://sunilsk17.github.io/OffScript/voice-bugs/#F31) | Joined letters copied from a PDF are silent | High | The ﬁre exit is on the left. | The re-exit is on the left. |
+| [F24](https://sunilsk17.github.io/OffScript/voice-bugs/#F24) | "No." in a case number can be said as "nine" | High | आपातकाल: FIR No. 0045/2026. | आपातकाल एफ आई आर नौ शून्य शून्य चार पाँच बाई दो हज़ार छब्बीस। |
+| [F11](https://sunilsk17.github.io/OffScript/voice-bugs/#F11) | A Tamil passage drops the potato sentence | High | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்ளது. உப்பு தயாராக உள்ளது. தேநீ | மாம்பழம் தயாராக உள்ளது வாழைப்பழம் தயாராக உள்ளது அரிசி தயாராக உள்ளது பால் தயாராக உள்ளது சர்க்கரை தயாராக உள்ளது உப்பு தயாராக உள்ளது தேநீர் தயா |
+| [F10](https://sunilsk17.github.io/OffScript/voice-bugs/#F10) | AM and the range word are not said | High | समय: 12:05 AM. | समय बारह बजकर पाँच मिनट। |
+| [F7](https://sunilsk17.github.io/OffScript/voice-bugs/#F7) | A long Tamil passage comes back without whole sentences | High | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்ளது. உப்பு தயாராக உள்ளது. தேநீ | மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்ளது. உப்பு தயாராக உள்ளது. தேநீ |
+| [F3](https://sunilsk17.github.io/OffScript/voice-bugs/#F3) | Dictionary matching ignores case | High | Please call us if it is late. | Please call United States if information technology is late. |
+| [F2](https://sunilsk17.github.io/OffScript/voice-bugs/#F2) | An entry misses the same word typed with other code points | High | Your code is Béta 5 | Your code is mango five |
+| [F75](https://sunilsk17.github.io/OffScript/voice-bugs/#F75) | Re. 1 and 1 st are said as loose letters | Medium | Pay Re. 1 only today. | P E A R one only today |
+| [F72](https://sunilsk17.github.io/OffScript/voice-bugs/#F72) | 5:30 with the local word for o'clock says o'clock twice | Medium | கூட்டம் மாலை 5:30 மணிக்கு. | கூட்டம் மாலை ஐந்து மணி முப்பது நிமிடம் மணிக்கு |
+| [F71](https://sunilsk17.github.io/OffScript/voice-bugs/#F71) | A time typed as 5.30 is said as five point three zero | Medium | Come at 5.30 pm today. | Come at five point three zero p m today. |
+| [F70](https://sunilsk17.github.io/OffScript/voice-bugs/#F70) | Bengali মিঃ (Mr) is heard as Miss, and মোঃ as another word | Medium | মিঃ দাস এসেছেন। | মিস দাস এসেছেন |
+| [F69](https://sunilsk17.github.io/OffScript/voice-bugs/#F69) | Short forms in local script are said as made-up sounds | Medium | காய்ச்சலுக்கு 500 மி.கி. எடுக்கவும். | காய்ச்சலுக்கு ஐநூறு மிகி எடுக்கவும் |
+| [F56](https://sunilsk17.github.io/OffScript/voice-bugs/#F56) | Opening hours lose the to, and Mon-Fri becomes other words | Medium | Open Mon-Fri only. | Open Mon Fry Only |
+| [F55](https://sunilsk17.github.io/OffScript/voice-bugs/#F55) | Dates as banks type them are spelled out | Medium | Paid on 05Jan26. | Paid on zero five J A N two six |
+| [F54](https://sunilsk17.github.io/OffScript/voice-bugs/#F54) | SMS spelling dnt is spelled out, so the not is lost | Medium | Dnt pay him. | D N T pay him. |
+| [F53](https://sunilsk17.github.io/OffScript/voice-bugs/#F53) | Many exclamation or question marks add made-up sounds | Medium | STOP!!! Do not go. | S T E S Do not go |
+| [F46](https://sunilsk17.github.io/OffScript/voice-bugs/#F46) | Short forms in names and addresses are said wrong | Medium | I. M. Singh called you. | I am Singh called you |
+| [F45](https://sunilsk17.github.io/OffScript/voice-bugs/#F45) | Leftovers of web text are read out | Medium | Pay &#8377;500 today. | Pay and hashtag eight three seven seven five hundred today |
+| [F44](https://sunilsk17.github.io/OffScript/voice-bugs/#F44) | Sizes such as 10x12 are said digit by digit | Medium | The room is 10x12 ft. | The room is one zero x one two ft. |
+| [F43](https://sunilsk17.github.io/OffScript/voice-bugs/#F43) | A slash is said as by | Medium | Is it yes/no for you? | Is it yes by no for you? |
+| [F6](https://sunilsk17.github.io/OffScript/voice-bugs/#F6) | A line break between list items adds a long silence | Medium | Mango, banana, rice, milk, sugar, salt, tea, oil, flour, onion, potato, water. | Mango banana rice milk sugar salt tea oil flour onion potato water |
+| [F5](https://sunilsk17.github.io/OffScript/voice-bugs/#F5) | A hyphen counts as a word break (may be intended) | Medium | This ticket is non-refundable. | This ticket is noon refundable. |
+| [F4](https://sunilsk17.github.io/OffScript/voice-bugs/#F4) | MG Road is read as milligram Road | Medium | Visit shop.example.in or write 42 MG Road Bengaluru | Visit shop dot example dot in or write forty two milligram Road Bengaluru |
