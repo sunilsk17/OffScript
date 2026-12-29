@@ -108,7 +108,7 @@ async function route() {
   $("home").hidden = !!found;
   $("one").hidden = !found;
   if (!found) {
-    document.title = "Voice bugs: where an Indian-language voice says the wrong thing";
+    document.title = "OffScript voice bugs: where an Indian-language voice says the wrong thing";
     if (last) document.querySelector(`[data-id="${last}"]`)?.scrollIntoView({ block: "center" });
     return;
   }
