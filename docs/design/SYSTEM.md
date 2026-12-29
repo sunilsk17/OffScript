@@ -61,11 +61,11 @@ flowchart TB
 | **Lab** | `lab.py`, `sarvam.py`, `budget.py` | Pays for, saves and reuses every clip | Built |
 | **Checks** | `checks.py`, `facts.py`, `audio.py` | Compares facts, words and sound | Change |
 | **Listening** | `review.py`, `review.html` | Plays clips blind and stores votes | Change |
-| **Agent loop** | `explore.py` | Plans rounds, judges, finds the cause, predicts, and remembers. This is the front page of the app | Built. One short real run so far |
-| **Feelings** | `feelings.py` | Compares each take with a plain take of the same sentence, and says if it moved the way that feeling usually goes | Built. Simulation only so far. Cut-offs not yet tested on people's recordings |
-| **Dates and details** | `details.py` | Ten kinds of detail with one right answer each, in 11 languages. The sentences are our drafts | Built. Simulation only so far |
-| **Odds** | `odds.py` | The sums behind repeat, explain and predict. It never assumes how often a fault strikes: the takes decide | Built. Simulation only so far |
-| **Notebook** | `notebook.py` | Keeps causes that predicted new messages, tests them again in the next run, and retires the ones that stop coming true | Built. Simulation only so far |
+| **Agent loop** | `explore.py` | Plans rounds, judges, finds the cause, predicts, and remembers. This is the front page of the app | Built. Used in real runs |
+| **Feelings** | `feelings.py` | Compares each take with a plain take of the same sentence, and says if it moved the way that feeling usually goes | Built. 3 real runs stored. Cut-offs not yet tested on people's recordings |
+| **Dates and details** | `details.py` | Ten kinds of detail with one right answer each, in 11 languages. The sentences are our drafts | Built. 6 real runs stored |
+| **Odds** | `odds.py` | The sums behind repeat, explain and predict. It never assumes how often a fault strikes: the takes decide | Built |
+| **Notebook** | `notebook.py` | Keeps causes that predicted new messages, tests them again in the next run, and retires the ones that stop coming true | Built |
 | **Focus** | `focus.py` | Turns a request in plain words into a plan. The request is data: it can only choose from our lists | Built. Sarvam 105B has not read a real request yet |
 | **Comparison** | `compare.py` | Runs the loop with and without the notebook on the same pretend voices | Built |
 | **Customer text** | `threats.py` | Seventeen harmless tests of text typed into a name field | Built. Not run in full on a real voice yet |
@@ -73,8 +73,8 @@ flowchart TB
 | **Messages** | `messages.py`, `../lines/messages.json` | Sarvam 105B writes test messages in 11 languages, and code checks them | Built. Need native approval |
 | **Rules** | `rules.py` | Records and locks a rule | Built, not used on a real voice yet |
 | **Proof** | `prove.py` | Records unseen lines and scores the rule | Built, not used on a real voice yet |
-| **Second forecaster** | `forecast.py` | Prism forecasts the same messages before recording, without seeing the rule, and is scored the same way | Built. Simulation only so far |
-| **Not sure** | `checks.py`, `review.py` | Clips the checks cannot settle go to people, mixed with clips the machine was sure of | Built. Nobody has listened yet |
+| **Second forecaster** | `forecast.py` | Prism forecasts the same messages before recording, without seeing the rule, and is scored the same way | Built |
+| **Not sure** | `checks.py`, `review.py` | Clips the checks cannot settle go to people, mixed with clips the machine was sure of | Built. The findings people confirmed are on the [Voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/) page |
 | **Listening file** | `pack.py`, `../listen.html` | One file per test, for listeners anywhere: type the amount, pick the wrong clip, or judge one clip. Some answers are known, to catch careless listeners | Built |
 | **Report** | `report.py` | Writes findings with counts and request IDs. Sarvam Translate adds the English meaning of a line | Change |
 | **Verify** | `verify.py` | Re-checks results from saved clips, offline | New |
@@ -82,7 +82,7 @@ flowchart TB
 | **Text cleaner** | `shield.py` | Makes customer text safe to speak | Built |
 | **Leak check** | `guard.py` | Finds private values before a push | Built |
 | **Practice voice** | `fake.py`, `selftest.py` | A free, offline voice with faults we planted | Change |
-| **Wild tests** | `limits.py`, `../lines/limits.json` | Nine kinds of hard message, with the right answer put in by code. The sentences are drafts by Sarvam 105B that no native speaker has approved | Built. Simulation only so far |
+| **Wild tests** | `limits.py`, `../lines/limits.json` | Twelve kinds of hard message, with the right answer put in by code. The sentences are drafts by Sarvam 105B that no native speaker has approved | Built. 8 real runs stored |
 | **Live page** | `../index.html`, `../live/` | The same Python, running in a browser. `store.js` keeps runs and clips, `combine.js` writes one report from all stored runs, `vault.js` sends real runs to the team's private store and reads them back, `steps.js` shows one step at a time and runs it again, `insight.js` has saved runs, analytics and the report, `learn.js` shows the notebook | Built |
 
 ---
@@ -355,4 +355,4 @@ These come after rule one, and are the first thing we cut if time runs short.
 
 The page works without the small server. The listening page runs on the computer that holds the clips, so listeners sit at that computer.
 
-**Listeners in other places** open one file on `listen.html` and send their answers back, so clips never touch a server. We do not play clips over a call, because that changes how they sound. Clips from Bulbul v4 Pro still need its owner's okay before they are shared.
+**Listeners in other places** open one file on `listen.html` and send their answers back, so clips never touch a server. We do not play clips over a call, because that changes how they sound. Clips of the published findings are on the [Voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/) page.

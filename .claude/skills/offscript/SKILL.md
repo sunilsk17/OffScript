@@ -47,4 +47,4 @@ Writing new service ideas with Scout and typed ideas run only in the page.
 
 ## Keep private
 
-Real findings, clips and `private/` never go into git. The repo is public.
+Keys, `runs/`, unpublished findings and `private/` never go into git. Published findings are in `voice-bugs/`. The repo is public.

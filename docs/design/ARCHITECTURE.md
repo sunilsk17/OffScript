@@ -5,7 +5,7 @@ An agentic test harness for expressive AI voices, with people in the loop.
 **Most tools list a voice's mistakes. We want to predict the next one, before the voice speaks.**
 
 - **Updated:** 25 December 2026
-- **Status:** finding, proving and basic listening work today. Prediction is designed, not built. No rule is proven yet.
+- **Status:** finding, proving, predicting and listening are built. This page is the plan we started from. The results are in the [README](../../README.md).
 - **Where the code is:** the `main` branch. All new work goes there.
 
 | Read this | For |
@@ -77,7 +77,7 @@ flowchart TB
 | **3. Check** | Two clips | A list of suspicions | Works. Warnings are saved but not used |
 | **4. Prove** | One suspicion | "4 of 20 takes", a cause, the shortest text that fails | Works |
 | **5. Listen** | Suspect and plain clips, mixed | What people heard | Works for words, not yet for a change in delivery |
-| **6. Predict** | One confirmed finding | A rule that held or broke | To build |
+| **6. Predict** | One confirmed finding | A rule that held or broke | Built |
 | **7. Hand over** | Everything above | A report anyone can check | Report and single replay work. Re-check and replay-all to build |
 
 ---
@@ -156,7 +156,7 @@ When directions and words share one block of text, the voice may not know who wr
 
 These are questions, not results. All text is harmless and made up. We use our own account and low volumes.
 
-**Testing goes ahead. Publishing waits.** The model's owner sees the results first, and we publish them only with their okay. One case waits for a yes before we even record it: brackets made to look like something else, because that is disguised text. The other five start now.
+**Testing came first, publishing after.** The findings are now public on the [Voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/) page. One case waits for a yes before we even record it: brackets made to look like something else, because that is disguised text.
 
 ### After rule one
 
@@ -203,7 +203,7 @@ We ask three people per language so that two are left if one drops out.
 3. What blind listeners said.
 4. The full score, including every miss.
 
-**We check with the model's owner before playing Bulbul v4 Pro or showing these results.** If no answer comes in time, we show the method, the fingerprint and the practice voice, and send the results to them privately. The practice voice proves nothing about a real model, because we planted its faults ourselves.
+**What we show.** The real findings, with their clips, are on the [Voice bugs](https://sunilsk17.github.io/OffScript/voice-bugs/) page. The practice voice shows the method. The practice voice proves nothing about a real model, because we planted its faults ourselves.
 
 ---
 
