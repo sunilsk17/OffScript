@@ -12,6 +12,15 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 | --- | --- | --- | --- | --- |
 | Text, sound, transcript | 10 root patterns, each with a suggested fix | 103 real runs, open to all | No key, no sign-up | Listen, then decide |
 
+## What makes OffScript different
+
+- **It decides what to test next.** It is an agent harness: what it hears in one round shapes the next one.
+- **It doubts itself first.** Before it blames the voice, it checks if the listener was wrong.
+- **It predicts, then proves.** It writes down which new messages will fail *before* it records them.
+- **People have the last word.** 17 native speakers, in all 10 Indian languages we tested. No bug joins the list on a machine's word alone.
+- **It ends in something you can fix.** Every bug has its sound, the exact request and a pattern with a suggested fix, and can be replayed after the fix.
+- **You do not have to trust us.** Every clip is public, and one free command counts it all again.
+
 ## From people outside our team
 
 > **"Shoutout to @SunilSK_3125's OffScript (Checkpoint 4): inspired us to publish exact test sums & keep machine verdicts, NFC diffs, and human-ear checks separate in JUGAAD's Proof & limits!"**
@@ -36,7 +45,7 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 
 **Seven minutes?** Watch the [demo video](https://sunilsk17.github.io/OffScript/demo/). **Two minutes?** Play [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48), look through the [root patterns](BUGS.md#the-patterns), then run `python voice-bugs/facts.py` to count it all again.
 
-[Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Root patterns](#the-patterns-behind-the-bugs) · [The agent harness](#an-agent-harness-not-a-fixed-list) · [Meet the agents](#meet-the-agents) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim) · [Guide for AI reviewers](AGENTS.md)
+[What is different](#what-makes-offscript-different) · [Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Root patterns](#the-patterns-behind-the-bugs) · [The agent harness](#an-agent-harness-not-a-fixed-list) · [Meet the agents](#meet-the-agents) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim) · [Guide for AI reviewers](AGENTS.md)
 
 ## Results at a glance
 
