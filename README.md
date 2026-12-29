@@ -47,7 +47,7 @@ Click a number to hear it.
 | Finding | We sent | The voice said | How often |
 | --- | --- | --- | --- |
 | [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48) | Take **1,5 mg** at night. | Take **fifteen** milligram at night. | 15 of 15, in 11 languages |
-| [F47](https://sunilsk17.github.io/OffScript/voice-bugs/#F47) | रात को **.5 mg** लें। | रात को **पाँच** मिलीग्राम लें। (*five mg*) | 24 of 24 in ten Indian languages. In English 2 of 5, and one more is unclear. "0.5 mg" was right 19 of 19 times |
+| [F47](https://sunilsk17.github.io/OffScript/voice-bugs/#F47) | रात को **.5 mg** लें। | रात को **पाँच** मिलीग्राम लें। (*five mg*) | 23 of 23 in ten Indian languages. In English 2 of 5, and one more is unclear. "0.5 mg" was right 19 of 19 times |
 | [F26](https://sunilsk17.github.io/OffScript/voice-bugs/#F26) | **𝗗𝗼 𝗻𝗼𝘁** share your OTP. | Share your OTP | This line 2 of 2. A bold "Rejected" was lost 20 of 20 times in ten Indian languages |
 | [F25](https://sunilsk17.github.io/OffScript/voice-bugs/#F25) | Your balance is **-₹500**. | Your balance is five hundred rupees. | -₹500, -₹1,200 and –₹75: 68 of 68, in 11 languages |
 | [F16](https://sunilsk17.github.io/OffScript/voice-bugs/#F16) | रिपोर्ट: **½** tablet. | रिपोर्ट टैबलेट (*the half is silent*) | ½, ¼ and ¾: 66 of 66, in 11 languages |
@@ -104,7 +104,7 @@ A fixed list finds the bugs you already thought of. OffScript uses what it hears
 | [3](test-sets/fresh_18.json) | Large amounts, with a comma? | `In March 20,500 people died.` | "In **twentieth March five hundred** people died" |
 | [4](test-sets/fresh_19.json) | Short month names, and more voices? | `In Dec 5 lakh people came.` | "In **fifth December, lakh** people came" |
 
-One odd sentence became a mapped fault: **106 clips, 11 languages, 14 voices.** Here the harness spoke, listened and measured each round, and we chose where to push next. About half of the findings have clips from more than one set of checks.
+One odd sentence became a mapped fault. **Seven languages get it wrong, and Tamil, Telugu, Kannada and Malayalam get it right.** A comma after the month avoids it. That took 106 clips with 14 voices. Here the harness spoke, listened and measured each round, and we chose where to push next. About half of the findings have clips from more than one set of checks.
 
 ### Who does what
 
@@ -130,7 +130,7 @@ One bad clip is not enough. Voices vary, and speech recognition mishears too. So
 ![The loop. Sarvam 105B plans hard messages, the voice under test says them, and Saaras writes down every word. If the amount, date or not is still right, the next test is planned. If it is wrong, the agent repeats it 4 to 16 times, checks if the voice or the listener is to blame, explains the cause and predicts 8 new messages. People listen and have the last word. A cause that predicts correctly becomes a lesson for the next run.](docs/loop.svg)
 
 - **Code compares the facts.** Amounts, codes and dates are checked by fixed rules. Sarvam Prism settles what rules cannot.
-- **Second opinion.** When Saaras hears a mistake, Saaras in another mode and Dictate hear the same clip. Two of three must agree on the same mistake in the same place.
+- **Second opinion.** When Saaras hears a mistake, Saaras in another mode and Dictate hear the same clip. If both of them hear the clip as correct, the mistake is dropped.
 - **Voice or listener?** An older voice says the same words. If that is heard wrong too, and the other listeners hear nothing wrong, the listener is to blame. If they hear it as well, it is probably an old fault.
 - **Sealed predictions.** The agent writes down which new messages will fail *before* recording them. "Just luck" is always one of the rival causes.
 - **It remembers.** A cause that predicts new messages correctly goes into a notebook, and the next run starts from it. A lesson that stops coming true is retired.
@@ -323,7 +323,7 @@ clean("Refund ₹9,99\u200b0 to Happy Singh")   # Refund ₹9,990 to Happy Singh
 - **These counts are not failure rates.** We went looking for trouble. They do not say how often the voice is wrong in normal use.
 - **Many exact lines have one or two takes in each language.** The larger totals add up voices, languages and wordings. For Tamil, most findings were tried with one voice.
 - **We chose the levels** critical, high and medium ourselves, and the causes in BUGS.md are our inference. We cannot see the model.
-- **We store one human verdict for each finding.** The data does not hold each listener's own answers, or a score of how well they agreed.
+- **We store one human verdict for each finding.** The count of 17 listeners comes from our team. The data does not hold each listener's own answers, or a score of how well they agreed.
 - **Two findings may be intended:** F5 and F93. We list them because the result can surprise a developer.
 - **The numbers under "Who tests the tester?"** come from practice voices, not from a Sarvam model.
 - **It cannot tell if a voice sounds sad enough.** It measures changes in the sound, and people judge feelings.

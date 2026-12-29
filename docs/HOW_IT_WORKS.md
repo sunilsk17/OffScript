@@ -46,7 +46,7 @@ When something goes wrong, six more steps decide if it is a real fault:
 | Step | What happens |
 | --- | --- |
 | **Repeat** | New takes of the same message, until the answer is clear: 4 when it is obvious, up to 16 when it is not. One slip is never called a fault |
-| **Ask for a second opinion** | When Saaras hears a mistake, Saaras in another mode and Dictate listen to the same clip. Two of three have to hear the same mistake in the same place. A clip that only one of them doubts counts for nobody, and a person can still listen to it |
+| **Ask for a second opinion** | When Saaras hears a mistake, Saaras in another mode and Dictate listen to the same clip. If both hear the clip as correct, the mistake is dropped. A clip that only one of them doubts counts for nobody, and a person can still listen to it |
 | **Cross-examine** | Is it the voice, or the listener? An older voice says the same words, Saaras listens again in another mode and with the right answer as a hint, and Dictate listens too. If the older voice is heard wrong as well, and the other listeners hear nothing wrong, the listener is to blame. If they hear it too, it is probably an old fault |
 | **Explain** | Rival causes, some from Sarvam 105B and some from code, are tested against each other. The agent learns how often the fault strikes, and records next where the causes disagree most. "Just luck" is always one of the rivals |
 | **Predict** | The agent writes down which of 8 new messages will go wrong, and how many takes must fail to count. It seals that before recording. A fault that strikes less often gets more takes |
