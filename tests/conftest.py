@@ -8,6 +8,9 @@ import pytest
 # The public tests run against the generic checks only, so they give the same answer on every machine.
 # The private pack's own tests are in private/tests and run with: pytest private/tests
 os.environ.setdefault("OFFSCRIPT_PUBLIC_ONLY", "1")
+os.environ["OFFSCRIPT_NO_SYNC"] = "1"      # a test never touches the team's dataset
+for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):      # tests already run side by side, so numpy should not split up too
+    os.environ.setdefault(name, "1")
 
 # The night campaign puts a real web client where the page's own one was. Without this, the tests after it would use the real one.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "live"))

@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 dependencies = ["httpx>=0.27", "numpy>=1.24"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "pytest-xdist>=3"]
 
 [project.scripts]
 offscript = "offscript.cli:main"
@@ -25,3 +25,6 @@ offscript = ["review.html"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "-n auto"      # one process for each core. For a single process: -n 0
+tmp_path_retention_policy = "failed"      # a full run writes gigabytes of sound
+tmp_path_retention_count = 1

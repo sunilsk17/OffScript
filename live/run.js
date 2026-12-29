@@ -436,7 +436,7 @@ function draw() {
     if (on) node.setAttribute("aria-current", "step");
     return node;
   }));
-  $("gauges").replaceChildren(...facts([["Clips made", String((state.made || 0) + state.before.made)], ["First tries wrong", first.length ? `${wrong} of ${first.length}` : "None yet"], ["Faults explained", String(held)], ["Spent", state.meta.live ?? state.run.settings?.live ? `${rupees((state.spent || 0) + state.before.spent)}${(suite ? suite.limit : limit) ? ` of ₹${suite ? suite.limit : limit}` : ""}` : "Free"]]));
+  $("gauges").replaceChildren(...facts([["Clips made", String((state.made || 0) + state.before.made)], ...(rules.length ? [["Checks that broke", `${rules.filter(row => row.status === "broke").length} of ${judged}`]] : []), ...(only ? [] : [["First tries wrong", first.length ? `${wrong} of ${first.length}` : "None yet"], ["Faults explained", String(held)]]), ["Spent", state.meta.live ?? state.run.settings?.live ? `${rupees((state.spent || 0) + state.before.spent)}${(suite ? suite.limit : limit) ? ` of ₹${suite ? suite.limit : limit}` : ""}` : "Free"]]));
   $("models").replaceChildren(...facts(MODELS.map(([id, name, does]) => [state.meta.live === false ? `Stand-in for ${id === "speak" ? "the voice" : name}, ${does}` : `${id === "speak" && state.meta.model ? modelName(state.meta.model) : name} ${does}`, many((state.calls[id] || 0) + (state.before.calls[id] || 0), "call")])));
   drawDoing();
   const found = $("findings").querySelectorAll(".finding, .broke").length;
@@ -708,7 +708,7 @@ const steps = {
     if (data.status === "skipped") return;
     feed("The agent", `${data.id}${every ? ` in ${languageName(data.language)}` : ""}: ${data.status === "broke" ? "broke. " : data.status === "held" ? "held. " : data.status === "noted" ? "noted. " : data.status === "invalid" ? "the test itself needs fixing. " : "no clear answer. "}${data.detail}`, data.status === "broke" ? "hot" : data.status === "held" ? "good" : "");
     if (data.status !== "broke") return;
-    const card = make("article", { className: "sheet finding broke" }, make("p", { className: "tag bad", textContent: "Listed check broke" }), make("h2", {}, make("a", { href: `#check/${data.id}`, textContent: data.title })), every && make("p", {}, make("b", { textContent: `Broke in ${brokeIn(results)}.` })), make("p", { textContent: data.detail }));
+    const card = make("article", { className: "sheet finding broke" }, make("p", { className: "tag bad", textContent: `Broke${data.severity ? `, ${data.severity}` : ""}` }), make("h2", {}, make("a", { href: `#check/${data.id}`, textContent: data.title })), every && make("p", {}, make("b", { textContent: `Broke in ${brokeIn(results)}.` })), broken(data));
     if (state.broke[data.id]) state.broke[data.id].replaceWith(card); else $("findings").append(card);
     state.broke[data.id] = card;
   },
@@ -806,6 +806,20 @@ const languagePicker = (results, chosen, pick) => make("div", { className: "chip
 const reviewKey = (run, item) => run.events.find(event => event.kind === "start")?.every && item.language ? `${item.id} ${item.language}` : item.id;
 
 // One line for each finding. It opens on the same step-by-step page as a test.
+// What a broken check shows on its card: what should happen, and what was sent next to what was heard. The judge's own words come last.
+function broken(data) {
+  const first = (data.evidence || []).filter(entry => (entry.run || 1) === 1), control = new Set((data.clips || []).filter(clip => /^c\d/.test(clip.label || "")).map(clip => clip.clip));
+  const heard = new Map(first.filter(entry => entry.op === "listen").map(entry => [entry.clip, entry.response?.text || "Nothing"]));
+  const pairs = first.filter(entry => entry.request?.text != null && entry.clip && heard.has(entry.clip) && !control.has(entry.clip));
+  const should = (data.judge?.definition?.expected || "").replace(/\s*Clips? c\d[^.]*\.(?=\s|$)/g, "").trim();
+  const rows = pairs.slice(0, 4).map(entry => make("tr", {}, [Steps.shownText(entry), heard.get(entry.clip)].map(textContent => make("td", { textContent }))));
+  return [should && make("p", {}, make("b", { textContent: "Should happen: " }), should),
+    rows.length ? make("div", { className: "scroll" }, make("table", { className: "sent-heard" }, make("thead", {}, make("tr", {}, ["We sent", "Saaras heard"].map(textContent => make("th", { textContent })))), make("tbody", {}, rows))) : null,
+    pairs.length > 4 && make("p", { className: "soft", textContent: `And ${pairs.length - 4} more.` }),
+    rows.length ? make("details", {}, make("summary", { textContent: "What the judge said" }), make("p", { textContent: data.detail })) : make("p", { textContent: data.detail }),
+    make("p", {}, make("a", { href: `#check/${data.id}`, textContent: "Listen and see every step" }))].filter(Boolean);
+}
+
 function drawCheck(check, results) {
   const top = worst(results), done = top.status !== "waiting";
   const node = make(done ? "a" : "div", { className: "bug bug-link", ...(done ? { href: `#check/${check.id}` } : {}) }, make("b", { textContent: check.title }),

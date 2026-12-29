@@ -224,7 +224,7 @@ const Steps = (() => {
   }
 
   return {
-    open, openCheck, picture,
+    open, openCheck, picture, shownText,
     clip(bytes) { wanted?.replaceChildren(sound(bytes)); },
     redone(data) { if (!redoing) return; if (redoing.good) { redoing.good(data); return; } redoing.start.disabled = false; redoing.out.replaceChildren(...[redoing.say(data)].flat(3).filter(Boolean)); },
     failed(text) { if (redoing?.bad) { redoing.bad(text); return; } if (redoing?.start.disabled) { redoing.start.disabled = false; redoing.out.replaceChildren(make("p", { className: "problem", textContent: text })); } else wanted?.replaceChildren(make("p", { className: "problem", textContent: text })); },
