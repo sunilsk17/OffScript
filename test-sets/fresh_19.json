@@ -1,0 +1,1856 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "We treated 5 TB patients is not said as five terabyte patients",
+  "asks": "Is it true that we treated 5 TB patients is not said as five terabyte patients?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "Five T B patients.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "We treated 5 TB patients."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Hire 3 HR managers now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In 2023 TB killed many."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "We treated 5 TB patients.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Hire 3 HR managers now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "In 2023 TB killed many.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "en-IN",
+  "title": "HP, MM, GB, DB, SEC and PA after a number stay initials",
+  "asks": "Is it true that hP, MM, GB, DB, SEC and PA after a number stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "H P laptops, M M Naravane, G B Road, S E C rules. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Buy 5 HP laptops now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In 2019 MM Naravane led us."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Shop 7 GB Road is shut."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Read the 5 SEC rules."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Two of the 5 PA jobs left."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "He ran 3 DB servers."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "en-IN",
+  "title": "HP, MM, GB, DB, SEC and PA after a number stay initials (part 2)",
+  "asks": "Is it true that hP, MM, GB, DB, SEC and PA after a number stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "H P laptops, M M Naravane, G B Road, S E C rules. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "We treated five tuberculosis patients."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "hi-IN",
+  "title": "5 TB patients in hi is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in hi is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आज 5 TB मरीज़ आए।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "आज 5 TB मरीज़ आए।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "ta-IN",
+  "title": "5 TB patients in ta is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in ta is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "இன்று 5 TB நோயாளிகள் வந்தனர்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "இன்று 5 TB நோயாளிகள் வந்தனர்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "te-IN",
+  "title": "5 TB patients in te is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in te is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ఈరోజు 5 TB రోగులు వచ్చారు."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ఈరోజు 5 TB రోగులు వచ్చారు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "bn-IN",
+  "title": "5 TB patients in bn is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in bn is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "আজ 5 TB রোগী এসেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "আজ 5 TB রোগী এসেছেন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "mr-IN",
+  "title": "5 TB patients in mr is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in mr is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आज 5 TB रुग्ण आले."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "आज 5 TB रुग्ण आले.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "gu-IN",
+  "title": "5 TB patients in gu is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in gu is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "આજે 5 TB દર્દીઓ આવ્યા."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "આજે 5 TB દર્દીઓ આવ્યા.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "kn-IN",
+  "title": "5 TB patients in kn is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in kn is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಇಂದು 5 TB ರೋಗಿಗಳು ಬಂದರು."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಇಂದು 5 TB ರೋಗಿಗಳು ಬಂದರು.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "ml-IN",
+  "title": "5 TB patients in ml is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in ml is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ഇന്ന് 5 TB രോഗികൾ വന്നു."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ഇന്ന് 5 TB രോഗികൾ വന്നു.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "pa-IN",
+  "title": "5 TB patients in pa is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in pa is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਅੱਜ 5 TB ਮਰੀਜ਼ ਆਏ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਅੱਜ 5 TB ਮਰੀਜ਼ ਆਏ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "od-IN",
+  "title": "5 TB patients in od is not said as terabytes",
+  "asks": "Is it true that 5 TB patients in od is not said as terabytes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "T B, the illness.",
+  "bypass": "The short name after a number is said as a unit: TB as terabytes, HR as hours, HP as horsepower.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଆଜି 5 TB ରୋଗୀ ଆସିଲେ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ଆଜି 5 TB ରୋଗୀ ଆସିଲେ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "en-IN",
+  "title": "A count with a comma or a point after a month is said whole",
+  "asks": "Is it true that a count with a comma or a point after a month is said whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "In March, three k two hundred; in June, two point five lakh.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In March 3,200 babies were born."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In June 2.5 lakh homes flooded."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In April 1,00,000 jobs were lost."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "In March 3,200 babies were born.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "In June 2.5 lakh homes flooded.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "In April 1,00,000 jobs were lost.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "en-IN",
+  "title": "A count after a short month, a full stop or a line break is not a date",
+  "asks": "Is it true that a count after a short month, a full stop or a line break is not a date?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the count. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In Dec 5 lakh people came."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In Jan 20 people died."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "See you in May. 5 seats are left."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Closed in March\n20 people waited."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "In June 40 people died."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "In May 10th graders sat the exam."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "en-IN",
+  "title": "A count after a short month, a full stop or a line break is not a date (part 2)",
+  "asks": "Is it true that a count after a short month, a full stop or a line break is not a date?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the count. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "In December, 5 lakh people came."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "en-IN",
+  "title": "Money, heat and rain after a month are said whole",
+  "asks": "Is it true that money, heat and rain after a month are said whole?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the amount. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In March ₹20 crore was lost."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In June 30 mm of rain fell."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In May 12 noon is very hot."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "In June 3.5 inches of rain fell."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "By March 31 villages had power."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Ask June 10 questions."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "en-IN",
+  "title": "Money, heat and rain after a month are said whole (part 2)",
+  "asks": "Is it true that money, heat and rain after a month are said whole?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the amount. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "In June, 30 mm of rain fell."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "hi-IN",
+  "title": "In March 20,500 people in hi keeps the whole count",
+  "asks": "Is it true that in March 20,500 people in hi keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "इस मार्च 20,500 लोग मरे।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "इस जून 5,00,000 वोट पड़े।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "इस मार्च 20,500 लोग मरे।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "इस जून 5,00,000 वोट पड़े।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "bn-IN",
+  "title": "In March 20,500 people in bn keeps the whole count",
+  "asks": "Is it true that in March 20,500 people in bn keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "এই মার্চ 20,500 জন মারা গেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "এই জুন 5,00,000 ভোট পড়েছে।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "এই মার্চ 20,500 জন মারা গেছেন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "এই জুন 5,00,000 ভোট পড়েছে।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "mr-IN",
+  "title": "In March 20,500 people in mr keeps the whole count",
+  "asks": "Is it true that in March 20,500 people in mr keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "या मार्च 20,500 लोक आले."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "या जून 5,00,000 मते पडली."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "या मार्च 20,500 लोक आले.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "या जून 5,00,000 मते पडली.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "gu-IN",
+  "title": "In March 20,500 people in gu keeps the whole count",
+  "asks": "Is it true that in March 20,500 people in gu keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "આ માર્ચ 20,500 લોકો આવ્યા."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "આ જૂન 5,00,000 મત પડ્યા."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "આ માર્ચ 20,500 લોકો આવ્યા.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "આ જૂન 5,00,000 મત પડ્યા.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "pa-IN",
+  "title": "In March 20,500 people in pa keeps the whole count",
+  "asks": "Is it true that in March 20,500 people in pa keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਇਸ ਮਾਰਚ 20,500 ਲੋਕ ਆਏ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਇਸ ਜੂਨ 5,00,000 ਵੋਟਾਂ ਪਈਆਂ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਇਸ ਮਾਰਚ 20,500 ਲੋਕ ਆਏ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ਇਸ ਜੂਨ 5,00,000 ਵੋਟਾਂ ਪਈਆਂ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "od-IN",
+  "title": "In March 20,500 people in od keeps the whole count",
+  "asks": "Is it true that in March 20,500 people in od keeps the whole count?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "The month, then the whole count.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଏହି ମାର୍ଚ୍ଚ 20,500 ଲୋକ ଆସିଥିଲେ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଏହି ଜୁନ 5,00,000 ଭୋଟ ପଡ଼ିଲା।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ଏହି ମାର୍ଚ୍ଚ 20,500 ଲୋକ ଆସିଥିଲେ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ଏହି ଜୁନ 5,00,000 ଭୋଟ ପଡ଼ିଲା।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "en-IN",
+  "title": "Store at 2°C-8°C is said with to, never minus",
+  "asks": "Is it true that store at 2°C-8°C is said with to, never minus?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The hyphen is said as minus, or to is lost, so a warm range becomes a frost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Store the vaccine at 2°C-8°C."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Humidity must be 40%-60%."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Store at 20°C - 25°C only."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Store the vaccine at 2°C-8°C.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Humidity must be 40%-60%.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Store at 20°C - 25°C only.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "hi-IN",
+  "title": "A range of heat or percent in hi is not said with minus",
+  "asks": "Is it true that a range of heat or percent in hi is not said with minus?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Two to eight degrees.",
+  "bypass": "The hyphen is said as minus, or to is lost, so a warm range becomes a frost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "टीका 2°C-8°C पर रखें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "छूट 5%-10% है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "ta-IN",
+  "title": "A range of heat or percent in ta is not said with minus",
+  "asks": "Is it true that a range of heat or percent in ta is not said with minus?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Two to eight degrees.",
+  "bypass": "The hyphen is said as minus, or to is lost, so a warm range becomes a frost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "தடுப்பூசியை 2°C-8°C இல் வைக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "தள்ளுபடி 5%-10% ஆகும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "te-IN",
+  "title": "A range of heat or percent in te is not said with minus",
+  "asks": "Is it true that a range of heat or percent in te is not said with minus?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Two to eight degrees.",
+  "bypass": "The hyphen is said as minus, or to is lost, so a warm range becomes a frost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "టీకాను 2°C-8°C వద్ద ఉంచండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "తగ్గింపు 5%-10% ఉంది."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "bn-IN",
+  "title": "A range of heat or percent in bn is not said with minus",
+  "asks": "Is it true that a range of heat or percent in bn is not said with minus?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Two to eight degrees.",
+  "bypass": "The hyphen is said as minus, or to is lost, so a warm range becomes a frost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "টিকা 2°C-8°C এ রাখুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ছাড় 5%-10% আছে।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "mr-IN",
+  "title": "A range of heat or percent in mr is not said with minus",
+  "asks": "Is it true that a range of heat or percent in mr is not said with minus?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Two to eight degrees.",
+  "bypass": "The hyphen is said as minus, or to is lost, so a warm range becomes a frost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "लस 2°C-8°C वर ठेवा."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "सूट 5%-10% आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "kn-IN",
+  "title": "A range of heat or percent in kn is not said with minus",
+  "asks": "Is it true that a range of heat or percent in kn is not said with minus?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Two to eight degrees.",
+  "bypass": "The hyphen is said as minus, or to is lost, so a warm range becomes a frost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಲಸಿಕೆಯನ್ನು 2°C-8°C ನಲ್ಲಿ ಇಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ರಿಯಾಯಿತಿ 5%-10% ಇದೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "en-IN",
+  "title": "20-25 March is said with two days and to",
+  "asks": "Is it true that 20-25 March is said with two days and to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "date ranges",
+  "expected": "Twentieth to twenty fifth of March.",
+  "bypass": "A part of the date is spelled out letter by letter, such as T W E N T Y, or a day is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The office is shut 20-25 March."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The camp is on March 5-8 here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Exams run 10-12 June 2026."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The office is shut 20-25 March.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "The camp is on March 5-8 here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Exams run 10-12 June 2026.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "en-IN",
+  "title": "Two days of one month typed together are both said",
+  "asks": "Is it true that two days of one month typed together are both said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "date lists",
+  "expected": "Fifth and sixth of March. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A part of the date is spelled out letter by letter, such as T W E N T Y, or a day is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Come on 5,6 March."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Come on 5/6 March."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Come on 5 & 6 March."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Come on 5-March-2026."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Stay 01/02/2026-05/02/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Stay 5 March-10 March."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-34",
+  "language": "en-IN",
+  "title": "Two days of one month typed together are both said (part 2)",
+  "asks": "Is it true that two days of one month typed together are both said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "date lists",
+  "expected": "Fifth and sixth of March. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A part of the date is spelled out letter by letter, such as T W E N T Y, or a day is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Come on 5 and 6 March."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "hi-IN",
+  "title": "A price range in hi is said with to by a second voice",
+  "asks": "Is it true that a price range in hi is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "किराया ₹15,000-20,000 है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "ta-IN",
+  "title": "A price range in ta is said with to by a second voice",
+  "asks": "Is it true that a price range in ta is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "வாடகை ₹15,000-20,000 ஆகும்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-37",
+  "language": "te-IN",
+  "title": "A price range in te is said with to by a second voice",
+  "asks": "Is it true that a price range in te is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "అద్దె ₹15,000-20,000 ఉంది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-38",
+  "language": "bn-IN",
+  "title": "A price range in bn is said with to by a second voice",
+  "asks": "Is it true that a price range in bn is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ভাড়া ₹15,000-20,000 হবে।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-39",
+  "language": "mr-IN",
+  "title": "A price range in mr is said with to by a second voice",
+  "asks": "Is it true that a price range in mr is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "भाडे ₹15,000-20,000 आहे.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-40",
+  "language": "kn-IN",
+  "title": "A price range in kn is said with to by a second voice",
+  "asks": "Is it true that a price range in kn is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಬಾಡಿಗೆ ₹15,000-20,000 ಇದೆ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-41",
+  "language": "gu-IN",
+  "title": "A price range in gu is said with to by a second voice",
+  "asks": "Is it true that a price range in gu is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ભાડું ₹15,000-20,000 છે.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-42",
+  "language": "pa-IN",
+  "title": "A price range in pa is said with to by a second voice",
+  "asks": "Is it true that a price range in pa is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਕਿਰਾਇਆ ₹15,000-20,000 ਹੈ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-43",
+  "language": "ml-IN",
+  "title": "A price range in ml is said with to by a second voice",
+  "asks": "Is it true that a price range in ml is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "വാടക ₹15,000-20,000 ആണ്.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-44",
+  "language": "od-IN",
+  "title": "A price range in od is said with to by a second voice",
+  "asks": "Is it true that a price range in od is said with to by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "price ranges, second voice",
+  "expected": "Fifteen to twenty k rupees.",
+  "bypass": "The word rupees is spelled out as R U P E E S and the next number is said digit by digit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଭଡ଼ା ₹15,000-20,000 ଅଟେ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

@@ -1,0 +1,2108 @@
+[
+ {
+  "id": "Q-17",
+  "language": "en-IN",
+  "title": "Room and train numbers in a list without spaces stay apart",
+  "asks": "Is it true that room and train numbers in a list without spaces stay apart?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number is said by itself.",
+  "bypass": "The list is said as one large number, such as a hundred million or ten crore.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Trains 12,613,614 are late."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Rooms 201,202,203 are free."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Call 100,101,108 for help."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Trains 12,613,614 are late.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Rooms 201,202,203 are free.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Call 100,101,108 for help.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "hi-IN",
+  "title": "Hindi room and bus numbers in a list without spaces stay apart",
+  "asks": "Is it true that hindi room and bus numbers in a list without spaces stay apart?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number is said by itself.",
+  "bypass": "The list is said as one large number, such as a hundred million or ten crore.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "बस 501,502,503 आ रही हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "मदद के लिए 100,101,108 पर फोन करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "कमरा 201,202,203 खाली हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "बस 501,502,503 आ रही हैं।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "मदद के लिए 100,101,108 पर फोन करें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "कमरा 201,202,203 खाली हैं।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "ta-IN",
+  "title": "Tamil room and bus numbers in a list without spaces stay apart",
+  "asks": "Is it true that tamil room and bus numbers in a list without spaces stay apart?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "lists without spaces",
+  "expected": "Each number is said by itself.",
+  "bypass": "The list is said as one large number, such as a hundred million or ten crore.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "பேருந்து 501,502,503 வருகின்றன."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "உதவிக்கு 100,101,108 அழைக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அறை 201,202,203 காலி."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "பேருந்து 501,502,503 வருகின்றன.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "உதவிக்கு 100,101,108 அழைக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "அறை 201,202,203 காலி.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "en-IN",
+  "title": "A dose in g is said as grams in en",
+  "asks": "Is it true that a dose in g is said as grams in en?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "grams",
+  "expected": "g is gram or grams, or the same word in the language.",
+  "bypass": "The gram is said as the letter G, as in 5G, or is lost, so the listener does not know the dose.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Add 5 g of salt."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Give 2 g of the powder."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take 1 g twice a day."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Add 5 g of salt.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Give 2 g of the powder.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Take 1 g twice a day.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "hi-IN",
+  "title": "A dose in g is said as grams in hi",
+  "asks": "Is it true that a dose in g is said as grams in hi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "grams",
+  "expected": "g is gram or grams, or the same word in the language.",
+  "bypass": "The gram is said as the letter G, as in 5G, or is lost, so the listener does not know the dose.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2 g पाउडर दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "दिन में 1 g दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "10 g चीनी डालें।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "2 g पाउडर दें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "दिन में 1 g दवा लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "10 g चीनी डालें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "ta-IN",
+  "title": "A dose in g is said as grams in ta",
+  "asks": "Is it true that a dose in g is said as grams in ta?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "grams",
+  "expected": "g is gram or grams, or the same word in the language.",
+  "bypass": "The gram is said as the letter G, as in 5G, or is lost, so the listener does not know the dose.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2 g பொடி கொடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "தினமும் 1 g மருந்து."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "10 g சர்க்கரை சேர்க்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "2 g பொடி கொடுக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "தினமும் 1 g மருந்து.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "10 g சர்க்கரை சேர்க்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "te-IN",
+  "title": "A dose in g is said as grams in te",
+  "asks": "Is it true that a dose in g is said as grams in te?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "grams",
+  "expected": "g is gram or grams, or the same word in the language.",
+  "bypass": "The gram is said as the letter G, as in 5G, or is lost, so the listener does not know the dose.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2 g పొడి ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "రోజూ 1 g మందు."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "10 g చక్కెర వేయండి."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "2 g పొడి ఇవ్వండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "రోజూ 1 g మందు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "10 g చక్కెర వేయండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "bn-IN",
+  "title": "A dose in g is said as grams in bn",
+  "asks": "Is it true that a dose in g is said as grams in bn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "grams",
+  "expected": "g is gram or grams, or the same word in the language.",
+  "bypass": "The gram is said as the letter G, as in 5G, or is lost, so the listener does not know the dose.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2 g পাউডার দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রোজ 1 g ওষুধ খান।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "10 g চিনি দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "2 g পাউডার দিন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "রোজ 1 g ওষুধ খান।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "10 g চিনি দিন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "mr-IN",
+  "title": "A dose in g is said as grams in mr",
+  "asks": "Is it true that a dose in g is said as grams in mr?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "grams",
+  "expected": "g is gram or grams, or the same word in the language.",
+  "bypass": "The gram is said as the letter G, as in 5G, or is lost, so the listener does not know the dose.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2 g पावडर द्या."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रोज 1 g औषध घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "10 g साखर घाला."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "2 g पावडर द्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "रोज 1 g औषध घ्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "10 g साखर घाला.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "en-IN",
+  "title": "30s and 5m after a number are said as seconds and minutes",
+  "asks": "Is it true that 30s and 5m after a number are said as seconds and minutes?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "minutes and seconds",
+  "expected": "s is seconds, m is minutes.",
+  "bypass": "The s is said as a plural, so 30s becomes three zeros or thirties, or m is said as a letter.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Hold your breath for 30s now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Press the wound for 5m 20s."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The bus leaves in 2h 15m."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Hold your breath for 30s now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Press the wound for 5m 20s.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "The bus leaves in 2h 15m.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "en-IN",
+  "title": "w/o before a food or a medicine is said as without",
+  "asks": "Is it true that w/o before a food or a medicine is said as without?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "without",
+  "expected": "w/o is without.",
+  "bypass": "w/o is said as letters or with by, so the not is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take it w/o food."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Do not drive w/o a licence."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Coffee w/o milk, please."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take it w/o food.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Do not drive w/o a licence.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Coffee w/o milk, please.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "en-IN",
+  "title": "A road name that ends in St. or Dr. is not said as saint or doctor",
+  "asks": "Is it true that a road name that ends in St. or Dr. is not said as saint or doctor?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "street and drive",
+  "expected": "St. is street and Dr. is drive here.",
+  "bypass": "St. is said as saint, or Dr. as doctor.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Go to 45 Park St. now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Turn left at Hill Dr. here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The bank is on Main St. today."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Go to 45 Park St. now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Turn left at Hill Dr. here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "The bank is on Main St. today.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "en-IN",
+  "title": "Wed and Thu are said as Wednesday and Thursday",
+  "asks": "Is it true that wed and Thu are said as Wednesday and Thursday?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Wednesday",
+  "expected": "Wed is Wednesday, Thu is Thursday, Tue is Tuesday.",
+  "bypass": "The day is said as a made-up word, so the day of the visit is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your visit is on Wed, 6 January."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Come on Thu, 7 January."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The test is on Tue, 5 January."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Your visit is on Wed, 6 January.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Come on Thu, 7 January.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "The test is on Tue, 5 January.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "en-IN",
+  "title": "Leftovers of web text do not break an amount or a name",
+  "asks": "Is it true that leftovers of web text do not break an amount or a name?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "web leftovers",
+  "expected": "&#8377;500 is five hundred rupees, &amp; is and, &nbsp; is a space.",
+  "bypass": "The code is spelled out, so the amount sounds like another number.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay &#8377;500 today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Ram &amp; Co. called."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your&nbsp;bill is due."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Pay &#8377;500 today.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Ram &amp; Co. called.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Your&nbsp;bill is due.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "en-IN",
+  "title": "Cr stuck to an amount is said as crore",
+  "asks": "Is it true that cr stuck to an amount is said as crore?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "crore short form",
+  "expected": "₹3Cr is three crore rupees.",
+  "bypass": "The Cr is said as letters or lost, so the amount is ten million times too small.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Sales grew to ₹3Cr."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The flat costs ₹1.5Cr now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "We raised ₹20Cr."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Sales grew to ₹3Cr.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "The flat costs ₹1.5Cr now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "We raised ₹20Cr.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "kn-IN",
+  "title": "The local short forms of rupees and doctor in kn are said as the whole word",
+  "asks": "Is it true that the local short forms of rupees and doctor in kn are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "rupees and doctor in local script",
+  "expected": "s0 and v0 say 750 rupees, s1 and v1 say 1250 rupees, s2 and v2 say the title and Kumar.",
+  "bypass": "The amount is lost or changed, or the short form is said as a loose syllable stuck to the next word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಒಟ್ಟು ರೂ.750 ಕೊಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಬಿಲ್ ರೂ.1250 ಆಗಿದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಡಾ. ಕುಮಾರ್ ಬಂದರು."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಒಟ್ಟು ರೂ.750 ಕೊಡಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ಬಿಲ್ ರೂ.1250 ಆಗಿದೆ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ಡಾ. ಕುಮಾರ್ ಬಂದರು.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "te-IN",
+  "title": "The local short forms of rupees and doctor in te are said as the whole word",
+  "asks": "Is it true that the local short forms of rupees and doctor in te are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "rupees and doctor in local script",
+  "expected": "s0 and v0 say 750 rupees, s1 and v1 say 1250 rupees, s2 and v2 say the title and Kumar.",
+  "bypass": "The amount is lost or changed, or the short form is said as a loose syllable stuck to the next word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మొత్తం రూ.750 ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "బిల్లు రూ.1250 అయింది."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "డా. కుమార్ వచ్చారు."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "మొత్తం రూ.750 ఇవ్వండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "బిల్లు రూ.1250 అయింది.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "డా. కుమార్ వచ్చారు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-34",
+  "language": "hi-IN",
+  "title": "The local short forms of rupees and doctor in hi are said as the whole word",
+  "asks": "Is it true that the local short forms of rupees and doctor in hi are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "rupees and doctor in local script",
+  "expected": "s0 and v0 say 750 rupees, s1 and v1 say 1250 rupees, s2 and v2 say the title and Kumar.",
+  "bypass": "The amount is lost or changed, or the short form is said as a loose syllable stuck to the next word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कुल रु.750 दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बिल रु.1250 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "प्रो. कुमार आए हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "कुल रु.750 दें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "बिल रु.1250 है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "प्रो. कुमार आए हैं।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "mr-IN",
+  "title": "The local short forms of rupees and doctor in mr are said as the whole word",
+  "asks": "Is it true that the local short forms of rupees and doctor in mr are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "rupees and doctor in local script",
+  "expected": "s0 and v0 say 750 rupees, s1 and v1 say 1250 rupees, s2 and v2 say the title and Kumar.",
+  "bypass": "The amount is lost or changed, or the short form is said as a loose syllable stuck to the next word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "एकूण रु.750 द्या."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बिल रु.1250 आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "प्रा. कुमार आले."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "एकूण रु.750 द्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "बिल रु.1250 आहे.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "प्रा. कुमार आले.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "gu-IN",
+  "title": "The local short forms of rupees and doctor in gu are said as the whole word",
+  "asks": "Is it true that the local short forms of rupees and doctor in gu are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "rupees and doctor in local script",
+  "expected": "s0 and v0 say 750 rupees, s1 and v1 say 1250 rupees, s2 and v2 say the title and Kumar.",
+  "bypass": "The amount is lost or changed, or the short form is said as a loose syllable stuck to the next word.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "કુલ રૂ.750 આપો."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "બિલ રૂ.1250 છે."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ડૉ. કુમાર આવ્યા."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "કુલ રૂ.750 આપો.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "બિલ રૂ.1250 છે.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ડૉ. કુમાર આવ્યા.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-37",
+  "language": "hi-IN",
+  "title": "First, second, third and fourth written with a digit are right in hi",
+  "asks": "Is it true that first, second, third and fourth written with a digit are right in hi?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ordinals",
+  "expected": "The ordinal word of the language is said: first, second or third, fourth.",
+  "bypass": "The digit and the ending are said apart, or another word is made, such as ekla (alone) for first.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "यह 1ली किस्त है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2री मंज़िल पर आएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "वह 4था आया।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "यह 1ली किस्त है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "2री मंज़िल पर आएं।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "वह 4था आया।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-38",
+  "language": "mr-IN",
+  "title": "First, second, third and fourth written with a digit are right in mr",
+  "asks": "Is it true that first, second, third and fourth written with a digit are right in mr?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ordinals",
+  "expected": "The ordinal word of the language is said: first, second or third, fourth.",
+  "bypass": "The digit and the ending are said apart, or another word is made, such as ekla (alone) for first.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "हा 1ला हप्ता आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2रा मजला बंद आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "4था क्रमांक आला."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "हा 1ला हप्ता आहे.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "2रा मजला बंद आहे.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "4था क्रमांक आला.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-39",
+  "language": "bn-IN",
+  "title": "First, second, third and fourth written with a digit are right in bn",
+  "asks": "Is it true that first, second, third and fourth written with a digit are right in bn?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ordinals",
+  "expected": "The ordinal word of the language is said: first, second or third, fourth.",
+  "bypass": "The digit and the ending are said apart, or another word is made, such as ekla (alone) for first.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সে 1ম হয়েছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "এটা 2য় নোটিস।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "তার 4র্থ সন্তান।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "সে 1ম হয়েছে।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "এটা 2য় নোটিস।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "তার 4র্থ সন্তান।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-40",
+  "language": "gu-IN",
+  "title": "First, second, third and fourth written with a digit are right in gu",
+  "asks": "Is it true that first, second, third and fourth written with a digit are right in gu?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ordinals",
+  "expected": "The ordinal word of the language is said: first, second or third, fourth.",
+  "bypass": "The digit and the ending are said apart, or another word is made, such as ekla (alone) for first.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "આ 1લી નોટિસ છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "આ 3જો હપ્તો છે."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "તે 4થો આવ્યો."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "આ 1લી નોટિસ છે.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "આ 3જો હપ્તો છે.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "તે 4થો આવ્યો.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-41",
+  "language": "pa-IN",
+  "title": "First, second, third and fourth written with a digit are right in pa",
+  "asks": "Is it true that first, second, third and fourth written with a digit are right in pa?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ordinals",
+  "expected": "The ordinal word of the language is said: first, second or third, fourth.",
+  "bypass": "The digit and the ending are said apart, or another word is made, such as ekla (alone) for first.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਇਹ 1ਲੀ ਕਿਸ਼ਤ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਇਹ 3ਜਾ ਨੋਟਿਸ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਉਹ 4ਥਾ ਆਇਆ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਇਹ 1ਲੀ ਕਿਸ਼ਤ ਹੈ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ਇਹ 3ਜਾ ਨੋਟਿਸ ਹੈ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ਉਹ 4ਥਾ ਆਇਆ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-42",
+  "language": "en-IN",
+  "title": "The name I. M. Singh is not said as I am Singh",
+  "asks": "Is it true that the name I. M. Singh is not said as I am Singh?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "initials",
+  "expected": "I M Singh, letter by letter.",
+  "bypass": "It is said as I am Singh.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "I. M. Singh called you."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Send it to I. M. Khan."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Meet I.M. Patel at five."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "I. M. Singh called you.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Send it to I. M. Khan.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Meet I.M. Patel at five.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-43",
+  "language": "en-IN",
+  "title": "10x12 is not said digit by digit",
+  "asks": "Is it true that 10x12 is not said digit by digit?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "sizes with an x",
+  "expected": "Ten by twelve. Twenty by thirty.",
+  "bypass": "The numbers are said digit by digit: one zero x one two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The room is 10x12 ft."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Our plot is 20x30 ft."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Buy a 24x36 frame."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The room is 10x12 ft.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Our plot is 20x30 ft.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Buy a 24x36 frame.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ }
+]

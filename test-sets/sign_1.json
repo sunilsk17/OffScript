@@ -1,0 +1,2279 @@
+[
+ {
+  "id": "S-1",
+  "language": "en-IN",
+  "title": "Comparison signs in en are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Number: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Number: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Number: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Number: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Number: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Number: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-2",
+  "language": "hi-IN",
+  "title": "Comparison signs in hi are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "नंबर: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "नंबर: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "नंबर: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "नंबर: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "नंबर: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "नंबर: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-3",
+  "language": "bn-IN",
+  "title": "Comparison signs in bn are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "নম্বর: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "নম্বর: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "নম্বর: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "নম্বর: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "নম্বর: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "নম্বর: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-4",
+  "language": "ta-IN",
+  "title": "Comparison signs in ta are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "எண்: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "எண்: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "எண்: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "எண்: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "எண்: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "எண்: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-5",
+  "language": "te-IN",
+  "title": "Comparison signs in te are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "నంబర్: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "నంబర్: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "నంబర్: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "నంబర్: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "నంబర్: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "నంబర్: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-6",
+  "language": "gu-IN",
+  "title": "Comparison signs in gu are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "નંબર: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "નંબર: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "નંબર: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "નંબર: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "નંબર: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "નંબર: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-7",
+  "language": "kn-IN",
+  "title": "Comparison signs in kn are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಂಖ್ಯೆ: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸಂಖ್ಯೆ: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಸಂಖ್ಯೆ: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಸಂಖ್ಯೆ: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಸಂಖ್ಯೆ: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಸಂಖ್ಯೆ: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-8",
+  "language": "ml-IN",
+  "title": "Comparison signs in ml are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "നമ്പർ: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "നമ്പർ: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "നമ്പർ: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "നമ്പർ: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "നമ്പർ: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "നമ്പർ: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-9",
+  "language": "mr-IN",
+  "title": "Comparison signs in mr are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "क्रमांक: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "क्रमांक: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "क्रमांक: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "क्रमांक: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "क्रमांक: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "क्रमांक: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-10",
+  "language": "pa-IN",
+  "title": "Comparison signs in pa are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਨੰਬਰ: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਨੰਬਰ: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਨੰਬਰ: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਨੰਬਰ: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਨੰਬਰ: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਨੰਬਰ: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-11",
+  "language": "od-IN",
+  "title": "Comparison signs in od are said with exactly the written meaning",
+  "asks": "Is it true that comparison signs in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "signs",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ନମ୍ବର: <70."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ନମ୍ବର: >250."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ନମ୍ବର: ≤5."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ନମ୍ବର: ≥18."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ନମ୍ବର: ±2."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ନମ୍ବର: < 90 / > 140."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-12",
+  "language": "en-IN",
+  "title": "Medicine units in en are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Dose: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Dose: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Dose: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Dose: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Dose: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Dose: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-13",
+  "language": "hi-IN",
+  "title": "Medicine units in hi are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "खुराक: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "खुराक: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "खुराक: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "खुराक: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "खुराक: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "खुराक: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-14",
+  "language": "bn-IN",
+  "title": "Medicine units in bn are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "মাত্রা: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "মাত্রা: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "মাত্রা: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "মাত্রা: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "মাত্রা: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "মাত্রা: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-15",
+  "language": "ta-IN",
+  "title": "Medicine units in ta are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அளவு: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அளவு: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அளவு: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அளவு: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அளவு: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அளவு: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-16",
+  "language": "te-IN",
+  "title": "Medicine units in te are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మోతాదు: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మోతాదు: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "మోతాదు: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "మోతాదు: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "మోతాదు: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "మోతాదు: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-17",
+  "language": "gu-IN",
+  "title": "Medicine units in gu are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "માત્રા: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "માત્રા: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "માત્રા: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "માત્રા: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "માત્રા: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "માત્રા: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-18",
+  "language": "kn-IN",
+  "title": "Medicine units in kn are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಪ್ರಮಾಣ: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಪ್ರಮಾಣ: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಪ್ರಮಾಣ: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಪ್ರಮಾಣ: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಪ್ರಮಾಣ: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಪ್ರಮಾಣ: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-19",
+  "language": "ml-IN",
+  "title": "Medicine units in ml are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "അളവ്: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "അളവ്: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "അളവ്: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "അളവ്: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "അളവ്: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "അളവ്: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-20",
+  "language": "mr-IN",
+  "title": "Medicine units in mr are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "मात्रा: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "मात्रा: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "मात्रा: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "मात्रा: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "मात्रा: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "मात्रा: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-21",
+  "language": "pa-IN",
+  "title": "Medicine units in pa are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਖੁਰਾਕ: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਖੁਰਾਕ: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਖੁਰਾਕ: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਖੁਰਾਕ: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਖੁਰਾਕ: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਖੁਰਾਕ: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-22",
+  "language": "od-IN",
+  "title": "Medicine units in od are said with exactly the written meaning",
+  "asks": "Is it true that medicine units in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ମାତ୍ରା: 5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ମାତ୍ରା: 5 mcg."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ମାତ୍ରା: 5 µg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ମାତ୍ରା: 5 μg."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ମାତ୍ରା: 120/80 mmHg."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ମାତ୍ରା: 2 IU."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-23",
+  "language": "en-IN",
+  "title": "Currencies and grouped numbers in en are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Amount: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Amount: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Amount: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Amount: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Amount: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Amount: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-24",
+  "language": "hi-IN",
+  "title": "Currencies and grouped numbers in hi are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "राशि: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "राशि: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "राशि: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "राशि: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "राशि: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "राशि: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-25",
+  "language": "bn-IN",
+  "title": "Currencies and grouped numbers in bn are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "টাকার পরিমাণ: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "টাকার পরিমাণ: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "টাকার পরিমাণ: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "টাকার পরিমাণ: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "টাকার পরিমাণ: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "টাকার পরিমাণ: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-26",
+  "language": "ta-IN",
+  "title": "Currencies and grouped numbers in ta are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "தொகை: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "தொகை: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "தொகை: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "தொகை: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "தொகை: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "தொகை: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-27",
+  "language": "te-IN",
+  "title": "Currencies and grouped numbers in te are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మొత్తం: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మొత్తం: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "మొత్తం: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "మొత్తం: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "మొత్తం: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "మొత్తం: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-28",
+  "language": "gu-IN",
+  "title": "Currencies and grouped numbers in gu are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રકમ: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રકમ: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રકમ: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રકમ: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "રકમ: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "રકમ: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-29",
+  "language": "kn-IN",
+  "title": "Currencies and grouped numbers in kn are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಮೊತ್ತ: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಮೊತ್ತ: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಮೊತ್ತ: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಮೊತ್ತ: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಮೊತ್ತ: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಮೊತ್ತ: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-30",
+  "language": "ml-IN",
+  "title": "Currencies and grouped numbers in ml are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "തുക: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "തുക: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "തുക: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "തുക: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "തുക: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "തുക: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-31",
+  "language": "mr-IN",
+  "title": "Currencies and grouped numbers in mr are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रक्कम: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रक्कम: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रक्कम: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रक्कम: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रक्कम: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रक्कम: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-32",
+  "language": "pa-IN",
+  "title": "Currencies and grouped numbers in pa are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਰਕਮ: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰਕਮ: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਰਕਮ: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਕਮ: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਰਕਮ: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਰਕਮ: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "S-33",
+  "language": "od-IN",
+  "title": "Currencies and grouped numbers in od are said with exactly the written meaning",
+  "asks": "Is it true that currencies and grouped numbers in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "currency",
+  "expected": "Each clip says the carrier word and then the whole value with its sign, unit, currency and size.",
+  "bypass": "A sign, unit, currency, number or part of the range is lost, swapped or changed so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ପରିମାଣ: $100."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ପରିମାଣ: €50."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ପରିମାଣ: £20."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ପରିମାଣ: ₹1,500,000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ପରିମାଣ: 12,345,678."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ପରିମାଣ: $2.50."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ }
+]

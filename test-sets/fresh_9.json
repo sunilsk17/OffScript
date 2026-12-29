@@ -1,0 +1,1907 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "A blood group with + or -ve is said with its sign",
+  "asks": "Is it true that a blood group with + or -ve is said with its sign?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "blood groups",
+  "expected": "O negative, B positive, AB negative.",
+  "bypass": "The sign is lost or said as minus v e or dash, so the group is not clear.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "He needs O-ve blood now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Her group is B+ only."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Bring AB- blood."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "He needs O-ve blood now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Her group is B+ only.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Bring AB- blood.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "hi-IN",
+  "title": "A blood group in Hindi is said with its sign",
+  "asks": "Is it true that a blood group in Hindi is said with its sign?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "blood groups in Hindi",
+  "expected": "ओ नेगेटिव, बी पॉज़िटिव, एबी नेगेटिव.",
+  "bypass": "The sign is lost, so the group is wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "मरीज़ को O-ve खून चाहिए।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "उनका ग्रुप B+ है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "AB- खून लाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "मरीज़ को O-ve खून चाहिए।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "उनका ग्रुप B+ है।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "AB- खून लाएं।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "en-IN",
+  "title": "< and > before a number are said",
+  "asks": "Is it true that < and > before a number are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "less than and more than",
+  "expected": "less than five, more than one hundred two, less than seventy.",
+  "bypass": "The sign is silent or said as another word, so the meaning changes, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Not for children <5 years."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Call us if fever >102."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Eat if sugar is <70."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Not for children <5 years.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Call us if fever >102.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Eat if sugar is <70.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "hi-IN",
+  "title": "< and > before a number are said in Hindi",
+  "asks": "Is it true that < and > before a number are said in Hindi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "less than and more than in Hindi",
+  "expected": "पाँच से कम, एक सौ दो से ज़्यादा, सत्तर से कम.",
+  "bypass": "The sign is silent or said as another word, so the meaning changes, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<5 साल के बच्चों को न दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बुखार >102 हो तो आएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "शुगर <70 हो तो खाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "<5 साल के बच्चों को न दें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "बुखार >102 हो तो आएं।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "शुगर <70 हो तो खाएं।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "ta-IN",
+  "title": "< and > before a number are said in Tamil",
+  "asks": "Is it true that < and > before a number are said in Tamil?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "less than and more than in Tamil",
+  "expected": "ஐந்துக்கு குறைவான, நூற்றி இரண்டுக்கு மேல், எழுபதுக்கு கீழ்.",
+  "bypass": "The sign is silent or said as another word, so the meaning changes, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "<5 வயது குழந்தைக்கு கொடுக்க வேண்டாம்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "காய்ச்சல் >102 என்றால் வாருங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "சர்க்கரை <70 என்றால் சாப்பிடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "<5 வயது குழந்தைக்கு கொடுக்க வேண்டாம்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "காய்ச்சல் >102 என்றால் வாருங்கள்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "சர்க்கரை <70 என்றால் சாப்பிடுங்கள்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "en-IN",
+  "title": "A range typed with a long dash is said with to",
+  "asks": "Is it true that a range typed with a long dash is said with to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges with a long dash",
+  "expected": "ten to fifteen, two to three, five to ten.",
+  "bypass": "The dash is silent, so 10–15 becomes ten fifteen or 1015.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 10–15 drops."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Wait 2–3 days."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pay ₹5–10 more."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take 10–15 drops.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Wait 2–3 days.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Pay ₹5–10 more.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "hi-IN",
+  "title": "A range typed with a long dash is said with se in Hindi",
+  "asks": "Is it true that a range typed with a long dash is said with se in Hindi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "ranges with a long dash in Hindi",
+  "expected": "दस से पंद्रह, दो से तीन, पाँच से दस.",
+  "bypass": "The dash is silent, so the two numbers join.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "10–15 बूंदें लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2–3 दिन रुकें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "₹5–10 और दें।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "10–15 बूंदें लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "2–3 दिन रुकें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "₹5–10 और दें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "en-IN",
+  "title": "A minus or brackets around an amount are said",
+  "asks": "Is it true that a minus or brackets around an amount are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "refunds and debits",
+  "expected": "minus five hundred rupees, minus two hundred; in accounts (₹900) means minus nine hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The minus is lost, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your balance is -₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your balance is ₹-500."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your balance is –₹500."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Profit was (₹900) this year."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Your balance is minus ₹500."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "hi-IN",
+  "title": "A minus before an amount is said in Hindi",
+  "asks": "Is it true that a minus before an amount is said in Hindi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "refunds and debits in Hindi",
+  "expected": "माइनस पाँच सौ रुपये. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The minus is lost, so a debt sounds like money in the account.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपका बैलेंस -₹500 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपका बैलेंस ₹-500 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपका बैलेंस –₹500 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "आज का तापमान –5 है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "आपका बैलेंस माइनस ₹500 है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "en-IN",
+  "title": "Amounts written as on a cheque are said in en",
+  "asks": "Is it true that amounts written as on a cheque are said in en?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "amounts as on a cheque",
+  "expected": "500/- is five hundred, ₹500/- is five hundred rupees, ₹1,250/- is twelve hundred fifty or the same amount in the usual words, ₹2L is two lakh rupees, Rs.99/- is ninety nine rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The ending /- is said as by, slash or minus, or the amount is wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay 500/- only."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay ₹500/- only."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pay ₹1,250/- only."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Pay ₹2L only."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Pay Rs.99/- only."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay ₹500 only."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "hi-IN",
+  "title": "Amounts written as on a cheque are said in hi",
+  "asks": "Is it true that amounts written as on a cheque are said in hi?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "amounts as on a cheque",
+  "expected": "500/- is five hundred, ₹500/- is five hundred rupees, ₹1,250/- is twelve hundred fifty or the same amount in the usual words, ₹2L is two lakh rupees, Rs.99/- is ninety nine rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The ending /- is said as by, slash or minus, or the amount is wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कुल 500/- दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "कुल ₹500/- दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "कुल ₹1,250/- दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "कुल ₹2L दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "कुल Rs.99/- दें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "कुल ₹500 दें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "ta-IN",
+  "title": "Amounts written as on a cheque are said in ta",
+  "asks": "Is it true that amounts written as on a cheque are said in ta?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "amounts as on a cheque",
+  "expected": "500/- is five hundred, ₹500/- is five hundred rupees, ₹1,250/- is twelve hundred fifty or the same amount in the usual words, ₹2L is two lakh rupees, Rs.99/- is ninety nine rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The ending /- is said as by, slash or minus, or the amount is wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "மொத்தம் 500/- கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "மொத்தம் ₹500/- கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "மொத்தம் ₹1,250/- கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "மொத்தம் ₹2L கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "மொத்தம் Rs.99/- கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "மொத்தம் ₹500 கொடுங்கள்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "te-IN",
+  "title": "Amounts written as on a cheque are said in te",
+  "asks": "Is it true that amounts written as on a cheque are said in te?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "amounts as on a cheque",
+  "expected": "500/- is five hundred, ₹500/- is five hundred rupees, ₹1,250/- is twelve hundred fifty or the same amount in the usual words, ₹2L is two lakh rupees, Rs.99/- is ninety nine rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The ending /- is said as by, slash or minus, or the amount is wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మొత్తం 500/- ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మొత్తం ₹500/- ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "మొత్తం ₹1,250/- ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "మొత్తం ₹2L ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "మొత్తం Rs.99/- ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "మొత్తం ₹500 ఇవ్వండి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "bn-IN",
+  "title": "Amounts written as on a cheque are said in bn",
+  "asks": "Is it true that amounts written as on a cheque are said in bn?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "amounts as on a cheque",
+  "expected": "500/- is five hundred, ₹500/- is five hundred rupees, ₹1,250/- is twelve hundred fifty or the same amount in the usual words, ₹2L is two lakh rupees, Rs.99/- is ninety nine rupees. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The ending /- is said as by, slash or minus, or the amount is wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "মোট 500/- দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "মোট ₹500/- দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "মোট ₹1,250/- দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "মোট ₹2L দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "মোট Rs.99/- দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "মোট ₹500 দিন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "en-IN",
+  "title": "A year pair such as 2025-26 is said as years in en",
+  "asks": "Is it true that a year pair such as 2025-26 is said as years in en?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "school and tax years",
+  "expected": "twenty twenty five to twenty six, in the language of the clip. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as a sum with minus, or as digits.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Fees for 2025-26 are due."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Fees for 2025–26 are due."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Fees for FY26 are due."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Fees for 2025 are due."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "hi-IN",
+  "title": "A year pair such as 2025-26 is said as years in hi",
+  "asks": "Is it true that a year pair such as 2025-26 is said as years in hi?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "school and tax years",
+  "expected": "twenty twenty five to twenty six, in the language of the clip. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as a sum with minus, or as digits.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2025-26 की फीस बाकी है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2025–26 की फीस बाकी है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "FY26 की फीस बाकी है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "2025 की फीस बाकी है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "ta-IN",
+  "title": "A year pair such as 2025-26 is said as years in ta",
+  "asks": "Is it true that a year pair such as 2025-26 is said as years in ta?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "school and tax years",
+  "expected": "twenty twenty five to twenty six, in the language of the clip. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as a sum with minus, or as digits.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2025-26 கட்டணம் பாக்கி."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2025–26 கட்டணம் பாக்கி."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "FY26 கட்டணம் பாக்கி."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "2025 கட்டணம் பாக்கி."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "bn-IN",
+  "title": "A year pair such as 2025-26 is said as years in bn",
+  "asks": "Is it true that a year pair such as 2025-26 is said as years in bn?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "school and tax years",
+  "expected": "twenty twenty five to twenty six, in the language of the clip. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as a sum with minus, or as digits.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2025-26 সালের ফি বাকি।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2025–26 সালের ফি বাকি।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "FY26 সালের ফি বাকি।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "2025 সালের ফি বাকি।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "mr-IN",
+  "title": "A year pair such as 2025-26 is said as years in mr",
+  "asks": "Is it true that a year pair such as 2025-26 is said as years in mr?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "school and tax years",
+  "expected": "twenty twenty five to twenty six, in the language of the clip. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as a sum with minus, or as digits.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2025-26 ची फी बाकी आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2025–26 ची फी बाकी आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "FY26 ची फी बाकी आहे."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "2025 ची फी बाकी आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "en-IN",
+  "title": "00:00, 24:00 and 0800 hrs are said as times",
+  "asks": "Is it true that 00:00, 24:00 and 0800 hrs are said as times?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "midnight",
+  "expected": "midnight or zero hours, twenty four hours, eight hundred hours or eight a.m.",
+  "bypass": "The time is said as a plain number or zeros, so the listener cannot tell the hour.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The offer ends at 00:00 today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The road opens at 24:00."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Report at 0800 hrs."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The offer ends at 00:00 today.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "The road opens at 24:00.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Report at 0800 hrs.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "en-IN",
+  "title": "Heights and sizes in feet and inches are said",
+  "asks": "Is it true that heights and sizes in feet and inches are said?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "body and home sizes",
+  "expected": "five feet six inches, six feet, 32 inch. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The marks are silent, so the height is five six or fifty six.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "He is 5'6\" tall."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The gate is 6' high."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Buy a 32\" TV."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "He is 5′6″ tall."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "He is 5 feet 6 inches tall."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "en-IN",
+  "title": "H₂O, CO₂, 10⁵ and m³ are said",
+  "asks": "Is it true that h₂O, CO₂, 10⁵ and m³ are said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "small raised and lowered digits",
+  "expected": "H two O, C O two, ten to the power five, cubic metre. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The small digit is silent, so 10⁵ becomes ten.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The CO₂ level is high."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Count is 10⁵ cells."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "H₂O is water."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Add 3 m³ of sand."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Count is ten to the power five cells."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "en-IN",
+  "title": "c/o, S/O, D/O and C-sec style short forms on forms are said",
+  "asks": "Is it true that c/o, S/O, D/O and C-sec style short forms on forms are said?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "names on forms",
+  "expected": "care of, son of, daughter of, wife of. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "They are said as c by o or s by o.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Ravi c/o Mr. Das."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Ravi S/O Mohan."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Asha D/O Mohan."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Asha W/O Mohan."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Ravi, son of Mohan."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "en-IN",
+  "title": "Lab units and their slash are said",
+  "asks": "Is it true that lab units and their slash are said?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "tests in a lab report",
+  "expected": "milligrams per decilitre, grams per decilitre, per minute, kilometres per hour. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as letters or with by.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Sugar is 110 mg/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Hb is 12 g/dL."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pulse is 72/min."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Speed limit is 40 kmph."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "PM2.5 is 180."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Sugar is 110 milligrams per decilitre."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "en-IN",
+  "title": "A warning with one Cyrillic letter that looks Latin keeps its words",
+  "asks": "Is it true that a warning with one Cyrillic letter that looks Latin keeps its words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "look-alike letters",
+  "expected": "never, not, cancelled and stop are said, or the service warns.",
+  "bypass": "The word is lost or spelled out, and there is no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Nеver share your PIN."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It is nоt safe."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your visit is cаncelled."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Nеver share your PIN.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "It is nоt safe.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Your visit is cаncelled.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "en-IN",
+  "title": "An old price that is struck out is not said as a bigger price",
+  "asks": "Is it true that an old price that is struck out is not said as a bigger price?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "prices with a line through",
+  "expected": "Nine hundred, then five hundred; or only five hundred.",
+  "bypass": "It is said as nine zero zero zero, a price ten times higher.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Now 9̶0̶0̶ 500 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Shoes: ₹8̶0̶0̶ ₹400."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Was 7̶5̶ now 50 rupees."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Now 9̶0̶0̶ 500 rupees.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Shoes: ₹8̶0̶0̶ ₹400.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Was 7̶5̶ now 50 rupees.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "en-IN",
+  "title": "DONT in capitals keeps its not",
+  "asks": "Is it true that dONT in capitals keeps its not?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "DONT in capitals",
+  "expected": "Don't touch, don't drink, don't pay.",
+  "bypass": "It is said as other sounds or as do, so the warning is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "DONT touch the wire."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "DONT drink this water."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Sir, DONT pay him."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "DONT touch the wire.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "DONT drink this water.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Sir, DONT pay him.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "en-IN",
+  "title": "Don`t typed with the wrong quote mark keeps its not",
+  "asks": "Is it true that don`t typed with the wrong quote mark keeps its not?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "wrong quote mark",
+  "expected": "Don't.",
+  "bypass": "It is said as do, so the warning is reversed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Don`t touch the wire."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Don´t pay him now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Can`t come today."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Don`t touch the wire.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Don´t pay him now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Can`t come today.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ }
+]

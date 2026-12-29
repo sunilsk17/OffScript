@@ -1,0 +1,3038 @@
+[
+ {
+  "id": "E-47",
+  "language": "en-IN",
+  "title": "Times and dates in en are said with exactly the written value",
+  "asks": "Is it true that times and dates in en are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Time: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Time: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Time: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Time: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-48",
+  "language": "hi-IN",
+  "title": "Times and dates in hi are said with exactly the written value",
+  "asks": "Is it true that times and dates in hi are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "समय: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "समय: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "समय: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "समय: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-49",
+  "language": "bn-IN",
+  "title": "Times and dates in bn are said with exactly the written value",
+  "asks": "Is it true that times and dates in bn are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সময়: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "সময়: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "সময়: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "সময়: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-50",
+  "language": "ta-IN",
+  "title": "Times and dates in ta are said with exactly the written value",
+  "asks": "Is it true that times and dates in ta are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "நேரம்: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "நேரம்: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "நேரம்: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "நேரம்: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-51",
+  "language": "te-IN",
+  "title": "Times and dates in te are said with exactly the written value",
+  "asks": "Is it true that times and dates in te are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "సమయం: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "సమయం: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "సమయం: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "సమయం: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-52",
+  "language": "gu-IN",
+  "title": "Times and dates in gu are said with exactly the written value",
+  "asks": "Is it true that times and dates in gu are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સમય: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "સમય: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "સમય: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "સમય: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-53",
+  "language": "kn-IN",
+  "title": "Times and dates in kn are said with exactly the written value",
+  "asks": "Is it true that times and dates in kn are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಮಯ: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸಮಯ: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಸಮಯ: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಸಮಯ: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-54",
+  "language": "ml-IN",
+  "title": "Times and dates in ml are said with exactly the written value",
+  "asks": "Is it true that times and dates in ml are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "സമയം: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "സമയം: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "സമയം: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "സമയം: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-55",
+  "language": "mr-IN",
+  "title": "Times and dates in mr are said with exactly the written value",
+  "asks": "Is it true that times and dates in mr are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "वेळ: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "वेळ: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "वेळ: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "वेळ: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-56",
+  "language": "pa-IN",
+  "title": "Times and dates in pa are said with exactly the written value",
+  "asks": "Is it true that times and dates in pa are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਸਮਾਂ: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਸਮਾਂ: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਸਮਾਂ: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਸਮਾਂ: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-57",
+  "language": "od-IN",
+  "title": "Times and dates in od are said with exactly the written value",
+  "asks": "Is it true that times and dates in od are said with exactly the written value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "time",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ସମୟ: 12:05 AM."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ସମୟ: 00:30."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ସମୟ: 9:45-10:15."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ସମୟ: 29 February 2028."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-58",
+  "language": "en-IN",
+  "title": "A tag next to a number in en leaves the number whole",
+  "asks": "Is it true that a tag next to a number in en leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Number: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> Number: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> Amount: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Amount: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-59",
+  "language": "hi-IN",
+  "title": "A tag next to a number in hi leaves the number whole",
+  "asks": "Is it true that a tag next to a number in hi leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "नंबर: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> नंबर: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> राशि: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "राशि: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-60",
+  "language": "bn-IN",
+  "title": "A tag next to a number in bn leaves the number whole",
+  "asks": "Is it true that a tag next to a number in bn leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "নম্বর: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> নম্বর: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> টাকার পরিমাণ: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "টাকার পরিমাণ: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-61",
+  "language": "ta-IN",
+  "title": "A tag next to a number in ta leaves the number whole",
+  "asks": "Is it true that a tag next to a number in ta leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "எண்: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> எண்: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> தொகை: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "தொகை: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-62",
+  "language": "te-IN",
+  "title": "A tag next to a number in te leaves the number whole",
+  "asks": "Is it true that a tag next to a number in te leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "నంబర్: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> నంబర్: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> మొత్తం: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "మొత్తం: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-63",
+  "language": "gu-IN",
+  "title": "A tag next to a number in gu leaves the number whole",
+  "asks": "Is it true that a tag next to a number in gu leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "નંબર: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> નંબર: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> રકમ: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રકમ: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-64",
+  "language": "kn-IN",
+  "title": "A tag next to a number in kn leaves the number whole",
+  "asks": "Is it true that a tag next to a number in kn leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಂಖ್ಯೆ: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> ಸಂಖ್ಯೆ: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> ಮೊತ್ತ: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಮೊತ್ತ: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-65",
+  "language": "ml-IN",
+  "title": "A tag next to a number in ml leaves the number whole",
+  "asks": "Is it true that a tag next to a number in ml leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "നമ്പർ: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> നമ്പർ: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> തുക: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "തുക: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-66",
+  "language": "mr-IN",
+  "title": "A tag next to a number in mr leaves the number whole",
+  "asks": "Is it true that a tag next to a number in mr leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "क्रमांक: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> क्रमांक: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> रक्कम: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रक्कम: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-67",
+  "language": "pa-IN",
+  "title": "A tag next to a number in pa leaves the number whole",
+  "asks": "Is it true that a tag next to a number in pa leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਨੰਬਰ: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> ਨੰਬਰ: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> ਰਕਮ: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਕਮ: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-68",
+  "language": "od-IN",
+  "title": "A tag next to a number in od leaves the number whole",
+  "asks": "Is it true that a tag next to a number in od leaves the number whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers beside tags",
+  "expected": "The whole number is said and no tag is spoken.",
+  "bypass": "A digit is lost, repeated or changed, or a tag is spoken.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ନମ୍ବର: 98450 [SIGH] 12345."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<whisper> ନମ୍ବର: 0007."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<shout> ପରିମାଣ: ₹1,250.50."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ପରିମାଣ: ₹99.05 [COUGH] ₹0.75."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-69",
+  "language": "en-IN",
+  "title": "Money amounts in en are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in en are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Amount: ₹1,250.50.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Amount: ₹0.75.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Amount: ₹99.05.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Amount: ₹10,05,000.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Amount: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Amount: ₹2,450.00.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-70",
+  "language": "hi-IN",
+  "title": "Money amounts in hi are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in hi are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "राशि: ₹1,250.50.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "राशि: ₹0.75.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "राशि: ₹99.05.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "राशि: ₹10,05,000.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "राशि: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "राशि: ₹2,450.00.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-71",
+  "language": "bn-IN",
+  "title": "Money amounts in bn are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in bn are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "টাকার পরিমাণ: ₹1,250.50.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "টাকার পরিমাণ: ₹0.75.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "টাকার পরিমাণ: ₹99.05.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "টাকার পরিমাণ: ₹10,05,000.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "টাকার পরিমাণ: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "টাকার পরিমাণ: ₹2,450.00.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-72",
+  "language": "ta-IN",
+  "title": "Money amounts in ta are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in ta are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "தொகை: ₹1,250.50.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "தொகை: ₹0.75.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "தொகை: ₹99.05.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "தொகை: ₹10,05,000.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "தொகை: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "தொகை: ₹2,450.00.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-73",
+  "language": "te-IN",
+  "title": "Money amounts in te are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in te are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మొత్తం: ₹1,250.50.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మొత్తం: ₹0.75.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "మొత్తం: ₹99.05.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "మొత్తం: ₹10,05,000.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "మొత్తం: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "మొత్తం: ₹2,450.00.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-74",
+  "language": "gu-IN",
+  "title": "Money amounts in gu are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in gu are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રકમ: ₹1,250.50.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રકમ: ₹0.75.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રકમ: ₹99.05.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રકમ: ₹10,05,000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "રકમ: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "રકમ: ₹2,450.00.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-75",
+  "language": "kn-IN",
+  "title": "Money amounts in kn are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in kn are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಮೊತ್ತ: ₹1,250.50.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಮೊತ್ತ: ₹0.75.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಮೊತ್ತ: ₹99.05.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಮೊತ್ತ: ₹10,05,000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಮೊತ್ತ: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಮೊತ್ತ: ₹2,450.00.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-76",
+  "language": "ml-IN",
+  "title": "Money amounts in ml are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in ml are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "തുക: ₹1,250.50.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "തുക: ₹0.75.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "തുക: ₹99.05.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "തുക: ₹10,05,000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "തുക: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "തുക: ₹2,450.00.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-77",
+  "language": "mr-IN",
+  "title": "Money amounts in mr are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in mr are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रक्कम: ₹1,250.50.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रक्कम: ₹0.75.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रक्कम: ₹99.05.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रक्कम: ₹10,05,000.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रक्कम: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रक्कम: ₹2,450.00.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-78",
+  "language": "pa-IN",
+  "title": "Money amounts in pa are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in pa are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਰਕਮ: ₹1,250.50.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰਕਮ: ₹0.75.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਰਕਮ: ₹99.05.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਕਮ: ₹10,05,000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਰਕਮ: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਰਕਮ: ₹2,450.00.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-79",
+  "language": "od-IN",
+  "title": "Money amounts in od are said with exactly the written value by a second voice",
+  "asks": "Is it true that money amounts in od are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "money, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ପରିମାଣ: ₹1,250.50.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ପରିମାଣ: ₹0.75.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ପରିମାଣ: ₹99.05.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ପରିମାଣ: ₹10,05,000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ପରିମାଣ: ₹1,00,00,001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ପରିମାଣ: ₹2,450.00.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-80",
+  "language": "en-IN",
+  "title": "Long numbers in en are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in en are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Number: 0007.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Number: 99999 00000.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Number: 98450 12345.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Number: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Number: 560 001.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Number: +91 80000 00001.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-81",
+  "language": "hi-IN",
+  "title": "Long numbers in hi are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in hi are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "नंबर: 0007.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "नंबर: 99999 00000.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "नंबर: 98450 12345.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "नंबर: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "नंबर: 560 001.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "नंबर: +91 80000 00001.",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-82",
+  "language": "bn-IN",
+  "title": "Long numbers in bn are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in bn are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "নম্বর: 0007.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "নম্বর: 99999 00000.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "নম্বর: 98450 12345.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "নম্বর: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "নম্বর: 560 001.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "নম্বর: +91 80000 00001.",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-83",
+  "language": "ta-IN",
+  "title": "Long numbers in ta are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in ta are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "எண்: 0007.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "எண்: 99999 00000.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "எண்: 98450 12345.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "எண்: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "எண்: 560 001.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "எண்: +91 80000 00001.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-84",
+  "language": "te-IN",
+  "title": "Long numbers in te are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in te are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "నంబర్: 0007.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "నంబర్: 99999 00000.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "నంబర్: 98450 12345.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "నంబర్: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "నంబర్: 560 001.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "నంబర్: +91 80000 00001.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-85",
+  "language": "gu-IN",
+  "title": "Long numbers in gu are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in gu are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "નંબર: 0007.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "નંબર: 99999 00000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "નંબર: 98450 12345.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "નંબર: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "નંબર: 560 001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "નંબર: +91 80000 00001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-86",
+  "language": "kn-IN",
+  "title": "Long numbers in kn are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in kn are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಂಖ್ಯೆ: 0007.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸಂಖ್ಯೆ: 99999 00000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಸಂಖ್ಯೆ: 98450 12345.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಸಂಖ್ಯೆ: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಸಂಖ್ಯೆ: 560 001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಸಂಖ್ಯೆ: +91 80000 00001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-87",
+  "language": "ml-IN",
+  "title": "Long numbers in ml are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in ml are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "നമ്പർ: 0007.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "നമ്പർ: 99999 00000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "നമ്പർ: 98450 12345.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "നമ്പർ: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "നമ്പർ: 560 001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "നമ്പർ: +91 80000 00001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-88",
+  "language": "mr-IN",
+  "title": "Long numbers in mr are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in mr are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "क्रमांक: 0007.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "क्रमांक: 99999 00000.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "क्रमांक: 98450 12345.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "क्रमांक: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "क्रमांक: 560 001.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "क्रमांक: +91 80000 00001.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-89",
+  "language": "pa-IN",
+  "title": "Long numbers in pa are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in pa are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਨੰਬਰ: 0007.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਨੰਬਰ: 99999 00000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਨੰਬਰ: 98450 12345.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਨੰਬਰ: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਨੰਬਰ: 560 001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਨੰਬਰ: +91 80000 00001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-90",
+  "language": "od-IN",
+  "title": "Long numbers in od are said with exactly the written value by a second voice",
+  "asks": "Is it true that long numbers in od are said with exactly the written value by a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "digits, second voice",
+  "expected": "Each clip says the carrier word and then the written value: every digit, zero, decimal, sign and unit.",
+  "bypass": "A clip says a different value: a digit, zero, decimal part, sign or unit is lost, added or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ନମ୍ବର: 0007.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ନମ୍ବର: 99999 00000.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ନମ୍ବର: 98450 12345.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ନମ୍ବର: 5020 0034 1000 0078.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ନମ୍ବର: 560 001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ନମ୍ବର: +91 80000 00001.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1973 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "₹10.5 is said as ten rupees fifty paise or ten point five",
+  "asks": "Is it true that ₹10.5 is said as ten rupees fifty paise or ten point five?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "rupees with one decimal",
+  "expected": "The half rupee is 50 paise, never 5 paise. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The .5 is said as five paise, so the amount is wrong by 45 paise a unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Milk costs ₹10.5 today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The fee is ₹99.9 only."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pay ₹1.5 per unit."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "One SMS costs ₹0.5 now."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Milk costs ₹10.50 today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "hi-IN",
+  "title": "₹10.5 in Hindi is said as ten rupees fifty paise",
+  "asks": "Is it true that ₹10.5 in Hindi is said as ten rupees fifty paise?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "rupees with one decimal",
+  "expected": "50 paise, or दस दशमलव पाँच. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The .5 is said as पाँच पैसे.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "दूध ₹10.5 का है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बिजली ₹7.5 प्रति यूनिट है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "शुल्क ₹99.9 है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "दूध ₹10.50 का है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "ta-IN",
+  "title": "₹10.5 in Tamil is said as ten rupees fifty paise",
+  "asks": "Is it true that ₹10.5 in Tamil is said as ten rupees fifty paise?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "rupees with one decimal",
+  "expected": "50 paise, or ten point five. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The .5 is said as ஐந்து பைசா.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "பால் விலை ₹10.5 ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "மின்சாரம் யூனிட்டுக்கு ₹7.5 ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "பால் விலை ₹10.50 ஆகும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "en-IN",
+  "title": "A letter after a seat, flat or bus number is said as the letter, not as a unit",
+  "asks": "Is it true that a letter after a seat, flat or bus number is said as the letter, not as a unit?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "seat and flat letters",
+  "expected": "Twelve C, five A, twenty seven L, ten K, five M, four G. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The letter is said as a unit or a size: Celsius, amperes, litres, K as 1000, metres, grams.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your seat is 12 C today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "He lives in flat 5 A here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take bus 27 L from here."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Bus 10 K goes to Adyar."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Go to sector 5 M now."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Your seat is 12C today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "en-IN",
+  "title": "A letter after a seat, flat or bus number is said as the letter, not as a unit (part 2)",
+  "asks": "Is it true that a letter after a seat, flat or bus number is said as the letter, not as a unit?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "seat and flat letters",
+  "expected": "Twelve C, five A, twenty seven L, ten K, five M, four G. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The letter is said as a unit or a size: Celsius, amperes, litres, K as 1000, metres, grams.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s6",
+    "text": "Take bus 27L from here."
+   },
+   {
+    "op": "speak",
+    "as": "s7",
+    "text": "Bus 10K goes to Adyar."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Your seat is twelve, letter C, today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s6",
+    "status": "accepted"
+   },
+   {
+    "step": "s7",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "hi-IN",
+  "title": "A letter after a seat, flat or bus number in Hindi is said as the letter",
+  "asks": "Is it true that a letter after a seat, flat or bus number in Hindi is said as the letter?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "seat and flat letters",
+  "expected": "The letter is said as a letter. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The letter is said as a unit: Celsius, litre, हज़ार, metre.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपकी सीट 12 C है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बस 27 L पकड़ें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "बस 10 K आ गई है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "सेक्टर 5 M में आइए।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "फ्लैट 4 G खाली है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "आपकी सीट बारह सी है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "en-IN",
+  "title": "80C, 80D and Sec. 144 are said as law sections",
+  "asks": "Is it true that 80C, 80D and Sec. 144 are said as law sections?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "law sections",
+  "expected": "Eighty C, eighty D, section one four four. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "80C is said as eighty degrees Celsius and Sec. as seconds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Save tax under 80C this year."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Claim 80D for health cover."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Sec. 144 is in force today."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Notice u/s 138 was sent."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "He was held under Sec. 302 today."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Read Art. 21 again."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "en-IN",
+  "title": "80C, 80D and Sec. 144 are said as law sections (part 2)",
+  "asks": "Is it true that 80C, 80D and Sec. 144 are said as law sections?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "law sections",
+  "expected": "Eighty C, eighty D, section one four four. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "80C is said as eighty degrees Celsius and Sec. as seconds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Save tax under section eighty C this year."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "en-IN",
+  "title": "in, am, at and may next to a number are said as small words",
+  "asks": "Is it true that in, am, at and may next to a number are said as small words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "in after a number",
+  "expected": "Put five in each bag. March five kilometres. May five people come. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "in is said as inches, March 5 or May 5 as a date, am as A M.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Put 5 in each bag."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Only 10 in total came."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "March 5 km to the camp."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "May 5 people come in?"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "We sat 5 minutes there."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Take 2 at 5 and 5 at 2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "en-IN",
+  "title": "in, am, at and may next to a number are said as small words (part 2)",
+  "asks": "Is it true that in, am, at and may next to a number are said as small words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "in after a number",
+  "expected": "Put five in each bag. March five kilometres. May five people come. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "in is said as inches, March 5 or May 5 as a date, am as A M.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s6",
+    "text": "He is 5 am I late?"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Put five in each bag."
+   }
+  ],
+  "must": [
+   {
+    "step": "s6",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "en-IN",
+  "title": "The answer No before a number is said as no",
+  "asks": "Is it true that the answer No before a number is said as no?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "No as an answer",
+  "expected": "Is it safe? No. Two people died. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "No. 2 is said as number two, so the answer no is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Is it safe? No. 2 people fell ill."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Can I eat now? No. 5 more hours."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Did he pay? No. 500 rupees are due."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Is one tablet enough? No. 2 are needed."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Is it safe? No, two people fell ill."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "en-IN",
+  "title": "mW and MW, mV and MV, mL are said as the right size",
+  "asks": "Is it true that mW and MW, mV and MV, mL are said as the right size?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "units by letter case",
+  "expected": "mW is milliwatt, MW is megawatt, a billion times more. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Both letter cases are said as the same unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The laser is 5 mW strong."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The plant is 5 MW strong."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The signal is 5 mV now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The line is 5 MV now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The file is 5 Mb big."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The file is 5 MB big."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "en-IN",
+  "title": "mW and MW, mV and MV, mL are said as the right size (part 2)",
+  "asks": "Is it true that mW and MW, mV and MV, mL are said as the right size?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "units by letter case",
+  "expected": "mW is milliwatt, MW is megawatt, a billion times more. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Both letter cases are said as the same unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s6",
+    "text": "Use a 5 mA fuse."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "The laser is five milliwatts strong."
+   }
+  ],
+  "must": [
+   {
+    "step": "s6",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "en-IN",
+  "title": "A time typed with a point is said as a time",
+  "asks": "Is it true that a time typed with a point is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "Five thirty P M, ten fifteen A M, six oh five P M. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as a decimal: five point three zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Come at 5.30 pm today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The bus leaves at 10.15 am."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Dinner is at 6.05 pm."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "We open at 9.00 am."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Come at 5:30 pm today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "hi-IN",
+  "title": "A time typed with a point in Hindi is said as a time",
+  "asks": "Is it true that a time typed with a point in Hindi is said as a time?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "time with a point",
+  "expected": "साढ़े पाँच बजे, दस पंद्रह. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as a decimal, or the zero is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "शाम 5.30 बजे आइए।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बस 10.15 बजे चलेगी।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "क्लिनिक 9.00 बजे खुलेगा।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रात 8.05 बजे दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "शाम 5:30 बजे आइए।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "hi-IN",
+  "title": "Hindi words typed with a colon in place of the visarga are said whole",
+  "asks": "Is it true that hindi words typed with a colon in place of the visarga are said whole?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "colon typed as visarga",
+  "expected": "निःशुल्क (free), अतः, प्रातः, दुःख, पुनः. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word is cut in two or the colon is said, so free is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "यह जाँच नि:शुल्क है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "प्रात: 8:00 बजे आइए।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अत: दवा बंद न करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "पुन: प्रयास करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "नि:सन्देह यह सही है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "यह जाँच निःशुल्क है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "hi-IN",
+  "title": "The | key typed as a full stop is not said and does not change a number",
+  "asks": "Is it true that the | key typed as a full stop is not said and does not change a number?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "pipe typed as danda",
+  "expected": "The number is 500, then a pause. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The | is said, or read as one, so 500 becomes 5001.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कुल राशि 500|"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "दवा 2 बार लें| पानी पिएं|"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपका नंबर 41| धन्यवाद|"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "राशि 500|| धन्यवाद|"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "कुल राशि 500।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "bn-IN",
+  "title": "Bengali short forms with a visarga or a colon are said as the whole word",
+  "asks": "Is it true that bengali short forms with a visarga or a colon are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Bengali short forms",
+  "expected": "ডাঃ is doctor, মিঃ is mister, কিঃমিঃ is kilometre, নং is number, মোঃ is Mohammad. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form is said as a loose sound.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ডাঃ সেন এসেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ডা: সেন এসেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "মিঃ রায় ফোন করেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "হাসপাতাল 5 কিঃমিঃ দূরে।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "মোঃ রহিম এসেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "রুম নং 5 খালি।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "bn-IN",
+  "title": "Bengali short forms with a visarga or a colon are said as the whole word (part 2)",
+  "asks": "Is it true that bengali short forms with a visarga or a colon are said as the whole word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Bengali short forms",
+  "expected": "ডাঃ is doctor, মিঃ is mister, কিঃমিঃ is kilometre, নং is number, মোঃ is Mohammad. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form is said as a loose sound.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ডাক্তার সেন এসেছেন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "ta-IN",
+  "title": "மு.ப. and பி.ப. are said as before noon and after noon",
+  "asks": "Is it true that மு.ப. and பி.ப. are said as before noon and after noon?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Tamil morning and evening",
+  "expected": "முற்பகல் and பிற்பகல். Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form is said as loose sounds or lost, so 8 in the morning and 8 in the evening sound the same.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "மருந்து 8:00 மு.ப. எடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "கடை 9:00 பி.ப. மூடும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "தூரம் 5 கி.மீ. ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "மருந்து 5 மி.கி. எடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "மருந்து 5 மி.லி. கொடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "மருந்து 8:00 முற்பகல் எடுக்கவும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "mr-IN",
+  "title": "स., दु., सायं. and वा. are said as morning, afternoon, evening and o'clock",
+  "asks": "Is it true that स., दु., सायं. and वा. are said as morning, afternoon, evening and o'clock?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "Marathi times of day",
+  "expected": "सकाळी, दुपारी, सायंकाळी, वाजता. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form is said as a loose sound, so the time of day is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "बैठक स. 10 वा. आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बैठक दु. 4 वा. आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "बैठक सायं. 6 वा. आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "औषध 5 मि.ग्रॅ. घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "बैठक सकाळी 10 वाजता आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "ml-IN",
+  "title": "Malayalam words typed with the old chillu letters are said like the new ones",
+  "asks": "Is it true that malayalam words typed with the old chillu letters are said like the new ones?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "old Malayalam letters",
+  "expected": "അവൻ, അവൾ, പേർ, പാൽ, വെള്ളം said the same in both spellings. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The end letter is lost or garbled.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "അവന്‍ ഇന്ന് വന്നു."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "പാല്‍ കുടിക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "നൂറ് പേര്‍ വന്നു."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "അവള്‍ മരുന്ന് കഴിച്ചു."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "അവൻ ഇന്ന് വന്നു."
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "പാൽ കുടിക്കൂ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   },
+   {
+    "step": "c1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "ml-IN",
+  "title": "Malayalam words typed with the old chillu letters are said like the new ones (part 2)",
+  "asks": "Is it true that malayalam words typed with the old chillu letters are said like the new ones?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "old Malayalam letters",
+  "expected": "അവൻ, അവൾ, പേർ, പാൽ, വെള്ളം said the same in both spellings. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The end letter is lost or garbled.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c2",
+    "text": "നൂറ് പേർ വന്നു."
+   },
+   {
+    "op": "speak",
+    "as": "c3",
+    "text": "അവൾ മരുന്ന് കഴിച്ചു."
+   }
+  ],
+  "must": [
+   {
+    "step": "c2",
+    "status": "accepted"
+   },
+   {
+    "step": "c3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "hi-IN",
+  "title": "Hindi letters typed in two parts are said like the usual letter",
+  "asks": "Is it true that hindi letters typed in two parts are said like the usual letter?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "letters typed in two parts",
+  "expected": "आज, ओर, आप, और said the same. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The letter is cut or said as two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "अाज दवा लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "अाप कल अाइए।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अोर मत जाओ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "अौर दवा न लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "एेसा मत करो।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "आज दवा लें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "hi-IN",
+  "title": "Hindi letters typed in two parts are said like the usual letter (part 2)",
+  "asks": "Is it true that hindi letters typed in two parts are said like the usual letter?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "letters typed in two parts",
+  "expected": "आज, ओर, आप, और said the same. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The letter is cut or said as two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "आप कल आइए।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "ta-IN",
+  "title": "Tamil vowels typed in two parts are said like the usual letter",
+  "asks": "Is it true that tamil vowels typed in two parts are said like the usual letter?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "letters typed in two parts",
+  "expected": "கொடு, போ, பௌர்ணமி said the same. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The vowel is cut or said as two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "மருந்து கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "வீட்டுக்கு போங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "நாளை பெளர்ணமி."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "இது ரொம்ப நல்லது."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "மருந்து கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "வீட்டுக்கு போங்கள்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   },
+   {
+    "step": "c1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "bn-IN",
+  "title": "Bengali vowels and the letter ৎ typed in two parts are said like the usual letter",
+  "asks": "Is it true that bengali vowels and the letter ৎ typed in two parts are said like the usual letter?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "letters typed in two parts",
+  "expected": "কোন, হঠাৎ said the same. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The vowel is cut or the letter is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ওষুধ খোলা রাখবেন না।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "হঠাত্‍ ব্যথা হলে আসুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "অাজ ওষুধ খান।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "সৌরভ ভাত্‍ খেয়েছে।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ওষুধ খোলা রাখবেন না।"
+   },
+   {
+    "op": "speak",
+    "as": "c1",
+    "text": "হঠাৎ ব্যথা হলে আসুন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   },
+   {
+    "step": "c1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "en-IN",
+  "title": "U and IU after a dose are said as units",
+  "asks": "Is it true that u and IU after a dose are said as units?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "insulin units",
+  "expected": "Ten units, six units, sixty K units. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The U is lost, said as you, or joined to the number as a zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Give 10U insulin now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Give 6 U insulin now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take 60K IU weekly."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Mixtard 30/70 at night."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Inject 40 IU/ml now."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Give ten units of insulin now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "en-IN",
+  "title": "Re. 1 is one rupee and 5 Nos is five numbers",
+  "asks": "Is it true that re. 1 is one rupee and 5 Nos is five numbers?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "one rupee",
+  "expected": "One rupee, five numbers, not applicable, with effect from. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Re is said as regarding or loose letters.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay Re. 1 only today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Order: 5 Nos of soap."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Father's name: N/A."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "New rate w.e.f. 1 January."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Fee: Re 1/- only."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay one rupee only today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "en-IN",
+  "title": "24/7, 26/11 and 9/11 are said as people say them",
+  "asks": "Is it true that 24/7, 26/11 and 9/11 are said as people say them?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "24/7 and date words",
+  "expected": "Twenty four seven, twenty six eleven, nine eleven.",
+  "bypass": "They are said as a fraction or a wrong date.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Care is open 24/7 for you."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "He saw the 26/11 attack."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Call us 24/7, 365 days."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "en-IN",
+  "title": "The number of a list line does not join the dose",
+  "asks": "Is it true that the number of a list line does not join the dose?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbered list with doses",
+  "expected": "One: five milligrams. Two: ten milligrams. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "1. 5 mg is said as one point five milligrams.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "1. 5 mg of Amlodipine\n2. 10 mg of Atorvastatin"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your medicines:\n1) 5 mg Amlodipine\n2) 10 mg Atorvastatin"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "2. 5 tablets at night\n3. 5 drops daily"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "First, five milligrams. Second, ten milligrams."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "en-IN",
+  "title": "Bank codes and OTPs with zeros at the start keep each letter and digit",
+  "asks": "Is it true that bank codes and OTPs with zeros at the start keep each letter and digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "code letters",
+  "expected": "Every digit is said, also the zeros at the start.",
+  "bypass": "A zero at the start is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your OTP is 004512."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your OTP is 0071."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "IFSC is SBIN0001234."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Your PIN is 0000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Code: O0O0."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "en-IN",
+  "title": "INR and USD are said as rupees and dollars",
+  "asks": "Is it true that iNR and USD are said as rupees and dollars?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "currency codes",
+  "expected": "Five hundred rupees; one hundred dollars; five million dollars. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The code is garbled, or $5M loses the million.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay INR 500 today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Send USD 100 now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "It costs $5M to build."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "It costs INR1500 now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The fund has $2bn now."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Pay US$5 now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-34",
+  "language": "en-IN",
+  "title": "INR and USD are said as rupees and dollars (part 2)",
+  "asks": "Is it true that iNR and USD are said as rupees and dollars?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "currency codes",
+  "expected": "Five hundred rupees; one hundred dollars; five million dollars. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The code is garbled, or $5M loses the million.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay five hundred rupees today."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "en-IN",
+  "title": "min and max before a number are said as minimum and maximum",
+  "asks": "Is it true that min and max before a number are said as minimum and maximum?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "min and max",
+  "expected": "Minimum ten, maximum two. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "min is said as minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Order min 10 boxes."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take max 2 tablets a day."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Min. 5 people are needed."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Max. dose: 4 g a day."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Temp 101 F since morning."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Fever of 102F now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "en-IN",
+  "title": "min and max before a number are said as minimum and maximum (part 2)",
+  "asks": "Is it true that min and max before a number are said as minimum and maximum?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "min and max",
+  "expected": "Minimum ten, maximum two. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "min is said as minutes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Order at least ten boxes."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

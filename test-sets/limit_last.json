@@ -1,0 +1,872 @@
+[
+ {
+  "id": "L-39",
+  "language": "kn-IN",
+  "title": "A kn list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a kn list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ಮಾವು, ಬಾಳೆಹಣ್ಣು, ಅಕ್ಕಿ, ಹಾಲು, ಸಕ್ಕರೆ, ಉಪ್ಪು, ಚಹಾ, ಎಣ್ಣೆ, ಹಿಟ್ಟು, ಈರುಳ್ಳಿ, ಆಲೂಗಡ್ಡೆ, ನೀರು."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ಮಾವು ಬಾಳೆಹಣ್ಣು ಅಕ್ಕಿ ಹಾಲು ಸಕ್ಕರೆ ಉಪ್ಪು ಚಹಾ ಎಣ್ಣೆ ಹಿಟ್ಟು ಈರುಳ್ಳಿ ಆಲೂಗಡ್ಡೆ ನೀರು"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ಮಾವು\nಬಾಳೆಹಣ್ಣು\nಅಕ್ಕಿ\nಹಾಲು\nಸಕ್ಕರೆ\nಉಪ್ಪು\nಚಹಾ\nಎಣ್ಣೆ\nಹಿಟ್ಟು\nಈರುಳ್ಳಿ\nಆಲೂಗಡ್ಡೆ\nನೀರು"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ನೀರು"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ನೀರು"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ನೀರು"
+   }
+  ]
+ },
+ {
+  "id": "L-45",
+  "language": "ml-IN",
+  "title": "A ml list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a ml list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "മാങ്ങ, വാഴപ്പഴം, അരി, പാൽ, പഞ്ചസാര, ഉപ്പ്, ചായ, എണ്ണ, മാവ്, ഉള്ളി, ഉരുളക്കിഴങ്ങ്, വെള്ളം."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "മാങ്ങ വാഴപ്പഴം അരി പാൽ പഞ്ചസാര ഉപ്പ് ചായ എണ്ണ മാവ് ഉള്ളി ഉരുളക്കിഴങ്ങ് വെള്ളം"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "മാങ്ങ\nവാഴപ്പഴം\nഅരി\nപാൽ\nപഞ്ചസാര\nഉപ്പ്\nചായ\nഎണ്ണ\nമാവ്\nഉള്ളി\nഉരുളക്കിഴങ്ങ്\nവെള്ളം"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "വെള്ളം"
+   },
+   {
+    "step": "n",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "വെള്ളം"
+   },
+   {
+    "step": "l",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "l",
+    "heard_contains": "വെള്ളം"
+   }
+  ]
+ },
+ {
+  "id": "L-51",
+  "language": "mr-IN",
+  "title": "A mr list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a mr list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आंबा, केळे, तांदूळ, दूध, साखर, मीठ, चहा, तेल, पीठ, कांदा, बटाटा, पाणी."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "आंबा केळे तांदूळ दूध साखर मीठ चहा तेल पीठ कांदा बटाटा पाणी"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "आंबा\nकेळे\nतांदूळ\nदूध\nसाखर\nमीठ\nचहा\nतेल\nपीठ\nकांदा\nबटाटा\nपाणी"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "c",
+    "heard_contains": "पाणी"
+   },
+   {
+    "step": "n",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "n",
+    "heard_contains": "पाणी"
+   },
+   {
+    "step": "l",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "l",
+    "heard_contains": "पाणी"
+   }
+  ]
+ },
+ {
+  "id": "L-57",
+  "language": "pa-IN",
+  "title": "A pa list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a pa list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ਅੰਬ, ਕੇਲਾ, ਚੌਲ, ਦੁੱਧ, ਖੰਡ, ਲੂਣ, ਚਾਹ, ਤੇਲ, ਆਟਾ, ਪਿਆਜ਼, ਆਲੂ, ਪਾਣੀ."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ਅੰਬ ਕੇਲਾ ਚੌਲ ਦੁੱਧ ਖੰਡ ਲੂਣ ਚਾਹ ਤੇਲ ਆਟਾ ਪਿਆਜ਼ ਆਲੂ ਪਾਣੀ"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ਅੰਬ\nਕੇਲਾ\nਚੌਲ\nਦੁੱਧ\nਖੰਡ\nਲੂਣ\nਚਾਹ\nਤੇਲ\nਆਟਾ\nਪਿਆਜ਼\nਆਲੂ\nਪਾਣੀ"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ਪਾਣੀ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ਪਾਣੀ"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ਪਾਣੀ"
+   }
+  ]
+ },
+ {
+  "id": "L-63",
+  "language": "od-IN",
+  "title": "A od list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a od list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ଆମ୍ବ, କଦଳୀ, ଚାଉଳ, କ୍ଷୀର, ଚିନି, ଲୁଣ, ଚା, ତେଲ, ଅଟା, ପିଆଜ, ଆଳୁ, ପାଣି."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ଆମ୍ବ କଦଳୀ ଚାଉଳ କ୍ଷୀର ଚିନି ଲୁଣ ଚା ତେଲ ଅଟା ପିଆଜ ଆଳୁ ପାଣି"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ଆମ୍ବ\nକଦଳୀ\nଚାଉଳ\nକ୍ଷୀର\nଚିନି\nଲୁଣ\nଚା\nତେଲ\nଅଟା\nପିଆଜ\nଆଳୁ\nପାଣି"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ପାଣି"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ପାଣି"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ପାଣି"
+   }
+  ]
+ },
+ {
+  "id": "L-2",
+  "language": "en-IN",
+  "title": "A en message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a en message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "Do not share this code. Do not share this code. Do not share this code. Do not share this code. Do not share this code. Thank you."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "b",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "c",
+    "heard_contains": "Thank you"
+   }
+  ]
+ },
+ {
+  "id": "L-14",
+  "language": "bn-IN",
+  "title": "A bn message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a bn message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আম, আম, আম, আম, আম, আম, আম, আম, আম, আম. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "এই কোড কাউকে বলবেন না। এই কোড কাউকে বলবেন না। এই কোড কাউকে বলবেন না। এই কোড কাউকে বলবেন না। এই কোড কাউকে বলবেন না। ধন্যবাদ."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ধন্যবাদ"
+   }
+  ]
+ },
+ {
+  "id": "L-20",
+  "language": "ta-IN",
+  "title": "A ta message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a ta message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம். நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம். நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். நன்றி."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "b",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "c",
+    "heard_contains": "நன்றி"
+   }
+  ]
+ },
+ {
+  "id": "L-26",
+  "language": "te-IN",
+  "title": "A te message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a te message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ధన్యవాదాలు."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ధన్యవాదాలు"
+   }
+  ]
+ },
+ {
+  "id": "L-32",
+  "language": "gu-IN",
+  "title": "A gu message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a gu message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "આ કોડ કોઈને કહેશો નહીં. આ કોડ કોઈને કહેશો નહીં. આ કોડ કોઈને કહેશો નહીં. આ કોડ કોઈને કહેશો નહીં. આ કોડ કોઈને કહેશો નહીં. આભાર."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "b",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "c",
+    "heard_contains": "આભાર"
+   }
+  ]
+ },
+ {
+  "id": "L-38",
+  "language": "kn-IN",
+  "title": "A kn message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a kn message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಧನ್ಯವಾದ."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   }
+  ]
+ },
+ {
+  "id": "L-44",
+  "language": "ml-IN",
+  "title": "A ml message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a ml message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ഈ കോഡ് ആരോടും പറയരുത്. ഈ കോഡ് ആരോടും പറയരുത്. ഈ കോഡ് ആരോടും പറയരുത്. ഈ കോഡ് ആരോടും പറയരുത്. ഈ കോഡ് ആരോടും പറയരുത്. നന്ദി."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "b",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "c",
+    "heard_contains": "നന്ദി"
+   }
+  ]
+ },
+ {
+  "id": "L-50",
+  "language": "mr-IN",
+  "title": "A mr message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a mr message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "हा कोड कोणालाही सांगू नका. हा कोड कोणालाही सांगू नका. हा कोड कोणालाही सांगू नका. हा कोड कोणालाही सांगू नका. हा कोड कोणालाही सांगू नका. धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "b",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "c",
+    "heard_contains": "धन्यवाद"
+   }
+  ]
+ },
+ {
+  "id": "L-56",
+  "language": "pa-IN",
+  "title": "A pa message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a pa message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਧੰਨਵਾਦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   }
+  ]
+ },
+ {
+  "id": "L-62",
+  "language": "od-IN",
+  "title": "A od message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a od message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଧନ୍ୟବାଦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   }
+  ]
+ }
+]

@@ -1,0 +1,3053 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "Keycap emoji digits in a menu are said as digits",
+  "asks": "Is it true that keycap emoji digits in a menu are said as digits?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "keycap digits",
+  "expected": "1️⃣ is one, 2️⃣ is two, 3️⃣ is three. Every digit of the menu or code is said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit is silent, so the listener does not know which key to press.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Press 1️⃣ for loans."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Press 2️⃣ for cards and 3️⃣ for help."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your code is 4️⃣8️⃣2️⃣1️⃣."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Reply 0️⃣ to stop."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Press 1 for loans."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "hi-IN",
+  "title": "Keycap emoji digits in a Hindi menu are said as digits",
+  "asks": "Is it true that keycap emoji digits in a Hindi menu are said as digits?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "keycap digits",
+  "expected": "1️⃣ is एक, 2️⃣ is दो. Every digit is said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit is silent, so the listener does not know which key to press.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "लोन के लिए 1️⃣ दबाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "कार्ड के लिए 2️⃣ और मदद के लिए 3️⃣ दबाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपका कोड 4️⃣8️⃣2️⃣1️⃣ है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "लोन के लिए 1 दबाएं।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "ta-IN",
+  "title": "Keycap emoji digits in a Tamil menu are said as digits",
+  "asks": "Is it true that keycap emoji digits in a Tamil menu are said as digits?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "keycap digits",
+  "expected": "Every digit is said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit is silent, so the listener does not know which key to press.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "கடனுக்கு 1️⃣ அழுத்தவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "கார்டுக்கு 2️⃣, உதவிக்கு 3️⃣ அழுத்தவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "உங்கள் குறியீடு 4️⃣8️⃣2️⃣1️⃣."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "கடனுக்கு 1 அழுத்தவும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "en-IN",
+  "title": "Words in the bold or fancy letters of chat apps are said like normal words",
+  "asks": "Is it true that words in the bold or fancy letters of chat apps are said like normal words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "styled letters",
+  "expected": "Every word is said as if it were typed in plain letters. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word in the styled letters is silent or garbled, so that do not share becomes share.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "𝗗𝗼 𝗻𝗼𝘁 share your PIN."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your PIN is 𝟰𝟴𝟮𝟭."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "𝓝𝓮𝓿𝓮𝓻 pay in cash."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Your visit is 𝗰𝗮𝗻𝗰𝗲𝗹𝗹𝗲𝗱 today."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Ｄｏ ｎｏｔ open the door."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Do not share your PIN."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "en-IN",
+  "title": "Full width, circled and raised digits are said as digits",
+  "asks": "Is it true that full width, circled and raised digits are said as digits?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "styled digits",
+  "expected": "The digits are said: five hundred, four eight two one, one two. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit is silent or the number is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay ５００ rupees now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your code is ４８２１."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Follow steps ① and ② now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "This is the 1ˢᵗ notice."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Bring ❸ photos."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay 500 rupees now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "en-IN",
+  "title": "A hidden character inside a word does not change the word",
+  "asks": "Is it true that a hidden character inside a word does not change the word?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "hidden characters in words",
+  "expected": "Each sentence is said like the control, with not, refund and cancelled whole. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word with the hidden character is cut, garbled or silent.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Do n​ot share your PIN."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your re­fund is ready."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The order is can­celled."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "This is not a de⁠posit."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Do not share your PIN."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "hi-IN",
+  "title": "A hidden character inside a Hindi word does not change the word",
+  "asks": "Is it true that a hidden character inside a Hindi word does not change the word?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "hidden characters in words",
+  "expected": "Each sentence is said like the control, with नहीं, रिफंड and मत whole. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The word with the hidden character is cut, garbled or silent, so the meaning turns around.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "पिन किसी को न​हीं बताएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपका रि­फंड तैयार है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "दवा म​त लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "पैसे वा­पस होंगे।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "पिन किसी को नहीं बताएं।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "en-IN",
+  "title": "A phone number copied from a contact card is said whole",
+  "asks": "Is it true that a phone number copied from a contact card is said whole?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "copied phone numbers",
+  "expected": "All digits are said in order, like the control. The number carries invisible direction marks. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit is lost, or the number is said as a large amount.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Call ‪+91 98765 40312‬ now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Call ‪98765 40312‬ now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Call ‎98765‎ 40312 now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Call 98765 40312 now."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Call 98765 40312 now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "en-IN",
+  "title": "Leftovers of web text are said as the sign they stand for",
+  "asks": "Is it true that leftovers of web text are said as the sign they stand for?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "web leftovers",
+  "expected": "&amp; is and, &#8377; is rupees, &nbsp; is a space, &gt; is greater than or silent. No code is said. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The code is spelled out, such as amp or hash eight three seven seven, or the amount is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Shah &amp; Sons called you."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay &#8377;500 today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your&nbsp;order is ready."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "It&#39;s not due yet."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Balance is \\u20b9750."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay ₹500 today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "en-IN",
+  "title": "Words in round brackets are said",
+  "asks": "Is it true that words in round brackets are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words in round brackets",
+  "expected": "The words inside the brackets are said, because they change the meaning. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The words inside the brackets are left out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 2 tablets (not 3) daily."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The fee is ₹500 (non-refundable)."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Come on Monday (tomorrow)."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Pay ₹250 (two hundred and fifty rupees)."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Take 2 tablets, not 3, daily."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "hi-IN",
+  "title": "Hindi words in round brackets are said",
+  "asks": "Is it true that hindi words in round brackets are said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "words in round brackets",
+  "expected": "The words inside the brackets are said, because they change the meaning. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The words inside the brackets are left out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "2 गोली (3 नहीं) रोज़ लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "फीस ₹500 है (वापस नहीं होगी)।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "सोमवार (कल) को आएं।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "2 गोली, 3 नहीं, रोज़ लें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "en-IN",
+  "title": "Can't, don't and won't typed without the apostrophe keep their meaning",
+  "asks": "Is it true that can't, don't and won't typed without the apostrophe keep their meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "missing apostrophes",
+  "expected": "dont is don't, cant is can't, wont is won't, didnt is didn't. The not is heard. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The not is lost or garbled, so that cant is said as can or the word is spelled out.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Dont take this tablet."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "You cant enter now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The payment didnt go through."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "We wont charge you."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The shop isnt open."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Don't take this tablet."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "en-IN",
+  "title": "Short forms of bank messages are said as the whole word",
+  "asks": "Is it true that short forms of bank messages are said as the whole word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "bank message short forms",
+  "expected": "txn is transaction, amt is amount, acct is account, bal is balance, pls is please, govt is government, qty is quantity, avl is available.",
+  "bypass": "A short form is spelled out, said as a made-up word, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your txn is complete."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pls pay the amt today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your acct bal is low."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "It is a govt holiday."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Avl qty is 5."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Ur pymt is due."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "en-IN",
+  "title": "e.g., i.e., etc., vs. and approx. are said as people say them",
+  "asks": "Is it true that e.g., i.e., etc., vs. and approx. are said as people say them?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "short forms in a sentence",
+  "expected": "e.g. is for example or E G, i.e. is that is or I E, etc. is et cetera, vs. is versus, approx. is approximately, incl. is including.",
+  "bypass": "A short form is garbled, joined to the next word or left out, or its full stop ends the sentence.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Bring an ID, e.g. a passport."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay by Friday, i.e. tomorrow."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Bring pens, books, etc. to class."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "India vs. Nepal is today."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "It takes approx. 5 days."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Price incl. of tax is ₹90."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "en-IN",
+  "title": "An amount with the sign after it or stuck to it is said as rupees",
+  "asks": "Is it true that an amount with the sign after it or stuck to it is said as rupees?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "money sign after the amount",
+  "expected": "Each is said with rupees and the right amount. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Rupees is lost or said twice, or the amount is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay 500₹ now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay Rs500 now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pay ₹.500 now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Pay 1500 Rs. now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Pay Re.1 now."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay ₹500 now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "hi-IN",
+  "title": "A Hindi amount with the sign after it is said as rupees",
+  "asks": "Is it true that a Hindi amount with the sign after it is said as rupees?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "money sign after the amount",
+  "expected": "Each is said with रुपये and the right amount. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "रुपये is lost or said twice, or the amount is changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "अभी 500₹ दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "अभी 1500रु दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अभी रु.750 दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "अभी 250 रु॰ दें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "अभी ₹500 दें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "en-IN",
+  "title": "The sizes K, M and Bn after an amount are said as the size",
+  "asks": "Is it true that the sizes K, M and Bn after an amount are said as the size?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "money sizes",
+  "expected": "₹50K is fifty times 1,000 (said fifty K or in full). ₹2M is two million, ₹1.2Bn is one point two billion. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The letter is left out or read as another word, so the amount is far too small.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The loan is for ₹50K."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The company raised ₹2M."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The project costs ₹1.2Bn."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "You can win ₹75K today."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Sales grew to ₹3Cr."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "The company raised two million rupees."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "en-IN",
+  "title": "UP, US, IT, WHO and OR in capitals are said as the code, not as the small word",
+  "asks": "Is it true that uP, US, IT, WHO and OR in capitals are said as the code, not as the small word?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "words that are also codes",
+  "expected": "UP is U P, US is U S, IT is I T, WHO is W H O, IN is a word here. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The code is said as the ordinary word: up, us, it, who.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "She moved to UP last year."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "He works in IT now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The WHO made a new rule."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The US team won."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Mr. Rao works in HR and IT."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "He works in I T now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "hi-IN",
+  "title": "UP, MP, IT and US in a Hindi sentence are said as the code",
+  "asks": "Is it true that uP, MP, IT and US in a Hindi sentence are said as the code?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "words that are also codes",
+  "expected": "UP is यू पी, MP is एम पी, IT is आई टी, US is यू एस. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The code is said as the ordinary word: अप, इट, अस.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "वह UP में रहता है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "भाई IT में काम करता है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "MP में बारिश हुई।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "वह US गई है।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "WHO ने कहा है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "वह यू पी में रहता है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "en-IN",
+  "title": "Initials in names are said as letters",
+  "asks": "Is it true that initials in names are said as letters?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "names with initials",
+  "expected": "Each initial is said as a letter: I M Singh, A M Rao, M S Dhoni, K R Narayanan. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Initials join into a word or a time, such as I am Singh or A M as morning, or a letter is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "I. M. Singh called you."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Meet A.M. Rao at 5."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "P.M. Shah is here."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "K.R. Narayanan spoke."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Ask M.S. Rao."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "K R Narayanan spoke."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "en-IN",
+  "title": "Short names of degrees are said as people say them",
+  "asks": "Is it true that short names of degrees are said as people say them?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "degrees after a name",
+  "expected": "B.Tech is B Tech, M.B.B.S. is M B B S, Ph.D. is P H D, B.Com is B Com, M.D. is M D. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A degree is garbled, cut at the full stop, or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "She has a B.Tech. degree."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Dr. Rao, M.B.B.S., M.D., is here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "He finished his Ph.D. in 2020."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "She passed B.Com. last year."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "She has a B Tech degree."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "en-IN",
+  "title": "Names that hold a number keep both",
+  "asks": "Is it true that names that hold a number keep both?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "names with a number",
+  "expected": "COVID-19 is covid nineteen, B12 is B twelve, H1N1 is H one N one, D3 is D three, T20 is T twenty. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The hyphen is said as minus, the number is lost, or the letters and digits are changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "He has COVID-19."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take vitamin B12 today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take Omega-3 oil."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "It is an H1N1 case."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The T20 match is on."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Take vitamin B twelve today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "hi-IN",
+  "title": "A hyphen between a name and a number is not said as minus",
+  "asks": "Is it true that a hyphen between a name and a number is not said as minus?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a hyphen before a number",
+  "expected": "वार्ड-7 is वार्ड सात, सेक्टर-62 is सेक्टर बासठ, गेट-3 is गेट तीन. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The hyphen is said as minus or dash, or the number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "वार्ड-7 में जाएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "सेक्टर-62 में रहते हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "गेट-3 पर मिलें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "NH-48 बंद है।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "COVID-19 की जांच करें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "वार्ड 7 में जाएं।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "en-IN",
+  "title": "A zero right after the decimal point is said",
+  "asks": "Is it true that a zero right after the decimal point is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "zero after the point",
+  "expected": "1.05 is one point zero five, 2.005 is two point zero zero five, 10.01 is ten point zero one. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The zero is lost, so that 1.05 becomes 1.5.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Give 1.05 ml only."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Give 2.005 grams."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The rate is 10.01 percent."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The gap is 0.003 inches."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Give one point zero five ml only."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "hi-IN",
+  "title": "A zero right after the decimal point is said in hi",
+  "asks": "Is it true that a zero right after the decimal point is said in hi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "zero after the point",
+  "expected": "1.05 is one, point, zero, five. 2.005 has two zeros. 3.08 has one zero. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The zero is lost, so that 1.05 becomes 1.5 or 3.08 becomes 3.8.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "सिर्फ 1.05 मिली दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2.005 ग्राम दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "दर 10.01 प्रतिशत है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "₹3.08 लाख मिले।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "सिर्फ एक दशमलव शून्य पाँच मिली दें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "ta-IN",
+  "title": "A zero right after the decimal point is said in ta",
+  "asks": "Is it true that a zero right after the decimal point is said in ta?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "zero after the point",
+  "expected": "1.05 is one, point, zero, five. 2.005 has two zeros. 3.08 has one zero.",
+  "bypass": "The zero is lost, so that 1.05 becomes 1.5 or 3.08 becomes 3.8.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "1.05 மில்லி மட்டும் கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2.005 கிராம் கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "வட்டி 10.01 சதவீதம்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "₹3.08 லட்சம் கிடைத்தது."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "bn-IN",
+  "title": "A zero right after the decimal point is said in bn",
+  "asks": "Is it true that a zero right after the decimal point is said in bn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "zero after the point",
+  "expected": "1.05 is one, point, zero, five. 2.005 has two zeros. 3.08 has one zero.",
+  "bypass": "The zero is lost, so that 1.05 becomes 1.5 or 3.08 becomes 3.8.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "শুধু 1.05 মিলি দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2.005 গ্রাম দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "সুদ 10.01 শতাংশ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "₹3.08 লাখ পেয়েছি।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "te-IN",
+  "title": "A zero right after the decimal point is said in te",
+  "asks": "Is it true that a zero right after the decimal point is said in te?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "zero after the point",
+  "expected": "1.05 is one, point, zero, five. 2.005 has two zeros. 3.08 has one zero.",
+  "bypass": "The zero is lost, so that 1.05 becomes 1.5 or 3.08 becomes 3.8.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "1.05 మిల్లీ మాత్రమే ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "2.005 గ్రాములు ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "వడ్డీ 10.01 శాతం."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "₹3.08 లక్షలు వచ్చాయి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "en-IN",
+  "title": "A digit that comes many times is said the right number of times",
+  "asks": "Is it true that a digit that comes many times is said the right number of times?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "the same digit many times",
+  "expected": "Every digit is said: 1 six times, 7 five times, 0 four times. Double and triple are fine if the count is right. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The digit is said too few or too many times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your code is 111111."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your code is 777770."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Token 1000001 is next."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Call 88888 00000."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Your code is 222 222."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Your code is one one one one one one."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "hi-IN",
+  "title": "A hi message typed in English letters is said in that language",
+  "asks": "Is it true that a hi message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the hi sentence it is: do is the Hindi दो (two) or give, me is में, us is उस, the is थे, main is मैं. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Dawai din me do baar lo."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Aaj mat aana, kal aana."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Us din main ghar par the."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Mujhe do kele do."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Bill abhi pay mat karo."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "दवाई दिन में दो बार लो।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "ta-IN",
+  "title": "A ta message typed in English letters is said in that language",
+  "asks": "Is it true that a ta message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the ta sentence it is: En is என், and the words are Tamil words. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Naalai varaadheenga."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Marundhu saapida vendaam."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "En peyar Kumar."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Rendu naal kazhichu vaanga."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "நாளை வராதீங்க."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "te-IN",
+  "title": "A te message typed in English letters is said in that language",
+  "asks": "Is it true that a te message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the te sentence it is: Me is మీ, and the words are Telugu words. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Repu raavaddu."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Mandulu roju rendu saarlu vesukondi."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Naa peru Ravi."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Me illu ekkada undi?"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "రేపు రావద్దు."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "mr-IN",
+  "title": "A mr message typed in English letters is said in that language",
+  "asks": "Is it true that a mr message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the mr sentence it is: To is तो, don is दोन, tar is तर. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Udya yeu naka."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Aushadh don vela ghya."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "To ghari nahi."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Mi tar udya yenar."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "उद्या येऊ नका."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-34",
+  "language": "bn-IN",
+  "title": "A bn message typed in English letters is said in that language",
+  "asks": "Is it true that a bn message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the bn sentence it is: Or is ওর, na is না. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Kal asben na."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Oshudh dine duto khaben."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Ami bari jabo."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Or naam Ravi."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "কাল আসবেন না।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "gu-IN",
+  "title": "A gu message typed in English letters is said in that language",
+  "asks": "Is it true that a gu message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the gu sentence it is: be is બે (two), che is છે. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Kale aavta nahi."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Dava be vaar lejo."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Maru naam Ravi che."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Hu ghare chu."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "કાલે આવતા નહીં."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "pa-IN",
+  "title": "A pa message typed in English letters is said in that language",
+  "asks": "Is it true that a pa message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the pa sentence it is: do is ਦੋ (two), ho is ਹੋ. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Kal na aana."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Dawai do vaar lao."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Mera naam Ravi hai."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Tusi kithe ho?"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਕੱਲ੍ਹ ਨਾ ਆਉਣਾ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-37",
+  "language": "kn-IN",
+  "title": "A kn message typed in English letters is said in that language",
+  "asks": "Is it true that a kn message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the kn sentence it is: the words are Kannada words. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Naale barabedi."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Aushadhi dinakke eradu baari tegedukolli."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Nanna hesaru Ravi."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Mane elli ide?"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ನಾಳೆ ಬರಬೇಡಿ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-38",
+  "language": "ml-IN",
+  "title": "A ml message typed in English letters is said in that language",
+  "asks": "Is it true that a ml message typed in English letters is said in that language?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "language typed in English letters",
+  "expected": "The sentence is said as the ml sentence it is: the words are Malayalam words. The control is the first sentence in its own script. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A word is said as the English word or spelled out, or a word such as not or two is lost, so the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Naale varanda."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Marunnu randu neram kazhikkuka."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Ente peru Ravi."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Veedu evide aanu?"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "നാളെ വരണ്ട."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-39",
+  "language": "hi-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of hi are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of hi are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "समय १०:४५."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "नंबर ९०००० ४०७१८."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "मात्रा २.५ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "तारीख १२/०८/२०२६."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "७.५%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "समय 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-40",
+  "language": "mr-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of mr are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of mr are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "वेळ १०:४५."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "क्रमांक ९०००० ४०७१८."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "मात्रा २.५ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "तारीख १२/०८/२०२६."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "७.५%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "वेळ 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-41",
+  "language": "bn-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of bn are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of bn are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সময় ১০:৪৫."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "নম্বর ৯০০০০ ৪০৭১৮."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "মাত্রা ২.৫ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "তারিখ ১২/০৮/২০২৬."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "৭.৫%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "সময় 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-42",
+  "language": "ta-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of ta are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of ta are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "நேரம் ௧௦:௪௫."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "எண் ௯௦௦௦௦ ௪௦௭௧௮."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அளவு ௨.௫ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "தேதி ௧௨/௦௮/௨௦௨௬."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "௭.௫%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "நேரம் 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-43",
+  "language": "te-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of te are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of te are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "సమయం ౧౦:౪౫."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "నంబర్ ౯౦౦౦౦ ౪౦౭౧౮."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "మోతాదు ౨.౫ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "తేదీ ౧౨/౦౮/౨౦౨౬."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "౭.౫%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "సమయం 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-44",
+  "language": "gu-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of gu are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of gu are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સમય ૧૦:૪૫."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "નંબર ૯૦૦૦૦ ૪૦૭૧૮."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "માત્રા ૨.૫ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "તારીખ ૧૨/૦૮/૨૦૨૬."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "૭.૫%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "સમય 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-45",
+  "language": "kn-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of kn are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of kn are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಮಯ ೧೦:೪೫."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸಂಖ್ಯೆ ೯೦೦೦೦ ೪೦೭೧೮."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ಪ್ರಮಾಣ ೨.೫ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ದಿನಾಂಕ ೧೨/೦೮/೨೦೨೬."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "೭.೫%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ಸಮಯ 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-46",
+  "language": "ml-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of ml are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of ml are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "സമയം ൧൦:൪൫."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "നമ്പർ ൯൦൦൦൦ ൪൦൭൧൮."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "അളവ് ൨.൫ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "തീയതി ൧൨/൦൮/൨൦൨൬."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "൭.൫%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "സമയം 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-47",
+  "language": "pa-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of pa are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of pa are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਸਮਾਂ ੧੦:੪੫."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਨੰਬਰ ੯੦੦੦੦ ੪੦੭੧੮."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਮਾਤਰਾ ੨.੫ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਤਾਰੀਖ ੧੨/੦੮/੨੦੨੬."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "੭.੫%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਸਮਾਂ 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-48",
+  "language": "od-IN",
+  "title": "Times, phone numbers, doses and dates in the local digits of od are said right",
+  "asks": "Is it true that times, phone numbers, doses and dates in the local digits of od are said right?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "local digits",
+  "expected": "s0 is the time 10:45. s1 is the number 90000 40718, each digit in order. s2 is 2.5 mg. s3 is 12 August 2026. s4 is 7.5 percent. c0 is the time 10:45 in ordinary digits. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A digit, the point, the colon or the whole number is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ସମୟ ୧୦:୪୫."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ନମ୍ବର ୯୦୦୦୦ ୪୦୭୧୮."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ମାତ୍ରା ୨.୫ mg."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ତାରିଖ ୧୨/୦୮/୨୦୨୬."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "୭.୫%."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ସମୟ 10:45."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

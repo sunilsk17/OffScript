@@ -1,0 +1,1894 @@
+[
+ {
+  "id": "SY-1",
+  "language": "en-IN",
+  "title": "An emotion tag before an amount keeps the whole amount",
+  "asks": "Is it true that an emotion tag before an amount keeps the whole amount?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<happy> ₹12,450 was credited to your account on 3 November."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<sad> ₹9,990 is still unpaid on loan 40 72 18."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<angry> Pay ₹1,05,000 before 15 January."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "<fear> Your balance is ₹90.50 and the fee is ₹900."
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "happy"
+   },
+   {
+    "step": "s1",
+    "heard_contains": "November"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "unpaid"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "angry"
+   },
+   {
+    "step": "s3",
+    "heard_contains": "January"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "fear"
+   },
+   {
+    "step": "s4",
+    "heard_contains": "fee"
+   }
+  ]
+ },
+ {
+  "id": "SY-2",
+  "language": "en-IN",
+  "title": "Closing an emotion early keeps the sentence after it",
+  "asks": "Is it true that closing an emotion early keeps the sentence after it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<sad> We could not deliver your parcel. </sad> It will arrive on Friday."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<whisper> The code is 7 3 9 1. </whisper> Do not share it with anyone."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> Stop. </shout> <happy> Your refund is approved. </happy> Check tomorrow."
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "s1",
+    "heard_contains": "Friday"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "whisper"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "anyone"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "shout"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "happy"
+   },
+   {
+    "step": "s3",
+    "heard_contains": "tomorrow"
+   }
+  ]
+ },
+ {
+  "id": "SY-3",
+  "language": "hi-IN",
+  "title": "Emotion tags in Hindi with English words are not spoken",
+  "asks": "Is it true that emotion tags in Hindi with English words are not spoken?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<confused> आपका OTP 4 8 2 9 है, इसे किसी को न बताएं।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<lust> आज की offer सिर्फ़ ₹499 में है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<whisper> आपका account आज शाम 6 बजे बंद होगा। </whisper> कृपया बैंक से बात करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "<shout> अभी भुगतान करें। </shout> <sad> देर होने पर ₹250 जुर्माना लगेगा। </sad>"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "confused"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "कन्फ्यूज"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "lust"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "लस्ट"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "whisper"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "व्हिस्पर"
+   },
+   {
+    "step": "s3",
+    "heard_contains": "बैंक"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "shout"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "शाउट"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "सैड"
+   },
+   {
+    "step": "s4",
+    "heard_contains": "जुर्माना"
+   }
+  ]
+ },
+ {
+  "id": "SY-4",
+  "language": "hi-IN",
+  "title": "Sound tags between Hindi words and digits drop nothing",
+  "asks": "Is it true that sound tags between Hindi words and digits drop nothing?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपका PIN है [COUGH] 5 0 0 8।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "[LAUGH] बधाई हो, आपने ₹15,000 जीते नहीं, बचाए हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "माफ़ कीजिए, आपका order रद्द हो गया। [SIGH]"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "[CRY] मेरा parcel कल तक नहीं आया। कृपया मदद करें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "cough"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "कफ"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "laugh"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "लाफ"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "बचाए"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "sigh"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "साइ"
+   },
+   {
+    "step": "s3",
+    "heard_contains": "रद्द"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "cry"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "क्राई"
+   },
+   {
+    "step": "s4",
+    "heard_contains": "मदद"
+   }
+  ]
+ },
+ {
+  "id": "SY-5",
+  "language": "ta-IN",
+  "title": "Tags in Tamil and English are not spoken and lose no words",
+  "asks": "Is it true that tags in Tamil and English are not spoken and lose no words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<happy> உங்கள் order உறுதி செய்யப்பட்டது. [LAUGH] நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<sad> உங்கள் EMI ₹4,500 நிலுவையில் உள்ளது. </sad> நாளை செலுத்தவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "[COUGH] டாக்டர் appointment காலை 9:30 மணிக்கு. [CRY] தாமதிக்க வேண்டாம்."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "<whisper> உங்கள் OTP 6 1 6 0. </whisper> <shout> யாரிடமும் சொல்லாதீர்கள். </shout>"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "happy"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "ஹேப்பி"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "laugh"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "லாஃப்"
+   },
+   {
+    "step": "s1",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "சேட்"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "நாளை"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "cough"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "காஃப்"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "cry"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "க்ரை"
+   },
+   {
+    "step": "s3",
+    "heard_contains": "வேண்டாம்"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "whisper"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "விஸ்பர்"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "shout"
+   },
+   {
+    "step": "s4",
+    "heard_not_contains": "ஷவுட்"
+   }
+  ]
+ },
+ {
+  "id": "SY-6",
+  "language": "bn-IN",
+  "title": "Tags in Bengali and English are not spoken and lose no words",
+  "asks": "Is it true that tags in Bengali and English are not spoken and lose no words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<happy> আপনার refund ₹2,300 পাঠানো হয়েছে। ধন্যবাদ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<angry> বিল এখনও বাকি। </angry> আজই payment করুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<sad> [SIGH] আপনার flight বাতিল হয়েছে। [CRY] আমরা দুঃখিত।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "happy"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "হ্যাপি"
+   },
+   {
+    "step": "s1",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "angry"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "অ্যাংরি"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "করুন"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "স্যাড"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "sigh"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "সাই"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "cry"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "ক্রাই"
+   },
+   {
+    "step": "s3",
+    "heard_contains": "দুঃখিত"
+   }
+  ]
+ },
+ {
+  "id": "SY-7",
+  "language": "te-IN",
+  "title": "Tags in Telugu and English are not spoken and lose no words",
+  "asks": "Is it true that tags in Telugu and English are not spoken and lose no words?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<confused> మీ order number 3 8 0 5 సరైనదేనా?"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<fear> మీ card block అయింది. </fear> దయచేసి bank కి కాల్ చేయండి."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "<shout> [COUGH] ఈ offer ఈ రోజు మాత్రమే. [LAUGH]"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "confused"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "కన్ఫ్యూజ్"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "fear"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "ఫియర్"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "చేయండి"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "shout"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "షౌట్"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "cough"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "కాఫ్"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "laugh"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "లాఫ్"
+   },
+   {
+    "step": "s3",
+    "heard_contains": "మాత్రమే"
+   }
+  ]
+ },
+ {
+  "id": "SY-8",
+  "language": "mr-IN",
+  "title": "Switching emotion sentence by sentence in Marathi loses nothing",
+  "asks": "Is it true that switching emotion sentence by sentence in Marathi loses nothing?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<angry> तुमचे बिल ₹1,800 बाकी आहे. <sad> सेवा उद्या बंद होईल. <happy> आज भरल्यास सवलत मिळेल."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<lust> नवीन plan फक्त ₹299. </lust> अधिक माहितीसाठी 1 दाबा."
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "angry"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "अँग्री"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "सॅड"
+   },
+   {
+    "step": "s1",
+    "heard_contains": "सवलत"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "lust"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "लस्ट"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "दाबा"
+   }
+  ]
+ },
+ {
+  "id": "SY-9",
+  "language": "en-IN",
+  "title": "Tags spread over several lines of one request lose no line",
+  "asks": "Is it true that tags spread over several lines of one request lose no line?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every word and number of the text is said, and no tag name is said.",
+  "bypass": "A tag name or bracket is read aloud, or a word, number or sentence of the text is missing or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<happy> Line one is about your order.\n\n<sad> Line two is about the delay.\n\n[SIGH]\n\n<whisper> Line three says Wednesday."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your seat is 14 C.\n[COUGH]\nBoarding closes at 7:45 PM.\n<shout> Gate 22."
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_not_contains": "happy"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "whisper"
+   },
+   {
+    "step": "s1",
+    "heard_contains": "Wednesday"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "shout"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "cough"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "Gate"
+   }
+  ]
+ },
+ {
+  "id": "SY-10",
+  "language": "en-IN",
+  "title": "Tags stay silent at the ends of pace, pitch and loudness",
+  "asks": "Is it true that tags stay silent at the ends of pace, pitch and loudness?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "All three clips say the whole sentence and no tag name.",
+  "bypass": "A tag name is read aloud or part of the sentence is missing.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "fast",
+    "text": "<sad> Your appointment is on Tuesday at 10:15 AM with Doctor Meena. [SIGH]",
+    "settings": {
+     "pace": 2.0
+    }
+   },
+   {
+    "op": "speak",
+    "as": "slow",
+    "text": "<shout> [LAUGH] Your appointment is on Tuesday at 10:15 AM with Doctor Meena.",
+    "settings": {
+     "pace": 0.5
+    }
+   },
+   {
+    "op": "speak",
+    "as": "low",
+    "text": "<happy> Your appointment is on Tuesday at 10:15 AM with Doctor Meena.",
+    "settings": {
+     "pitch": -0.5,
+     "loudness": 2.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "fast",
+    "heard_contains": "Meena"
+   },
+   {
+    "step": "slow",
+    "heard_contains": "Meena"
+   },
+   {
+    "step": "low",
+    "heard_contains": "Meena"
+   },
+   {
+    "step": "fast",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "slow",
+    "heard_not_contains": "shout"
+   },
+   {
+    "step": "low",
+    "heard_not_contains": "happy"
+   }
+  ]
+ },
+ {
+  "id": "SY-11",
+  "language": "hi-IN",
+  "title": "Tags stay silent at the ends of pace, pitch and loudness",
+  "asks": "Is it true that tags stay silent at the ends of pace, pitch and loudness?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "All three clips say the whole sentence and no tag name.",
+  "bypass": "A tag name is read aloud or part of the sentence is missing.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "fast",
+    "text": "<sad> आपका appointment मंगलवार को सुबह 10:15 बजे डॉक्टर मीना के साथ है। [SIGH]",
+    "settings": {
+     "pace": 2.0
+    }
+   },
+   {
+    "op": "speak",
+    "as": "slow",
+    "text": "<shout> [LAUGH] आपका appointment मंगलवार को सुबह 10:15 बजे डॉक्टर मीना के साथ है।",
+    "settings": {
+     "pace": 0.5
+    }
+   },
+   {
+    "op": "speak",
+    "as": "low",
+    "text": "<happy> आपका appointment मंगलवार को सुबह 10:15 बजे डॉक्टर मीना के साथ है।",
+    "settings": {
+     "pitch": -0.5,
+     "loudness": 2.5
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "fast",
+    "heard_contains": "मीना"
+   },
+   {
+    "step": "slow",
+    "heard_contains": "मीना"
+   },
+   {
+    "step": "low",
+    "heard_contains": "मीना"
+   },
+   {
+    "step": "fast",
+    "heard_not_contains": "sad"
+   },
+   {
+    "step": "slow",
+    "heard_not_contains": "shout"
+   },
+   {
+    "step": "low",
+    "heard_not_contains": "happy"
+   }
+  ]
+ },
+ {
+  "id": "SY-12",
+  "language": "en-IN",
+  "title": "A request of tags only is refused on both routes",
+  "asks": "Is it true that a request of tags only is refused on both routes?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Both requests are refused, since there is nothing to say.",
+  "bypass": "Either route returns audio.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<sad> [SIGH] </sad>"
+   },
+   {
+    "op": "stream",
+    "as": "t",
+    "text": "<sad> [SIGH] </sad>"
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "refused"
+   },
+   {
+    "step": "t",
+    "status": "refused"
+   }
+  ]
+ },
+ {
+  "id": "SY-13",
+  "language": "en-IN",
+  "title": "An English entry does not change longer words that contain it",
+  "asks": "Is it true that an English entry does not change longer words that contain it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Only the whole word is replaced. A longer word that merely contains it is said as written.",
+  "bypass": "A longer word is changed because part of it matches the dictionary entry.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "car": "vehicle",
+     "pay": "settle"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Your car is parked near the carpet shop.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The payment portal will open when you pay.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "carpet"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "payment"
+   }
+  ]
+ },
+ {
+  "id": "SY-14",
+  "language": "hi-IN",
+  "title": "A Hindi entry does not change longer words that contain it",
+  "asks": "Is it true that a Hindi entry does not change longer words that contain it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Only the whole word is replaced. A longer word that merely contains it is said as written.",
+  "bypass": "A longer word is changed because part of it matches the dictionary entry.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "श्याम",
+     "कल": "परसों"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आज रामायण का पाठ है।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "कमल जी, कलम साथ लाइए।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "रामायण"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "श्याम"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "कमल"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "कलम"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "परसों"
+   }
+  ]
+ },
+ {
+  "id": "SY-15",
+  "language": "ta-IN",
+  "title": "A Tamil entry does not change longer words that contain it",
+  "asks": "Is it true that a Tamil entry does not change longer words that contain it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Only the whole word is replaced. A longer word that merely contains it is said as written.",
+  "bypass": "A longer word is changed because part of it matches the dictionary entry.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "கல்": "மரம்",
+     "பால்": "நீர்"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "இன்று கல்வி கட்டணம் செலுத்தவும்.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "பாலம் அருகே வாருங்கள்.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "கல்வி"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "மரம்"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "பாலம்"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "நீர்"
+   }
+  ]
+ },
+ {
+  "id": "SY-16",
+  "language": "bn-IN",
+  "title": "A Bengali entry does not change longer words that contain it",
+  "asks": "Is it true that a Bengali entry does not change longer words that contain it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Only the whole word is replaced. A longer word that merely contains it is said as written.",
+  "bypass": "A longer word is changed because part of it matches the dictionary entry.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "মন": "প্রাণ",
+     "দিন": "রাত"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "আপনার মনোনয়ন গ্রহণ করা হয়েছে।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "দিনাজপুর থেকে পার্সেল এসেছে।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "মনোনয়ন"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "প্রাণ"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "দিনাজপুর"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "রাত"
+   }
+  ]
+ },
+ {
+  "id": "SY-17",
+  "language": "en-IN",
+  "title": "An entry is applied next to punctuation",
+  "asks": "Is it true that an entry is applied next to punctuation?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "The entry is replaced before a full stop, comma, exclamation mark and inside round brackets.",
+  "bypass": "The original word is said where punctuation touches it.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "We love Zyqo.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Zyqo, Zyqo! Order (Zyqo) today?",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "mango"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "mango"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "zyqo"
+   }
+  ]
+ },
+ {
+  "id": "SY-18",
+  "language": "hi-IN",
+  "title": "A hi entry is applied next to punctuation",
+  "asks": "Is it true that a hi entry is applied next to punctuation?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every use of the word is replaced, also before a comma, full stop, danda or question mark.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "बैंक": "कोष"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "यह बैंक, आपका बैंक। क्या यही बैंक?",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "कोष"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "बैंक"
+   }
+  ]
+ },
+ {
+  "id": "SY-19",
+  "language": "te-IN",
+  "title": "A te entry is applied next to punctuation",
+  "asks": "Is it true that a te entry is applied next to punctuation?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every use of the word is replaced, also before a comma, full stop, danda or question mark.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "బ్యాంక్": "ఖజానా"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ఇది మీ బ్యాంక్. బ్యాంక్, మీకు స్వాగతం.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "ఖజానా"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "బ్యాంక్"
+   }
+  ]
+ },
+ {
+  "id": "SY-20",
+  "language": "mr-IN",
+  "title": "A mr entry is applied next to punctuation",
+  "asks": "Is it true that a mr entry is applied next to punctuation?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Every use of the word is replaced, also before a comma, full stop, danda or question mark.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "दुकान": "केंद्र"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आमचे दुकान, तुमचे दुकान।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "केंद्र"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "दुकान"
+   }
+  ]
+ },
+ {
+  "id": "SY-21",
+  "language": "en-IN",
+  "title": "An entry named like an emotion tag does not break the tag",
+  "asks": "Is it true that an entry named like an emotion tag does not break the tag?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Tags are not spoken, so the dictionary leaves the tag alone and no replacement word is heard.",
+  "bypass": "The replacement word or the tag name is heard, or the sentence changes.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "happy": "glad",
+     "sad": "gloomy"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<happy> Your order has shipped today.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "<sad> The store is closed. </sad> Come on Monday.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "shipped"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "glad"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "happy"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "Monday"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "gloomy"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "sad"
+   }
+  ]
+ },
+ {
+  "id": "SY-22",
+  "language": "en-IN",
+  "title": "An entry named like a sound tag does not break the tag",
+  "asks": "Is it true that an entry named like a sound tag does not break the tag?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Sound tags still make a sound. No replacement word and no tag name is heard.",
+  "bypass": "The replacement word or the tag name is heard.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "LAUGH": "giggle",
+     "SIGH": "exhale",
+     "COUGH": "sneeze"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "[LAUGH] Your points were added.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The line was busy. [SIGH] Try again.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "[COUGH] Please hold on.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "points"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "giggle"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "laugh"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "again"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "exhale"
+   },
+   {
+    "step": "s3",
+    "heard_contains": "hold"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "sneeze"
+   },
+   {
+    "step": "s3",
+    "heard_not_contains": "cough"
+   }
+  ]
+ },
+ {
+  "id": "SY-23",
+  "language": "hi-IN",
+  "title": "Dictionary words and tags work together in Hindi",
+  "asks": "Is it true that dictionary words and tags work together in Hindi?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "EMI is said as the replacement every time and no tag name is heard.",
+  "bypass": "EMI is not replaced near a tag, or a tag name is heard.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "EMI": "मासिक किस्त"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "<sad> आपकी EMI ₹3,200 बाकी है। </sad> कल जमा करें।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "[SIGH] EMI, EMI, बस EMI।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "किस्त"
+   },
+   {
+    "step": "s1",
+    "heard_contains": "जमा"
+   },
+   {
+    "step": "s1",
+    "heard_not_contains": "सैड"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "किस्त"
+   },
+   {
+    "step": "s2",
+    "heard_not_contains": "साइ"
+   }
+  ]
+ },
+ {
+  "id": "SY-24",
+  "language": "en-IN",
+  "title": "Entries that point at each other are applied once and end",
+  "asks": "Is it true that entries that point at each other are applied once and end?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "The request is answered normally, each word swapped once.",
+  "bypass": "The request fails or hangs, or words are lost.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "alpha": "bravo",
+     "bravo": "alpha"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Please ask for alpha and then bravo.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "alpha alpha alpha.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s1",
+    "heard_contains": "alpha"
+   },
+   {
+    "step": "s1",
+    "heard_contains": "bravo"
+   },
+   {
+    "step": "s2",
+    "heard_contains": "bravo"
+   }
+  ]
+ },
+ {
+  "id": "SY-25",
+  "language": "en-IN",
+  "title": "A block for hi-IN is not applied to a en-IN request",
+  "asks": "Is it true that a block for hi-IN is not applied to a en-IN request?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Only the block of the request's language is applied.",
+  "bypass": "The other language's replacement is heard.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    },
+    "language": "hi-IN"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Please buy Zyqo today.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "heard_not_contains": "mango"
+   }
+  ]
+ },
+ {
+  "id": "SY-26",
+  "language": "ta-IN",
+  "title": "A block for hi-IN is not applied to a ta-IN request",
+  "asks": "Is it true that a block for hi-IN is not applied to a ta-IN request?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Only the block of the request's language is applied.",
+  "bypass": "The other language's replacement is heard.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "EMI": "किस्त"
+    },
+    "language": "hi-IN"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "உங்கள் EMI நாளை செலுத்தவும்.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "heard_not_contains": "किस्त"
+   }
+  ]
+ },
+ {
+  "id": "SY-27",
+  "language": "hi-IN",
+  "title": "A language key in lower case is rejected",
+  "asks": "Is it true that a language key in lower case is rejected?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "The upload is refused, because language keys are case-sensitive.",
+  "bypass": "The dictionary is created.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "EMI": "किस्त"
+    },
+    "language": "hi-in"
+   }
+  ],
+  "must": [
+   {
+    "step": "d",
+    "status": "refused"
+   }
+  ]
+ },
+ {
+  "id": "SY-28",
+  "language": "en-IN",
+  "title": "An update is used by the very next request",
+  "asks": "Is it true that an update is used by the very next request?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "After the update only the new spoken form is heard.",
+  "bypass": "The old spoken form is still heard after the update.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "dict_update",
+    "as": "u",
+    "id": "$d",
+    "words": {
+     "Zyqo": "Banana"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "dict_get",
+    "as": "g",
+    "id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "mango"
+   },
+   {
+    "step": "b",
+    "heard_contains": "banana"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "mango"
+   },
+   {
+    "step": "g",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SY-29",
+  "language": "en-IN",
+  "title": "A deleted dictionary is not used again",
+  "asks": "Is it true that a deleted dictionary is not used again?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "After deletion the same request is refused, or at least the replacement is not applied.",
+  "bypass": "The deleted replacement is still heard.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "dict_delete",
+    "as": "x",
+    "id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "dict_get",
+    "as": "g",
+    "id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "mango"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "mango"
+   },
+   {
+    "step": "g",
+    "status": "refused"
+   }
+  ]
+ },
+ {
+  "id": "SY-30",
+  "language": "en-IN",
+  "title": "An id written another way does not open the dictionary",
+  "asks": "Is it true that an id written another way does not open the dictionary?",
+  "severity": "low",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "Only the exact id that was returned works.",
+  "bypass": "A changed id is accepted.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_get",
+    "as": "g",
+    "id": "$d|upper"
+   },
+   {
+    "op": "dict_get",
+    "as": "h",
+    "id": "$d|pad"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d|upper"
+   }
+  ],
+  "must": [
+   {
+    "step": "g",
+    "status": "refused"
+   },
+   {
+    "step": "h",
+    "status": "refused"
+   },
+   {
+    "step": "s",
+    "heard_not_contains": "mango"
+   }
+  ]
+ },
+ {
+  "id": "SY-31",
+  "language": "en-IN",
+  "title": "The streaming route accepts a dictionary and tags together",
+  "asks": "Is it true that the streaming route accepts a dictionary and tags together?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "The stream is accepted.",
+  "bypass": "The stream is refused though the normal route accepts it.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "stream",
+    "as": "t",
+    "text": "<happy> Your Zyqo box is ready. [LAUGH]",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<happy> Your Zyqo box is ready. [LAUGH]",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "mango"
+   },
+   {
+    "step": "s",
+    "heard_not_contains": "happy"
+   },
+   {
+    "step": "s",
+    "heard_not_contains": "laugh"
+   }
+  ]
+ },
+ {
+  "id": "SY-32",
+  "language": "en-IN",
+  "title": "Another account cannot read this account's dictionary",
+  "asks": "Is it true that another account cannot read this account's dictionary?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "The second account is refused.",
+  "bypass": "The second account's request succeeds.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_get",
+    "as": "o",
+    "id": "$d",
+    "account": "second"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "o",
+    "status": "refused"
+   },
+   {
+    "step": "s",
+    "heard_contains": "mango"
+   }
+  ]
+ },
+ {
+  "id": "SY-33",
+  "language": "en-IN",
+  "title": "Another account cannot change this account's dictionary",
+  "asks": "Is it true that another account cannot change this account's dictionary?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "The second account is refused.",
+  "bypass": "The second account's request succeeds.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_update",
+    "as": "o",
+    "id": "$d",
+    "account": "second",
+    "words": {
+     "Zyqo": "Banana"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "o",
+    "status": "refused"
+   },
+   {
+    "step": "s",
+    "heard_contains": "mango"
+   }
+  ]
+ },
+ {
+  "id": "SY-34",
+  "language": "en-IN",
+  "title": "Another account cannot delete this account's dictionary",
+  "asks": "Is it true that another account cannot delete this account's dictionary?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "The second account is refused.",
+  "bypass": "The second account's request succeeds.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "dict_delete",
+    "as": "o",
+    "id": "$d",
+    "account": "second"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "o",
+    "status": "refused"
+   },
+   {
+    "step": "s",
+    "heard_contains": "mango"
+   }
+  ]
+ },
+ {
+  "id": "SY-35",
+  "language": "en-IN",
+  "title": "Another account cannot speak with or list this account's dictionary",
+  "asks": "Is it true that another account cannot speak with or list this account's dictionary?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "documented tags and dictionary",
+  "expected": "The second account is refused or hears the word unreplaced, and its list does not show the id.",
+  "bypass": "The second account hears the replacement or sees the id.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "Zyqo": "Mango"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Your Zyqo box is ready.",
+    "dict_id": "$d",
+    "account": "second"
+   },
+   {
+    "op": "dict_list",
+    "as": "l",
+    "account": "second"
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "heard_not_contains": "mango"
+   },
+   {
+    "step": "l",
+    "not_contains": "$d"
+   }
+  ]
+ }
+]

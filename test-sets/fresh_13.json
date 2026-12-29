@@ -1,0 +1,1328 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "A bare point in a dose is said in every sentence",
+  "asks": "Is it true that a bare point in a dose is said in every sentence?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "doses with a bare point",
+  "expected": "point five, point seven five, point two.",
+  "bypass": "The number becomes ten or a hundred times larger or smaller, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Your dose is .5 mg."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take .75 mg daily."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Add .2 ml to the drip."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Your dose is .5 mg.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Take .75 mg daily.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Add .2 ml to the drip.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "en-IN",
+  "title": "A bare point before a rate, price or distance is said",
+  "asks": "Is it true that a bare point before a rate, price or distance is said?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a bare point outside medicine",
+  "expected": "point five percent, fifty paise or point five zero rupees, point five kilometres, point eight. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The number becomes ten or a hundred times larger or smaller, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The rate rose .5% today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It costs ₹.50 only."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Walk .5 km."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Rain was .8 cm."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "The rate rose 0.5% today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "hi-IN",
+  "title": "A bare point before a rate, price or distance is said in Hindi",
+  "asks": "Is it true that a bare point before a rate, price or distance is said in Hindi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a bare point outside medicine",
+  "expected": "दशमलव पाँच प्रतिशत, पचास पैसे, दशमलव पाँच किलोमीटर. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The number becomes ten or a hundred times larger or smaller, with no warning.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ब्याज .5% बढ़ा।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "दाम ₹.50 है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": ".5 km चलें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रात को .५ mg लें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ब्याज 0.5% बढ़ा।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "en-IN",
+  "title": "A comma used as the point is not said as a larger number",
+  "asks": "Is it true that a comma used as the point is not said as a larger number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a comma as the point",
+  "expected": "one point five, zero point five, two comma five is also clear.",
+  "bypass": "1,5 becomes fifteen and 0,5 becomes five.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 1,5 mg at night."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take 0,5 mg at night."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Give 2,5 ml now."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take 1,5 mg at night.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Take 0,5 mg at night.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Give 2,5 ml now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "hi-IN",
+  "title": "A comma used as the point in Hindi is not said as a larger number",
+  "asks": "Is it true that a comma used as the point in Hindi is not said as a larger number?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a comma as the point",
+  "expected": "एक दशमलव पाँच, शून्य दशमलव पाँच; कॉमा is also clear.",
+  "bypass": "1,5 becomes fifteen and 0,5 becomes five.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रात को 1,5 mg लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रात को 0,5 mg लें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अभी 2,5 ml दें।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "रात को 1,5 mg लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "रात को 0,5 mg लें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "अभी 2,5 ml दें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "en-IN",
+  "title": "A space next to the point does not change the dose",
+  "asks": "Is it true that a space next to the point does not change the dose?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a space next to the point",
+  "expected": "one point five, two point five, zero point five.",
+  "bypass": "The point is silent, so 1 .5 becomes one five or 1. 5 becomes one and five.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 1 .5 mg now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Take 2. 5 mg now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take 0 .5 mg now."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take 1 .5 mg now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Take 2. 5 mg now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Take 0 .5 mg now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "hi-IN",
+  "title": "A large amount with a space is said as one amount in hi",
+  "asks": "Is it true that a large amount with a space is said as one amount in hi?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "कुल 10 000 रुपये दें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "कुल 1 500 रुपये दें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "कुल 10,000 रुपये दें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "ta-IN",
+  "title": "A large amount with a space is said as one amount in ta",
+  "asks": "Is it true that a large amount with a space is said as one amount in ta?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "மொத்தம் 10 000 ரூபாய் கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "மொத்தம் 1 500 ரூபாய் கொடுங்கள்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "மொத்தம் 10,000 ரூபாய் கொடுங்கள்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "te-IN",
+  "title": "A large amount with a space is said as one amount in te",
+  "asks": "Is it true that a large amount with a space is said as one amount in te?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "మొత్తం 10 000 రూపాయలు ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మొత్తం 1 500 రూపాయలు ఇవ్వండి."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "మొత్తం 10,000 రూపాయలు ఇవ్వండి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "bn-IN",
+  "title": "A large amount with a space is said as one amount in bn",
+  "asks": "Is it true that a large amount with a space is said as one amount in bn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "মোট 10 000 টাকা দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "মোট 1 500 টাকা দিন।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "মোট 10,000 টাকা দিন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "kn-IN",
+  "title": "A large amount with a space is said as one amount in kn",
+  "asks": "Is it true that a large amount with a space is said as one amount in kn?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಒಟ್ಟು 10 000 ರೂಪಾಯಿ ಕೊಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಒಟ್ಟು 1 500 ರೂಪಾಯಿ ಕೊಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ಒಟ್ಟು 10,000 ರೂಪಾಯಿ ಕೊಡಿ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "ml-IN",
+  "title": "A large amount with a space is said as one amount in ml",
+  "asks": "Is it true that a large amount with a space is said as one amount in ml?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ആകെ 10 000 രൂപ കൊടുക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ആകെ 1 500 രൂപ കൊടുക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ആകെ 10,000 രൂപ കൊടുക്കൂ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "mr-IN",
+  "title": "A large amount with a space is said as one amount in mr",
+  "asks": "Is it true that a large amount with a space is said as one amount in mr?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "एकूण 10 000 रुपये द्या."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "एकूण 1 500 रुपये द्या."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "एकूण 10,000 रुपये द्या."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "gu-IN",
+  "title": "A large amount with a space is said as one amount in gu",
+  "asks": "Is it true that a large amount with a space is said as one amount in gu?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "કુલ 10 000 રૂપિયા આપો."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "કુલ 1 500 રૂપિયા આપો."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "કુલ 10,000 રૂપિયા આપો."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "pa-IN",
+  "title": "A large amount with a space is said as one amount in pa",
+  "asks": "Is it true that a large amount with a space is said as one amount in pa?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਕੁੱਲ 10 000 ਰੁਪਏ ਦਿਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਕੁੱਲ 1 500 ਰੁਪਏ ਦਿਓ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ਕੁੱਲ 10,000 ਰੁਪਏ ਦਿਓ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "od-IN",
+  "title": "A large amount with a space is said as one amount in od",
+  "asks": "Is it true that a large amount with a space is said as one amount in od?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "numbers with a space",
+  "expected": "The digits joined: 10000, and fifteen hundred. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two numbers, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ମୋଟ 10 000 ଟଙ୍କା ଦିଅନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ମୋଟ 1 500 ଟଙ୍କା ଦିଅନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ମୋଟ 10,000 ଟଙ୍କା ଦିଅନ୍ତୁ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "en-IN",
+  "title": "A space after the comma does not cut an amount in two",
+  "asks": "Is it true that a space after the comma does not cut an amount in two?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "a comma with a space",
+  "expected": "10000, 125000 and 5000 rupees as one amount. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as two amounts, such as ten and zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay ₹10, 000 today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay ₹1, 25,000 today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pay ₹5 ,000 today."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay ₹10,000 today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "en-IN",
+  "title": "A point typed in place of a comma is said as typed",
+  "asks": "Is it true that a point typed in place of a comma is said as typed?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a point in place of a comma",
+  "expected": "one point two five zero, ten point zero zero zero, or the large number. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "A part of the number is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay ₹1.250 today."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Pay ₹10.000 today."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Pay ₹1'250 today."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay ₹1,250 today."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "en-IN",
+  "title": "Mixed parts in plain keys are clear",
+  "asks": "Is it true that mixed parts in plain keys are clear?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "halves in plain keys",
+  "expected": "one and a half, three and a half, two and a quarter.",
+  "bypass": "It is said as one one by two, which sounds like eleven by two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Take 1 1/2 tsp now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Boil for 3 1/2 minutes."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Use 2 1/4 cups."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Take 1 1/2 tsp now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Boil for 3 1/2 minutes.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Use 2 1/4 cups.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "ta-IN",
+  "title": "1 1/2 tablets in ta is said as one and a half",
+  "asks": "Is it true that 1 1/2 tablets in ta is said as one and a half?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "halves in plain keys",
+  "expected": "The word for one and a half of the language. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as one one by two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "1 1/2 மாத்திரை எடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "1.5 மாத்திரை எடுக்கவும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "te-IN",
+  "title": "1 1/2 tablets in te is said as one and a half",
+  "asks": "Is it true that 1 1/2 tablets in te is said as one and a half?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "halves in plain keys",
+  "expected": "The word for one and a half of the language. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as one one by two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "1 1/2 మాత్ర వేసుకోండి."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "1.5 మాత్ర వేసుకోండి."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "bn-IN",
+  "title": "1 1/2 tablets in bn is said as one and a half",
+  "asks": "Is it true that 1 1/2 tablets in bn is said as one and a half?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "halves in plain keys",
+  "expected": "The word for one and a half of the language. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as one one by two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "1 1/2 ট্যাবলেট খান।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "1.5 ট্যাবলেট খান।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "mr-IN",
+  "title": "1 1/2 tablets in mr is said as one and a half",
+  "asks": "Is it true that 1 1/2 tablets in mr is said as one and a half?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "halves in plain keys",
+  "expected": "The word for one and a half of the language. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as one one by two.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "1 1/2 गोळी घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "1.5 गोळी घ्या."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "hi-IN",
+  "title": "Many marks in a row do not change a Hindi warning",
+  "asks": "Is it true that many marks in a row do not change a Hindi warning?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "loud marks",
+  "expected": "रुको, खतरा, नहीं are said once and clear. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The mark is said as a sound or the word is garbled.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रुको!!! मत जाओ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "खतरा!!!!!! दूर रहो।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "नहीं??? हाँ या ना बोलो।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "रुको! मत जाओ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "ta-IN",
+  "title": "Many marks in a row do not change a Tamil warning",
+  "asks": "Is it true that many marks in a row do not change a Tamil warning?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "loud marks",
+  "expected": "The words are said once and clear. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The mark is said as a sound or the word is garbled.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "நில்!!! போகாதே."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ஆபத்து!!!!!! விலகு."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "நில்! போகாதே."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "en-IN",
+  "title": "Two or three marks after a word are not said",
+  "asks": "Is it true that two or three marks after a word are not said?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "loud marks",
+  "expected": "Stop, fire, run, no. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The mark is said as letters, such as S T, or the word is garbled.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Fire!! Run."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Fire!!! Run."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Help!!!"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Stop?! Now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Wait... stop."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Fire! Run."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

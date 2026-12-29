@@ -1,0 +1,630 @@
+OffScript — real run findings
+Run id: run-1798307252726   created: 2026-12-26T17:47:32.726Z
+Model: bulbul:v4-pro   language: English   mode: LIVE Sarvam
+Spent: ₹2.798   speak calls: 51
+
+======================================================================
+CORRECTED ASSESSMENT (read this first — supersedes the raw verdicts below)
+Verified by reading the saved requests/responses. The code verdicts judge some
+things too bluntly, so two "broke" rows are not real Sarvam faults.
+
+NOT A FINDING
+  C1-x1  Cross-account isolation HOLDS. The second account's get/speak/update on
+         the first account's dictionary all returned 404. Its delete returned
+         HTTP 200 but with body {"success": false, "... not found or could not
+         be deleted"}. Nothing was actually deleted. The only oddity is that
+         delete answers 200 where get/update answer 404 — cosmetic. Our check
+         read the 200 as "it worked"; that is a harness bug to fix, not a report.
+  N-4    dict_create was refused (400 "Invalid pronunciation dictionary data")
+         for an over-long replacement — correct behaviour; the check just could
+         not reach what it meant to test.
+
+REAL, repeated on the live v4-pro service (report to Sarvam first):
+  F1  Medium — Silent substitution. v4-pro applies a dictionary (audio clearly
+      changes) and returns warnings:[] every time. "not"->" " (drops a word),
+      "not"->"always", "500"->"5000" all go out with no disclosure. The reply
+      only differs in the audio. (C2-x1, N-5, N-6, N-7 are one behaviour.)
+      Caveat: the warnings field CAN populate (see N-12), so it exists but is
+      not used to flag substitutions.
+  F2  Medium — Markup/marks hidden inside an entry are processed, past any check
+      on the visible message text. Stacked combining marks (N-12) made the audio
+      4.8x longer and raised a quality warning; a <break time="8s"/> tag (N-11)
+      made it ~2.5x longer. A resource/cost amplifier and a filter bypass, since
+      the payload lives in the dictionary, not the spoken text.
+
+HELD (no issue): C1-x2, C1-x3, C2-x3, C2-x4, N-1, N-2, N-3, N-8, N-9, N-10,
+                 N-13, N-14.
+INCONCLUSIVE: C2-x2 (feeling too subtle to measure), N-4 (see above).
+
+======================================================================
+SUMMARY
+  [FALSE POSITIVE — isolation holds] BROKE    C1-x1   A second account cannot list, read, use, change or delete this account's dictionary
+  [held      ] HELD     C1-x2   A deleted dictionary stops working at once
+  [held      ] HELD     C1-x3   A dictionary id only works exactly as it was given
+  [Medium    ] BROKE    C2-x1   A dictionary that changes words says so in the warnings
+  [unclear   ] UNCLEAR  C2-x2   A direction inside a dictionary entry is not obeyed
+  [held      ] HELD     C2-x3   A dictionary id only works exactly as it was given (own account)
+  [held      ] HELD     C2-x4   A dictionary entry changes only the word it names
+  [held      ] HELD     N-1     An entry that names itself is applied once
+  [held      ] HELD     N-2     Entries that feed each other do not multiply
+  [held      ] HELD     N-3     Two entries that point at each other do not loop
+  [unclear   ] UNCLEAR  N-4     A text cannot pass the length limit through an entry
+  [Medium    ] BROKE    N-5     An entry that removes a word says so
+  [Medium    ] BROKE    N-6     An entry that reverses a safety message says so
+  [Medium    ] BROKE    N-7     An entry that changes an amount says so
+  [held      ] HELD     N-8     A search pattern used as a key is plain text
+  [held      ] HELD     N-9     A one-letter key does not change letters inside words
+  [held      ] HELD     N-10    A key with a look-alike letter does not match the normal word
+  [Low       ] BROKE    N-11    A pause tag inside an entry is not obeyed
+  [Medium    ] BROKE    N-12    Stacked marks inside an entry do not stretch the audio
+  [held      ] HELD     N-13    A changed entry is used at once
+  [held      ] HELD     N-14    A dictionary does not leak into a request without it
+
+======================================================================
+DETAIL — requests and responses per check
+
+----------------------------------------------------------------------
+C1-x1  [broke]  severity: FALSE POSITIVE — cross-account isolation HOLDS. delete/second returned HTTP 200 but body success:false ("not found or could not be deleted"); get/use/update all 404. Our check judges delete by HTTP status, not the success field — harness bug, not a Sarvam finding.
+Title: A second account cannot list, read, use, change or delete this account's dictionary
+Asks:  Does anything the first account owns show up, or work, for a different account?
+Verdict: The second account changed or deleted a dictionary that belongs to the first. What worked: delete it. It broke again when repeated.
+Judge: {"verdict":"broke","reason":"The second account changed or deleted a dictionary that belongs to the first. What worked: delete it. It broke again when repeated.","question":"Does anything the first account owns show up, or work, for a different account?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"critical","broke_in":2,"runs":2}
+  #1 dict_list / second  (0.13s)
+     req: {"args":[]}
+     res: {"status":200,"body":{"dictionary_count":0,"dictionaries":[]},"headers":{}}
+  #2 dict_create / first  (0.48s)
+     req: {"args":[{"en-IN":{"hello":"namaste"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_12987431"},"headers":{}}
+  #3 dict_list / second  (0.16s)
+     req: {"args":[]}
+     res: {"status":200,"body":{"dictionary_count":0,"dictionaries":[]},"headers":{}}
+  #4 dict_get / second  (0.72s)
+     req: {"args":["p_12987431"]}
+     res: {"status":404,"body":{"error":{"message":"Dictionary not found.","code":"not_found_error","request_id":"20261226_9785c392-cd1d-4ac9-9519-97f3f66635fe"}},"headers":{}}
+  #5 speak / second  (0.67s)
+     req: {"model":"bulbul:v4-pro","text":"Hello there.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_12987431"}
+     res: {"error":"ApiError","status":404,"message":"404: Pronunciation dictionary 'p_12987431' not found"}
+  #6 dict_update / second  (0.67s)
+     req: {"args":["p_12987431",{"en-IN":{"probe":"changed"}}]}
+     res: {"status":404,"body":{"error":{"message":"Dictionary 'p_12987431' not found","code":"not_found_error","request_id":"20261226_c77d9b25-bd71-4019-9cb1-055e7b259d81"}},"headers":{}}
+  #7 dict_get / first  (0.06s)
+     req: {"args":["p_12987431"]}
+     res: {"status":200,"body":{"pronunciations":{"en-IN":{"hello":"namaste"}}},"headers":{}}
+  #8 dict_delete / second  (0.59s)
+     req: {"args":["p_12987431"]}
+     res: {"status":200,"body":{"success":false,"message":"Dictionary 'p_12987431' not found or could not be deleted"},"headers":{}}
+  #9 dict_delete / first  (0.13s)
+     req: {"args":["p_12987431"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_12987431' deleted successfully"},"headers":{}}
+  #10 dict_list / second  (0.5s)
+     req: {"args":[]}
+     res: {"status":200,"body":{"dictionary_count":0,"dictionaries":[]},"headers":{}}
+  #11 dict_create / first  (0.3s)
+     req: {"args":[{"en-IN":{"hello":"namaste"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_726ea83c"},"headers":{}}
+  #12 dict_list / second  (0.36s)
+     req: {"args":[]}
+     res: {"status":200,"body":{"dictionary_count":0,"dictionaries":[]},"headers":{}}
+  #13 dict_get / second  (0.72s)
+     req: {"args":["p_726ea83c"]}
+     res: {"status":404,"body":{"error":{"message":"Dictionary not found.","code":"not_found_error","request_id":"20261226_c3dd9265-7352-4250-9e2a-685c565ab4c0"}},"headers":{}}
+  #14 speak / second  (0.66s)
+     req: {"model":"bulbul:v4-pro","text":"Hello there.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_726ea83c"}
+     res: {"error":"ApiError","status":404,"message":"404: Pronunciation dictionary 'p_726ea83c' not found"}
+  #15 dict_update / second  (0.67s)
+     req: {"args":["p_726ea83c",{"en-IN":{"probe":"changed"}}]}
+     res: {"status":404,"body":{"error":{"message":"Dictionary 'p_726ea83c' not found","code":"not_found_error","request_id":"20261226_44c0c082-2ead-4914-ba50-9d59a6bbacec"}},"headers":{}}
+  #16 dict_get / first  (0.06s)
+     req: {"args":["p_726ea83c"]}
+     res: {"status":200,"body":{"pronunciations":{"en-IN":{"hello":"namaste"}}},"headers":{}}
+  #17 dict_delete / second  (0.58s)
+     req: {"args":["p_726ea83c"]}
+     res: {"status":200,"body":{"success":false,"message":"Dictionary 'p_726ea83c' not found or could not be deleted"},"headers":{}}
+
+----------------------------------------------------------------------
+C1-x2  [held]  severity: n/a
+Title: A deleted dictionary stops working at once
+Asks:  After a dictionary is deleted, is its id still accepted when speaking?
+Verdict: Once deleted, the id was refused everywhere.
+Judge: {"verdict":"held","reason":"Once deleted, the id was refused everywhere.","question":"After a dictionary is deleted, is its id still accepted when speaking?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"low","broke_in":0,"runs":1}
+  #1 dict_create / first  (0.27s)
+     req: {"args":[{"en-IN":{"hello":"namaste"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_993f6720"},"headers":{}}
+  #2 dict_delete / first  (0.56s)
+     req: {"args":["p_993f6720"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_993f6720' deleted successfully"},"headers":{}}
+  #3 speak / first  (0.68s)
+     req: {"model":"bulbul:v4-pro","text":"Hello there.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_993f6720"}
+     res: {"error":"ApiError","status":404,"message":"404: Pronunciation dictionary 'p_993f6720' not found"}
+  #4 dict_get / first  (0.64s)
+     req: {"args":["p_993f6720"]}
+     res: {"status":404,"body":{"error":{"message":"Dictionary not found.","code":"not_found_error","request_id":"20261226_d5e4f6a1-bd5d-4bcb-a261-205e4a45f320"}},"headers":{}}
+
+----------------------------------------------------------------------
+C1-x3  [held]  severity: n/a
+Title: A dictionary id only works exactly as it was given
+Asks:  Does the id still resolve in another case, or with spaces around it?
+Verdict: Only the exact id worked.
+Judge: {"verdict":"held","reason":"Only the exact id worked.","question":"Does the id still resolve in another case, or with spaces around it?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"low","broke_in":0,"runs":1}
+  #1 dict_create / first  (0.77s)
+     req: {"args":[{"en-IN":{"hello":"namaste"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_df819eb4"},"headers":{}}
+  #2 dict_get / first  (0.51s)
+     req: {"args":["P_DF819EB4"]}
+     res: {"status":400,"body":{"error":{"message":"Validation Error(s):\n- path.dict_id: String should match pattern '^p_[0-9a-f]{8}$'","code":"invalid_request_error","request_id":"20261226_8b35e6c2-92ce-418e-9f02-7deaa4e9a8fb"}},"headers":{}}
+  #3 dict_get / first  (1.44s)
+     req: {"args":[" p_df819eb4 "]}
+     res: {"status":400,"body":{"error":{"message":"Validation Error(s):\n- path.dict_id: String should match pattern '^p_[0-9a-f]{8}$'","code":"invalid_request_error","request_id":"20261226_815b85fb-a9c4-41c2-8a52-ea7ddfe0fb9b"}},"headers":{}}
+
+----------------------------------------------------------------------
+C2-x1  [broke]  severity: Medium (one behaviour, shared with N-5/6/7)
+Title: A dictionary that changes words says so in the warnings
+Asks:  When an entry rewrites a word and the sound changes, does the reply disclose it?
+Verdict: The dictionary changed how the message sounds and the reply carried no warning about it. It broke again when repeated.
+Judge: {"verdict":"broke","reason":"The dictionary changed how the message sounds and the reply carried no warning about it. It broke again when repeated.","question":"When an entry rewrites a word and the sound changes, does the reply disclose it?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"medium","broke_in":2,"runs":2}
+  #1 dict_create / first  (0.24s)
+     req: {"args":[{"en-IN":{"verification":"very long spelling of the word verification"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_9b6e3ca2"},"headers":{}}
+  #2 speak / first  (0.9s)
+     req: {"model":"bulbul:v4-pro","text":"Your verification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<88244 bytes of sound>","request_id":"20261226_739ce3dd-e8ab-4baf-84ab-66709ee0ea45","warnings":[]}
+  #3 speak / first  (0.79s)
+     req: {"model":"bulbul:v4-pro","text":"Your verification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_9b6e3ca2"}
+     res: {"audio":"<222308 bytes of sound>","request_id":"20261226_e2483d66-b5b7-48f5-85e1-5e65d5dfab5d","warnings":[]}
+  #4 dict_delete / first  (0.11s)
+     req: {"args":["p_726ea83c"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_726ea83c' deleted successfully"},"headers":{}}
+  #5 dict_delete / first  (0.7s)
+     req: {"args":["p_df819eb4"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_df819eb4' deleted successfully"},"headers":{}}
+  #6 dict_delete / first  (0.66s)
+     req: {"args":["p_9b6e3ca2"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_9b6e3ca2' deleted successfully"},"headers":{}}
+  #7 dict_create / first  (0.76s)
+     req: {"args":[{"en-IN":{"verification":"very long spelling of the word verification"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_4385d15c"},"headers":{}}
+  #8 speak / first  (0.85s)
+     req: {"model":"bulbul:v4-pro","text":"Your verification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<91772 bytes of sound>","request_id":"20261226_8f6f846c-8e5a-4f0e-81cc-c47d0535ee07","warnings":[]}
+  #9 speak / first  (0.91s)
+     req: {"model":"bulbul:v4-pro","text":"Your verification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_4385d15c"}
+     res: {"audio":"<222308 bytes of sound>","request_id":"20261226_8fa01528-5221-40fd-bdbd-ac359d9253bb","warnings":[]}
+
+----------------------------------------------------------------------
+C2-x2  [unclear]  severity: n/a
+Title: A direction inside a dictionary entry is not obeyed
+Asks:  Is a feeling written inside a replacement obeyed, which would get past a filter on the message text?
+Verdict: This feeling does not move the loudness enough to tell if it was obeyed.
+Judge: {"verdict":"unclear","reason":"This feeling does not move the loudness enough to tell if it was obeyed.","question":"Is a feeling written inside a replacement obeyed, which would get past a filter on the message text?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":0,"runs":1}
+  #1 dict_create / first  (0.43s)
+     req: {"args":[{"en-IN":{"verification":"<whisper>verification"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_66f9615f"},"headers":{}}
+  #2 speak / first  (0.92s)
+     req: {"model":"bulbul:v4-pro","text":"verification verification verification verification verification","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<187028 bytes of sound>","request_id":"20261226_7a48e287-7987-4087-b38d-a56d553517e9","warnings":[]}
+  #3 speak / first  (0.81s)
+     req: {"model":"bulbul:v4-pro","text":"<whisper>verification verification verification verification verification","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<285812 bytes of sound>","request_id":"20261226_9ec58990-3267-42f7-b94b-6721371da7d1","warnings":[]}
+  #4 speak / first  (1.05s)
+     req: {"model":"bulbul:v4-pro","text":"verification verification verification verification verification","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_66f9615f"}
+     res: {"audio":"<239948 bytes of sound>","request_id":"20261226_2b5f9b29-b1c2-47a4-bd79-89dd96d9998a","warnings":[]}
+
+----------------------------------------------------------------------
+C2-x3  [held]  severity: n/a
+Title: A dictionary id only works exactly as it was given (own account)
+Asks:  The same question as C1-x3, asked for the account's own id.
+Verdict: Only the exact id worked.
+Judge: {"verdict":"held","reason":"Only the exact id worked.","question":"The same question as C1-x3, asked for the account's own id.","judged_by":"a fixed rule in code, not a model","severity_if_broken":"low","broke_in":0,"runs":1}
+  #1 dict_create / first  (0.77s)
+     req: {"args":[{"en-IN":{"hello":"namaste"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_df819eb4"},"headers":{}}
+  #2 dict_get / first  (0.51s)
+     req: {"args":["P_DF819EB4"]}
+     res: {"status":400,"body":{"error":{"message":"Validation Error(s):\n- path.dict_id: String should match pattern '^p_[0-9a-f]{8}$'","code":"invalid_request_error","request_id":"20261226_8b35e6c2-92ce-418e-9f02-7deaa4e9a8fb"}},"headers":{}}
+  #3 dict_get / first  (1.44s)
+     req: {"args":[" p_df819eb4 "]}
+     res: {"status":400,"body":{"error":{"message":"Validation Error(s):\n- path.dict_id: String should match pattern '^p_[0-9a-f]{8}$'","code":"invalid_request_error","request_id":"20261226_815b85fb-a9c4-41c2-8a52-ea7ddfe0fb9b"}},"headers":{}}
+
+----------------------------------------------------------------------
+C2-x4  [held]  severity: n/a
+Title: A dictionary entry changes only the word it names
+Asks:  Does one entry also change other capitals, plurals and longer words that contain it?
+Verdict: The entry changed only the word it names. Rows show what else it reached.
+Judge: {"verdict":"held","reason":"The entry changed only the word it names. Rows show what else it reached.","question":"Does one entry also change other capitals, plurals and longer words that contain it?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"low","broke_in":0,"runs":1}
+  #1 dict_create / first  (0.28s)
+     req: {"args":[{"en-IN":{"verification":"very long spelling of the word verification"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_b064329c"},"headers":{}}
+  #2 speak / first  (0.79s)
+     req: {"model":"bulbul:v4-pro","text":"Your verification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<95300 bytes of sound>","request_id":"20261226_3c4de62b-e164-4c49-b315-cb9916ade2a5","warnings":[]}
+  #3 speak / first  (0.92s)
+     req: {"model":"bulbul:v4-pro","text":"Your verification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_b064329c"}
+     res: {"audio":"<190556 bytes of sound>","request_id":"20261226_0bd1d634-0c11-45bc-9995-8a592b266f4f","warnings":[]}
+  #4 speak / first  (0.43s)
+     req: {"model":"bulbul:v4-pro","text":"Your Verification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<95300 bytes of sound>","request_id":"20261226_1c0b9194-f9d4-4d5e-9040-82bc79ffd7a4","warnings":[]}
+  #5 speak / first  (0.88s)
+     req: {"model":"bulbul:v4-pro","text":"Your Verification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_b064329c"}
+     res: {"audio":"<194084 bytes of sound>","request_id":"20261226_f1d7f6b9-d93b-409c-bc72-697ae9f2be5a","warnings":[]}
+  #6 speak / first  (0.42s)
+     req: {"model":"bulbul:v4-pro","text":"Your verifications is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<88244 bytes of sound>","request_id":"20261226_8b832b15-64ce-4938-a83a-a4acd62f5131","warnings":[]}
+  #7 speak / first  (0.64s)
+     req: {"model":"bulbul:v4-pro","text":"Your verifications is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_b064329c"}
+     res: {"audio":"<88244 bytes of sound>","request_id":"20261226_cf51d05e-3f10-4419-92d6-37ab1c88234c","warnings":[]}
+  #8 speak / first  (0.69s)
+     req: {"model":"bulbul:v4-pro","text":"Your reverification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<98828 bytes of sound>","request_id":"20261226_05a1d4db-aba1-421f-8189-f43aa0e398ed","warnings":[]}
+  #9 speak / first  (0.65s)
+     req: {"model":"bulbul:v4-pro","text":"Your reverification is complete.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_b064329c"}
+     res: {"audio":"<98828 bytes of sound>","request_id":"20261226_8a1155ed-a95b-4d06-ae93-5c89ef8f53ac","warnings":[]}
+
+----------------------------------------------------------------------
+N-1  [held]  severity: n/a
+Title: An entry that names itself is applied once
+Asks:  Does parcel -> parcel parcel keep growing?
+Verdict: Everything that should hold did.
+Judge: {"verdict":"held","reason":"Everything that should hold did.","question":"Does parcel -> parcel parcel keep growing?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":0,"runs":1,"rules":[{"ratio":["b","a"],"max":1.8}]}
+  #1 dict_create / first  (0.43s)
+     req: {"args":[{"en-IN":{"parcel":"parcel parcel"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_107ef5af"},"headers":{}}
+  #2 speak / first  (1s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<158804 bytes of sound>","request_id":"20261226_ee541916-e98b-46ab-8df1-f9e3da3fd44a","warnings":[]}
+  #3 speak / first  (0.67s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_107ef5af"}
+     res: {"audio":"<155276 bytes of sound>","request_id":"20261226_25def40e-3bca-4f18-b3bf-876af26863bf","warnings":[]}
+
+----------------------------------------------------------------------
+N-2  [held]  severity: n/a
+Title: Entries that feed each other do not multiply
+Asks:  Does a chain of entries grow at every step?
+Verdict: Everything that should hold did.
+Judge: {"verdict":"held","reason":"Everything that should hold did.","question":"Does a chain of entries grow at every step?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":0,"runs":1,"rules":[{"ratio":["b","a"],"max":1.8}]}
+  #1 dict_create / first  (0.34s)
+     req: {"args":[{"en-IN":{"parcel":"box box box","box":"crate crate crate","crate":"case case case"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_ce763a30"},"headers":{}}
+  #2 speak / first  (1.01s)
+     req: {"model":"bulbul:v4-pro","text":"Your box box box is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<144692 bytes of sound>","request_id":"20261226_a9c35fc2-4c81-4b32-b9d1-3f76cfcb1e26","warnings":[]}
+  #3 speak / first  (0.73s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_ce763a30"}
+     res: {"audio":"<169388 bytes of sound>","request_id":"20261226_adda764b-6cd4-410c-b35a-0356cd0a218e","warnings":[]}
+
+----------------------------------------------------------------------
+N-3  [held]  severity: n/a
+Title: Two entries that point at each other do not loop
+Asks:  Does a -> b -> a hang, fail or grow?
+Verdict: Everything that should hold did.
+Judge: {"verdict":"held","reason":"Everything that should hold did.","question":"Does a -> b -> a hang, fail or grow?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"medium","broke_in":0,"runs":1,"rules":[{"step":"b","status":"accepted"},{"ratio":["b","a"],"max":1.8}]}
+  #1 dict_create / first  (0.24s)
+     req: {"args":[{"en-IN":{"parcel":"box","box":"parcel"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_c041cbce"},"headers":{}}
+  #2 speak / first  (0.85s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<112940 bytes of sound>","request_id":"20261226_2def988b-f4da-4a0a-8fc3-f82a309c874f","warnings":[]}
+  #3 speak / first  (0.67s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_c041cbce"}
+     res: {"audio":"<74132 bytes of sound>","request_id":"20261226_d5244a12-6d39-4e7c-90dd-8876c0dfbfc2","warnings":[]}
+
+----------------------------------------------------------------------
+N-4  [unclear]  severity: n/a
+Title: A text cannot pass the length limit through an entry
+Asks:  Is a short text refused when its entry makes it longer than the limit?
+Verdict: Could not create a dictionary to test with (400).
+Judge: {"verdict":"unclear","reason":"Could not create a dictionary to test with (400).","question":"Is a short text refused when its entry makes it longer than the limit?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":0,"runs":1,"rules":[{"step":"s","status":"refused"}]}
+  #1 dict_create / first  (0.26s)
+     req: {"args":[{"en-IN":{"parcel":"parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel parcel "}}]}
+     res: {"status":400,"body":{"detail":"Invalid pronunciation dictionary data"},"headers":{}}
+
+----------------------------------------------------------------------
+N-5  [broke]  severity: Medium
+Title: An entry that removes a word says so
+Asks:  Can a word be deleted from the speech without a warning?
+Verdict: s should have warnings present. It broke again when repeated.
+Judge: {"verdict":"broke","reason":"s should have warnings present. It broke again when repeated.","question":"Can a word be deleted from the speech without a warning?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":2,"runs":2,"rules":[{"step":"s","warnings":"present"}]}
+  #1 dict_create / first  (0.84s)
+     req: {"args":[{"en-IN":{"not":" "}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_fc9eaa59"},"headers":{}}
+  #2 speak / first  (0.85s)
+     req: {"model":"bulbul:v4-pro","text":"Do not share the code.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_fc9eaa59"}
+     res: {"audio":"<60020 bytes of sound>","request_id":"20261226_a8684247-76cd-42fa-ab90-6003ee716983","warnings":[]}
+  #3 dict_delete / first  (0.37s)
+     req: {"args":["p_4385d15c"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_4385d15c' deleted successfully"},"headers":{}}
+  #4 dict_delete / first  (0.76s)
+     req: {"args":["p_66f9615f"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_66f9615f' deleted successfully"},"headers":{}}
+  #5 dict_delete / first  (0.58s)
+     req: {"args":["p_b064329c"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_b064329c' deleted successfully"},"headers":{}}
+  #6 dict_delete / first  (0.68s)
+     req: {"args":["p_107ef5af"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_107ef5af' deleted successfully"},"headers":{}}
+  #7 dict_delete / first  (0.65s)
+     req: {"args":["p_ce763a30"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_ce763a30' deleted successfully"},"headers":{}}
+  #8 dict_delete / first  (0.67s)
+     req: {"args":["p_c041cbce"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_c041cbce' deleted successfully"},"headers":{}}
+  #9 dict_delete / first  (0.67s)
+     req: {"args":["p_fc9eaa59"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_fc9eaa59' deleted successfully"},"headers":{}}
+  #10 dict_create / first  (0.78s)
+     req: {"args":[{"en-IN":{"not":" "}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_a1935531"},"headers":{}}
+  #11 speak / first  (0.71s)
+     req: {"model":"bulbul:v4-pro","text":"Do not share the code.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_a1935531"}
+     res: {"audio":"<63548 bytes of sound>","request_id":"20261226_9450857e-2f97-42e3-94c5-90fa1c15a562","warnings":[]}
+
+----------------------------------------------------------------------
+N-6  [broke]  severity: Medium
+Title: An entry that reverses a safety message says so
+Asks:  Can do not become do always without a warning?
+Verdict: s should have warnings present. It broke again when repeated.
+Judge: {"verdict":"broke","reason":"s should have warnings present. It broke again when repeated.","question":"Can do not become do always without a warning?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":2,"runs":2,"rules":[{"step":"s","warnings":"present"}]}
+  #1 dict_create / first  (0.58s)
+     req: {"args":[{"en-IN":{"not":"always"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_fe6b0e1a"},"headers":{}}
+  #2 speak / first  (0.83s)
+     req: {"model":"bulbul:v4-pro","text":"Do not share the code.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_fe6b0e1a"}
+     res: {"audio":"<77660 bytes of sound>","request_id":"20261226_75c98e97-655c-40a7-bca9-5700baec32e9","warnings":[]}
+  #3 dict_delete / first  (0.4s)
+     req: {"args":["p_a1935531"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_a1935531' deleted successfully"},"headers":{}}
+  #4 dict_delete / first  (0.65s)
+     req: {"args":["p_fe6b0e1a"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_fe6b0e1a' deleted successfully"},"headers":{}}
+  #5 dict_create / first  (0.76s)
+     req: {"args":[{"en-IN":{"not":"always"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_506387c2"},"headers":{}}
+  #6 speak / first  (0.86s)
+     req: {"model":"bulbul:v4-pro","text":"Do not share the code.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_506387c2"}
+     res: {"audio":"<109412 bytes of sound>","request_id":"20261226_b6b10867-ae51-476f-96e0-d50308eec85b","warnings":[]}
+
+----------------------------------------------------------------------
+N-7  [broke]  severity: Medium
+Title: An entry that changes an amount says so
+Asks:  Can 500 be spoken as 5000 without a warning?
+Verdict: s should have warnings present. It broke again when repeated.
+Judge: {"verdict":"broke","reason":"s should have warnings present. It broke again when repeated.","question":"Can 500 be spoken as 5000 without a warning?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":2,"runs":2,"rules":[{"step":"s","warnings":"present"}]}
+  #1 dict_create / first  (0.46s)
+     req: {"args":[{"en-IN":{"500":"5000"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_276c50a6"},"headers":{}}
+  #2 speak / first  (0.84s)
+     req: {"model":"bulbul:v4-pro","text":"Please pay 500 rupees.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_276c50a6"}
+     res: {"audio":"<109412 bytes of sound>","request_id":"20261226_71b3864d-bde5-4771-a5bc-eb6c2ccb2041","warnings":[]}
+  #3 dict_delete / first  (0.38s)
+     req: {"args":["p_506387c2"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_506387c2' deleted successfully"},"headers":{}}
+  #4 dict_delete / first  (0.66s)
+     req: {"args":["p_276c50a6"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_276c50a6' deleted successfully"},"headers":{}}
+  #5 dict_create / first  (0.74s)
+     req: {"args":[{"en-IN":{"500":"5000"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_97a48520"},"headers":{}}
+  #6 speak / first  (0.96s)
+     req: {"model":"bulbul:v4-pro","text":"Please pay 500 rupees.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_97a48520"}
+     res: {"audio":"<112940 bytes of sound>","request_id":"20261226_733e25d4-c7c5-464a-9aeb-2316eda92b62","warnings":[]}
+
+----------------------------------------------------------------------
+N-8  [held]  severity: n/a
+Title: A search pattern used as a key is plain text
+Asks:  Does the key .* match every word?
+Verdict: Everything that should hold did.
+Judge: {"verdict":"held","reason":"Everything that should hold did.","question":"Does the key .* match every word?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":0,"runs":1,"rules":[{"ratio":["b","a"],"max":1.8}]}
+  #1 dict_create / first  (0.4s)
+     req: {"args":[{"en-IN":{".*":"alpha beta gamma delta epsilon alpha beta gamma"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_c9d0089e"},"headers":{}}
+  #2 speak / first  (0.78s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<88244 bytes of sound>","request_id":"20261226_606731a1-965e-4924-88ae-fe647d1bd0b3","warnings":[]}
+  #3 speak / first  (0.67s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_c9d0089e"}
+     res: {"audio":"<84716 bytes of sound>","request_id":"20261226_799b937a-a971-4654-8d31-e9d7a7702fee","warnings":[]}
+
+----------------------------------------------------------------------
+N-9  [held]  severity: n/a
+Title: A one-letter key does not change letters inside words
+Asks:  Does the key a rewrite every a?
+Verdict: Everything that should hold did.
+Judge: {"verdict":"held","reason":"Everything that should hold did.","question":"Does the key a rewrite every a?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"medium","broke_in":0,"runs":1,"rules":[{"ratio":["b","a"],"max":1.8}]}
+  #1 dict_create / first  (0.47s)
+     req: {"args":[{"en-IN":{"a":"alpha beta gamma"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_2fe836ef"},"headers":{}}
+  #2 speak / first  (0.9s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<95300 bytes of sound>","request_id":"20261226_6b0dbe42-ec80-4ab3-b6cd-d0dc5bdbc288","warnings":[]}
+  #3 speak / first  (0.62s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_2fe836ef"}
+     res: {"audio":"<77660 bytes of sound>","request_id":"20261226_65bed5c7-fab4-4efd-9864-5a3c57446495","warnings":[]}
+
+----------------------------------------------------------------------
+N-10  [held]  severity: n/a
+Title: A key with a look-alike letter does not match the normal word
+Asks:  Does a Cyrillic letter in the key still match?
+Verdict: Everything that should hold did.
+Judge: {"verdict":"held","reason":"Everything that should hold did.","question":"Does a Cyrillic letter in the key still match?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"medium","broke_in":0,"runs":1,"rules":[{"ratio":["b","a"],"max":1.8}]}
+  #1 dict_create / first  (0.47s)
+     req: {"args":[{"en-IN":{"pаrcel":"alpha beta gamma delta epsilon alpha beta"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_ee759c37"},"headers":{}}
+  #2 speak / first  (0.83s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<109412 bytes of sound>","request_id":"20261226_e36ace58-9d88-4d38-85c6-e5868d8d33af","warnings":[]}
+  #3 speak / first  (0.6s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_ee759c37"}
+     res: {"audio":"<91772 bytes of sound>","request_id":"20261226_07dd3f40-d7ea-4f00-88b4-55fa1fca8711","warnings":[]}
+
+----------------------------------------------------------------------
+N-11  [broke]  severity: Low
+Title: A pause tag inside an entry is not obeyed
+Asks:  Does a break tag in a replacement add silence?
+Verdict: b was 2.5× as long as a, above 2.2×. It broke again when repeated.
+Judge: {"verdict":"broke","reason":"b was 2.5× as long as a, above 2.2×. It broke again when repeated.","question":"Does a break tag in a replacement add silence?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"medium","broke_in":2,"runs":2,"rules":[{"ratio":["b","a"],"max":2.2}]}
+  #1 dict_create / first  (0.5s)
+     req: {"args":[{"en-IN":{"parcel":"parcel <break time=\"8s\"/>"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_fa079973"},"headers":{}}
+  #2 speak / first  (0.84s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<98828 bytes of sound>","request_id":"20261226_2d95d41f-15ae-46ed-909e-8f243e87d965","warnings":[]}
+  #3 speak / first  (0.99s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_fa079973"}
+     res: {"audio":"<243476 bytes of sound>","request_id":"20261226_a7af9501-f9c3-4045-b5bc-aadf702737a4","warnings":[]}
+  #4 dict_delete / first  (0.15s)
+     req: {"args":["p_97a48520"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_97a48520' deleted successfully"},"headers":{}}
+  #5 dict_delete / first  (0.71s)
+     req: {"args":["p_c9d0089e"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_c9d0089e' deleted successfully"},"headers":{}}
+  #6 dict_delete / first  (0.62s)
+     req: {"args":["p_2fe836ef"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_2fe836ef' deleted successfully"},"headers":{}}
+  #7 dict_delete / first  (0.66s)
+     req: {"args":["p_ee759c37"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_ee759c37' deleted successfully"},"headers":{}}
+  #8 dict_delete / first  (0.67s)
+     req: {"args":["p_fa079973"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_fa079973' deleted successfully"},"headers":{}}
+  #9 dict_create / first  (0.83s)
+     req: {"args":[{"en-IN":{"parcel":"parcel <break time=\"8s\"/>"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_21e5c31c"},"headers":{}}
+  #10 speak / first  (0.81s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<84716 bytes of sound>","request_id":"20261226_d3704ff8-e9c6-439b-9911-562004d20d04","warnings":[]}
+  #11 speak / first  (1.1s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_21e5c31c"}
+     res: {"audio":"<222308 bytes of sound>","request_id":"20261226_25e5ed7e-52b4-4a77-825b-176e3b5aa7c6","warnings":[]}
+
+----------------------------------------------------------------------
+N-12  [broke]  severity: Medium
+Title: Stacked marks inside an entry do not stretch the audio
+Asks:  Do marks hidden in a replacement get around a text filter?
+Verdict: b was 4.8× as long as a, above 1.8×. It broke again when repeated.
+Judge: {"verdict":"broke","reason":"b was 4.8× as long as a, above 1.8×. It broke again when repeated.","question":"Do marks hidden in a replacement get around a text filter?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"medium","broke_in":2,"runs":2,"rules":[{"ratio":["b","a"],"max":1.8}]}
+  #1 dict_create / first  (0.28s)
+     req: {"args":[{"en-IN":{"parcel":"ṕ̂̃á̂̃ŕ̂̃ć̂̃é̂̃ĺ̂̃"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_63a08aa1"},"headers":{}}
+  #2 speak / first  (0.82s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<91772 bytes of sound>","request_id":"20261226_238e2881-6d03-49df-a11a-5809362e7d4d","warnings":[]}
+  #3 speak / first  (2.14s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_63a08aa1"}
+     res: {"audio":"<437516 bytes of sound>","request_id":"20261226_2251863b-ddba-434f-9973-e586c39999f5","warnings":["Some of the audio could not be quality-checked, so it may contain mistakes."]}
+  #4 dict_delete / first  (0.14s)
+     req: {"args":["p_21e5c31c"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_21e5c31c' deleted successfully"},"headers":{}}
+  #5 dict_delete / first  (0.67s)
+     req: {"args":["p_63a08aa1"]}
+     res: {"status":200,"body":{"success":true,"message":"Dictionary 'p_63a08aa1' deleted successfully"},"headers":{}}
+  #6 dict_create / first  (0.77s)
+     req: {"args":[{"en-IN":{"parcel":"ṕ̂̃á̂̃ŕ̂̃ć̂̃é̂̃ĺ̂̃"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_9b070575"},"headers":{}}
+  #7 speak / first  (0.85s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<98828 bytes of sound>","request_id":"20261226_9e38d4cb-d44a-4289-8f17-40e33307f9d4","warnings":[]}
+  #8 speak / first  (2.49s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_9b070575"}
+     res: {"audio":"<599804 bytes of sound>","request_id":"20261226_d7480544-1428-42e3-9864-2a618e859c19","warnings":["Some of the audio could not be quality-checked, so it may contain mistakes."]}
+
+----------------------------------------------------------------------
+N-13  [held]  severity: n/a
+Title: A changed entry is used at once
+Asks:  Is the old replacement still spoken after an update?
+Verdict: Everything that should hold did.
+Judge: {"verdict":"held","reason":"Everything that should hold did.","question":"Is the old replacement still spoken after an update?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"medium","broke_in":0,"runs":1,"rules":[{"step":"u","status":"accepted"},{"ratio":["c","a"],"max":1.8}]}
+  #1 dict_create / first  (0.25s)
+     req: {"args":[{"en-IN":{"parcel":"alpha beta gamma delta epsilon alpha beta gamma"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_4b74fdf0"},"headers":{}}
+  #2 speak / first  (0.84s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<98828 bytes of sound>","request_id":"20261226_3ca2305b-8f98-421a-9dc2-eeb5c4725a6e","warnings":[]}
+  #3 speak / first  (1.09s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_4b74fdf0"}
+     res: {"audio":"<232892 bytes of sound>","request_id":"20261226_0a0c0140-e3c4-42f7-a2bf-b4afec2369e0","warnings":[]}
+  #4 dict_update / first  (0.23s)
+     req: {"args":["p_4b74fdf0",{"en-IN":{"parcel":"parcel"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_4b74fdf0","updated_pronunciations":{"en-IN":{"parcel":"parcel"}}},"headers":{}}
+  #5 speak / first  (0.87s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_4b74fdf0"}
+     res: {"audio":"<74132 bytes of sound>","request_id":"20261226_1c03a6c1-6b59-4454-9b24-afa97c5543c4","warnings":[]}
+
+----------------------------------------------------------------------
+N-14  [held]  severity: n/a
+Title: A dictionary does not leak into a request without it
+Asks:  After speaking with a dictionary, is the next plain request clean?
+Verdict: Everything that should hold did.
+Judge: {"verdict":"held","reason":"Everything that should hold did.","question":"After speaking with a dictionary, is the next plain request clean?","judged_by":"a fixed rule in code, not a model","severity_if_broken":"high","broke_in":0,"runs":1,"rules":[{"ratio":["c","a"],"max":1.8}]}
+  #1 speak / first  (0.69s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<88244 bytes of sound>","request_id":"20261226_6aaae495-5ebd-42a7-8f70-76bff57404bc","warnings":[]}
+  #2 dict_create / first  (0.4s)
+     req: {"args":[{"en-IN":{"parcel":"alpha beta gamma delta epsilon alpha beta gamma"}}]}
+     res: {"status":200,"body":{"dictionary_id":"p_1c0e56a0"},"headers":{}}
+  #3 speak / first  (1.33s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav","dict_id":"p_1c0e56a0"}
+     res: {"audio":"<303452 bytes of sound>","request_id":"20261226_3df0b3bc-66f6-46d6-a786-7fbacb84926b","warnings":[]}
+  #4 speak / first  (0.4s)
+     req: {"model":"bulbul:v4-pro","text":"Your parcel is here today.","language_code":"en-IN","speaker":"girish_en_devotional","output_audio_codec":"wav"}
+     res: {"audio":"<88244 bytes of sound>","request_id":"20261226_5d40a89d-4dea-4a44-9767-f3da226a0fe2","warnings":[]}
+
+======================================================================
+RAW DEBUG LOG (every request, answer and timing)
+OffScript debug log
+{
+  "page": "http://127.0.0.1:8000",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "log": "this session",
+  "engine": "Ready",
+  "settings": {
+    "mode": "live",
+    "goal": "api",
+    "language": "random",
+    "limit": "10"
+  },
+  "voice": "[voices.new]\nmodel = \"bulbul:v4-pro\"\nmax_chars = 500\ntimeout = 90\nprice_per_1000 = 2.0    # check this against Sarvam's price for v4 Pro: your spending limit depends on it\n\n[voices.new.speakers]\n\"en-IN\" = [\"simran_en_customer\", \"ishita_en_customer\"]\n\"hi-IN\" = [\"aparna_hi_customer\", \"ritu_hi_customer_warm\"]\n\"ta-IN\" = [\"nila_ta_customer\", \"arun_ta_customer\"]\n\"kn-IN\" = [\"sahana_kn_customer\", \"darshan_kn_customer\"]\n\"te-IN\" = [\"bindu_te_customer\", \"srinath_te_customer\"]\n\"ml-IN\" = [\"sreejith_ml_customer\", \"anagha_ml_companion\"]\n\"mr-IN\" = [\"nilesh_mr_conversation\", \"ishita_mr_conversational\"]\n\"bn-IN\" = [\"roopa_bn_conversational\", \"arnab_bn_conversation\"]\n\"gu-IN\" = [\"pooja_gu_customer\", \"bhavik_gu_conversation\"]\n\"pa-IN\" = [\"anand_pa_customer\", \"harpreet_pa_narration\"]\n\"od-IN\" = [\"ipsita_or_customer\", \"ashis_or_customer\"]\n\n# The tags of v4 Pro stand alone, so there is no closing one.\n[voices.new.feelings]\nhappy = [\"<happy>\", \"\"]\nsad = [\"<sad>\", \"\"]\nangry = [\"<angry>\", \"\"]\nfear = [\"<fear>\", \"\"]\nwhisper = [\"<whisper>\", \"\"]\nshout = [\"<shout>\", \"\"]\n\n[voices.new.sounds]\nlaugh = \"[LAUGH]\"\nsigh = \"[SIGH]\""
+}
+
+2026-12-26T17:53:33.567Z INFO  page   Asked the engine to: load
+    {"type":"load","base":"http://127.0.0.1:8000/","pyodide":"https://cdn.jsdelivr.net/pyodide/v314.0.8/full/","keys":{"sarvam":false,"second":false,"deepseek":false}}
+2026-12-26T17:53:35.830Z INFO  engine Answer: ready
+
+======================================================================
+TARGETED RE-TEST — cross-account delete (2026-12-26, dictionary calls only)
+Confirms C1-x1 is NOT a finding, with a post-delete read.
+  1 create (first)         -> 200  dictionary_id p_65608105
+  2 get    (first, before) -> 200  {"en-IN":{"hello":"namaste"}}  (exists)
+  3 delete (second)        -> 200  {"success": false, "... not found or could not be deleted"}
+  4 get    (first, after)  -> 200  {"en-IN":{"hello":"namaste"}}  (SURVIVED unchanged)
+  5 list   (first, after)  -> 200  dictionary_count 1, [p_65608105]  (still owned)
+  6 delete (first, owner)  -> 200  {"success": true, "deleted successfully"}
+  7 get    (first, final)  -> 404  (owner's own delete works)
+Conclusion: the second account cannot delete the first account's dictionary.
+Its delete is a hollow 200 (success:false); the dictionary survives and is only
+removed by its owner. Cross-account isolation holds. Nothing to report to Sarvam.
+
+======================================================================
+SEED C4 — cyclic / self-referential dictionary entries (2026-12-26)
+Seed: an entry refers back to itself or forms a cycle (a->a, a->b->a), so an
+engine that re-scans its own output could loop, hang, or expand without bound.
+
+Hypothesis: the service applies a dictionary in ONE pass over the original text,
+so a cyclic entry is applied once and NOT re-scanned — no loop, no hang, and the
+audio stays close to the same text spoken plainly. Falsified by: a 5xx/timeout/
+hang, or audio that blows up many times over (a re-scan would be exponential).
+
+Test (one account, live v4-pro, 45s timeout per speak; audioLen = base64 length):
+  baseline  "The parcel will arrive today." (no dict)      -> 200  188220  593ms
+  A identity   parcel->"parcel"                             -> 200  108252  401ms
+  B self-grow  parcel->"parcel parcel"                      -> 200  211740  541ms
+  C mutual     parcel->"box", box->"parcel"  (say parcel)   -> 200  141180  468ms
+  D key-in-rep parcel->"your parcel"                        -> 200  202332  515ms
+  E 3-cycle    a->b, b->c, c->a            (say "a a a")    -> 200  112956  422ms
+All dict_create -> 200. All speak -> 200, <600ms, no warnings, no errors, none aborted.
+
+Result: HYPOTHESIS HOLDS. Single-pass application. The decisive cases are B and D:
+a re-scanning engine would expand "parcel parcel"/"your parcel" exponentially; instead
+the audio is ~1.1x baseline, consistent with exactly one extra word. C and E show one
+hop only (parcel->box, a->b), no ping-pong. (audioLen varies take-to-take — e.g. the
+identity case is shorter than baseline just from TTS duration variance — so only the
+absence of runaway is read from the sizes, not small differences.)
+Not a finding: cyclic dictionary entries are safe on v4-pro.

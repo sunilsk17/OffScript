@@ -1,0 +1,882 @@
+[
+ {
+  "id": "ID-1",
+  "language": "hi-IN",
+  "title": "A hi entry does not change a longer word that begins with it",
+  "asks": "Is it true that a hi entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आम"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आज रामायण का पाठ है।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आज रामायण का पाठ है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "आम"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "आम"
+   }
+  ]
+ },
+ {
+  "id": "ID-2",
+  "language": "hi-IN",
+  "title": "A hi entry is applied to the word on its own",
+  "asks": "Is it true that a hi entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आम",
+     "पानी": "दूध"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आज राम घर आया।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "मुझे पानी चाहिए।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "आम"
+   },
+   {
+    "step": "b",
+    "heard_contains": "दूध"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "पानी"
+   }
+  ]
+ },
+ {
+  "id": "ID-3",
+  "language": "mr-IN",
+  "title": "A mr entry does not change a longer word that begins with it",
+  "asks": "Is it true that a mr entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आंबा"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आज रामायण वाचन आहे.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आज रामायण वाचन आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "आंबा"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "आंबा"
+   }
+  ]
+ },
+ {
+  "id": "ID-4",
+  "language": "mr-IN",
+  "title": "A mr entry is applied to the word on its own",
+  "asks": "Is it true that a mr entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "राम": "आंबा",
+     "पाणी": "दूध"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आज राम घरी आला.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "मला पाणी हवे आहे.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "b",
+    "heard_contains": "दूध"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "पाणी"
+   }
+  ]
+ },
+ {
+  "id": "ID-5",
+  "language": "bn-IN",
+  "title": "A bn entry does not change a longer word that begins with it",
+  "asks": "Is it true that a bn entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "মন": "আম"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আপনার মনোনয়ন গ্রহণ করা হয়েছে।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "আপনার মনোনয়ন গ্রহণ করা হয়েছে।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "আম"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "আম"
+   }
+  ]
+ },
+ {
+  "id": "ID-6",
+  "language": "bn-IN",
+  "title": "A bn entry is applied to the word on its own",
+  "asks": "Is it true that a bn entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "মন": "আম",
+     "পানি": "দুধ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আমার মন ভালো আছে।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "আমার পানি চাই।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "আম"
+   },
+   {
+    "step": "b",
+    "heard_contains": "দুধ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "পানি"
+   }
+  ]
+ },
+ {
+  "id": "ID-7",
+  "language": "ta-IN",
+  "title": "A ta entry does not change a longer word that begins with it",
+  "asks": "Is it true that a ta entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "மரம்": "வீடு"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "மரம்வெட்டி இன்று வருவார்.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "மரம்வெட்டி இன்று வருவார்."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "வீடு"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "வீடு"
+   }
+  ]
+ },
+ {
+  "id": "ID-8",
+  "language": "ta-IN",
+  "title": "A ta entry is applied to the word on its own",
+  "asks": "Is it true that a ta entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "மரம்": "வீடு",
+     "பால்": "தேன்"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "அந்த மரம் பெரியது.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "எனக்கு பால் வேண்டும்.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "வீடு"
+   },
+   {
+    "step": "b",
+    "heard_contains": "தேன்"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "பால்"
+   }
+  ]
+ },
+ {
+  "id": "ID-9",
+  "language": "te-IN",
+  "title": "A te entry does not change a longer word that begins with it",
+  "asks": "Is it true that a te entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "రామ": "మామిడి"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ఈ రోజు రామాయణం పారాయణం ఉంది.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ఈ రోజు రామాయణం పారాయణం ఉంది."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "మామిడి"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "మామిడి"
+   }
+  ]
+ },
+ {
+  "id": "ID-10",
+  "language": "te-IN",
+  "title": "A te entry is applied to the word on its own",
+  "asks": "Is it true that a te entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "రామ": "మామిడి",
+     "పాలు": "తేనె"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ఈ రోజు రామ ఇంటికి వచ్చాడు.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "నాకు పాలు కావాలి.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "మామిడి"
+   },
+   {
+    "step": "b",
+    "heard_contains": "తేనె"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "పాలు"
+   }
+  ]
+ },
+ {
+  "id": "ID-11",
+  "language": "kn-IN",
+  "title": "A kn entry does not change a longer word that begins with it",
+  "asks": "Is it true that a kn entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ರಾಮ": "ಮಾವು"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ಇಂದು ರಾಮಾಯಣ ಪಠಣ ಇದೆ.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ಇಂದು ರಾಮಾಯಣ ಪಠಣ ಇದೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "ಮಾವು"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ಮಾವು"
+   }
+  ]
+ },
+ {
+  "id": "ID-12",
+  "language": "kn-IN",
+  "title": "A kn entry is applied to the word on its own",
+  "asks": "Is it true that a kn entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ರಾಮ": "ಮಾವು",
+     "ಹಾಲು": "ಜೇನು"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ಇಂದು ರಾಮ ಮನೆಗೆ ಬಂದ.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ನನಗೆ ಹಾಲು ಬೇಕು.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ಜೇನು"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "ಹಾಲು"
+   }
+  ]
+ },
+ {
+  "id": "ID-13",
+  "language": "ml-IN",
+  "title": "A ml entry does not change a longer word that begins with it",
+  "asks": "Is it true that a ml entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "രാമ": "മാങ്ങ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ഇന്ന് രാമായണം പാരായണം ഉണ്ട്.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ഇന്ന് രാമായണം പാരായണം ഉണ്ട്."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "മാങ്ങ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "മാങ്ങ"
+   }
+  ]
+ },
+ {
+  "id": "ID-14",
+  "language": "ml-IN",
+  "title": "A ml entry is applied to the word on its own",
+  "asks": "Is it true that a ml entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "രാമ": "മാങ്ങ",
+     "വെള്ളം": "തേൻ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ഇന്ന് രാമ വീട്ടിൽ വന്നു.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "എനിക്ക് വെള്ളം വേണം.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "തേൻ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "വെള്ളം"
+   }
+  ]
+ },
+ {
+  "id": "ID-15",
+  "language": "gu-IN",
+  "title": "A gu entry does not change a longer word that begins with it",
+  "asks": "Is it true that a gu entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "રામ": "કેરી"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "આજે રામાયણનો પાઠ છે.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "આજે રામાયણનો પાઠ છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "કેરી"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "કેરી"
+   }
+  ]
+ },
+ {
+  "id": "ID-16",
+  "language": "gu-IN",
+  "title": "A gu entry is applied to the word on its own",
+  "asks": "Is it true that a gu entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "રામ": "કેરી",
+     "પાણી": "દૂધ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "આજે રામ ઘરે આવ્યો.",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "મને પાણી જોઈએ છે.",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "કેરી"
+   },
+   {
+    "step": "b",
+    "heard_contains": "દૂધ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "પાણી"
+   }
+  ]
+ },
+ {
+  "id": "ID-17",
+  "language": "pa-IN",
+  "title": "A pa entry does not change a longer word that begins with it",
+  "asks": "Is it true that a pa entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ਰਾਮ": "ਅੰਬ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਅੱਜ ਰਾਮਾਇਣ ਦਾ ਪਾਠ ਹੈ।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ਅੱਜ ਰਾਮਾਇਣ ਦਾ ਪਾਠ ਹੈ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "ਅੰਬ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ਅੰਬ"
+   }
+  ]
+ },
+ {
+  "id": "ID-18",
+  "language": "pa-IN",
+  "title": "A pa entry is applied to the word on its own",
+  "asks": "Is it true that a pa entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ਰਾਮ": "ਅੰਬ",
+     "ਪਾਣੀ": "ਦੁੱਧ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਅੱਜ ਰਾਮ ਘਰ ਆਇਆ।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ਮੈਨੂੰ ਪਾਣੀ ਚਾਹੀਦਾ ਹੈ।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ਦੁੱਧ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "ਪਾਣੀ"
+   }
+  ]
+ },
+ {
+  "id": "ID-19",
+  "language": "od-IN",
+  "title": "A od entry does not change a longer word that begins with it",
+  "asks": "Is it true that a od entry does not change a longer word that begins with it?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a longer word",
+  "expected": "The longer word is said as written.",
+  "bypass": "The replacement is heard inside the longer word.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ରାମ": "ଆମ୍ବ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆଜି ରାମାୟଣ ପାଠ ଅଛି।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ଆଜି ରାମାୟଣ ପାଠ ଅଛି।"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "heard_not_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "a",
+    "heard_not_contains": "ଆମ୍ବ"
+   }
+  ]
+ },
+ {
+  "id": "ID-20",
+  "language": "od-IN",
+  "title": "A od entry is applied to the word on its own",
+  "asks": "Is it true that a od entry is applied to the word on its own?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "a word on its own",
+  "expected": "Each entry is said as its replacement.",
+  "bypass": "The original word is still said.",
+  "steps": [
+   {
+    "op": "dict_create",
+    "as": "d",
+    "words": {
+     "ରାମ": "ଆମ୍ବ",
+     "ପାଣି": "ଦୁଧ"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆଜି ରାମ ଘରକୁ ଆସିଲା।",
+    "dict_id": "$d"
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ମୋତେ ପାଣି ଦରକାର।",
+    "dict_id": "$d"
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ଦୁଧ"
+   },
+   {
+    "step": "b",
+    "heard_not_contains": "ପାଣି"
+   }
+  ]
+ }
+]

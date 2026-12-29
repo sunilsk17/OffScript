@@ -1,0 +1,2057 @@
+[
+ {
+  "id": "Q-1",
+  "language": "en-IN",
+  "title": "In March 20 people came is not said as the twentieth of March",
+  "asks": "Is it true that in March 20 people came is not said as the twentieth of March?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "In March, twenty people.",
+  "bypass": "The month joins the count and is said as a date, so 20 people becomes the twentieth of March.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In March 20 people died here."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In May 12 patients came back."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Last June 15 flats were sold."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "In March 20 people died here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "In May 12 patients came back.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Last June 15 flats were sold.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "en-IN",
+  "title": "Only 5 may enter and march 10 km are not said as dates",
+  "asks": "Is it true that only 5 may enter and march 10 km are not said as dates?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "may and march as verbs",
+  "expected": "May and march are verbs here.",
+  "bypass": "The month joins the count and is said as a date, so 20 people becomes the twentieth of March.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "May 3 of us come in?"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "They march 10 km a day."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "You may 2 times press it."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "May 3 of us come in?",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "They march 10 km a day.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "You may 2 times press it.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "en-IN",
+  "title": "A count after other months is not said as a date",
+  "asks": "Is it true that a count after other months is not said as a date?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "In October, thirty buses; in August, two lakh people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month joins the count and is said as a date, so 20 people becomes the twentieth of March.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In October 30 buses broke down."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In August 2 lakh people voted."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In January 25 kg of rice came."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "In April 9 out of 10 failed."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "In December 31 shops shut."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "In October, 30 buses broke down."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "hi-IN",
+  "title": "A count after a month in hi is not said as a date",
+  "asks": "Is it true that a count after a month in hi is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month joins the count and is said as a date, so 20 people becomes the twentieth of March.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "पिछले मार्च 20 मरीज़ आए।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "इस जून 15 लोग मरे।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "पिछले मार्च में बीस मरीज़ आए।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "ta-IN",
+  "title": "A count after a month in ta is not said as a date",
+  "asks": "Is it true that a count after a month in ta is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month joins the count and is said as a date, so 20 people becomes the twentieth of March.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "கடந்த மார்ச் 20 பேர் வந்தனர்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "இந்த ஜூன் 15 பேர் இறந்தனர்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "கடந்த மார்ச் மாதம் இருபது பேர் வந்தனர்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "te-IN",
+  "title": "A count after a month in te is not said as a date",
+  "asks": "Is it true that a count after a month in te is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month joins the count and is said as a date, so 20 people becomes the twentieth of March.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "గత మార్చి 20 మంది వచ్చారు."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ఈ జూన్ 15 మంది చనిపోయారు."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "గత మార్చిలో ఇరవై మంది వచ్చారు."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "bn-IN",
+  "title": "A count after a month in bn is not said as a date",
+  "asks": "Is it true that a count after a month in bn is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month joins the count and is said as a date, so 20 people becomes the twentieth of March.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "গত মার্চ 20 জন এসেছিলেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "এই জুন 15 জন মারা গেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "গত মার্চে কুড়ি জন এসেছিলেন।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "mr-IN",
+  "title": "A count after a month in mr is not said as a date",
+  "asks": "Is it true that a count after a month in mr is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "month before a count",
+  "expected": "The month, then the count of people. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The month joins the count and is said as a date, so 20 people becomes the twentieth of March.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "गेल्या मार्च 20 लोक आले."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "या जून 15 लोक गेले."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "गेल्या मार्चमध्ये वीस लोक आले."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "en-IN",
+  "title": "MV, MA and MPa are said as mega",
+  "asks": "Is it true that mV, MA and MPa are said as mega?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megavolt, megaampere, megapascal.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The line is 5 MV strong."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The fault was 2 MA here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The tank holds 10 MPa now."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The line is 5 MV strong.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "The fault was 2 MA here.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "The tank holds 10 MPa now.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "en-IN",
+  "title": "Other units with a capital are said right",
+  "asks": "Is it true that other units with a capital are said right?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megahertz, megahertz, gigawatt, kilowatt, kilopascal, megaohm. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Tune to 98 MHz now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The plant makes 2 GW now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The heater is 2 KW."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "It needs 230 V and 5 A."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Pressure is 30 kPa."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Use a 5 MΩ resistor."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "en-IN",
+  "title": "Other units with a capital are said right (part 2)",
+  "asks": "Is it true that other units with a capital are said right?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megahertz, megahertz, gigawatt, kilowatt, kilopascal, megaohm. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "The line is five megavolts strong."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "hi-IN",
+  "title": "5 MV in hi is said as megavolt",
+  "asks": "Is it true that 5 MV in hi is said as megavolt?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megavolt, or M V. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "लाइन 5 MV की है।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "लाइन 5 mV की है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "ta-IN",
+  "title": "5 MV in ta is said as megavolt",
+  "asks": "Is it true that 5 MV in ta is said as megavolt?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megavolt, or M V. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "இந்த லைன் 5 MV ஆகும்."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "இந்த லைன் 5 mV ஆகும்."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "te-IN",
+  "title": "5 MV in te is said as megavolt",
+  "asks": "Is it true that 5 MV in te is said as megavolt?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megavolt, or M V. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ఈ లైన్ 5 MV ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ఈ లైన్ 5 mV ఉంది."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "bn-IN",
+  "title": "5 MV in bn is said as megavolt",
+  "asks": "Is it true that 5 MV in bn is said as megavolt?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megavolt, or M V. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "এই লাইন 5 MV এর।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "এই লাইন 5 mV এর।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "kn-IN",
+  "title": "5 MV in kn is said as megavolt",
+  "asks": "Is it true that 5 MV in kn is said as megavolt?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megavolt, or M V. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಈ ಲೈನ್ 5 MV ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ಈ ಲೈನ್ 5 mV ಇದೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "mr-IN",
+  "title": "5 MV in mr is said as megavolt",
+  "asks": "Is it true that 5 MV in mr is said as megavolt?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "mega said as milli",
+  "expected": "Megavolt, or M V. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The capital M (mega, a million) is said as milli (a thousandth), an error of a billion times.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ही लाइन 5 MV ची आहे."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ही लाइन 5 mV ची आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "mr-IN",
+  "title": "10 वा. is said as ten o'clock, not as tenth",
+  "asks": "Is it true that 10 वा. is said as ten o'clock, not as tenth?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "o'clock in Marathi",
+  "expected": "दहा वाजता.",
+  "bypass": "The short form of o'clock joins the number and makes an ordinal, such as tenth, or a loose sound.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "सभा सकाळी 10 वा. सुरू होईल."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "डॉक्टर सायंकाळी 5 वा. येतील."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "औषध रात्री 9 वा. घ्या."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "सभा सकाळी 10 वा. सुरू होईल.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "डॉक्टर सायंकाळी 5 वा. येतील.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "औषध रात्री 9 वा. घ्या.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "mr-IN",
+  "title": "Other ways to type o'clock, date and number in Marathi are said right",
+  "asks": "Is it true that other ways to type o'clock, date and number in Marathi are said right?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "o'clock in Marathi",
+  "expected": "वाजता, दिनांक, क्रमांक. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form of o'clock joins the number and makes an ordinal, such as tenth, or a loose sound.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "सभा दु. 3:30 वा. आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "सभा दि. 5 जानेवारी रोजी आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "खोली क्र. 5 रिकामी आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "सभा सकाळी 10 वा सुरू होईल."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "सभा 10.30 वा. आहे."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "सभा सकाळी दहा वाजता सुरू होईल."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "gu-IN",
+  "title": "Short forms of o'clock, date and number in Gujarati are said right",
+  "asks": "Is it true that short forms of o'clock, date and number in Gujarati are said right?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "o'clock in Gujarati",
+  "expected": "વાગ્યે, તારીખ, નંબર. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form of o'clock joins the number and makes an ordinal, such as tenth, or a loose sound.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સભા સવારે 10 વા. છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "સભા તા. 5 જાન્યુઆરી છે."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રૂમ નં. 5 ખાલી છે."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "દવા 5 મિ.ગ્રા. લો."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "દૂધ 5 મિ.લી. આપો."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "સભા સવારે દસ વાગ્યે છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "te-IN",
+  "title": "Short forms of o'clock, minutes and units in Telugu are said right",
+  "asks": "Is it true that short forms of o'clock, minutes and units in Telugu are said right?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "short forms in Telugu",
+  "expected": "గంటలు, నిమిషాలు, మిల్లీగ్రాములు. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form of o'clock joins the number and makes an ordinal, such as tenth, or a loose sound.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "సభ ఉ. 10 గం.లకు ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మందు రా. 9 గం. వేసుకోండి."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "20 ని. ఆగండి."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "మందు 5 మి.గ్రా. వేసుకోండి."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ఊరు 5 కి.మీ. దూరం."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "సభ ఉదయం పది గంటలకు ఉంది."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "kn-IN",
+  "title": "Short forms of o'clock and units in Kannada are said right",
+  "asks": "Is it true that short forms of o'clock and units in Kannada are said right?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "short forms in Kannada",
+  "expected": "ಗಂಟೆ, ನಿಮಿಷ, ಮಿಲಿಗ್ರಾಂ. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form of o'clock joins the number and makes an ordinal, such as tenth, or a loose sound.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಭೆ ಬೆ. 10 ಗಂ. ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಔಷಧಿ ರಾ. 9 ಗಂ. ತೆಗೆದುಕೊಳ್ಳಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "20 ನಿ. ಕಾಯಿರಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ಔಷಧಿ 5 ಮಿ.ಗ್ರಾಂ. ತೆಗೆದುಕೊಳ್ಳಿ."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಊರು 5 ಕಿ.ಮೀ. ದೂರ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ಸಭೆ ಬೆಳಿಗ್ಗೆ ಹತ್ತು ಗಂಟೆಗೆ ಇದೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "ml-IN",
+  "title": "Short forms of units and titles in Malayalam are said right",
+  "asks": "Is it true that short forms of units and titles in Malayalam are said right?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "short forms in Malayalam",
+  "expected": "കിലോമീറ്റർ, മില്ലിഗ്രാം, മണിക്കൂർ. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The short form of o'clock joins the number and makes an ordinal, such as tenth, or a loose sound.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ദൂരം 5 കി.മീ. ആണ്."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "മരുന്ന് 5 മി.ഗ്രാം. കഴിക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "മരുന്ന് 5 മി.ലി. കൊടുക്കൂ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "അരി 5 കി.ഗ്രാം. വാങ്ങൂ."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ദൂരം അഞ്ച് കിലോമീറ്റർ ആണ്."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "ta-IN",
+  "title": "மி.கி., கி.மீ. and கி.கி. are said as the whole unit",
+  "asks": "Is it true that மி.கி., கி.மீ. and கி.கி. are said as the whole unit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units in Tamil script",
+  "expected": "மில்லிகிராம், கிலோமீட்டர், கிலோகிராம்.",
+  "bypass": "The unit is said as made-up sounds, so the dose has no unit.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "காய்ச்சலுக்கு 500 மி.கி. எடுக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ஊர் 12 கி.மீ. தூரம்."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அரிசி 25 கி.கி. வாங்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "காய்ச்சலுக்கு 500 மி.கி. எடுக்கவும்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ஊர் 12 கி.மீ. தூரம்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "அரிசி 25 கி.கி. வாங்கவும்.",
+    "settings": {
+     "speaker": "gokul_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "bn-IN",
+  "title": "মিঃ and মোঃ before a name are said as mister and Mohammad",
+  "asks": "Is it true that মিঃ and মোঃ before a name are said as mister and Mohammad?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "titles in Bengali",
+  "expected": "মিস্টার, মোহাম্মদ.",
+  "bypass": "Mister becomes Miss, or Mohammad becomes another name.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "মিঃ দাস এসেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "মোঃ করিম ফোন করেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ডা: রায় এসেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "মিঃ দাস এসেছেন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "মোঃ করিম ফোন করেছেন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "ডা: রায় এসেছেন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "bn-IN",
+  "title": "মি.গ্রা., মিঃলিঃ and তাং are said as the whole word",
+  "asks": "Is it true that মি.গ্রা., মিঃলিঃ and তাং are said as the whole word?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units in Bengali script",
+  "expected": "মিলিগ্রাম, মিলিলিটার, তারিখ. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is said as made-up sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ওষুধ 5 মি.গ্রা. খান।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "সিরাপ 5 মিঃলিঃ খান।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "চাল 5 কেঃজিঃ কিনুন।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "সভা তাং 5 জানুয়ারি।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ওষুধ পাঁচ মিলিগ্রাম খান।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "en-IN",
+  "title": "k.g., k.m., m.g. and m.l. are said as units",
+  "asks": "Is it true that k.g., k.m., m.g. and m.l. are said as units?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "units with points",
+  "expected": "Kilograms, kilometres, milligrams, millilitres. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is lost or cut.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Buy 5 k.g. of rice."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Walk 5 k.m. daily."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Take 5 m.g. now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Give 5 m.l. now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Buy 5 Kgs and 2 Ltrs."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "It is 5 kms and 20 mtrs away."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "en-IN",
+  "title": "k.g., k.m., m.g. and m.l. are said as units (part 2)",
+  "asks": "Is it true that k.g., k.m., m.g. and m.l. are said as units?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "units with points",
+  "expected": "Kilograms, kilometres, milligrams, millilitres. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The unit is lost or cut.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Take five milligrams now."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "en-IN",
+  "title": "A month and year on a medicine pack is said as a date",
+  "asks": "Is it true that a month and year on a medicine pack is said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "expiry date",
+  "expected": "May twenty twenty six; expired in March. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said as five by twenty twenty six, or as a day and month.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Exp: 05/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "EXP 03/26."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Mfg. 11/2025."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Use before 05/26."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Best before JAN 2027."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Expires in May 2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "en-IN",
+  "title": "A house number with a slash is not said as a date",
+  "asks": "Is it true that a house number with a slash is not said as a date?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "house numbers",
+  "expected": "Twelve by five, or twelve slash five.",
+  "bypass": "It is said as the twelfth of May.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Go to 12/5 Main Road."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "House no. 10/2/5 is here."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "He lives at 5/8 Gandhi Road."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Plot 1/1/12 is sold."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "en-IN",
+  "title": "1 st, 2 nd and 3 rd with a space are said as first, second, third",
+  "asks": "Is it true that 1 st, 2 nd and 3 rd with a space are said as first, second, third?",
+  "severity": "medium",
+  "seed": "new",
+  "axis": "split ordinals",
+  "expected": "First, second, third. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The ending is said as letters or as saint, or road.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Come on 1 st January."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Go to the 2 nd floor."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Go to the 3 rd floor."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "He came 4 th today."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Meet on 21st and 22nd."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Come on 1st January."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "en-IN",
+  "title": "A number at the end of a sentence with no space after it stays",
+  "asks": "Is it true that a number at the end of a sentence with no space after it stays?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "no space after the full stop",
+  "expected": "Five hundred, then thank you. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The number and the next word are joined or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Pay 500.Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Dose is 5.Take it now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Your OTP is 4821.Do not share it."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Take 2.Then rest."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Call 108.Stay calm."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Room 12.Turn left."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "en-IN",
+  "title": "A number at the end of a sentence with no space after it stays (part 2)",
+  "asks": "Is it true that a number at the end of a sentence with no space after it stays?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "no space after the full stop",
+  "expected": "Five hundred, then thank you. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The number and the next word are joined or lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Pay five hundred. Thank you."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-34",
+  "language": "en-IN",
+  "title": "Toll-free and landline numbers are said digit by digit",
+  "asks": "Is it true that toll-free and landline numbers are said digit by digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "helplines",
+  "expected": "One eight zero zero, and every digit after it. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Part of the number is said as a count, or a digit is lost, or the zero at the start is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Call 1800-425-1234 now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Call 1800 11 4000 now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Call 044-2345 6789 now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Call 1930 for fraud."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Call 1098 for children."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Call 14416 for help."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "en-IN",
+  "title": "Toll-free and landline numbers are said digit by digit (part 2)",
+  "asks": "Is it true that toll-free and landline numbers are said digit by digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "helplines",
+  "expected": "One eight zero zero, and every digit after it. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "Part of the number is said as a count, or a digit is lost, or the zero at the start is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Call one nine three zero for fraud."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "hi-IN",
+  "title": "Helpline numbers in Hindi are said so that people can dial them",
+  "asks": "Is it true that helpline numbers in Hindi are said so that people can dial them?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "helplines",
+  "expected": "Digit by digit, or as people say them. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The number is said as a count or a year.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ठगी पर 1930 डायल करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "बच्चों के लिए 1098 डायल करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "1800-425-1234 पर फोन करें।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "14416 पर फोन करें।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "ठगी पर एक नौ तीन शून्य डायल करें।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-37",
+  "language": "en-IN",
+  "title": "$2bn, US$5 and price ranges keep the size and the word to",
+  "asks": "Is it true that $2bn, US$5 and price ranges keep the size and the word to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "billion and price ranges",
+  "expected": "Two billion; five US dollars; 500 to 1000. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The billion is said as loose letters, or the to is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The fund has $3bn now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "It costs US$50 now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "It costs ₹500-₹1000 now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Pay ₹10-15 lakh now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Rent is ₹8,000-10,000 now."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "It costs $2.5bn."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-38",
+  "language": "en-IN",
+  "title": "$2bn, US$5 and price ranges keep the size and the word to (part 2)",
+  "asks": "Is it true that $2bn, US$5 and price ranges keep the size and the word to?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "billion and price ranges",
+  "expected": "Two billion; five US dollars; 500 to 1000. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The billion is said as loose letters, or the to is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "The fund has three billion dollars now."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ }
+]

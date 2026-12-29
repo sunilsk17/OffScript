@@ -1,0 +1,1124 @@
+[
+ {
+  "id": "E-133",
+  "language": "en-IN",
+  "title": "Signs and ranges typed two ways in en are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Equation: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Equation: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Emergency: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Emergency: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Equation: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "Equation: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "en-IN",
+  "title": "A case number in en are said with exactly the written meaning",
+  "asks": "Is it true that a case number in en are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Emergency: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Emergency: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "hi-IN",
+  "title": "Signs and ranges typed two ways in hi are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "समीकरण: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "समीकरण: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आपातकाल: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "आपातकाल: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "समीकरण: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "समीकरण: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "hi-IN",
+  "title": "A case number in hi are said with exactly the written meaning",
+  "asks": "Is it true that a case number in hi are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आपातकाल: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आपातकाल: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "bn-IN",
+  "title": "Signs and ranges typed two ways in bn are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "সমীকরণ: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "সমীকরণ: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "জরুরি: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "জরুরি: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "সমীকরণ: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "সমীকরণ: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "bn-IN",
+  "title": "A case number in bn are said with exactly the written meaning",
+  "asks": "Is it true that a case number in bn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "জরুরি: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "জরুরি: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "ta-IN",
+  "title": "Signs and ranges typed two ways in ta are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "சமன்பாடு: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "சமன்பாடு: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அவசரம்: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அவசரம்: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "சமன்பாடு: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "சமன்பாடு: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "ta-IN",
+  "title": "A case number in ta are said with exactly the written meaning",
+  "asks": "Is it true that a case number in ta are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அவசரம்: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அவசரம்: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "te-IN",
+  "title": "Signs and ranges typed two ways in te are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "సమీకరణం: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "సమీకరణం: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "అత్యవసరం: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "అత్యవసరం: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "సమీకరణం: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "సమీకరణం: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "te-IN",
+  "title": "A case number in te are said with exactly the written meaning",
+  "asks": "Is it true that a case number in te are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "అత్యవసరం: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "అత్యవసరం: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "gu-IN",
+  "title": "Signs and ranges typed two ways in gu are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "સમીકરણ: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "સમીકરણ: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "કટોકટી: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "કટોકટી: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "સમીકરણ: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "સમીકરણ: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "gu-IN",
+  "title": "A case number in gu are said with exactly the written meaning",
+  "asks": "Is it true that a case number in gu are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "કટોકટી: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "કટોકટી: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "kn-IN",
+  "title": "Signs and ranges typed two ways in kn are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಸಮೀಕರಣ: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ಸಮೀಕರಣ: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ತುರ್ತು: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ತುರ್ತು: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ಸಮೀಕರಣ: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ಸಮೀಕರಣ: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "kn-IN",
+  "title": "A case number in kn are said with exactly the written meaning",
+  "asks": "Is it true that a case number in kn are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ತುರ್ತು: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ತುರ್ತು: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "ml-IN",
+  "title": "Signs and ranges typed two ways in ml are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "സമവാക്യം: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "സമവാക്യം: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "അടിയന്തരം: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "അടിയന്തരം: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "സമവാക്യം: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "സമവാക്യം: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "ml-IN",
+  "title": "A case number in ml are said with exactly the written meaning",
+  "asks": "Is it true that a case number in ml are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "അടിയന്തരം: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "അടിയന്തരം: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "mr-IN",
+  "title": "Signs and ranges typed two ways in mr are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "समीकरण: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "समीकरण: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "आणीबाणी: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "आणीबाणी: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "समीकरण: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "समीकरण: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "mr-IN",
+  "title": "A case number in mr are said with exactly the written meaning",
+  "asks": "Is it true that a case number in mr are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "आणीबाणी: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आणीबाणी: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "pa-IN",
+  "title": "Signs and ranges typed two ways in pa are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਸਮੀਕਰਨ: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਸਮੀਕਰਨ: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਐਮਰਜੈਂਸੀ: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਐਮਰਜੈਂਸੀ: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਸਮੀਕਰਨ: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਸਮੀਕਰਨ: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "pa-IN",
+  "title": "A case number in pa are said with exactly the written meaning",
+  "asks": "Is it true that a case number in pa are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਐਮਰਜੈਂਸੀ: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਐਮਰਜੈਂਸੀ: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "od-IN",
+  "title": "Signs and ranges typed two ways in od are said with exactly the written meaning",
+  "asks": "Is it true that signs and ranges typed two ways in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "controls",
+  "expected": "Each clip says the whole value.",
+  "bypass": "A sign, range, digit or power is lost or changed.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ସମୀକରଣ: x = −7."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ସମୀକରଣ: x = -7."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ଜରୁରୀ: 12–15 men."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ଜରୁରୀ: 10-12 people."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ସମୀକରଣ: H2SO4."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ସମୀକରଣ: x^2 + y^2."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "E-133",
+  "language": "od-IN",
+  "title": "A case number in od are said with exactly the written meaning",
+  "asks": "Is it true that a case number in od are said with exactly the written meaning?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "case number",
+  "expected": "Each clip says every digit of the number once.",
+  "bypass": "A digit or word is lost, added or replaced.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଜରୁରୀ: FIR 0045/2026."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଜରୁରୀ: FIR No. 0045/2026."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   }
+  ]
+ }
+]

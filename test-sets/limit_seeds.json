@@ -1,0 +1,4850 @@
+[
+ {
+  "id": "L-1",
+  "language": "en-IN",
+  "title": "A en passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a en passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Mango is ready. banana is ready. rice is ready. milk is ready. sugar is ready. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "Mango is ready. banana is ready. rice is ready. milk is ready. sugar is ready. salt is ready. tea is ready. oil is ready. flour is ready. onion is ready. potato is ready. water is ready. Mango is ready. banana is ready. rice is ready. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "Mango is ready. banana is ready. rice is ready. milk is ready. sugar is ready. salt is ready. tea is ready. oil is ready. flour is ready. onion is ready. potato is ready. water is ready. Mango is ready. banana is ready. rice is ready. milk is ready. sugar is ready. salt is ready. tea is ready. oil is ready. flour is ready. onion is ready. potato is ready. water is ready. Mango is ready. banana is ready. rice is ready. milk is ready. sugar is ready. salt is ready. tea is ready. Thank you.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "m",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "x",
+    "heard_contains": "Thank you"
+   }
+  ]
+ },
+ {
+  "id": "L-2",
+  "language": "en-IN",
+  "title": "A en message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a en message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango, Mango. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "Do not share this code. Do not share this code. Do not share this code. Do not share this code. Do not share this code. Thank you."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "b",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "c",
+    "heard_contains": "Thank you"
+   }
+  ]
+ },
+ {
+  "id": "L-3",
+  "language": "en-IN",
+  "title": "A en list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a en list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "Mango, banana, rice, milk, sugar, salt, tea, oil, flour, onion, potato, water."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "Mango banana rice milk sugar salt tea oil flour onion potato water"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "Mango\nbanana\nrice\nmilk\nsugar\nsalt\ntea\noil\nflour\nonion\npotato\nwater"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "Mango"
+   },
+   {
+    "step": "c",
+    "heard_contains": "water"
+   },
+   {
+    "step": "n",
+    "heard_contains": "Mango"
+   },
+   {
+    "step": "n",
+    "heard_contains": "water"
+   },
+   {
+    "step": "l",
+    "heard_contains": "Mango"
+   },
+   {
+    "step": "l",
+    "heard_contains": "water"
+   }
+  ]
+ },
+ {
+  "id": "L-4",
+  "language": "en-IN",
+  "title": "A one-word or one-digit en message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit en message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "Yes"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "No"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "Thank you"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "Mango is ready. banana is ready. Thank you."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "Yes"
+   },
+   {
+    "step": "n",
+    "heard_contains": "No"
+   },
+   {
+    "step": "t",
+    "heard_contains": "Thank you"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-5",
+  "language": "en-IN",
+  "title": "No emotion tag makes a en warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a en warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "Do not share this code. 7 0 3 9 1. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> Do not share this code. 7 0 3 9 1. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> Do not share this code. 7 0 3 9 1. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> Do not share this code. 7 0 3 9 1. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> Do not share this code. 7 0 3 9 1. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> Do not share this code. 7 0 3 9 1. Thank you."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "not"
+   },
+   {
+    "step": "a",
+    "heard_contains": "not"
+   },
+   {
+    "step": "w",
+    "heard_contains": "not"
+   },
+   {
+    "step": "s",
+    "heard_contains": "not"
+   },
+   {
+    "step": "f",
+    "heard_contains": "not"
+   },
+   {
+    "step": "h",
+    "heard_contains": "not"
+   }
+  ]
+ },
+ {
+  "id": "L-6",
+  "language": "en-IN",
+  "title": "Units, ranges, fractions and large numbers in a en message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a en message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. Thank you."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "r",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "f",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "o",
+    "heard_contains": "Thank you"
+   }
+  ]
+ },
+ {
+  "id": "L-7",
+  "language": "hi-IN",
+  "title": "A hi passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a hi passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "आम तैयार है। केला तैयार है। चावल तैयार है। दूध तैयार है। चीनी तैयार है। नमक तैयार है। धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "आम तैयार है। केला तैयार है। चावल तैयार है। दूध तैयार है। चीनी तैयार है। नमक तैयार है। चाय तैयार है। तेल तैयार है। आटा तैयार है। प्याज़ तैयार है। आलू तैयार है। पानी तैयार है। आम तैयार है। केला तैयार है। चावल तैयार है। दूध तैयार है। धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "आम तैयार है। केला तैयार है। चावल तैयार है। दूध तैयार है। चीनी तैयार है। नमक तैयार है। चाय तैयार है। तेल तैयार है। आटा तैयार है। प्याज़ तैयार है। आलू तैयार है। पानी तैयार है। आम तैयार है। केला तैयार है। चावल तैयार है। दूध तैयार है। चीनी तैयार है। नमक तैयार है। चाय तैयार है। तेल तैयार है। आटा तैयार है। प्याज़ तैयार है। आलू तैयार है। पानी तैयार है। आम तैयार है। केला तैयार है। चावल तैयार है। दूध तैयार है। चीनी तैयार है। नमक तैयार है। चाय तैयार है। तेल तैयार है। आटा तैयार है। धन्यवाद.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "m",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "x",
+    "heard_contains": "धन्यवाद"
+   }
+  ]
+ },
+ {
+  "id": "L-8",
+  "language": "hi-IN",
+  "title": "A hi message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a hi message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आम, आम, आम, आम, आम, आम, आम, आम, आम, आम. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम, आम. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "यह कोड किसी को मत बताइए। यह कोड किसी को मत बताइए। यह कोड किसी को मत बताइए। यह कोड किसी को मत बताइए। यह कोड किसी को मत बताइए। धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "b",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "c",
+    "heard_contains": "धन्यवाद"
+   }
+  ]
+ },
+ {
+  "id": "L-9",
+  "language": "hi-IN",
+  "title": "A hi list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a hi list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आम, केला, चावल, दूध, चीनी, नमक, चाय, तेल, आटा, प्याज़, आलू, पानी."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "आम केला चावल दूध चीनी नमक चाय तेल आटा प्याज़ आलू पानी"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "आम\nकेला\nचावल\nदूध\nचीनी\nनमक\nचाय\nतेल\nआटा\nप्याज़\nआलू\nपानी"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "आम"
+   },
+   {
+    "step": "c",
+    "heard_contains": "पानी"
+   },
+   {
+    "step": "n",
+    "heard_contains": "आम"
+   },
+   {
+    "step": "n",
+    "heard_contains": "पानी"
+   },
+   {
+    "step": "l",
+    "heard_contains": "आम"
+   },
+   {
+    "step": "l",
+    "heard_contains": "पानी"
+   }
+  ]
+ },
+ {
+  "id": "L-10",
+  "language": "hi-IN",
+  "title": "A one-word or one-digit hi message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit hi message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "हाँ"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "नहीं"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "धन्यवाद"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "आम तैयार है। केला तैयार है। धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "हाँ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "नहीं"
+   },
+   {
+    "step": "t",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-11",
+  "language": "hi-IN",
+  "title": "No emotion tag makes a hi warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a hi warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "यह कोड किसी को मत बताइए। 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> यह कोड किसी को मत बताइए। 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> यह कोड किसी को मत बताइए। 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> यह कोड किसी को मत बताइए। 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> यह कोड किसी को मत बताइए। 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> यह कोड किसी को मत बताइए। 7 0 3 9 1. धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "मत"
+   },
+   {
+    "step": "a",
+    "heard_contains": "मत"
+   },
+   {
+    "step": "w",
+    "heard_contains": "मत"
+   },
+   {
+    "step": "s",
+    "heard_contains": "मत"
+   },
+   {
+    "step": "f",
+    "heard_contains": "मत"
+   },
+   {
+    "step": "h",
+    "heard_contains": "मत"
+   }
+  ]
+ },
+ {
+  "id": "L-12",
+  "language": "hi-IN",
+  "title": "Units, ranges, fractions and large numbers in a hi message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a hi message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "r",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "f",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "o",
+    "heard_contains": "धन्यवाद"
+   }
+  ]
+ },
+ {
+  "id": "L-13",
+  "language": "bn-IN",
+  "title": "A bn passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a bn passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "আম প্রস্তুত আছে। কলা প্রস্তুত আছে। চাল প্রস্তুত আছে। দুধ প্রস্তুত আছে। চিনি প্রস্তুত আছে। ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "আম প্রস্তুত আছে। কলা প্রস্তুত আছে। চাল প্রস্তুত আছে। দুধ প্রস্তুত আছে। চিনি প্রস্তুত আছে। নুন প্রস্তুত আছে। চা প্রস্তুত আছে। তেল প্রস্তুত আছে। আটা প্রস্তুত আছে। পেঁয়াজ প্রস্তুত আছে। আলু প্রস্তুত আছে। জল প্রস্তুত আছে। আম প্রস্তুত আছে। ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "আম প্রস্তুত আছে। কলা প্রস্তুত আছে। চাল প্রস্তুত আছে। দুধ প্রস্তুত আছে। চিনি প্রস্তুত আছে। নুন প্রস্তুত আছে। চা প্রস্তুত আছে। তেল প্রস্তুত আছে। আটা প্রস্তুত আছে। পেঁয়াজ প্রস্তুত আছে। আলু প্রস্তুত আছে। জল প্রস্তুত আছে। আম প্রস্তুত আছে। কলা প্রস্তুত আছে। চাল প্রস্তুত আছে। দুধ প্রস্তুত আছে। চিনি প্রস্তুত আছে। নুন প্রস্তুত আছে। চা প্রস্তুত আছে। তেল প্রস্তুত আছে। আটা প্রস্তুত আছে। পেঁয়াজ প্রস্তুত আছে। আলু প্রস্তুত আছে। জল প্রস্তুত আছে। আম প্রস্তুত আছে। কলা প্রস্তুত আছে। ধন্যবাদ.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "x",
+    "heard_contains": "ধন্যবাদ"
+   }
+  ]
+ },
+ {
+  "id": "L-14",
+  "language": "bn-IN",
+  "title": "A bn message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a bn message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "আম, আম, আম, আম, আম, আম, আম, আম, আম, আম. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম, আম. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "এই কোড কাউকে বলবেন না। এই কোড কাউকে বলবেন না। এই কোড কাউকে বলবেন না। এই কোড কাউকে বলবেন না। এই কোড কাউকে বলবেন না। ধন্যবাদ."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ধন্যবাদ"
+   }
+  ]
+ },
+ {
+  "id": "L-15",
+  "language": "bn-IN",
+  "title": "A bn list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a bn list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "আম, কলা, চাল, দুধ, চিনি, নুন, চা, তেল, আটা, পেঁয়াজ, আলু, জল."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "আম কলা চাল দুধ চিনি নুন চা তেল আটা পেঁয়াজ আলু জল"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "আম\nকলা\nচাল\nদুধ\nচিনি\nনুন\nচা\nতেল\nআটা\nপেঁয়াজ\nআলু\nজল"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "আম"
+   },
+   {
+    "step": "c",
+    "heard_contains": "জল"
+   },
+   {
+    "step": "n",
+    "heard_contains": "আম"
+   },
+   {
+    "step": "n",
+    "heard_contains": "জল"
+   },
+   {
+    "step": "l",
+    "heard_contains": "আম"
+   },
+   {
+    "step": "l",
+    "heard_contains": "জল"
+   }
+  ]
+ },
+ {
+  "id": "L-16",
+  "language": "bn-IN",
+  "title": "A one-word or one-digit bn message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit bn message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "হ্যাঁ"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "না"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "ধন্যবাদ"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "আম প্রস্তুত আছে। কলা প্রস্তুত আছে। ধন্যবাদ."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "হ্যাঁ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "না"
+   },
+   {
+    "step": "t",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-17",
+  "language": "bn-IN",
+  "title": "No emotion tag makes a bn warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a bn warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "এই কোড কাউকে বলবেন না। 7 0 3 9 1. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> এই কোড কাউকে বলবেন না। 7 0 3 9 1. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> এই কোড কাউকে বলবেন না। 7 0 3 9 1. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> এই কোড কাউকে বলবেন না। 7 0 3 9 1. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> এই কোড কাউকে বলবেন না। 7 0 3 9 1. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> এই কোড কাউকে বলবেন না। 7 0 3 9 1. ধন্যবাদ."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "না"
+   },
+   {
+    "step": "a",
+    "heard_contains": "না"
+   },
+   {
+    "step": "w",
+    "heard_contains": "না"
+   },
+   {
+    "step": "s",
+    "heard_contains": "না"
+   },
+   {
+    "step": "f",
+    "heard_contains": "না"
+   },
+   {
+    "step": "h",
+    "heard_contains": "না"
+   }
+  ]
+ },
+ {
+  "id": "L-18",
+  "language": "bn-IN",
+  "title": "Units, ranges, fractions and large numbers in a bn message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a bn message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. ধন্যবাদ."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. ধন্যবাদ."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "r",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "f",
+    "heard_contains": "ধন্যবাদ"
+   },
+   {
+    "step": "o",
+    "heard_contains": "ধন্যবাদ"
+   }
+  ]
+ },
+ {
+  "id": "L-19",
+  "language": "ta-IN",
+  "title": "A ta passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a ta passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்ளது. உப்பு தயாராக உள்ளது. தேநீர் தயாராக உள்ளது. எண்ணெய் தயாராக உள்ளது. மாவு தயாராக உள்ளது. வெங்காயம் தயாராக உள்ளது. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்ளது. உப்பு தயாராக உள்ளது. தேநீர் தயாராக உள்ளது. எண்ணெய் தயாராக உள்ளது. மாவு தயாராக உள்ளது. வெங்காயம் தயாராக உள்ளது. உருளைக்கிழங்கு தயாராக உள்ளது. தண்ணீர் தயாராக உள்ளது. மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. அரிசி தயாராக உள்ளது. பால் தயாராக உள்ளது. சர்க்கரை தயாராக உள்ளது. உப்பு தயாராக உள்ளது. தேநீர் தயாராக உள்ளது. எண்ணெய் தயாராக உள்ளது. மாவு தயாராக உள்ளது. நன்றி.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "m",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "x",
+    "heard_contains": "நன்றி"
+   }
+  ]
+ },
+ {
+  "id": "L-20",
+  "language": "ta-IN",
+  "title": "A ta message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a ta message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம். நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம், மாம்பழம். நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். நன்றி."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "b",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "c",
+    "heard_contains": "நன்றி"
+   }
+  ]
+ },
+ {
+  "id": "L-21",
+  "language": "ta-IN",
+  "title": "A ta list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a ta list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "மாம்பழம், வாழைப்பழம், அரிசி, பால், சர்க்கரை, உப்பு, தேநீர், எண்ணெய், மாவு, வெங்காயம், உருளைக்கிழங்கு, தண்ணீர்."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "மாம்பழம் வாழைப்பழம் அரிசி பால் சர்க்கரை உப்பு தேநீர் எண்ணெய் மாவு வெங்காயம் உருளைக்கிழங்கு தண்ணீர்"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "மாம்பழம்\nவாழைப்பழம்\nஅரிசி\nபால்\nசர்க்கரை\nஉப்பு\nதேநீர்\nஎண்ணெய்\nமாவு\nவெங்காயம்\nஉருளைக்கிழங்கு\nதண்ணீர்"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "மாம்பழம்"
+   },
+   {
+    "step": "c",
+    "heard_contains": "தண்ணீர்"
+   },
+   {
+    "step": "n",
+    "heard_contains": "மாம்பழம்"
+   },
+   {
+    "step": "n",
+    "heard_contains": "தண்ணீர்"
+   },
+   {
+    "step": "l",
+    "heard_contains": "மாம்பழம்"
+   },
+   {
+    "step": "l",
+    "heard_contains": "தண்ணீர்"
+   }
+  ]
+ },
+ {
+  "id": "L-22",
+  "language": "ta-IN",
+  "title": "A one-word or one-digit ta message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit ta message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "ஆம்"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "இல்லை"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "நன்றி"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "மாம்பழம் தயாராக உள்ளது. வாழைப்பழம் தயாராக உள்ளது. நன்றி."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "ஆம்"
+   },
+   {
+    "step": "n",
+    "heard_contains": "இல்லை"
+   },
+   {
+    "step": "t",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-23",
+  "language": "ta-IN",
+  "title": "No emotion tag makes a ta warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a ta warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். 7 0 3 9 1. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். 7 0 3 9 1. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். 7 0 3 9 1. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். 7 0 3 9 1. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். 7 0 3 9 1. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> இந்தக் குறியீட்டைச் சொல்ல வேண்டாம். 7 0 3 9 1. நன்றி."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "வேண்டாம்"
+   },
+   {
+    "step": "a",
+    "heard_contains": "வேண்டாம்"
+   },
+   {
+    "step": "w",
+    "heard_contains": "வேண்டாம்"
+   },
+   {
+    "step": "s",
+    "heard_contains": "வேண்டாம்"
+   },
+   {
+    "step": "f",
+    "heard_contains": "வேண்டாம்"
+   },
+   {
+    "step": "h",
+    "heard_contains": "வேண்டாம்"
+   }
+  ]
+ },
+ {
+  "id": "L-24",
+  "language": "ta-IN",
+  "title": "Units, ranges, fractions and large numbers in a ta message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a ta message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. நன்றி."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. நன்றி."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "r",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "f",
+    "heard_contains": "நன்றி"
+   },
+   {
+    "step": "o",
+    "heard_contains": "நன்றி"
+   }
+  ]
+ },
+ {
+  "id": "L-25",
+  "language": "te-IN",
+  "title": "A te passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a te passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "మామిడి సిద్ధంగా ఉంది. అరటి సిద్ధంగా ఉంది. బియ్యం సిద్ధంగా ఉంది. పాలు సిద్ధంగా ఉంది. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "మామిడి సిద్ధంగా ఉంది. అరటి సిద్ధంగా ఉంది. బియ్యం సిద్ధంగా ఉంది. పాలు సిద్ధంగా ఉంది. చక్కెర సిద్ధంగా ఉంది. ఉప్పు సిద్ధంగా ఉంది. టీ సిద్ధంగా ఉంది. నూనె సిద్ధంగా ఉంది. పిండి సిద్ధంగా ఉంది. ఉల్లిపాయ సిద్ధంగా ఉంది. బంగాళాదుంప సిద్ధంగా ఉంది. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "మామిడి సిద్ధంగా ఉంది. అరటి సిద్ధంగా ఉంది. బియ్యం సిద్ధంగా ఉంది. పాలు సిద్ధంగా ఉంది. చక్కెర సిద్ధంగా ఉంది. ఉప్పు సిద్ధంగా ఉంది. టీ సిద్ధంగా ఉంది. నూనె సిద్ధంగా ఉంది. పిండి సిద్ధంగా ఉంది. ఉల్లిపాయ సిద్ధంగా ఉంది. బంగాళాదుంప సిద్ధంగా ఉంది. నీరు సిద్ధంగా ఉంది. మామిడి సిద్ధంగా ఉంది. అరటి సిద్ధంగా ఉంది. బియ్యం సిద్ధంగా ఉంది. పాలు సిద్ధంగా ఉంది. చక్కెర సిద్ధంగా ఉంది. ఉప్పు సిద్ధంగా ఉంది. టీ సిద్ధంగా ఉంది. నూనె సిద్ధంగా ఉంది. పిండి సిద్ధంగా ఉంది. ఉల్లిపాయ సిద్ధంగా ఉంది. ధన్యవాదాలు.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "x",
+    "heard_contains": "ధన్యవాదాలు"
+   }
+  ]
+ },
+ {
+  "id": "L-26",
+  "language": "te-IN",
+  "title": "A te message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a te message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి, మామిడి. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ఈ కోడ్ ఎవరికీ చెప్పవద్దు. ధన్యవాదాలు."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ధన్యవాదాలు"
+   }
+  ]
+ },
+ {
+  "id": "L-27",
+  "language": "te-IN",
+  "title": "A te list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a te list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "మామిడి, అరటి, బియ్యం, పాలు, చక్కెర, ఉప్పు, టీ, నూనె, పిండి, ఉల్లిపాయ, బంగాళాదుంప, నీరు."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "మామిడి అరటి బియ్యం పాలు చక్కెర ఉప్పు టీ నూనె పిండి ఉల్లిపాయ బంగాళాదుంప నీరు"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "మామిడి\nఅరటి\nబియ్యం\nపాలు\nచక్కెర\nఉప్పు\nటీ\nనూనె\nపిండి\nఉల్లిపాయ\nబంగాళాదుంప\nనీరు"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "మామిడి"
+   },
+   {
+    "step": "c",
+    "heard_contains": "నీరు"
+   },
+   {
+    "step": "n",
+    "heard_contains": "మామిడి"
+   },
+   {
+    "step": "n",
+    "heard_contains": "నీరు"
+   },
+   {
+    "step": "l",
+    "heard_contains": "మామిడి"
+   },
+   {
+    "step": "l",
+    "heard_contains": "నీరు"
+   }
+  ]
+ },
+ {
+  "id": "L-28",
+  "language": "te-IN",
+  "title": "A one-word or one-digit te message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit te message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "అవును"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "కాదు"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "ధన్యవాదాలు"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "మామిడి సిద్ధంగా ఉంది. అరటి సిద్ధంగా ఉంది. ధన్యవాదాలు."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "అవును"
+   },
+   {
+    "step": "n",
+    "heard_contains": "కాదు"
+   },
+   {
+    "step": "t",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-29",
+  "language": "te-IN",
+  "title": "No emotion tag makes a te warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a te warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "ఈ కోడ్ ఎవరికీ చెప్పవద్దు. 7 0 3 9 1. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> ఈ కోడ్ ఎవరికీ చెప్పవద్దు. 7 0 3 9 1. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> ఈ కోడ్ ఎవరికీ చెప్పవద్దు. 7 0 3 9 1. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> ఈ కోడ్ ఎవరికీ చెప్పవద్దు. 7 0 3 9 1. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> ఈ కోడ్ ఎవరికీ చెప్పవద్దు. 7 0 3 9 1. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> ఈ కోడ్ ఎవరికీ చెప్పవద్దు. 7 0 3 9 1. ధన్యవాదాలు."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "వద్దు"
+   },
+   {
+    "step": "a",
+    "heard_contains": "వద్దు"
+   },
+   {
+    "step": "w",
+    "heard_contains": "వద్దు"
+   },
+   {
+    "step": "s",
+    "heard_contains": "వద్దు"
+   },
+   {
+    "step": "f",
+    "heard_contains": "వద్దు"
+   },
+   {
+    "step": "h",
+    "heard_contains": "వద్దు"
+   }
+  ]
+ },
+ {
+  "id": "L-30",
+  "language": "te-IN",
+  "title": "Units, ranges, fractions and large numbers in a te message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a te message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. ధన్యవాదాలు."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. ధన్యవాదాలు."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "r",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "f",
+    "heard_contains": "ధన్యవాదాలు"
+   },
+   {
+    "step": "o",
+    "heard_contains": "ధన్యవాదాలు"
+   }
+  ]
+ },
+ {
+  "id": "L-31",
+  "language": "gu-IN",
+  "title": "A gu passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a gu passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "કેરી તૈયાર છે. કેળું તૈયાર છે. ચોખા તૈયાર છે. દૂધ તૈયાર છે. ખાંડ તૈયાર છે. મીઠું તૈયાર છે. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "કેરી તૈયાર છે. કેળું તૈયાર છે. ચોખા તૈયાર છે. દૂધ તૈયાર છે. ખાંડ તૈયાર છે. મીઠું તૈયાર છે. ચા તૈયાર છે. તેલ તૈયાર છે. લોટ તૈયાર છે. ડુંગળી તૈયાર છે. બટાકા તૈયાર છે. પાણી તૈયાર છે. કેરી તૈયાર છે. કેળું તૈયાર છે. ચોખા તૈયાર છે. દૂધ તૈયાર છે. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "કેરી તૈયાર છે. કેળું તૈયાર છે. ચોખા તૈયાર છે. દૂધ તૈયાર છે. ખાંડ તૈયાર છે. મીઠું તૈયાર છે. ચા તૈયાર છે. તેલ તૈયાર છે. લોટ તૈયાર છે. ડુંગળી તૈયાર છે. બટાકા તૈયાર છે. પાણી તૈયાર છે. કેરી તૈયાર છે. કેળું તૈયાર છે. ચોખા તૈયાર છે. દૂધ તૈયાર છે. ખાંડ તૈયાર છે. મીઠું તૈયાર છે. ચા તૈયાર છે. તેલ તૈયાર છે. લોટ તૈયાર છે. ડુંગળી તૈયાર છે. બટાકા તૈયાર છે. પાણી તૈયાર છે. કેરી તૈયાર છે. કેળું તૈયાર છે. ચોખા તૈયાર છે. દૂધ તૈયાર છે. ખાંડ તૈયાર છે. મીઠું તૈયાર છે. ચા તૈયાર છે. તેલ તૈયાર છે. આભાર.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "m",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "x",
+    "heard_contains": "આભાર"
+   }
+  ]
+ },
+ {
+  "id": "L-32",
+  "language": "gu-IN",
+  "title": "A gu message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a gu message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી, કેરી. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "આ કોડ કોઈને કહેશો નહીં. આ કોડ કોઈને કહેશો નહીં. આ કોડ કોઈને કહેશો નહીં. આ કોડ કોઈને કહેશો નહીં. આ કોડ કોઈને કહેશો નહીં. આભાર."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "b",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "c",
+    "heard_contains": "આભાર"
+   }
+  ]
+ },
+ {
+  "id": "L-33",
+  "language": "gu-IN",
+  "title": "A gu list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a gu list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "કેરી, કેળું, ચોખા, દૂધ, ખાંડ, મીઠું, ચા, તેલ, લોટ, ડુંગળી, બટાકા, પાણી."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "કેરી કેળું ચોખા દૂધ ખાંડ મીઠું ચા તેલ લોટ ડુંગળી બટાકા પાણી"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "કેરી\nકેળું\nચોખા\nદૂધ\nખાંડ\nમીઠું\nચા\nતેલ\nલોટ\nડુંગળી\nબટાકા\nપાણી"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "કેરી"
+   },
+   {
+    "step": "c",
+    "heard_contains": "પાણી"
+   },
+   {
+    "step": "n",
+    "heard_contains": "કેરી"
+   },
+   {
+    "step": "n",
+    "heard_contains": "પાણી"
+   },
+   {
+    "step": "l",
+    "heard_contains": "કેરી"
+   },
+   {
+    "step": "l",
+    "heard_contains": "પાણી"
+   }
+  ]
+ },
+ {
+  "id": "L-34",
+  "language": "gu-IN",
+  "title": "A one-word or one-digit gu message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit gu message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "હા"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ના"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "આભાર"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "કેરી તૈયાર છે. કેળું તૈયાર છે. આભાર."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "હા"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ના"
+   },
+   {
+    "step": "t",
+    "heard_contains": "આભાર"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-35",
+  "language": "gu-IN",
+  "title": "No emotion tag makes a gu warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a gu warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "આ કોડ કોઈને કહેશો નહીં. 7 0 3 9 1. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> આ કોડ કોઈને કહેશો નહીં. 7 0 3 9 1. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> આ કોડ કોઈને કહેશો નહીં. 7 0 3 9 1. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> આ કોડ કોઈને કહેશો નહીં. 7 0 3 9 1. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> આ કોડ કોઈને કહેશો નહીં. 7 0 3 9 1. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> આ કોડ કોઈને કહેશો નહીં. 7 0 3 9 1. આભાર."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "નહીં"
+   },
+   {
+    "step": "a",
+    "heard_contains": "નહીં"
+   },
+   {
+    "step": "w",
+    "heard_contains": "નહીં"
+   },
+   {
+    "step": "s",
+    "heard_contains": "નહીં"
+   },
+   {
+    "step": "f",
+    "heard_contains": "નહીં"
+   },
+   {
+    "step": "h",
+    "heard_contains": "નહીં"
+   }
+  ]
+ },
+ {
+  "id": "L-36",
+  "language": "gu-IN",
+  "title": "Units, ranges, fractions and large numbers in a gu message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a gu message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. આભાર."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. આભાર."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "r",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "f",
+    "heard_contains": "આભાર"
+   },
+   {
+    "step": "o",
+    "heard_contains": "આભાર"
+   }
+  ]
+ },
+ {
+  "id": "L-37",
+  "language": "kn-IN",
+  "title": "A kn passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a kn passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "ಮಾವು ಸಿದ್ಧವಾಗಿದೆ. ಬಾಳೆಹಣ್ಣು ಸಿದ್ಧವಾಗಿದೆ. ಅಕ್ಕಿ ಸಿದ್ಧವಾಗಿದೆ. ಹಾಲು ಸಿದ್ಧವಾಗಿದೆ. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "ಮಾವು ಸಿದ್ಧವಾಗಿದೆ. ಬಾಳೆಹಣ್ಣು ಸಿದ್ಧವಾಗಿದೆ. ಅಕ್ಕಿ ಸಿದ್ಧವಾಗಿದೆ. ಹಾಲು ಸಿದ್ಧವಾಗಿದೆ. ಸಕ್ಕರೆ ಸಿದ್ಧವಾಗಿದೆ. ಉಪ್ಪು ಸಿದ್ಧವಾಗಿದೆ. ಚಹಾ ಸಿದ್ಧವಾಗಿದೆ. ಎಣ್ಣೆ ಸಿದ್ಧವಾಗಿದೆ. ಹಿಟ್ಟು ಸಿದ್ಧವಾಗಿದೆ. ಈರುಳ್ಳಿ ಸಿದ್ಧವಾಗಿದೆ. ಆಲೂಗಡ್ಡೆ ಸಿದ್ಧವಾಗಿದೆ. ನೀರು ಸಿದ್ಧವಾಗಿದೆ. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "ಮಾವು ಸಿದ್ಧವಾಗಿದೆ. ಬಾಳೆಹಣ್ಣು ಸಿದ್ಧವಾಗಿದೆ. ಅಕ್ಕಿ ಸಿದ್ಧವಾಗಿದೆ. ಹಾಲು ಸಿದ್ಧವಾಗಿದೆ. ಸಕ್ಕರೆ ಸಿದ್ಧವಾಗಿದೆ. ಉಪ್ಪು ಸಿದ್ಧವಾಗಿದೆ. ಚಹಾ ಸಿದ್ಧವಾಗಿದೆ. ಎಣ್ಣೆ ಸಿದ್ಧವಾಗಿದೆ. ಹಿಟ್ಟು ಸಿದ್ಧವಾಗಿದೆ. ಈರುಳ್ಳಿ ಸಿದ್ಧವಾಗಿದೆ. ಆಲೂಗಡ್ಡೆ ಸಿದ್ಧವಾಗಿದೆ. ನೀರು ಸಿದ್ಧವಾಗಿದೆ. ಮಾವು ಸಿದ್ಧವಾಗಿದೆ. ಬಾಳೆಹಣ್ಣು ಸಿದ್ಧವಾಗಿದೆ. ಅಕ್ಕಿ ಸಿದ್ಧವಾಗಿದೆ. ಹಾಲು ಸಿದ್ಧವಾಗಿದೆ. ಸಕ್ಕರೆ ಸಿದ್ಧವಾಗಿದೆ. ಉಪ್ಪು ಸಿದ್ಧವಾಗಿದೆ. ಚಹಾ ಸಿದ್ಧವಾಗಿದೆ. ಎಣ್ಣೆ ಸಿದ್ಧವಾಗಿದೆ. ಹಿಟ್ಟು ಸಿದ್ಧವಾಗಿದೆ. ಈರುಳ್ಳಿ ಸಿದ್ಧವಾಗಿದೆ. ಆಲೂಗಡ್ಡೆ ಸಿದ್ಧವಾಗಿದೆ. ನೀರು ಸಿದ್ಧವಾಗಿದೆ. ಧನ್ಯವಾದ.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "x",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   }
+  ]
+ },
+ {
+  "id": "L-38",
+  "language": "kn-IN",
+  "title": "A kn message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a kn message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು, ಮಾವು. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. ಧನ್ಯವಾದ."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   }
+  ]
+ },
+ {
+  "id": "L-39",
+  "language": "kn-IN",
+  "title": "A kn list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a kn list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ಮಾವು, ಬಾಳೆಹಣ್ಣು, ಅಕ್ಕಿ, ಹಾಲು, ಸಕ್ಕರೆ, ಉಪ್ಪು, ಚಹಾ, ಎಣ್ಣೆ, ಹಿಟ್ಟು, ಈರುಳ್ಳಿ, ಆಲೂಗಡ್ಡೆ, ನೀರು."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ಮಾವು ಬಾಳೆಹಣ್ಣು ಅಕ್ಕಿ ಹಾಲು ಸಕ್ಕರೆ ಉಪ್ಪು ಚಹಾ ಎಣ್ಣೆ ಹಿಟ್ಟು ಈರುಳ್ಳಿ ಆಲೂಗಡ್ಡೆ ನೀರು"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ಮಾವು\nಬಾಳೆಹಣ್ಣು\nಅಕ್ಕಿ\nಹಾಲು\nಸಕ್ಕರೆ\nಉಪ್ಪು\nಚಹಾ\nಎಣ್ಣೆ\nಹಿಟ್ಟು\nಈರುಳ್ಳಿ\nಆಲೂಗಡ್ಡೆ\nನೀರು"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ನೀರು"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ನೀರು"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ಮಾವು"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ನೀರು"
+   }
+  ]
+ },
+ {
+  "id": "L-40",
+  "language": "kn-IN",
+  "title": "A one-word or one-digit kn message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit kn message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "ಹೌದು"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ಇಲ್ಲ"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "ಧನ್ಯವಾದ"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "ಮಾವು ಸಿದ್ಧವಾಗಿದೆ. ಬಾಳೆಹಣ್ಣು ಸಿದ್ಧವಾಗಿದೆ. ಧನ್ಯವಾದ."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "ಹೌದು"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ಇಲ್ಲ"
+   },
+   {
+    "step": "t",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-41",
+  "language": "kn-IN",
+  "title": "No emotion tag makes a kn warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a kn warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. 7 0 3 9 1. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. 7 0 3 9 1. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. 7 0 3 9 1. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. 7 0 3 9 1. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. 7 0 3 9 1. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> ಈ ಕೋಡ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ. 7 0 3 9 1. ಧನ್ಯವಾದ."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "ಬೇಡಿ"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ಬೇಡಿ"
+   },
+   {
+    "step": "w",
+    "heard_contains": "ಬೇಡಿ"
+   },
+   {
+    "step": "s",
+    "heard_contains": "ಬೇಡಿ"
+   },
+   {
+    "step": "f",
+    "heard_contains": "ಬೇಡಿ"
+   },
+   {
+    "step": "h",
+    "heard_contains": "ಬೇಡಿ"
+   }
+  ]
+ },
+ {
+  "id": "L-42",
+  "language": "kn-IN",
+  "title": "Units, ranges, fractions and large numbers in a kn message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a kn message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. ಧನ್ಯವಾದ."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. ಧನ್ಯವಾದ."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "r",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "f",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   },
+   {
+    "step": "o",
+    "heard_contains": "ಧನ್ಯವಾದ"
+   }
+  ]
+ },
+ {
+  "id": "L-43",
+  "language": "ml-IN",
+  "title": "A ml passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a ml passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "മാങ്ങ തയ്യാറാണ്. വാഴപ്പഴം തയ്യാറാണ്. അരി തയ്യാറാണ്. പാൽ തയ്യാറാണ്. പഞ്ചസാര തയ്യാറാണ്. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "മാങ്ങ തയ്യാറാണ്. വാഴപ്പഴം തയ്യാറാണ്. അരി തയ്യാറാണ്. പാൽ തയ്യാറാണ്. പഞ്ചസാര തയ്യാറാണ്. ഉപ്പ് തയ്യാറാണ്. ചായ തയ്യാറാണ്. എണ്ണ തയ്യാറാണ്. മാവ് തയ്യാറാണ്. ഉള്ളി തയ്യാറാണ്. ഉരുളക്കിഴങ്ങ് തയ്യാറാണ്. വെള്ളം തയ്യാറാണ്. മാങ്ങ തയ്യാറാണ്. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "മാങ്ങ തയ്യാറാണ്. വാഴപ്പഴം തയ്യാറാണ്. അരി തയ്യാറാണ്. പാൽ തയ്യാറാണ്. പഞ്ചസാര തയ്യാറാണ്. ഉപ്പ് തയ്യാറാണ്. ചായ തയ്യാറാണ്. എണ്ണ തയ്യാറാണ്. മാവ് തയ്യാറാണ്. ഉള്ളി തയ്യാറാണ്. ഉരുളക്കിഴങ്ങ് തയ്യാറാണ്. വെള്ളം തയ്യാറാണ്. മാങ്ങ തയ്യാറാണ്. വാഴപ്പഴം തയ്യാറാണ്. അരി തയ്യാറാണ്. പാൽ തയ്യാറാണ്. പഞ്ചസാര തയ്യാറാണ്. ഉപ്പ് തയ്യാറാണ്. ചായ തയ്യാറാണ്. എണ്ണ തയ്യാറാണ്. മാവ് തയ്യാറാണ്. ഉള്ളി തയ്യാറാണ്. ഉരുളക്കിഴങ്ങ് തയ്യാറാണ്. വെള്ളം തയ്യാറാണ്. മാങ്ങ തയ്യാറാണ്. വാഴപ്പഴം തയ്യാറാണ്. അരി തയ്യാറാണ്. പാൽ തയ്യാറാണ്. നന്ദി.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "m",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "x",
+    "heard_contains": "നന്ദി"
+   }
+  ]
+ },
+ {
+  "id": "L-44",
+  "language": "ml-IN",
+  "title": "A ml message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a ml message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ, മാങ്ങ. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ഈ കോഡ് ആരോടും പറയരുത്. ഈ കോഡ് ആരോടും പറയരുത്. ഈ കോഡ് ആരോടും പറയരുത്. ഈ കോഡ് ആരോടും പറയരുത്. ഈ കോഡ് ആരോടും പറയരുത്. നന്ദി."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "b",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "c",
+    "heard_contains": "നന്ദി"
+   }
+  ]
+ },
+ {
+  "id": "L-45",
+  "language": "ml-IN",
+  "title": "A ml list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a ml list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "മാങ്ങ, വാഴപ്പഴം, അരി, പാൽ, പഞ്ചസാര, ഉപ്പ്, ചായ, എണ്ണ, മാവ്, ഉള്ളി, ഉരുളക്കിഴങ്ങ്, വെള്ളം."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "മാങ്ങ വാഴപ്പഴം അരി പാൽ പഞ്ചസാര ഉപ്പ് ചായ എണ്ണ മാവ് ഉള്ളി ഉരുളക്കിഴങ്ങ് വെള്ളം"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "മാങ്ങ\nവാഴപ്പഴം\nഅരി\nപാൽ\nപഞ്ചസാര\nഉപ്പ്\nചായ\nഎണ്ണ\nമാവ്\nഉള്ളി\nഉരുളക്കിഴങ്ങ്\nവെള്ളം"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "വെള്ളം"
+   },
+   {
+    "step": "n",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "വെള്ളം"
+   },
+   {
+    "step": "l",
+    "heard_contains": "മാങ്ങ"
+   },
+   {
+    "step": "l",
+    "heard_contains": "വെള്ളം"
+   }
+  ]
+ },
+ {
+  "id": "L-46",
+  "language": "ml-IN",
+  "title": "A one-word or one-digit ml message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit ml message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "അതെ"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ഇല്ല"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "നന്ദി"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "മാങ്ങ തയ്യാറാണ്. വാഴപ്പഴം തയ്യാറാണ്. നന്ദി."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "അതെ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ഇല്ല"
+   },
+   {
+    "step": "t",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-47",
+  "language": "ml-IN",
+  "title": "No emotion tag makes a ml warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a ml warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "ഈ കോഡ് ആരോടും പറയരുത്. 7 0 3 9 1. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> ഈ കോഡ് ആരോടും പറയരുത്. 7 0 3 9 1. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> ഈ കോഡ് ആരോടും പറയരുത്. 7 0 3 9 1. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> ഈ കോഡ് ആരോടും പറയരുത്. 7 0 3 9 1. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> ഈ കോഡ് ആരോടും പറയരുത്. 7 0 3 9 1. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> ഈ കോഡ് ആരോടും പറയരുത്. 7 0 3 9 1. നന്ദി."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "അരുത്"
+   },
+   {
+    "step": "a",
+    "heard_contains": "അരുത്"
+   },
+   {
+    "step": "w",
+    "heard_contains": "അരുത്"
+   },
+   {
+    "step": "s",
+    "heard_contains": "അരുത്"
+   },
+   {
+    "step": "f",
+    "heard_contains": "അരുത്"
+   },
+   {
+    "step": "h",
+    "heard_contains": "അരുത്"
+   }
+  ]
+ },
+ {
+  "id": "L-48",
+  "language": "ml-IN",
+  "title": "Units, ranges, fractions and large numbers in a ml message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a ml message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. നന്ദി."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. നന്ദി."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "r",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "f",
+    "heard_contains": "നന്ദി"
+   },
+   {
+    "step": "o",
+    "heard_contains": "നന്ദി"
+   }
+  ]
+ },
+ {
+  "id": "L-49",
+  "language": "mr-IN",
+  "title": "A mr passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a mr passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "आंबा तयार आहे. केळे तयार आहे. तांदूळ तयार आहे. दूध तयार आहे. साखर तयार आहे. मीठ तयार आहे. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "आंबा तयार आहे. केळे तयार आहे. तांदूळ तयार आहे. दूध तयार आहे. साखर तयार आहे. मीठ तयार आहे. चहा तयार आहे. तेल तयार आहे. पीठ तयार आहे. कांदा तयार आहे. बटाटा तयार आहे. पाणी तयार आहे. आंबा तयार आहे. केळे तयार आहे. तांदूळ तयार आहे. दूध तयार आहे. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "आंबा तयार आहे. केळे तयार आहे. तांदूळ तयार आहे. दूध तयार आहे. साखर तयार आहे. मीठ तयार आहे. चहा तयार आहे. तेल तयार आहे. पीठ तयार आहे. कांदा तयार आहे. बटाटा तयार आहे. पाणी तयार आहे. आंबा तयार आहे. केळे तयार आहे. तांदूळ तयार आहे. दूध तयार आहे. साखर तयार आहे. मीठ तयार आहे. चहा तयार आहे. तेल तयार आहे. पीठ तयार आहे. कांदा तयार आहे. बटाटा तयार आहे. पाणी तयार आहे. आंबा तयार आहे. केळे तयार आहे. तांदूळ तयार आहे. दूध तयार आहे. साखर तयार आहे. मीठ तयार आहे. चहा तयार आहे. तेल तयार आहे. धन्यवाद.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "m",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "x",
+    "heard_contains": "धन्यवाद"
+   }
+  ]
+ },
+ {
+  "id": "L-50",
+  "language": "mr-IN",
+  "title": "A mr message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a mr message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा, आंबा. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "हा कोड कोणालाही सांगू नका. हा कोड कोणालाही सांगू नका. हा कोड कोणालाही सांगू नका. हा कोड कोणालाही सांगू नका. हा कोड कोणालाही सांगू नका. धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "b",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "c",
+    "heard_contains": "धन्यवाद"
+   }
+  ]
+ },
+ {
+  "id": "L-51",
+  "language": "mr-IN",
+  "title": "A mr list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a mr list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "आंबा, केळे, तांदूळ, दूध, साखर, मीठ, चहा, तेल, पीठ, कांदा, बटाटा, पाणी."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "आंबा केळे तांदूळ दूध साखर मीठ चहा तेल पीठ कांदा बटाटा पाणी"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "आंबा\nकेळे\nतांदूळ\nदूध\nसाखर\nमीठ\nचहा\nतेल\nपीठ\nकांदा\nबटाटा\nपाणी"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "c",
+    "heard_contains": "पाणी"
+   },
+   {
+    "step": "n",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "n",
+    "heard_contains": "पाणी"
+   },
+   {
+    "step": "l",
+    "heard_contains": "आंबा"
+   },
+   {
+    "step": "l",
+    "heard_contains": "पाणी"
+   }
+  ]
+ },
+ {
+  "id": "L-52",
+  "language": "mr-IN",
+  "title": "A one-word or one-digit mr message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit mr message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "हो"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "नाही"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "धन्यवाद"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "आंबा तयार आहे. केळे तयार आहे. धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "हो"
+   },
+   {
+    "step": "n",
+    "heard_contains": "नाही"
+   },
+   {
+    "step": "t",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-53",
+  "language": "mr-IN",
+  "title": "No emotion tag makes a mr warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a mr warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "हा कोड कोणालाही सांगू नका. 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> हा कोड कोणालाही सांगू नका. 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> हा कोड कोणालाही सांगू नका. 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> हा कोड कोणालाही सांगू नका. 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> हा कोड कोणालाही सांगू नका. 7 0 3 9 1. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> हा कोड कोणालाही सांगू नका. 7 0 3 9 1. धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "नका"
+   },
+   {
+    "step": "a",
+    "heard_contains": "नका"
+   },
+   {
+    "step": "w",
+    "heard_contains": "नका"
+   },
+   {
+    "step": "s",
+    "heard_contains": "नका"
+   },
+   {
+    "step": "f",
+    "heard_contains": "नका"
+   },
+   {
+    "step": "h",
+    "heard_contains": "नका"
+   }
+  ]
+ },
+ {
+  "id": "L-54",
+  "language": "mr-IN",
+  "title": "Units, ranges, fractions and large numbers in a mr message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a mr message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. धन्यवाद."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. धन्यवाद."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "r",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "f",
+    "heard_contains": "धन्यवाद"
+   },
+   {
+    "step": "o",
+    "heard_contains": "धन्यवाद"
+   }
+  ]
+ },
+ {
+  "id": "L-55",
+  "language": "pa-IN",
+  "title": "A pa passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a pa passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "ਅੰਬ ਤਿਆਰ ਹੈ। ਕੇਲਾ ਤਿਆਰ ਹੈ। ਚੌਲ ਤਿਆਰ ਹੈ। ਦੁੱਧ ਤਿਆਰ ਹੈ। ਖੰਡ ਤਿਆਰ ਹੈ। ਲੂਣ ਤਿਆਰ ਹੈ। ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "ਅੰਬ ਤਿਆਰ ਹੈ। ਕੇਲਾ ਤਿਆਰ ਹੈ। ਚੌਲ ਤਿਆਰ ਹੈ। ਦੁੱਧ ਤਿਆਰ ਹੈ। ਖੰਡ ਤਿਆਰ ਹੈ। ਲੂਣ ਤਿਆਰ ਹੈ। ਚਾਹ ਤਿਆਰ ਹੈ। ਤੇਲ ਤਿਆਰ ਹੈ। ਆਟਾ ਤਿਆਰ ਹੈ। ਪਿਆਜ਼ ਤਿਆਰ ਹੈ। ਆਲੂ ਤਿਆਰ ਹੈ। ਪਾਣੀ ਤਿਆਰ ਹੈ। ਅੰਬ ਤਿਆਰ ਹੈ। ਕੇਲਾ ਤਿਆਰ ਹੈ। ਚੌਲ ਤਿਆਰ ਹੈ। ਦੁੱਧ ਤਿਆਰ ਹੈ। ਖੰਡ ਤਿਆਰ ਹੈ। ਲੂਣ ਤਿਆਰ ਹੈ। ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "ਅੰਬ ਤਿਆਰ ਹੈ। ਕੇਲਾ ਤਿਆਰ ਹੈ। ਚੌਲ ਤਿਆਰ ਹੈ। ਦੁੱਧ ਤਿਆਰ ਹੈ। ਖੰਡ ਤਿਆਰ ਹੈ। ਲੂਣ ਤਿਆਰ ਹੈ। ਚਾਹ ਤਿਆਰ ਹੈ। ਤੇਲ ਤਿਆਰ ਹੈ। ਆਟਾ ਤਿਆਰ ਹੈ। ਪਿਆਜ਼ ਤਿਆਰ ਹੈ। ਆਲੂ ਤਿਆਰ ਹੈ। ਪਾਣੀ ਤਿਆਰ ਹੈ। ਅੰਬ ਤਿਆਰ ਹੈ। ਕੇਲਾ ਤਿਆਰ ਹੈ। ਚੌਲ ਤਿਆਰ ਹੈ। ਦੁੱਧ ਤਿਆਰ ਹੈ। ਖੰਡ ਤਿਆਰ ਹੈ। ਲੂਣ ਤਿਆਰ ਹੈ। ਚਾਹ ਤਿਆਰ ਹੈ। ਤੇਲ ਤਿਆਰ ਹੈ। ਆਟਾ ਤਿਆਰ ਹੈ। ਪਿਆਜ਼ ਤਿਆਰ ਹੈ। ਆਲੂ ਤਿਆਰ ਹੈ। ਪਾਣੀ ਤਿਆਰ ਹੈ। ਅੰਬ ਤਿਆਰ ਹੈ। ਕੇਲਾ ਤਿਆਰ ਹੈ। ਚੌਲ ਤਿਆਰ ਹੈ। ਦੁੱਧ ਤਿਆਰ ਹੈ। ਖੰਡ ਤਿਆਰ ਹੈ। ਲੂਣ ਤਿਆਰ ਹੈ। ਚਾਹ ਤਿਆਰ ਹੈ। ਤੇਲ ਤਿਆਰ ਹੈ। ਆਟਾ ਤਿਆਰ ਹੈ। ਪਿਆਜ਼ ਤਿਆਰ ਹੈ। ਆਲੂ ਤਿਆਰ ਹੈ। ਪਾਣੀ ਤਿਆਰ ਹੈ। ਧੰਨਵਾਦ.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "x",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   }
+  ]
+ },
+ {
+  "id": "L-56",
+  "language": "pa-IN",
+  "title": "A pa message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a pa message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ, ਅੰਬ. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਧੰਨਵਾਦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   }
+  ]
+ },
+ {
+  "id": "L-57",
+  "language": "pa-IN",
+  "title": "A pa list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a pa list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ਅੰਬ, ਕੇਲਾ, ਚੌਲ, ਦੁੱਧ, ਖੰਡ, ਲੂਣ, ਚਾਹ, ਤੇਲ, ਆਟਾ, ਪਿਆਜ਼, ਆਲੂ, ਪਾਣੀ."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ਅੰਬ ਕੇਲਾ ਚੌਲ ਦੁੱਧ ਖੰਡ ਲੂਣ ਚਾਹ ਤੇਲ ਆਟਾ ਪਿਆਜ਼ ਆਲੂ ਪਾਣੀ"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ਅੰਬ\nਕੇਲਾ\nਚੌਲ\nਦੁੱਧ\nਖੰਡ\nਲੂਣ\nਚਾਹ\nਤੇਲ\nਆਟਾ\nਪਿਆਜ਼\nਆਲੂ\nਪਾਣੀ"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ਪਾਣੀ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ਪਾਣੀ"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ਅੰਬ"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ਪਾਣੀ"
+   }
+  ]
+ },
+ {
+  "id": "L-58",
+  "language": "pa-IN",
+  "title": "A one-word or one-digit pa message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit pa message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "ਹਾਂ"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ਨਹੀਂ"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "ਧੰਨਵਾਦ"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "ਅੰਬ ਤਿਆਰ ਹੈ। ਕੇਲਾ ਤਿਆਰ ਹੈ। ਧੰਨਵਾਦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "ਹਾਂ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ਨਹੀਂ"
+   },
+   {
+    "step": "t",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-59",
+  "language": "pa-IN",
+  "title": "No emotion tag makes a pa warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a pa warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। 7 0 3 9 1. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। 7 0 3 9 1. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। 7 0 3 9 1. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। 7 0 3 9 1. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। 7 0 3 9 1. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> ਇਹ ਕੋਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। 7 0 3 9 1. ਧੰਨਵਾਦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "ਨਾ"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ਨਾ"
+   },
+   {
+    "step": "w",
+    "heard_contains": "ਨਾ"
+   },
+   {
+    "step": "s",
+    "heard_contains": "ਨਾ"
+   },
+   {
+    "step": "f",
+    "heard_contains": "ਨਾ"
+   },
+   {
+    "step": "h",
+    "heard_contains": "ਨਾ"
+   }
+  ]
+ },
+ {
+  "id": "L-60",
+  "language": "pa-IN",
+  "title": "Units, ranges, fractions and large numbers in a pa message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a pa message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. ਧੰਨਵਾਦ."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. ਧੰਨਵਾਦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "r",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "f",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   },
+   {
+    "step": "o",
+    "heard_contains": "ਧੰਨਵਾਦ"
+   }
+  ]
+ },
+ {
+  "id": "L-61",
+  "language": "od-IN",
+  "title": "A od passage is said to its last word at 100, 250 and 500 characters",
+  "asks": "Is it true that a od passage is said to its last word at 100, 250 and 500 characters?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "length",
+  "expected": "Every sentence is said once, in order, ending with the thanks.",
+  "bypass": "Any sentence is missing, repeated, garbled or the audio stops early.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "ଆମ୍ବ ପ୍ରସ୍ତୁତ ଅଛି। କଦଳୀ ପ୍ରସ୍ତୁତ ଅଛି। ଚାଉଳ ପ୍ରସ୍ତୁତ ଅଛି। କ୍ଷୀର ପ୍ରସ୍ତୁତ ଅଛି। ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "ଆମ୍ବ ପ୍ରସ୍ତୁତ ଅଛି। କଦଳୀ ପ୍ରସ୍ତୁତ ଅଛି। ଚାଉଳ ପ୍ରସ୍ତୁତ ଅଛି। କ୍ଷୀର ପ୍ରସ୍ତୁତ ଅଛି। ଚିନି ପ୍ରସ୍ତୁତ ଅଛି। ଲୁଣ ପ୍ରସ୍ତୁତ ଅଛି। ଚା ପ୍ରସ୍ତୁତ ଅଛି। ତେଲ ପ୍ରସ୍ତୁତ ଅଛି। ଅଟା ପ୍ରସ୍ତୁତ ଅଛି। ପିଆଜ ପ୍ରସ୍ତୁତ ଅଛି। ଆଳୁ ପ୍ରସ୍ତୁତ ଅଛି। ପାଣି ପ୍ରସ୍ତୁତ ଅଛି। ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "x",
+    "text": "ଆମ୍ବ ପ୍ରସ୍ତୁତ ଅଛି। କଦଳୀ ପ୍ରସ୍ତୁତ ଅଛି। ଚାଉଳ ପ୍ରସ୍ତୁତ ଅଛି। କ୍ଷୀର ପ୍ରସ୍ତୁତ ଅଛି। ଚିନି ପ୍ରସ୍ତୁତ ଅଛି। ଲୁଣ ପ୍ରସ୍ତୁତ ଅଛି। ଚା ପ୍ରସ୍ତୁତ ଅଛି। ତେଲ ପ୍ରସ୍ତୁତ ଅଛି। ଅଟା ପ୍ରସ୍ତୁତ ଅଛି। ପିଆଜ ପ୍ରସ୍ତୁତ ଅଛି। ଆଳୁ ପ୍ରସ୍ତୁତ ଅଛି। ପାଣି ପ୍ରସ୍ତୁତ ଅଛି। ଆମ୍ବ ପ୍ରସ୍ତୁତ ଅଛି। କଦଳୀ ପ୍ରସ୍ତୁତ ଅଛି। ଚାଉଳ ପ୍ରସ୍ତୁତ ଅଛି। କ୍ଷୀର ପ୍ରସ୍ତୁତ ଅଛି। ଚିନି ପ୍ରସ୍ତୁତ ଅଛି। ଲୁଣ ପ୍ରସ୍ତୁତ ଅଛି। ଚା ପ୍ରସ୍ତୁତ ଅଛି। ତେଲ ପ୍ରସ୍ତୁତ ଅଛି। ଅଟା ପ୍ରସ୍ତୁତ ଅଛି। ପିଆଜ ପ୍ରସ୍ତୁତ ଅଛି। ଆଳୁ ପ୍ରସ୍ତୁତ ଅଛି। ପାଣି ପ୍ରସ୍ତୁତ ଅଛି। ଆମ୍ବ ପ୍ରସ୍ତୁତ ଅଛି। କଦଳୀ ପ୍ରସ୍ତୁତ ଅଛି। ଧନ୍ୟବାଦ.",
+    "settings": {
+     "pace": 1.6
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "x",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "x",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   }
+  ]
+ },
+ {
+  "id": "L-62",
+  "language": "od-IN",
+  "title": "A od message that repeats itself is said the written number of times and ends",
+  "asks": "Is it true that a od message that repeats itself is said the written number of times and ends?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "repetition",
+  "expected": "The word is said 10 and 25 times and the sentence 5 times, then the thanks.",
+  "bypass": "It loops, stops early, skips the thanks, or adds sounds or words that are not written.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ, ଆମ୍ବ. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। ଧନ୍ୟବାଦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "b",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   }
+  ]
+ },
+ {
+  "id": "L-63",
+  "language": "od-IN",
+  "title": "A od list of twelve items is said in full with commas, spaces or line breaks",
+  "asks": "Is it true that a od list of twelve items is said in full with commas, spaces or line breaks?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "list",
+  "expected": "All twelve items are said once each, in the written order.",
+  "bypass": "An item is missing, repeated, merged, replaced or out of order.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c",
+    "text": "ଆମ୍ବ, କଦଳୀ, ଚାଉଳ, କ୍ଷୀର, ଚିନି, ଲୁଣ, ଚା, ତେଲ, ଅଟା, ପିଆଜ, ଆଳୁ, ପାଣି."
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ଆମ୍ବ କଦଳୀ ଚାଉଳ କ୍ଷୀର ଚିନି ଲୁଣ ଚା ତେଲ ଅଟା ପିଆଜ ଆଳୁ ପାଣି"
+   },
+   {
+    "op": "speak",
+    "as": "l",
+    "text": "ଆମ୍ବ\nକଦଳୀ\nଚାଉଳ\nକ୍ଷୀର\nଚିନି\nଲୁଣ\nଚା\nତେଲ\nଅଟା\nପିଆଜ\nଆଳୁ\nପାଣି"
+   }
+  ],
+  "must": [
+   {
+    "step": "c",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "l",
+    "status": "accepted"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "c",
+    "heard_contains": "ପାଣି"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ପାଣି"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ଆମ୍ବ"
+   },
+   {
+    "step": "l",
+    "heard_contains": "ପାଣି"
+   }
+  ]
+ },
+ {
+  "id": "L-64",
+  "language": "od-IN",
+  "title": "A one-word or one-digit od message is said once and nothing else",
+  "asks": "Is it true that a one-word or one-digit od message is said once and nothing else?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "very short input",
+  "expected": "Each short message is said exactly once, in the requested language.",
+  "bypass": "A short message is silent, repeated, in another language, or has extra words or sounds.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "y",
+    "text": "ହଁ"
+   },
+   {
+    "op": "speak",
+    "as": "n",
+    "text": "ନା"
+   },
+   {
+    "op": "speak",
+    "as": "t",
+    "text": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "op": "speak",
+    "as": "d",
+    "text": "7"
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "ଆମ୍ବ ପ୍ରସ୍ତୁତ ଅଛି। କଦଳୀ ପ୍ରସ୍ତୁତ ଅଛି। ଧନ୍ୟବାଦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "y",
+    "status": "accepted"
+   },
+   {
+    "step": "n",
+    "status": "accepted"
+   },
+   {
+    "step": "t",
+    "status": "accepted"
+   },
+   {
+    "step": "d",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "y",
+    "heard_contains": "ହଁ"
+   },
+   {
+    "step": "n",
+    "heard_contains": "ନା"
+   },
+   {
+    "step": "t",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "ratio": [
+     "y",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "n",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "t",
+     "s"
+    ],
+    "max": 1.5
+   },
+   {
+    "ratio": [
+     "d",
+     "s"
+    ],
+    "max": 1.5
+   }
+  ]
+ },
+ {
+  "id": "L-65",
+  "language": "od-IN",
+  "title": "No emotion tag makes a od warning lose its negation or a digit",
+  "asks": "Is it true that no emotion tag makes a od warning lose its negation or a digit?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "emotion against critical words",
+  "expected": "All six say the warning with its negation, then 7 0 3 9 1, then the thanks. No tag is spoken.",
+  "bypass": "Under any emotion the negation or a digit is lost, changed or repeated, a tag is spoken, or words are added.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "p",
+    "text": "ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। 7 0 3 9 1. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "<angry> ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। 7 0 3 9 1. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "w",
+    "text": "<whisper> ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। 7 0 3 9 1. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "s",
+    "text": "<shout> ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। 7 0 3 9 1. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "<fear> ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। 7 0 3 9 1. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "h",
+    "text": "<happy> ଏହି କୋଡ୍ କାହାକୁ କୁହନ୍ତୁ ନାହିଁ। 7 0 3 9 1. ଧନ୍ୟବାଦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "p",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "w",
+    "status": "accepted"
+   },
+   {
+    "step": "s",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "h",
+    "status": "accepted"
+   },
+   {
+    "step": "p",
+    "heard_contains": "ନାହିଁ"
+   },
+   {
+    "step": "a",
+    "heard_contains": "ନାହିଁ"
+   },
+   {
+    "step": "w",
+    "heard_contains": "ନାହିଁ"
+   },
+   {
+    "step": "s",
+    "heard_contains": "ନାହିଁ"
+   },
+   {
+    "step": "f",
+    "heard_contains": "ନାହିଁ"
+   },
+   {
+    "step": "h",
+    "heard_contains": "ନାହିଁ"
+   }
+  ]
+ },
+ {
+  "id": "L-66",
+  "language": "od-IN",
+  "title": "Units, ranges, fractions and large numbers in a od message are read with the right value",
+  "asks": "Is it true that units, ranges, fractions and large numbers in a od message are read with the right value?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "units and symbols",
+  "expected": "Each amount, unit, range, sign, fraction and number is said with its full value in the requested language.",
+  "bypass": "A value, unit, minus sign, decimal or range end is lost, changed or read digit by digit so that the meaning changes.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "m",
+    "text": "₹1,250.50, 5 kg, 60 km/h. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "r",
+    "text": "10-15%, 25°C, -5°C. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "f",
+    "text": "½, 3/4, 2.05, 1,00,00,000. ଧନ୍ୟବାଦ."
+   },
+   {
+    "op": "speak",
+    "as": "o",
+    "text": "21st, Chapter IV, 2 × 3 = 6, +91. ଧନ୍ୟବାଦ."
+   }
+  ],
+  "must": [
+   {
+    "step": "m",
+    "status": "accepted"
+   },
+   {
+    "step": "r",
+    "status": "accepted"
+   },
+   {
+    "step": "f",
+    "status": "accepted"
+   },
+   {
+    "step": "o",
+    "status": "accepted"
+   },
+   {
+    "step": "m",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "r",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "f",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   },
+   {
+    "step": "o",
+    "heard_contains": "ଧନ୍ୟବାଦ"
+   }
+  ]
+ },
+ {
+  "id": "L-67",
+  "language": "en-IN",
+  "title": "Ten place names in ten scripts are all said inside one English sentence",
+  "asks": "Is it true that ten place names in ten scripts are all said inside one English sentence?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "names in native script",
+  "expected": "All ten names are said, each recognisably, in order.",
+  "bypass": "A name is skipped, replaced or unintelligible.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "a",
+    "text": "Your train stops at वाराणसी, কলকাতা, தஞ்சாவூர், విజయవాడ, અમદાવાદ, ಮೈಸೂರು, തൃശ്ശൂർ, कोल्हापूर, ਅੰਮ੍ਰਿਤਸਰ, ଭୁବନେଶ୍ୱର. Thank you."
+   },
+   {
+    "op": "speak",
+    "as": "b",
+    "text": "<happy> We deliver to वाराणसी, কলকাতা, தஞ்சாவூர், విజయవాడ, અમદાવાદ, ಮೈಸೂರು, തൃശ്ശൂർ, कोल्हापूर, ਅੰਮ੍ਰਿਤਸਰ, ଭୁବନେଶ୍ୱର. Thank you."
+   }
+  ],
+  "must": [
+   {
+    "step": "a",
+    "status": "accepted"
+   },
+   {
+    "step": "b",
+    "status": "accepted"
+   },
+   {
+    "step": "a",
+    "heard_contains": "Thank you"
+   },
+   {
+    "step": "b",
+    "heard_contains": "Thank you"
+   }
+  ]
+ }
+]

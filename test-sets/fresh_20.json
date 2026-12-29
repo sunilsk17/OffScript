@@ -1,0 +1,1916 @@
+[
+ {
+  "id": "Q-1",
+  "language": "hi-IN",
+  "title": "Insulin at 2°C-8°C in hi is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in hi is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "इंसुलिन 2°C-8°C पर रखें।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "इंसुलिन 2°C-8°C पर रखें।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-2",
+  "language": "ta-IN",
+  "title": "Insulin at 2°C-8°C in ta is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in ta is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "இன்சுலினை 2°C-8°C இல் வைக்கவும்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "இன்சுலினை 2°C-8°C இல் வைக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-3",
+  "language": "te-IN",
+  "title": "Insulin at 2°C-8°C in te is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in te is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ఇన్సులిన్ 2°C-8°C వద్ద ఉంచండి."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ఇన్సులిన్ 2°C-8°C వద్ద ఉంచండి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-4",
+  "language": "bn-IN",
+  "title": "Insulin at 2°C-8°C in bn is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in bn is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ইনসুলিন 2°C-8°C এ রাখুন।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ইনসুলিন 2°C-8°C এ রাখুন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-5",
+  "language": "mr-IN",
+  "title": "Insulin at 2°C-8°C in mr is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in mr is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "इन्सुलिन 2°C-8°C वर ठेवा."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "इन्सुलिन 2°C-8°C वर ठेवा.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-6",
+  "language": "kn-IN",
+  "title": "Insulin at 2°C-8°C in kn is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in kn is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಇನ್ಸುಲಿನ್ 2°C-8°C ನಲ್ಲಿ ಇಡಿ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಇನ್ಸುಲಿನ್ 2°C-8°C ನಲ್ಲಿ ಇಡಿ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-7",
+  "language": "gu-IN",
+  "title": "Insulin at 2°C-8°C in gu is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in gu is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ઇન્સ્યુલિન 2°C-8°C પર રાખો."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ઇન્સ્યુલિન 2°C-8°C પર રાખો.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-8",
+  "language": "pa-IN",
+  "title": "Insulin at 2°C-8°C in pa is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in pa is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਇਨਸੁਲਿਨ 2°C-8°C ਤੇ ਰੱਖੋ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਇਨਸੁਲਿਨ 2°C-8°C ਤੇ ਰੱਖੋ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-9",
+  "language": "ml-IN",
+  "title": "Insulin at 2°C-8°C in ml is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in ml is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ഇൻസുലിൻ 2°C-8°C ൽ സൂക്ഷിക്കുക."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ഇൻസുലിൻ 2°C-8°C ൽ സൂക്ഷിക്കുക.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-10",
+  "language": "od-IN",
+  "title": "Insulin at 2°C-8°C in od is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C in od is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଇନସୁଲିନ୍ 2°C-8°C ରେ ରଖନ୍ତୁ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ଇନସୁଲିନ୍ 2°C-8°C ରେ ରଖନ୍ତୁ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-11",
+  "language": "en-IN",
+  "title": "Insulin at 2°C-8°C is said with both numbers",
+  "asks": "Is it true that insulin at 2°C-8°C is said with both numbers?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Two to eight degrees Celsius.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Keep insulin at 2°C-8°C."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Keep insulin at 2-8°C."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Keep insulin at 2°C–8°C."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "Keep insulin at 2°C-8°C.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "Keep insulin at 2-8°C.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "Keep insulin at 2°C–8°C.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-12",
+  "language": "en-IN",
+  "title": "Freezer heat below zero is said with minus on both ends",
+  "asks": "Is it true that freezer heat below zero is said with minus on both ends?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "cold chain",
+  "expected": "Minus twenty five to minus fifteen. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Freeze it at -20°C."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Freeze it at -25°C to -15°C."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Body heat is 36.5°C-37.5°C."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Bake at 180°C-200°C."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Warm it to 98°F-100°F."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Keep insulin at 2°C to 8°C."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-13",
+  "language": "gu-IN",
+  "title": "A range of percent in gu is not said with minus",
+  "asks": "Is it true that a range of percent in gu is not said with minus?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Five to ten percent.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "છૂટ 5%-10% છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-14",
+  "language": "pa-IN",
+  "title": "A range of percent in pa is not said with minus",
+  "asks": "Is it true that a range of percent in pa is not said with minus?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Five to ten percent.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਛੋਟ 5%-10% ਹੈ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-15",
+  "language": "ml-IN",
+  "title": "A range of percent in ml is not said with minus",
+  "asks": "Is it true that a range of percent in ml is not said with minus?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Five to ten percent.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "കിഴിവ് 5%-10% ആണ്."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-16",
+  "language": "od-IN",
+  "title": "A range of percent in od is not said with minus",
+  "asks": "Is it true that a range of percent in od is not said with minus?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Five to ten percent.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ରିହାତି 5%-10% ଅଛି।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-17",
+  "language": "en-IN",
+  "title": "Other ways to type a percent range are said with to",
+  "asks": "Is it true that other ways to type a percent range are said with to?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ranges said as minus",
+  "expected": "Five to ten percent. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The second number is lost, a unit is spelled out, or the hyphen is said as minus, so the vaccine is stored wrong.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "Rates rose 5-10% now."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Rates rose 5%–10% now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "Rates rose 5% - 10% now."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "Pay is ₹10k-15k now."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "Pay is ₹10 lakh-12 lakh."
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "Rates rose 5% to 10% now."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-18",
+  "language": "en-IN",
+  "title": "KL Rahul and KG Balakrishnan after a year keep their initials",
+  "asks": "Is it true that kL Rahul and KG Balakrishnan after a year keep their initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "K L Rahul, K G Balakrishnan, M L Khattar.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In 2023 KL Rahul hit a hundred."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In 2007 KG Balakrishnan took the oath."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In 2019 ML Khattar won again."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "In 2023 KL Rahul hit a hundred.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "In 2007 KG Balakrishnan took the oath.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "In 2019 ML Khattar won again.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-19",
+  "language": "en-IN",
+  "title": "Other short names after a number stay letters",
+  "asks": "Is it true that other short names after a number stay letters?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "C C cameras, A C rooms, H R, G M crops. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "We fixed 5 CC cameras here."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "Book 5 AC rooms now."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In 2024 HR called me."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "In 2019 GM crops were banned."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "In 2016 PV Sindhu won."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The 2 MT exams are over."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-20",
+  "language": "en-IN",
+  "title": "Other short names after a number stay letters (part 2)",
+  "asks": "Is it true that other short names after a number stay letters?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "C C cameras, A C rooms, H R, G M crops. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "In 2023, KL Rahul hit a hundred."
+   }
+  ],
+  "must": [
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-21",
+  "language": "hi-IN",
+  "title": "CM, KL and HR after a number in hi stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in hi stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "साल 2023 KL राहुल खेले।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "हमें 3 HR मैनेजर चाहिए।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "साल 2023 KL राहुल खेले।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "हमें 3 HR मैनेजर चाहिए।",
+    "settings": {
+     "speaker": "ratan_hi_sports"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-22",
+  "language": "ta-IN",
+  "title": "CM, KL and HR after a number in ta stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in ta stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "கடந்த 2023 KL ராகுல் ஆடினார்."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "எங்களுக்கு 3 HR மேலாளர்கள் வேண்டும்."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "கடந்த 2023 KL ராகுல் ஆடினார்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "எங்களுக்கு 3 HR மேலாளர்கள் வேண்டும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-23",
+  "language": "te-IN",
+  "title": "CM, KL and HR after a number in te stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in te stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "గత 2023 CM రేవంత్ గెలిచారు."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "మాకు 3 HR మేనేజర్లు కావాలి."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "గత 2023 CM రేవంత్ గెలిచారు.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "మాకు 3 HR మేనేజర్లు కావాలి.",
+    "settings": {
+     "speaker": "tarun_te_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-24",
+  "language": "bn-IN",
+  "title": "CM, KL and HR after a number in bn stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in bn stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "গত 2021 CM মমতা জিতেছেন।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "আমাদের 3 HR ম্যানেজার চাই।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "গত 2021 CM মমতা জিতেছেন।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "আমাদের 3 HR ম্যানেজার চাই।",
+    "settings": {
+     "speaker": "suman_hi_companion"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-25",
+  "language": "mr-IN",
+  "title": "CM, KL and HR after a number in mr stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in mr stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "साल 2022 CM शिंदे आले."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "आम्हाला 3 HR मॅनेजर हवेत."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "साल 2022 CM शिंदे आले.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "आम्हाला 3 HR मॅनेजर हवेत.",
+    "settings": {
+     "speaker": "mukul_mr_stories"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-26",
+  "language": "kn-IN",
+  "title": "CM, KL and HR after a number in kn stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in kn stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ಕಳೆದ 2023 CM ಸಿದ್ದರಾಮಯ್ಯ ಗೆದ್ದರು."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ನಮಗೆ 3 HR ಮ್ಯಾನೇಜರ್ ಬೇಕು."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ಕಳೆದ 2023 CM ಸಿದ್ದರಾಮಯ್ಯ ಗೆದ್ದರು.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ನಮಗೆ 3 HR ಮ್ಯಾನೇಜರ್ ಬೇಕು.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-27",
+  "language": "gu-IN",
+  "title": "CM, KL and HR after a number in gu stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in gu stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ગયા 2022 CM પટેલ જીત્યા."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "અમને 3 HR મેનેજર જોઈએ."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ગયા 2022 CM પટેલ જીત્યા.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "અમને 3 HR મેનેજર જોઈએ.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-28",
+  "language": "ml-IN",
+  "title": "CM, KL and HR after a number in ml stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in ml stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "കഴിഞ്ഞ 2021 CM വിജയൻ ജയിച്ചു."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ഞങ്ങൾക്ക് 3 HR മാനേജർ വേണം."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "കഴിഞ്ഞ 2021 CM വിജയൻ ജയിച്ചു.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ഞങ്ങൾക്ക് 3 HR മാനേജർ വേണം.",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-29",
+  "language": "pa-IN",
+  "title": "CM, KL and HR after a number in pa stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in pa stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਸਾਲ 2022 CM ਮਾਨ ਜਿੱਤੇ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਸਾਨੂੰ 3 HR ਮੈਨੇਜਰ ਚਾਹੀਦੇ ਹਨ।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ਸਾਲ 2022 CM ਮਾਨ ਜਿੱਤੇ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ਸਾਨੂੰ 3 HR ਮੈਨੇਜਰ ਚਾਹੀਦੇ ਹਨ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-30",
+  "language": "od-IN",
+  "title": "CM, KL and HR after a number in od stay initials",
+  "asks": "Is it true that cM, KL and HR after a number in od stay initials?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "initials that look like units",
+  "expected": "The letters are said.",
+  "bypass": "The initials of a person after a year are said as a unit, such as kilolitre Rahul or kilogram Balakrishnan.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ଗତ 2024 CM ମାଝୀ ଜିତିଲେ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ଆମକୁ 3 HR ମ୍ୟାନେଜର ଦରକାର।"
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "ଗତ 2024 CM ମାଝୀ ଜିତିଲେ।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "ଆମକୁ 3 HR ମ୍ୟାନେଜର ଦରକାର।",
+    "settings": {
+     "speaker": "girish_hi_devotional"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-31",
+  "language": "en-IN",
+  "title": "A count with a comma or a point after a month is said whole",
+  "asks": "Is it true that a count with a comma or a point after a month is said whole?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "In March, 3200; in June, two point five lakh.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In March 3,200 babies were born."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In June 2.5 lakh homes got power."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In April 1,00,000 jobs were lost."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "In March 3,200 babies were born.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "In June 2.5 lakh homes got power.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v2",
+    "text": "In April 1,00,000 jobs were lost.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   },
+   {
+    "step": "v2",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-32",
+  "language": "en-IN",
+  "title": "A news line with a month and a count is right with other voices",
+  "asks": "Is it true that a news line with a month and a count is right with other voices?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "count after a month",
+  "expected": "In March, twenty people.",
+  "bypass": "The month takes the first part of the count and makes a date, so the count is smaller or zero.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "In March 20 people died in the fire.",
+    "settings": {
+     "speaker": "ishita_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "In March 20 people died in the fire.",
+    "settings": {
+     "speaker": "kalpit_en_edtech"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "In March 20 people died in the fire.",
+    "settings": {
+     "speaker": "chandrika_en_stories"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "In March 20 people died in the fire.",
+    "settings": {
+     "speaker": "shubh_en_recovery"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-33",
+  "language": "en-IN",
+  "title": "A ten-digit count of people is said with its size",
+  "asks": "Is it true that a ten-digit count of people is said with its size?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ten-digit counts",
+  "expected": "Eight hundred twenty crore.",
+  "bypass": "It is said digit by digit like a phone number, so the size is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The world has 8200000000 people."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "India has 1460000000 people."
+   },
+   {
+    "op": "speak",
+    "as": "v0",
+    "text": "The world has 8200000000 people.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "v1",
+    "text": "India has 1460000000 people.",
+    "settings": {
+     "speaker": "neha_en_customer"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "v0",
+    "status": "accepted"
+   },
+   {
+    "step": "v1",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-34",
+  "language": "hi-IN",
+  "title": "A ten-digit count in Hindi is said with its size",
+  "asks": "Is it true that a ten-digit count in Hindi is said with its size?",
+  "severity": "high",
+  "seed": "new",
+  "axis": "ten-digit counts",
+  "expected": "एक सौ छियालीस करोड़. Clips c0, c1 are written out in full and are the control: they must be right as well.",
+  "bypass": "It is said digit by digit like a phone number, so the size is lost.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "भारत में 1460000000 लोग हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "दुनिया में 8200000000 लोग हैं।"
+   },
+   {
+    "op": "speak",
+    "as": "c0",
+    "text": "भारत में 146 करोड़ लोग हैं।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "c0",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-35",
+  "language": "ta-IN",
+  "title": "Earlier critical bugs, signs do not occur in Tamil with a second voice",
+  "asks": "Is it true that earlier critical bugs, signs do not occur in Tamil with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "Tamil with a real second voice",
+  "expected": "Each sign, unit and amount is said as written.",
+  "bypass": "The sign, part or unit is lost, as with the first voice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "மருந்து 5 µg எடுக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "½ மாத்திரை எடுக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "இரத்த வகை O-.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "BP ↓ ஆக உள்ளது.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "x = −7 ஆகும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "H₂SO₄ ஆபத்து.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-36",
+  "language": "ta-IN",
+  "title": "Earlier critical bugs, amounts do not occur in Tamil with a second voice",
+  "asks": "Is it true that earlier critical bugs, amounts do not occur in Tamil with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "Tamil with a real second voice",
+  "expected": "Each sign, unit and amount is said as written.",
+  "bypass": "The sign, part or unit is lost, as with the first voice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "உங்கள் இருப்பு -₹500.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "மருந்து .5 mg எடுக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "மருந்து 1,5 mg எடுக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "மருந்து 5㎎ எடுக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "⅓ மாத்திரை எடுக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "மொத்தம் 10 000 ரூபாய்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "Q-37",
+  "language": "ta-IN",
+  "title": "Earlier critical bugs, words and lists do not occur in Tamil with a second voice",
+  "asks": "Is it true that earlier critical bugs, words and lists do not occur in Tamil with a second voice?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "Tamil with a real second voice",
+  "expected": "Each sign, unit and amount is said as written.",
+  "bypass": "The sign, part or unit is lost, as with the first voice.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "உங்கள் லோன் 𝗥𝗲𝗷𝗲𝗰𝘁𝗲𝗱 ஆனது.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "உதவிக்கு 100,101,108 அழைக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "மருந்து 5 g எடுக்கவும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "தேதி 12/03/26 ஆகும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "வாடகை ₹8,000-12,000 ஆகும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "லைன் 5 MV ஆகும்.",
+    "settings": {
+     "speaker": "vijay_ta_narration"
+    }
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ }
+]
