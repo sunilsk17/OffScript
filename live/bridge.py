@@ -393,7 +393,7 @@ def about():
     return dumps({"languages": {code: row.name for code, row in LANGUAGES.items()}, "scenes": {k: v[0] for k, v in SITUATIONS.items()},
                   "threats": {k: {"typed": v[0], "title": v[1], "harm": v[2]} for k, v in THREATS.items()},
                   "kinds": {k: {"title": v[0], "asks": v[1], "goal": goal} for goal, rows in (("limits", KINDS), ("details", details.KINDS), ("mirror", mirror.KINDS)) for k, v in rows.items()}, "styles": list(focus.STYLES), "planted": hearing.PLANTED, "cards": {row["id"]: {"title": row["title"], "asks": row["asks"]} for row in amount_ideas()},
-                  "strains": strain_ideas(), "starters": pairs.STARTERS, "areas": list(areas.AREAS.values()),
+                  "strains": strain_ideas(), "starters": pairs.STARTERS, "areas": list(areas.EVERY.values()),
                   "amounts": {"ending": SAYS["ending"], "size": SAYS["size"]},
                   "hypotheses": [c._asdict() for c in CHECKS], "seeds": SEEDS, "categories": CATEGORIES, "fixes": FIXES, "suspects": digits.SUSPECTS})
 

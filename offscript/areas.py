@@ -1,6 +1,7 @@
 """What published research lists as hard for a voice, so the ideas we test cover it area by area.
 
 The papers name the kinds of text. The examples and the words about what goes wrong in India are ours, and only show what is meant.
+A few areas are in no paper on the list. We added those because people in India write that way, and they say so.
 Nothing here says that a voice gets an area wrong. That is for the tests to find out.
 """
 
@@ -17,6 +18,7 @@ _ROWS = (   # id, name, paper, what may go wrong, an example of two ways to writ
     ("date", "Dates", "polynorm", "Day and month are swapped, or a short month is spelled out", "6/11/2026 / 6 November 2026"),
     ("time", "Times", "polynorm", "The half of the day or the minutes are lost", "19:45 / 7:45 PM"),
     ("money", "Money", "polynorm", "The currency is said twice, or in the wrong place", "INR 640 / ₹640"),
+    ("currency", "Currency signs", "polynorm", "The sign is left out, or read as other money. Name the language that uses it", "৳640 / 640 taka"),
     ("unit", "Units and measures", "polynorm", "A short unit is spelled out", "40 kmph / 40 kilometres per hour"),
     ("phone", "Phone numbers", "polynorm", "Digits are grouped into one large number", "90000 12345 / 9000012345"),
     ("percent", "Signs and percentages", "polynorm", "A sign is left out", "12 % / 12 percent"),
@@ -35,12 +37,18 @@ _ROWS = (   # id, name, paper, what may go wrong, an example of two ways to writ
     ("mixed", "English inside an Indian sentence", "indicoov", "Said in the wrong language, or the case of the letters matters", "OK / ok"),
     ("ending", "Endings joined to a word or number", "indicoov", "The part before the ending is read in another way", "name the language and use its endings"),
 )
-AREAS = {row[0]: {"id": row[0], "title": row[1], "paper": PAPERS[row[2]], "risk": row[3], "example": row[4]} for row in _ROWS}
+_OURS = (   # the same, for areas that none of these papers names
+    ("sacred", "Religious signs", None, "The sign is left out. Name the language, except for ॐ", "ॐ शांति / ओम शांति"),
+    ("verse", "Chapter and verse", None, "Read as a time or a decimal. Write the name of the book first, on both sides", "Gita 2.47 / Gita chapter 2 verse 47"),
+)
+_area = lambda row: {"id": row[0], "title": row[1], "paper": PAPERS.get(row[2]), "risk": row[3], "example": row[4]}
+AREAS = {row[0]: _area(row) for row in _ROWS}       # what research lists
+EVERY = {**AREAS, **{row[0]: _area(row) for row in _OURS}}
 
 
 def choose(count, covered=None, wanted=""):
     """The areas to write about next: the one a person asked for, else those with the fewest ideas so far, in the order above."""
-    if wanted in AREAS:
+    if wanted in EVERY:
         return [wanted]
     covered = covered or {}
-    return sorted(AREAS, key=lambda name: covered.get(name, 0))[:count]
+    return sorted(EVERY, key=lambda name: covered.get(name, 0))[:count]

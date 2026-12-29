@@ -276,10 +276,10 @@ const Hypotheses = (() => {
   }
   const paperLink = paper => make("a", { href: `https://arxiv.org/abs/${encodeURI(paper.id)}`, target: "_blank", rel: "noopener", textContent: paper.title || paper.id });
   function areaTable(rows, hasKey) {
-    const done = rows.filter(row => row.tested).length, box = make("details", { className: "more", open: showAreas, ontoggle: () => { showAreas = box.open; } }, make("summary", { textContent: `What research lists: ${done} of ${rows.length} areas tested` }),
-      make("p", { className: "soft", textContent: "Published papers name these kinds of text as hard. New ideas go to the areas with the fewest ideas so far. An area without a fault is not proven safe." }),
+    const done = rows.filter(row => row.tested).length, box = make("details", { className: "more", open: showAreas, ontoggle: () => { showAreas = box.open; } }, make("summary", { textContent: `Kinds of text to cover: ${done} of ${rows.length} areas tested` }),
+      make("p", { className: "soft", textContent: "Published papers name these kinds of text as hard, except the ones marked as ours. New ideas go to the areas with the fewest ideas so far. An area without a fault is not proven safe." }),
       make("div", { className: "scroll" }, make("table", {}, make("thead", {}, make("tr", {}, ["Area", "Named in", "Ideas", "Result", ""].map(text => make("th", { textContent: text })))), make("tbody", {}, rows.map(row => make("tr", {},
-        make("td", {}, make("b", { textContent: row.title }), make("small", { textContent: ` ${row.risk}` })), make("td", {}, paperLink({ ...row.paper, title: row.paper.title.split(":")[0].slice(0, 40) })), make("td", { className: "num", textContent: row.ideas }),
+        make("td", {}, make("b", { textContent: row.title }), make("small", { textContent: ` ${row.risk}` })), make("td", {}, row.paper ? paperLink({ ...row.paper, title: row.paper.title.split(":")[0].slice(0, 40) }) : "Added by us"), make("td", { className: "num", textContent: row.ideas }),
         make("td", {}, badge(!row.tested ? "Not tested yet" : row.bad ? `${row.bad} of ${row.tested} went wrong` : `${row.tested} tested, all fine`, !row.tested ? " none" : row.bad ? " bad" : "")), make("td", {}, hasKey ? button("Write for this", () => writePairs(row.id), { className: "text" }) : "")))))));
     return box;
   }

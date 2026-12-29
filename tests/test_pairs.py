@@ -170,3 +170,14 @@ def test_ideas_go_to_the_areas_with_the_fewest():
     assert ideas[0]["paper"] == {"id": "2511.03080", "title": "A paper", "quote": "voices misread short units, such as kg"}
     assert vet(ideas)[0][0]["paper"] == ideas[0]["paper"] and vet([{**ideas[0], "area": "nonsense", "paper": {"id": "javascript:x", "title": "y", "quote": "long enough to be a quote"}}])[0][0].keys().isdisjoint({"area", "paper"})
     assert all(row["paper"]["id"] and row["title"] and row["risk"] for row in AREAS.values())
+
+
+def test_an_area_that_no_paper_names_says_so():
+    from offscript.areas import AREAS, EVERY, choose
+    own = [name for name, row in EVERY.items() if not row["paper"]]
+    assert own == ["sacred", "verse"] and not set(own) & set(AREAS) and choose(1, {}, "verse") == ["verse"] and set(own) <= set(choose(len(EVERY)))
+    asked = []
+    for area in ("verse", "date"):
+        with pytest.raises(pairs.NoIdeas):
+            write(lambda prompt, most: asked.append(prompt) or ("", {}), area=area)
+    assert "we added ourselves" in asked[0] and "research lists" not in asked[0] and "research lists as hard" in asked[1]
