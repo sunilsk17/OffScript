@@ -18,7 +18,7 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 >
 > [Vedant Mahajan](https://x.com/Vedant817/status/2137805772595892638), who built JUGAAD in the same hackathon, 29 December 2026
 
-🎥 **[Stranger test: watch the recording](https://drive.google.com/file/d/1OR2YegqN9eIkt1T0PHCzm5-ER5v-62g9/view?usp=sharing).** Someone who is not on our team uses OffScript.
+🎥 **[Stranger test: watch the recording](https://drive.google.com/file/d/1OR2YegqN9eIkt1T0PHCzm5-ER5v-62g9/view?usp=sharing).** Someone who is not on our team tries OffScript, calls it nice and praises the work.
 
 ## Watch it work
 
@@ -32,7 +32,7 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 
 **Seven minutes?** Watch the [demo video](https://sunilsk17.github.io/OffScript/demo/). **Two minutes?** Play [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48), look through the [root patterns](BUGS.md#the-patterns), then run `python voice-bugs/facts.py` to count it all again.
 
-[Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Root patterns](#the-patterns-behind-the-bugs) · [The agent harness](#an-agent-harness-not-a-fixed-list) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim)
+[Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Root patterns](#the-patterns-behind-the-bugs) · [The agent harness](#an-agent-harness-not-a-fixed-list) · [Meet the agents](#meet-the-agents) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim) · [Guide for AI reviewers](AGENTS.md)
 
 ## Results at a glance
 
@@ -127,9 +127,11 @@ A fixed list finds the bugs you already thought of. OffScript uses what it hears
 
 One odd sentence became a mapped fault. **Seven languages get it wrong, and Tamil, Telugu, Kannada and Malayalam get it right.** A comma after the month avoids it. That took 106 clips with 14 voices. Here the harness spoke, listened and measured each round, and we chose where to push next. About half of the findings have clips from more than one set of checks.
 
-### Who does what
+### Meet the agents
 
-| Role | Who plays it | Its job |
+Ten roles share the work. Some are played by AI models, some by plain code, and people have the last word:
+
+| Agent or role | Who plays it | Its job |
 | --- | --- | --- |
 | **Planner** | Sarvam 105B | Writes each round's messages from the results so far. Code checks each one, and plans the round when many languages run together |
 | **Voice** | The model under test | Speaks |
