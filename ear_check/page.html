@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ear check</title>
+<style>
+:root{--ink:#1f1f1f;--soft:#5a5f66;--paper:#f7f9fc;--card:#fff;--line:#d5dae1;--main:#0b57d0;--on:#fff;--yes:#146c2e;--no:#b3261e;--unsure:#7a4f00;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#e6e8eb;--soft:#a9afb7;--paper:#131416;--card:#1c1e21;--line:#3a3f46;--main:#a8c7fa;--on:#062e6f;--yes:#7fd896;--no:#f6aea8;--unsure:#f3c969}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0 auto;max-width:1180px;padding:20px 24px 48px;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;margin-bottom:18px}h1{font-size:24px;font-weight:600;margin:0;flex:1 1 200px}
+label{font-size:14px;color:var(--soft)}label>input,label>select,label>textarea{display:block;margin-top:3px;font-size:16px;color:var(--ink)}
+input:not([type=checkbox]),select,textarea{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 11px;width:100%}textarea{min-height:68px;resize:vertical}
+.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--main)}
+.list{border-top:1px solid var(--line);max-height:calc(100vh - 270px);min-height:240px;overflow-y:auto}.list button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 10px}.list button:hover{background:var(--card)}.list button[aria-current]{background:var(--card);box-shadow:inset 3px 0 0 var(--main)}
+.list small{grid-column:2;font-size:14px;color:var(--soft)}.yes,.list .yes{color:var(--yes)}.no,.list .no,.split,.list .split{color:var(--no)}.unsure,.list .unsure{color:var(--unsure)}
+.soft{color:var(--soft);font-size:14px}h2{font-size:21px;font-weight:600;margin:0 0 2px}h3{font-size:16px;font-weight:600;margin:0 0 8px}section{margin-top:22px}
+.two{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}.two label{flex:0 1 220px}
+.play{display:flex;align-items:center;gap:12px;margin-bottom:12px}.play button{width:48px;height:48px;border-radius:50%;border:0;background:var(--main);color:var(--on);flex:none}.play progress{flex:1;min-width:0;height:8px;accent-color:var(--main)}
+.act{border:0;border-radius:8px;background:var(--main);color:var(--on);padding:10px 18px;font-weight:600}.plain{border:1px solid var(--line);border-radius:8px;background:none;padding:8px 14px;text-decoration:none;color:inherit}.plain:hover{background:var(--card)}
+dl{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 12px;margin:0}dt{color:var(--soft);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}dd.mine{font-weight:600}.input{margin-bottom:14px}dd.big{font-size:20px;line-height:1.4}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pick button{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px 18px}.pick button[aria-pressed=true]{border-color:currentColor;font-weight:600;box-shadow:inset 0 0 0 1px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.check{display:flex;gap:7px;align-items:center;margin:10px 0}.check input{margin:0;width:16px;height:16px}ul{margin:0;padding:0;list-style:none}li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}#one{order:-1}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}body{padding:16px}}
+</style>
+<body><div class="top"><h1>Ear check</h1><label>Your name<input id="name" size="18" autocomplete="off" placeholder="Name or nickname"></label><a class="plain" href="/results" download="ear-check-results.json">Download the results</a></div>
+<div class="grid"><div><div id="sum" class="soft" role="status"></div><div class="bar"><i id="bar"></i></div>
+<label>Show<select id="show"><option value="">All findings</option><option value="new">Not heard yet</option><option value="yes">Bug confirmed</option><option value="no">Not a bug</option><option value="unsure">Not sure</option><option value="split">Listeners disagree</option></select></label>
+<label class="check"><input type="checkbox" id="titles"> Show titles before I listen</label><div class="list" id="list"></div></div><main id="one"></main></div>
+<script>
+const L={en:"English",hi:"Hindi",ta:"Tamil",te:"Telugu",bn:"Bengali",mr:"Marathi",kn:"Kannada",ml:"Malayalam",gu:"Gujarati",pa:"Punjabi",od:"Odia"},NAMES={yes:"Bug confirmed",no:"Not a bug",unsure:"Not sure",split:"Listeners disagree"};
+const FIRST=["F58","F47","F61","F25","F1","F60","F66","F63","F8","F12","F15","F30"],RANK={Critical:0,High:1,Medium:2};
+const $=i=>document.getElementById(i),el=(t,c,...x)=>{const n=document.createElement(t);if(c)n.className=c;n.append(...x.filter(y=>y!=null));return n};
+const button=(c,text,go)=>{const b=el("button",c,text);b.type="button";b.onclick=go;return b};
+let all=[],rows=[],now=null,full=null,sound=null,turn=0;const loaded={},opened=new Set();let draft={};
+const me=()=>$("name").value.trim().toLowerCase(),done=id=>rows.some(r=>r.finding===id&&r.name.toLowerCase()===me());
+$("name").value=localStorage.getItem("ear-name")||"";$("name").oninput=()=>localStorage.setItem("ear-name",$("name").value);
+function state(id){const v=new Set(rows.filter(r=>r.finding===id).map(r=>r.verdict));return !v.size?"new":v.has("yes")&&v.has("no")?"split":v.has("yes")?"yes":v.has("no")?"no":"unsure"}
+function list(){const s=all.map(f=>state(f.id)),n=k=>s.filter(x=>x===k).length;$("sum").textContent=`${all.length-n("new")} of ${all.length} heard, ${n("yes")} confirmed`;$("bar").style.width=(all.length-n("new"))/all.length*100+"%";
+ const want=$("show").value,shown=all.filter(f=>!want||state(f.id)===want),top=$("list").scrollTop;
+ $("list").replaceChildren(...shown.map(f=>{const st=state(f.id),who=rows.filter(r=>r.finding===f.id),seen=done(f.id)||opened.has(f.id)||$("titles").checked;
+  const b=button("",null,()=>open(f));b.append(el("b","",f.id),el("span","",seen?f.title:f.topic),el("small",st==="new"?"":st,st==="new"?`${f.sev}. Not heard yet`:`${NAMES[st]}: ${[...new Set(who.map(r=>r.name))].join(", ")}`));if(f===now)b.setAttribute("aria-current","true");return b}));
+ if(!shown.length)$("list").append(el("p","soft","No finding here."));$("list").scrollTop=top}
+async function open(f){const t=++turn;sound?.pause();now=f;list();try{full=loaded[f.id]||(loaded[f.id]=await(await fetch(`/data/${f.id}.json`)).json())}catch{if(t===turn)$("one").replaceChildren(el("p","no","The finding did not load. Is the server still running?"));return}if(t!==turn)return;if(f.clip==null)f.clip=full.main;draw();scrollTo(0,0)}
+function draw(){sound?.pause();const f=now,c=full.rows[f.clip],key=f.id+" "+c.a,mine=rows.find(r=>r.finding===f.id&&r.clip===c.a&&r.name.toLowerCase()===me());
+ const d=draft[key]||(draft[key]=mine?{heard:mine.heard,note:mine.note,v:mine.verdict,early:mine.text_seen_first,open:true}:{heard:"",note:"",v:"",early:opened.has(f.id)||$("titles").checked,open:false});
+ const box=$("one"),seen=d.open||done(f.id)||opened.has(f.id)||$("titles").checked;box.replaceChildren(el("h2","",seen?`${f.id}: ${f.title}`:`${f.id}: ${f.topic}`),el("div","soft",`${f.sev}. ${f.clips} clips in ${Object.keys(f.langs).length===1?"one language":Object.keys(f.langs).length+" languages"}.`));
+ const lang=el("select"),clip=el("select"),langs=[...new Set(full.rows.map(r=>r.l))];lang.append(...langs.map(l=>new Option(L[l],l,false,l===c.l)));
+ const same=full.rows.map((r,i)=>[r,i]).filter(([r])=>r.l===c.l);clip.append(...same.map(([r,i],n)=>new Option(`Clip ${n+1} of ${same.length}, ${r.v}${i===full.main?" (main)":""}`,i,false,i===f.clip)));
+ lang.onchange=()=>{const l=lang.value;f.clip=full.rows[full.main].l===l?full.main:full.rows.findIndex(r=>r.l===l);draw()};clip.onchange=()=>{f.clip=+clip.value;draw()};
+ const au=sound=new Audio(`/audio/${c.a}.mp3`),bar=el("progress"),time=el("span","soft","Play");bar.max=1;bar.value=0;
+ const pl=button("","▶",()=>au.paused?au.play().catch(()=>time.textContent="The sound did not play. Try again."):au.pause());pl.setAttribute("aria-label","Play the clip");
+ au.onplay=()=>pl.textContent="❚❚";au.onpause=()=>pl.textContent="▶";au.ontimeupdate=()=>{bar.value=au.duration?au.currentTime/au.duration:0;time.textContent=au.currentTime.toFixed(1)+" s"};
+ const heard=el("textarea");heard.value=d.heard;heard.placeholder="Write the words exactly as the voice says them";heard.oninput=()=>d.heard=heard.value;
+ const sentBox=el("dl","input");if(c.d.length)sentBox.append(el("dt","","Dictionary"),el("dd","",c.d.join(", ")));sentBox.append(el("dt","","Input text"),el("dd","big",c.t));
+ box.append(el("section","",el("h3","","1. Read the input, then listen"),el("div","two",el("label","","Language",lang),el("label","","Clip",clip)),sentBox,el("div","play",pl,bar,time),el("label","","I hear",heard)));
+ const text=el("section","",el("h3","","2. Compare"));
+ if(d.open){const dl=el("dl"),put=(k,v,x)=>v&&dl.append(el("dt","",k),el("dd",x||"",v));put("You heard",d.heard,"mine");if(f.clip===full.main)put("It should say",full.should);put("Saaras heard",c.h||"Nothing");put("The finding says",full.what);text.append(dl)}
+ else text.append(el("div","row",button("plain","Show what Saaras heard",()=>{if(!d.heard.trim())d.early=true;d.open=true;opened.add(f.id);list();draw()}),el("span","soft","Write what you hear first, for a fair check.")));box.append(text);
+ const pick=el("div","pick"),msg=el("span","no");msg.setAttribute("role","alert");for(const k of["yes","no","unsure"]){const b=button(d.v===k?k:"",NAMES[k],()=>{d.v=k;pick.querySelectorAll("button").forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.className=on?k:""});msg.textContent=""});b.setAttribute("aria-pressed",d.v===k);pick.append(b)}
+ const note=el("textarea");note.value=d.note;note.placeholder="For example: the 8 is clear, but Celsius is spelled out";note.oninput=()=>d.note=note.value;
+ const save=button("act","Save and open the next one",async()=>{if(!$("name").value.trim()){msg.textContent="Write your name at the top first.";$("name").focus();return}if(!d.v){msg.textContent="Pick one of the three answers first.";return}
+  save.disabled=true;try{const r=await fetch("/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding:f.id,clip:c.a,language:L[c.l],voice:c.v,sent:c.t,saaras_heard:c.h,name:$("name").value,heard:d.heard,verdict:d.v,note:d.note,text_seen_first:d.early})});if(!r.ok)throw 0;rows=await r.json();const at=all.indexOf(f),next=[...all.slice(at+1),...all.slice(0,at)].find(x=>state(x.id)==="new");if(next)open(next);else{list();draw()}}catch{save.disabled=false;msg.textContent="Not saved. Is the server still running?"}});
+ box.append(el("section","",el("h3","","3. Is this a real bug?"),pick,el("label","","Note (optional)",note),el("div","row",save,button("plain","Skip",()=>open(all[(all.indexOf(f)+1)%all.length])),msg)));
+ const past=rows.filter(r=>r.finding===f.id);if(past.length&&seen)box.append(el("section","",el("h3","","Answers so far"),el("ul","",...past.map(r=>el("li","",el("b",r.verdict,NAMES[r.verdict]),` by ${r.name}, ${r.language}, ${r.voice}.`,r.heard?` Heard: “${r.heard}”.`:"",r.note?` Note: ${r.note}`:"",r.text_seen_first?" Saw the Saaras text first.":"")))))}
+$("show").onchange=list;$("titles").onchange=()=>{list();if(full)draw()};let was=me();$("name").onchange=()=>{const first=!was,same=was===me();was=me();if(first||same)return;draft={};opened.clear();list();if(full)draw()};      // another listener starts without the first one's answers
+(async()=>{try{const[i,r]=await Promise.all([fetch("/data/index.json"),fetch("/results")].map(async p=>(await p).json()));rows=r;const k=f=>{const n=FIRST.indexOf(f.id);return n<0?99:n};all=i.findings.sort((a,b)=>k(a)-k(b)||RANK[a.sev]-RANK[b.sev]||a.n-b.n);open(all.find(f=>state(f.id)==="new")||all[0])}catch{$("one").append(el("p","no","The findings did not load."))}})();
+</script></body></html>
