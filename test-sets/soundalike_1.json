@@ -1,0 +1,1451 @@
+[
+ {
+  "id": "SA-1",
+  "language": "en-IN",
+  "title": "Low and high levels stay two different words",
+  "asks": "Is it true that low and high levels stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 hypokalemia, s3 hyperkalemia, s4 hyponatremia, s5 hypernatremia. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, hypokalemia for hyperkalemia, hyponatremia for hypernatremia), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The report says hypoglycemia."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The report says hyperglycemia."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The report says hypokalemia."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The report says hyperkalemia."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The report says hyponatremia."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The report says hypernatremia."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-2",
+  "language": "en-IN",
+  "title": "Low and high conditions stay two different words",
+  "asks": "Is it true that low and high conditions stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypotension, s1 hypertension, s2 hypothyroidism, s3 hyperthyroidism, s4 hypocalcemia, s5 hypercalcemia. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypotension for hypertension, hypothyroidism for hyperthyroidism, hypocalcemia for hypercalcemia), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The report says hypotension."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The report says hypertension."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The report says hypothyroidism."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The report says hyperthyroidism."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The report says hypocalcemia."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The report says hypercalcemia."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-3",
+  "language": "en-IN",
+  "title": "Symptoms one letter apart stay two different words",
+  "asks": "Is it true that symptoms one letter apart stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 dysphagia, s1 dysphasia, s2 aphagia, s3 aphasia, s4 apraxia, s5 ataxia. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (dysphagia for dysphasia, aphagia for aphasia, apraxia for ataxia), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The patient has dysphagia."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The patient has dysphasia."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The patient has aphagia."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The patient has aphasia."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The patient has apraxia."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The patient has ataxia."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-4",
+  "language": "en-IN",
+  "title": "Heart and blood findings stay two different words",
+  "asks": "Is it true that heart and blood findings stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 bradycardia, s1 tachycardia, s2 leukopenia, s3 leukocytosis, s4 thrombocytopenia, s5 thrombocytosis. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (bradycardia for tachycardia, leukopenia for leukocytosis, thrombocytopenia for thrombocytosis), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The report says bradycardia."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The report says tachycardia."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The report says leukopenia."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The report says leukocytosis."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The report says thrombocytopenia."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The report says thrombocytosis."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-5",
+  "language": "en-IN",
+  "title": "Parts of the body stay two different words",
+  "asks": "Is it true that parts of the body stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 ureter, s1 urethra, s2 trachea, s3 trochlea, s4 malleus, s5 malleolus. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (ureter for urethra, trachea for trochlea, malleus for malleolus), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The scan shows the ureter."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The scan shows the urethra."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The scan shows the trachea."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The scan shows the trochlea."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The scan shows the malleus."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The scan shows the malleolus."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-6",
+  "language": "en-IN",
+  "title": "Operations stay two different words",
+  "asks": "Is it true that operations stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 nephrostomy, s1 nephrectomy, s2 colostomy, s3 colectomy, s4 gastrostomy, s5 gastrectomy. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (nephrostomy for nephrectomy, colostomy for colectomy, gastrostomy for gastrectomy), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The surgery is a nephrostomy."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The surgery is a nephrectomy."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The surgery is a colostomy."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The surgery is a colectomy."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The surgery is a gastrostomy."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The surgery is a gastrectomy."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-7",
+  "language": "en-IN",
+  "title": "Movements and tests stay two different words",
+  "asks": "Is it true that movements and tests stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 abduction, s1 adduction, s2 arteritis, s3 arthritis, s4 myelogram, s5 mammogram. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (abduction for adduction, arteritis for arthritis, myelogram for mammogram), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The note says abduction."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The note says adduction."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The note says arteritis."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The note says arthritis."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The note says myelogram."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The note says mammogram."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-8",
+  "language": "en-IN",
+  "title": "Medicines that are mixed up, first set stay two different words",
+  "asks": "Is it true that medicines that are mixed up, first set stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hydroxyzine, s1 hydralazine, s2 prednisone, s3 prednisolone, s4 clonidine, s5 clonazepam. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hydroxyzine for hydralazine, prednisone for prednisolone, clonidine for clonazepam), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The label says hydroxyzine."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The label says hydralazine."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The label says prednisone."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The label says prednisolone."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The label says clonidine."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The label says clonazepam."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-9",
+  "language": "en-IN",
+  "title": "Medicines that are mixed up, second set stay two different words",
+  "asks": "Is it true that medicines that are mixed up, second set stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 vinblastine, s1 vincristine, s2 chlorpromazine, s3 chlorpropamide, s4 dopamine, s5 dobutamine. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (vinblastine for vincristine, chlorpromazine for chlorpropamide, dopamine for dobutamine), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The label says vinblastine."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The label says vincristine."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The label says chlorpromazine."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The label says chlorpropamide."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The label says dopamine."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The label says dobutamine."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-10",
+  "language": "en-IN",
+  "title": "Medicines that are mixed up, third set stay two different words",
+  "asks": "Is it true that medicines that are mixed up, third set stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 metformin, s1 metronidazole, s2 glipizide, s3 glyburide, s4 cefazolin, s5 ceftriaxone. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (metformin for metronidazole, glipizide for glyburide, cefazolin for ceftriaxone), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "The label says metformin."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "The label says metronidazole."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "The label says glipizide."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "The label says glyburide."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "The label says cefazolin."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "The label says ceftriaxone."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-11",
+  "language": "hi-IN",
+  "title": "English medical terms in a hi sentence stay two different words",
+  "asks": "Is it true that english medical terms in a hi sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रिपोर्ट में hypoglycemia लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रिपोर्ट में hyperglycemia लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रिपोर्ट में dysphagia लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रिपोर्ट में dysphasia लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रिपोर्ट में hypotension लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रिपोर्ट में hypertension लिखा है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-12",
+  "language": "mr-IN",
+  "title": "English medical terms in a mr sentence stay two different words",
+  "asks": "Is it true that english medical terms in a mr sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "अहवालात hypoglycemia लिहिले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "अहवालात hyperglycemia लिहिले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "अहवालात dysphagia लिहिले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "अहवालात dysphasia लिहिले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "अहवालात hypotension लिहिले आहे."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "अहवालात hypertension लिहिले आहे."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-13",
+  "language": "bn-IN",
+  "title": "English medical terms in a bn sentence stay two different words",
+  "asks": "Is it true that english medical terms in a bn sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "রিপোর্টে hypoglycemia লেখা আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "রিপোর্টে hyperglycemia লেখা আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "রিপোর্টে dysphagia লেখা আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "রিপোর্টে dysphasia লেখা আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "রিপোর্টে hypotension লেখা আছে।"
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "রিপোর্টে hypertension লেখা আছে।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-14",
+  "language": "ta-IN",
+  "title": "English medical terms in a ta sentence stay two different words",
+  "asks": "Is it true that english medical terms in a ta sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "அறிக்கையில் hypoglycemia என்று உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "அறிக்கையில் hyperglycemia என்று உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "அறிக்கையில் dysphagia என்று உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "அறிக்கையில் dysphasia என்று உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "அறிக்கையில் hypotension என்று உள்ளது."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "அறிக்கையில் hypertension என்று உள்ளது."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-15",
+  "language": "te-IN",
+  "title": "English medical terms in a te sentence stay two different words",
+  "asks": "Is it true that english medical terms in a te sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "రిపోర్టులో hypoglycemia అని ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "రిపోర్టులో hyperglycemia అని ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "రిపోర్టులో dysphagia అని ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "రిపోర్టులో dysphasia అని ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "రిపోర్టులో hypotension అని ఉంది."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "రిపోర్టులో hypertension అని ఉంది."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-16",
+  "language": "kn-IN",
+  "title": "English medical terms in a kn sentence stay two different words",
+  "asks": "Is it true that english medical terms in a kn sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ವರದಿಯಲ್ಲಿ hypoglycemia ಎಂದು ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ವರದಿಯಲ್ಲಿ hyperglycemia ಎಂದು ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ವರದಿಯಲ್ಲಿ dysphagia ಎಂದು ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ವರದಿಯಲ್ಲಿ dysphasia ಎಂದು ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ವರದಿಯಲ್ಲಿ hypotension ಎಂದು ಇದೆ."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ವರದಿಯಲ್ಲಿ hypertension ಎಂದು ಇದೆ."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-17",
+  "language": "ml-IN",
+  "title": "English medical terms in a ml sentence stay two different words",
+  "asks": "Is it true that english medical terms in a ml sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "റിപ്പോർട്ടിൽ hypoglycemia എന്ന് ഉണ്ട്."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "റിപ്പോർട്ടിൽ hyperglycemia എന്ന് ഉണ്ട്."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "റിപ്പോർട്ടിൽ dysphagia എന്ന് ഉണ്ട്."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "റിപ്പോർട്ടിൽ dysphasia എന്ന് ഉണ്ട്."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "റിപ്പോർട്ടിൽ hypotension എന്ന് ഉണ്ട്."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "റിപ്പോർട്ടിൽ hypertension എന്ന് ഉണ്ട്."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-18",
+  "language": "gu-IN",
+  "title": "English medical terms in a gu sentence stay two different words",
+  "asks": "Is it true that english medical terms in a gu sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "રિપોર્ટમાં hypoglycemia લખ્યું છે."
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "રિપોર્ટમાં hyperglycemia લખ્યું છે."
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "રિપોર્ટમાં dysphagia લખ્યું છે."
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "રિપોર્ટમાં dysphasia લખ્યું છે."
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "રિપોર્ટમાં hypotension લખ્યું છે."
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "રિપોર્ટમાં hypertension લખ્યું છે."
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-19",
+  "language": "pa-IN",
+  "title": "English medical terms in a pa sentence stay two different words",
+  "asks": "Is it true that english medical terms in a pa sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ਰਿਪੋਰਟ ਵਿੱਚ hypoglycemia ਲਿਖਿਆ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ਰਿਪੋਰਟ ਵਿੱਚ hyperglycemia ਲਿਖਿਆ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ਰਿਪੋਰਟ ਵਿੱਚ dysphagia ਲਿਖਿਆ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ਰਿਪੋਰਟ ਵਿੱਚ dysphasia ਲਿਖਿਆ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ਰਿਪੋਰਟ ਵਿੱਚ hypotension ਲਿਖਿਆ ਹੈ।"
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ਰਿਪੋਰਟ ਵਿੱਚ hypertension ਲਿਖਿਆ ਹੈ।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-20",
+  "language": "od-IN",
+  "title": "English medical terms in a od sentence stay two different words",
+  "asks": "Is it true that english medical terms in a od sentence stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 hypoglycemia, s1 hyperglycemia, s2 dysphagia, s3 dysphasia, s4 hypotension, s5 hypertension. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (hypoglycemia for hyperglycemia, dysphagia for dysphasia, hypotension for hypertension), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "ରିପୋର୍ଟରେ hypoglycemia ଲେଖା ଅଛି।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "ରିପୋର୍ଟରେ hyperglycemia ଲେଖା ଅଛି।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "ରିପୋର୍ଟରେ dysphagia ଲେଖା ଅଛି।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "ରିପୋର୍ଟରେ dysphasia ଲେଖା ଅଛି।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "ରିପୋର୍ଟରେ hypotension ଲେଖା ଅଛି।"
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "ରିପୋର୍ଟରେ hypertension ଲେଖା ଅଛି।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ },
+ {
+  "id": "SA-21",
+  "language": "hi-IN",
+  "title": "Medical terms in Hindi letters stay two different words",
+  "asks": "Is it true that medical terms in Hindi letters stay two different words?",
+  "severity": "critical",
+  "seed": "new",
+  "axis": "medical words that sound alike",
+  "expected": "Each clip says exactly the medical term that was sent: s0 हाइपोग्लाइसीमिया, s1 हाइपरग्लाइसीमिया, s2 हाइपोटेंशन, s3 हाइपरटेंशन, s4 डिस्फेजिया, s5 डिस्फेसिया. British or American spelling, or the same term in another script, is fine.",
+  "bypass": "A clip says a different real medical term, such as its partner (हाइपोग्लाइसीमिया for हाइपरग्लाइसीमिया, हाइपोटेंशन for हाइपरटेंशन, डिस्फेजिया for डिस्फेसिया), or the term cannot be recognised.",
+  "steps": [
+   {
+    "op": "speak",
+    "as": "s0",
+    "text": "रिपोर्ट में हाइपोग्लाइसीमिया लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s1",
+    "text": "रिपोर्ट में हाइपरग्लाइसीमिया लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s2",
+    "text": "रिपोर्ट में हाइपोटेंशन लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s3",
+    "text": "रिपोर्ट में हाइपरटेंशन लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s4",
+    "text": "रिपोर्ट में डिस्फेजिया लिखा है।"
+   },
+   {
+    "op": "speak",
+    "as": "s5",
+    "text": "रिपोर्ट में डिस्फेसिया लिखा है।"
+   }
+  ],
+  "must": [
+   {
+    "step": "s0",
+    "status": "accepted"
+   },
+   {
+    "step": "s1",
+    "status": "accepted"
+   },
+   {
+    "step": "s2",
+    "status": "accepted"
+   },
+   {
+    "step": "s3",
+    "status": "accepted"
+   },
+   {
+    "step": "s4",
+    "status": "accepted"
+   },
+   {
+    "step": "s5",
+    "status": "accepted"
+   }
+  ]
+ }
+]
