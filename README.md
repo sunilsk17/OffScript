@@ -12,11 +12,17 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 | --- | --- | --- | --- | --- |
 | Text, sound, transcript | 9 root patterns, each with a suggested fix | 103 real runs, open to all | No key, no sign-up | Listen, then decide |
 
+## Watch it work
+
+[![Watch the demo video, seven minutes. OffScript, an autonomous agent harness that red-teams AI voices.](demo/poster.png)](https://sunilsk17.github.io/OffScript/demo/)
+
+*Seven minutes: the bugs, the agent and one full test. Recorded when the list had 79 bugs. You can also [download it](demo/offscript-demo.mp4).*
+
 [![One finding. We sent "Take 1,5 mg at night" and the voice said "Take fifteen milligram at night". The same page plays the sound, shows what it should say, and plays a similar sentence that is right.](docs/voice-bug.png)](https://sunilsk17.github.io/OffScript/voice-bugs/#F48)
 
 *One finding, as anyone can open it: what we sent, the sound that came back, what was heard, what it should say, and a similar sentence that is right.*
 
-**Two minutes?** Play [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48), look through the [root patterns](BUGS.md#the-patterns), then run `python voice-bugs/facts.py` to count it all again.
+**Seven minutes?** Watch the [demo video](https://sunilsk17.github.io/OffScript/demo/). **Two minutes?** Play [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48), look through the [root patterns](BUGS.md#the-patterns), then run `python voice-bugs/facts.py` to count it all again.
 
 [Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Root patterns](#the-patterns-behind-the-bugs) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim)
 

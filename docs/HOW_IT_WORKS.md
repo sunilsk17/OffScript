@@ -1,5 +1,7 @@
 # How OffScript works
 
+Prefer to watch? The [demo video](https://sunilsk17.github.io/OffScript/demo/) shows the loop from 1:38, and a full test from 3:48.
+
 The full description of the method, and how we measured it. Start with the [README](../README.md) for the short version.
 
 ## The app

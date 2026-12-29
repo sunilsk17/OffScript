@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A seven minute film of OffScript: the bugs it found in an Indian-language AI voice, how the agent works, and a full test from start to finish.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; media-src 'self'; img-src 'self' data:">
+<title>OffScript demo video</title>
+<style>.jump{font:inherit;font-size:15px;color:#0b57d0;background:#fff;border:1px solid #d5dbe6;border-radius:99px;padding:8px 16px;cursor:pointer}.jump:hover,.jump:focus-visible{background:#e3edfd}.jump span{font-variant-numeric:tabular-nums;color:#5b6270;margin-right:4px}#film{margin:20px 0 28px}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../voice-bugs/app.css">
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="i-live" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></symbol><symbol id="i-hear" viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0c0 4-4 4-4 7a3 3 0 0 1-5 2M10 10a2 2 0 0 1 4 0"/></symbol><symbol id="i-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-runs" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol><symbol id="i-learn" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol><symbol id="i-sim" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol></svg>
+<aside class="side">
+  <a class="brand" href="../"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg>OffScript</a>
+  <nav aria-label="Main">
+    <a href="../#new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New test</a>
+    <a href="../#runs"><svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg>Saved runs</a>
+    <a href="../#findings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Findings</a>
+    <a href="#" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg>Demo video</a>
+    <a href="../voice-bugs/"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Voice bugs</a>
+    <a href="../ear_check/"><svg class="icon" aria-hidden="true"><use href="#i-hear"/></svg>Ear check</a>
+    <a href="../#learning"><svg class="icon" aria-hidden="true"><use href="#i-learn"/></svg>Learning</a>
+    <a href="../#analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="../#report"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Report for Sarvam</a>
+    <a href="../#settings"><svg class="icon" aria-hidden="true"><use href="#i-sim"/></svg>Settings</a>
+    <a href="../#debug"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Debug log</a>
+  </nav>
+  <a class="minor" href="../tools.html"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Older tools</a>
+</aside>
+<main>
+<section><h1>OffScript in seven minutes</h1>
+<p>The bugs we found in Sarvam's latest voice, how the agent works, and one full test from start to finish. The words are on the screen too.</p>
+<video id="film" controls preload="metadata" playsinline poster="poster.png" src="offscript-demo.mp4" style="display:block;width:100%;max-width:1000px;aspect-ratio:16/9;border-radius:16px;background:#0a111f">Your browser cannot play this video. <a href="offscript-demo.mp4">Download it</a>.</video>
+<h2>Jump to a part</h2>
+<ul style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:1000px"><li><button type="button" class="jump" data-at="0"><span>0:00</span> What goes wrong, and why it matters</button></li><li><button type="button" class="jump" data-at="98"><span>1:38</span> The agent, and its loop</button></li><li><button type="button" class="jump" data-at="162"><span>2:42</span> Under the hood</button></li><li><button type="button" class="jump" data-at="228"><span>3:48</span> Set up a test</button></li><li><button type="button" class="jump" data-at="268"><span>4:28</span> The agent runs</button></li><li><button type="button" class="jump" data-at="282"><span>4:42</span> What it found</button></li><li><button type="button" class="jump" data-at="296"><span>4:56</span> How it knows</button></li><li><button type="button" class="jump" data-at="328"><span>5:28</span> Learn and report</button></li><li><button type="button" class="jump" data-at="338"><span>5:38</span> Bugs in the real voice</button></li><li><button type="button" class="jump" data-at="364"><span>6:04</span> People listen</button></li><li><button type="button" class="jump" data-at="378"><span>6:18</span> We tested the tester</button></li></ul>
+<p class="soft">Recorded on 29 December 2026, when the list had 79 bugs. It has grown since: <a href="../voice-bugs/">see them all</a>, or <a href="../#new">try a test yourself</a>. The test in the video runs on a pretend voice with faults we planted, so you can see if the agent gets it right.</p></section>
+<footer><p>A machine finding is a reason to listen, not a verdict. People who listen decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>
