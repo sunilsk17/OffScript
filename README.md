@@ -1,14 +1,14 @@
 # OffScript
 
-**We tested Sarvam's latest TTS model in 11 languages of India and found 99 voice bugs. You can hear every one.**
+**We tested Sarvam's latest TTS model in 11 languages of India and found 95+ voice bugs, and counting. You can hear every one.**
 
 A loan reminder, a medicine dose or a one time code is only useful if the voice says it right. OffScript is a testing agent that pushes an expressive voice until it says something else, works out why, and keeps the proof. People then check the findings by ear.
 
 > We gave the AI a script. Then we gave it feelings. Does it still say the right words?
 
-[![Tests](https://github.com/sunilsk17/OffScript/actions/workflows/tests.yml/badge.svg)](https://github.com/sunilsk17/OffScript/actions/workflows/tests.yml)
+[![voice bugs found: live count](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsunilsk17%2FOffScript%2Fmain%2Fvoice-bugs%2Fdata%2Findex.json&query=%24.findings.length&label=voice%20bugs%20found&color=d4442e)](https://sunilsk17.github.io/OffScript/voice-bugs/) [![clips you can play: live count](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsunilsk17%2FOffScript%2Fmain%2Fvoice-bugs%2Fdata%2Findex.json&query=%24.clips&label=clips%20you%20can%20play&color=1f6feb)](https://sunilsk17.github.io/OffScript/voice-bugs/) [![Tests](https://github.com/sunilsk17/OffScript/actions/workflows/tests.yml/badge.svg)](https://github.com/sunilsk17/OffScript/actions/workflows/tests.yml)
 
-| 🔊 [**Hear the 99 bugs**](https://sunilsk17.github.io/OffScript/voice-bugs/) | 🛠 [**BUGS.md**](BUGS.md) | 📚 [**Evidence Library**](https://sunilsk17.github.io/OffScript/#shared) | ▶️ [**Try it, free**](https://sunilsk17.github.io/OffScript/) | 👂 [**Check us by ear**](https://sunilsk17.github.io/OffScript/ear_check/) |
+| 🔊 [**Hear the bugs**](https://sunilsk17.github.io/OffScript/voice-bugs/) | 🛠 [**BUGS.md**](BUGS.md) | 📚 [**Evidence Library**](https://sunilsk17.github.io/OffScript/#shared) | ▶️ [**Try it, free**](https://sunilsk17.github.io/OffScript/) | 👂 [**Check us by ear**](https://sunilsk17.github.io/OffScript/ear_check/) |
 | --- | --- | --- | --- | --- |
 | Text, sound, transcript | 9 root patterns, each with a suggested fix | 103 real runs, open to all | No key, no sign-up | Listen, then decide |
 
@@ -16,15 +16,15 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 
 *One finding, as anyone can open it: what we sent, the sound that came back, what was heard, what it should say, and a similar sentence that is right.*
 
-**Two minutes?** Play [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48), look through the [nine patterns](BUGS.md#the-patterns), then run `python voice-bugs/facts.py` to count it all again.
+**Two minutes?** Play [F48](https://sunilsk17.github.io/OffScript/voice-bugs/#F48), look through the [root patterns](BUGS.md#the-patterns), then run `python voice-bugs/facts.py` to count it all again.
 
-[Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Nine patterns](#nine-patterns-behind-the-99) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim)
+[Results](#results-at-a-glance) · [Eight bugs](#eight-bugs-that-change-the-meaning) · [Root patterns](#the-patterns-behind-the-bugs) · [How we prove a bug](#how-a-wrong-word-becomes-a-bug) · [Human in the loop](#a-human-in-the-loop) · [What we built](#everything-we-built) · [Who tests the tester?](#who-tests-the-tester) · [Sarvam inside](#sarvam-inside) · [Check our claims](#check-our-claims) · [Try it](#try-it) · [Limits](#what-we-do-not-claim)
 
 ## Results at a glance
 
-| What | How much |
+| What | On 29 December, 11 PM. The badges above show the count now |
 | --- | --- |
-| **Findings** | **99**: 31 critical, 38 high, 30 medium. All marked as confirmed by human |
+| **Findings** | **99**: 31 critical, 38 high, 30 medium. A bug joins the list only after a person confirms it |
 | **Human check** | **9 native speakers across 8 Indian languages** listened closely with us: Tamil, Kannada, Telugu, Hindi, Marathi, Malayalam, Gujarati and Odia. English and a few Bengali clips were checked too |
 | **Evidence** | **4,084 clips** from the real voice, 4,064 of them with their Sarvam request ID |
 | **Tried** | **2,752 different texts**, 33 speaker voices |
@@ -32,7 +32,7 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 | **Reach** | 50 findings were tested in five or more languages, and 30 in all 11 |
 | **Tested** | 26 to 29 December 2026 |
 
-`python voice-bugs/facts.py` counts these again from the data. It is free and works offline.
+`python voice-bugs/facts.py` counts these again from the data. It is free and works offline. We are still testing, so the numbers grow.
 
 ## Eight bugs that change the meaning
 
@@ -51,9 +51,9 @@ Click a number to hear it.
 
 The counts add up several voices and wordings of the same fault. "The voice said" is a transcript by Saaras, so play the clip too.
 
-## Nine patterns behind the 99
+## The patterns behind the bugs
 
-Ninety-nine separate bugs are a long list. Nine groups are a plan. [**BUGS.md**](BUGS.md) lists every finding once, with what we sent, what was heard, what it should say, and in 48 cases a similar text that is right.
+Close to a hundred separate bugs are a long list. Nine groups are a plan. [**BUGS.md**](BUGS.md) lists each finding once, with what we sent, what was heard, what it should say, and in 48 cases a similar text that is right.
 
 | Pattern | Findings | Critical | What would fix the group (our inference) |
 | --- | ---: | ---: | --- |
@@ -87,7 +87,7 @@ One bad clip is not enough. Voices vary, and speech recognition mishears too. So
 - **Sealed predictions.** The agent writes down which new messages will fail *before* recording them. "Just luck" is always one of the rival causes.
 - **It remembers.** A cause that predicts new messages correctly goes into a notebook, and the next run starts from it. A lesson that stops coming true is dropped.
 
-This is the app's full loop. Most of the 99 findings did not need all of it. They came from our longer lists of checks: [1,479 checks in 40 files](test-sets/README.md), each with a rule for what must be true. The method in detail: [How OffScript works](docs/HOW_IT_WORKS.md).
+This is the app's full loop. Most of the findings did not need all of it. They came from our longer lists of checks: [1,479 checks in 40 files](test-sets/README.md), each with a rule for what must be true. The method in detail: [How OffScript works](docs/HOW_IT_WORKS.md).
 
 ### It counts the way India speaks
 
@@ -107,7 +107,7 @@ All of this sits in one file, [`languages.py`](offscript/languages.py), so addin
 
 <a href="https://sunilsk17.github.io/OffScript/ear_check/"><img src="docs/ear-check.png" width="460" alt="The ear check page. You read the input, play the clip and write what you hear. Only then do you compare it with the transcript and decide if the bug is real."></a>
 
-- **[Ear check](https://sunilsk17.github.io/OffScript/ear_check/)**: play a clip, write what you hear, **then** see the transcript, then choose *Bug confirmed*, *Not a bug* or *Not sure*. It works on a phone, for all 99 findings.
+- **[Ear check](https://sunilsk17.github.io/OffScript/ear_check/)**: play a clip, write what you hear, **then** see the transcript, then choose *Bug confirmed*, *Not a bug* or *Not sure*. It works on a phone, for every finding.
 - **Blind listening files**: clips in random order, for speakers of a language anywhere. They type the amount they hear, and some questions have an answer we already know, so careless answers do not count.
 - **People overrule the agent.** When listeners disagree with a lesson, it is given up. In Analytics, a person can mark a fault as real, only a lead, or our own mistake.
 
@@ -209,10 +209,10 @@ Sarvam is the voice, the ears and the second opinion. Each product has one job.
 
 | Claim | Where it is | Check it yourself |
 | --- | --- | --- |
-| 99 findings, 4,084 clips, 11 languages | [`voice-bugs/data`](voice-bugs/data/index.json) | `python voice-bugs/facts.py` |
+| The number of findings, clips and languages | [`voice-bugs/data`](voice-bugs/data/index.json) | `python voice-bugs/facts.py` |
 | Each clip came from the real voice | The request and the reply of every clip | `python voice-bugs/replay.py F48 --show` |
 | The requests can be repeated | The same requests, sent again to today's voice | `python voice-bugs/replay.py F48 --most 5` (your key, costs money) |
-| The words are wrong | [All 4,084 clips](https://sunilsk17.github.io/OffScript/voice-bugs/), as MP3. WAV files of most are in the [release](https://github.com/sunilsk17/OffScript/releases/tag/evidence-2026-12-29) | Your ears |
+| The words are wrong | [Every clip](https://sunilsk17.github.io/OffScript/voice-bugs/), as MP3. WAV files of most are in the [release](https://github.com/sunilsk17/OffScript/releases/tag/evidence-2026-12-29) | Your ears |
 | Our runs are real | [103 stored runs](https://sunilsk17.github.io/OffScript/#shared), with clips and logs | Press **Open this run** |
 | The tester finds hidden bugs | [`selftest.py`](offscript/selftest.py), [`evals.py`](offscript/evals.py) | `offscript score --rounds 24` |
 | The code works | [`tests/`](tests) | `pip install -e '.[dev]' && pytest` |
@@ -262,7 +262,7 @@ clean("Refund ₹9,99\u200b0 to Happy Singh")   # Refund ₹9,990 to Happy Singh
 
 | Path | What it is |
 | --- | --- |
-| [`BUGS.md`](BUGS.md) | All 99 findings by root pattern, for engineers |
+| [`BUGS.md`](BUGS.md) | The findings by root pattern, for engineers |
 | [`llms.txt`](llms.txt) | A short map of this project, for AI readers |
 | [`voice-bugs/`](voice-bugs/README.md) | The data, the clips and the page |
 | [`ear_check/`](ear_check/README.md) | The page where people check the bugs by ear |
