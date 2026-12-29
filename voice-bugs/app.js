@@ -7,7 +7,8 @@ const count = (n, word) => `${n.toLocaleString("en-IN")} ${word}${n === 1 ? "" :
 let all = [], hit = [], severity = "", playing = null, wanted = 0, last = "";
 const loaded = {};
 
-const human = f => f.ear ? el("span", "ear", "✓ Confirmed by human") : null;
+const human = f => f.ear === "yes" ? el("span", "ear", "✓ Confirmed by human") : f.ear === "no" ? el("span", "ear no", "Heard by human: not a bug") : null;
+const real = list => list.filter(f => f.ear !== "no");   // a finding that a human did not hear is shown last and not counted
 
 // A hidden character breaks some texts, so the page shows where it is.
 const seen = text => text.replaceAll("\u200b", "[hidden character]");
@@ -138,9 +139,9 @@ async function get(path) {
 
 function list() {
   const q = $("q").value.trim().toLowerCase(), topic = $("topic").value, lang = $("lang").value, by = $("ear").checked;
-  hit = all.filter(f => (!severity || f.sev === severity) && (!topic || f.topic === topic) && (!lang || f.langs[lang]) && (!by || f.ear)
+  hit = all.filter(f => (!severity || f.sev === severity) && (!topic || f.topic === topic) && (!lang || f.langs[lang]) && (!by || f.ear === "yes")
     && (!q || f.id.toLowerCase() === q || [f.title, f.topic, f.t, f.h, f.find, ...Object.keys(f.langs).map(l => L[l])].join(" ").toLowerCase().includes(q)));
-  $("count").textContent = hit.length ? count(hit.length, "finding") : "No finding matches. Clear the search or pick another topic.";
+  $("count").textContent = hit.length ? count(real(hit).length, "finding") + (hit.length > real(hit).length ? `, and ${hit.length - real(hit).length} that is not a bug` : "") : "No finding matches. Clear the search or pick another topic.";
   const head = el("div", "row head", el("span", "", "S.No."), el("span", "", "ID"), el("span", "", "Finding"), el("span", "sev", "Level"));
   $("list").replaceChildren(...(hit.length ? [head] : []), ...hit.map((f, i) => {
     const row = el("a", "row", el("span", "no", String(i + 1)), el("span", "id", f.id), el("span", "t", f.title, human(f) || ""), el("span", `sev ${f.sev}`, f.sev), el("span", "go", "›"),
@@ -150,7 +151,7 @@ function list() {
     return row;
   }));
   $("sev").replaceChildren(...["", "Critical", "High", "Medium"].map(s => {
-    const chip = el("button", "chip", `${s || "All"} ${all.filter(f => !s || f.sev === s).length}`);
+    const chip = el("button", "chip", `${s || "All"} ${real(all).filter(f => !s || f.sev === s).length}`);
     chip.type = "button";
     chip.setAttribute("aria-pressed", s === severity);
     chip.onclick = () => { severity = s; list(); };
@@ -160,9 +161,9 @@ function list() {
 
 (async () => {
   try {
-    const data = await get("data/index.json"), rank = f => { const i = FIRST.indexOf(f.id); return i < 0 || !f.ear ? FIRST.length : i; };
+    const data = await get("data/index.json"), rank = f => { const i = FIRST.indexOf(f.id); return f.ear === "no" ? 99 : i < 0 || !f.ear ? FIRST.length : i; };
     all = data.findings.sort((a, b) => rank(a) - rank(b) || ORDER[a.sev] - ORDER[b.sev] || !a.ear - !b.ear || b.n - a.n);
-    $("facts").textContent = `${count(all.length, "finding")}, ${all.filter(f => f.ear).length} confirmed by human. ${count(data.clips, "clip")}, 11 languages. Tested from 26 to 29 December 2026.`;
+    $("facts").textContent = `${count(real(all).length, "finding")}, ${all.filter(f => f.ear === "yes").length} confirmed by human. ${count(data.clips, "clip")}, 11 languages. Tested from 26 to 29 December 2026.`;
   } catch {
     $("count").textContent = "The findings did not load. Check your connection, then reload the page.";
     return;
