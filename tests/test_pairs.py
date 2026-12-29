@@ -172,6 +172,60 @@ def test_ideas_go_to_the_areas_with_the_fewest():
     assert all(row["paper"]["id"] and row["title"] and row["risk"] for row in AREAS.values())
 
 
+SIGNS = [  # Om, Ik Onkar, taka, the older signs for rupees, and verses
+    {"title": "The sign for Om", "area": "sacred", "pairs": [["ॐ नमः शिवाय", "ओम नमः शिवाय"], ["ॐ शांति", "ओम शांति"], ["ॐ नमो नारायण", "ओ३म् नमो नारायण"], ["ॐ साईं राम", "ओं साईं राम"]], "languages": ["hi-IN"]},
+    {"title": "Om in Telugu", "area": "sacred", "pairs": [["ॐ శాంతి", "ఓం శాంతి"], ["ॐ నమః శివాయ", "ఓం నమః శివాయ"], ["ॐ సాయిరాం", "ఓం సాయిరాం"]], "languages": ["te-IN"]},
+    {"title": "The sign for Ik Onkar", "area": "sacred", "pairs": [["ੴ", "ਇੱਕ ਓਅੰਕਾਰ"], ["ੴ ਸਤਿਨਾਮ", "ਇੱਕ ਓਅੰਕਾਰ ਸਤਿਨਾਮ"], ["ੴ ਵਾਹਿਗੁਰੂ", "ਇੱਕ ਓਅੰਕਾਰ ਵਾਹਿਗੁਰੂ"]], "languages": ["pa-IN"]},
+    {"title": "The taka sign", "area": "currency", "pairs": [["৳৫০০", "৫০০ টাকা"], ["৳১,২৪০", "১২৪০ টাকা"], ["৳৭৫", "৭৫ টাকা"], ["৩৬০ ৳", "৩৬০ টাকা"]], "languages": ["bn-IN"]},
+    {"title": "The Tamil sign for rupees", "area": "currency", "pairs": [["௹௫௦௦", "₹500"], ["௹750", "₹750"], ["௹1,240", "₹1,240"]], "languages": ["ta-IN"]},
+    {"title": "A verse of the Gita", "area": "verse", "pairs": [["गीता 2.47", "गीता अध्याय 2 श्लोक 47"], ["गीता ४.७", "गीता अध्याय ४ श्लोक ७"], ["गीता 18:66", "गीता अध्याय 18 श्लोक 66"]], "languages": ["hi-IN"]},
+    {"title": "A verse of the Bible", "area": "verse", "pairs": [["யோவான் 3:16", "யோவான் அதிகாரம் 3 வசனம் 16"], ["மத்தேயு 5:9", "மத்தேயு அதிகாரம் 5 வசனம் 9"], ["லூக்கா 6:31", "லூக்கா அதிகாரம் 6 வசனம் 31"]], "languages": ["ta-IN"]},
+    {"title": "A verse in English letters", "area": "verse", "pairs": [["John 3:16", "John chapter 3 verse 16"], ["Quran 2:255", "Quran chapter 2 verse 255"], ["Gita 2.47", "Gita chapter 2 verse 47"]]},
+]
+
+
+@pytest.mark.parametrize("one, two", [("ॐ", "ओम"), ("ॐ", "ओं"), ("ॐ", "ओ३म्"), ("ૐ", "ઓમ"), ("ௐ", "ஓம்"), ("ॐ", "ఓం"), ("ॐ", "ಓಂ"), ("ॐ", "ഓം"), ("ॐ", "ওঁ"), ("ॐ", "ওম"), ("ॐ", "ਓਮ"), ("ॐ", "Om"), ("ॐनमः", "ओम नमः"), ("ੴ", "ਇੱਕ ਓਅੰਕਾਰ"), ("ੴ", "Ik Onkar"),
+                                      ("৳500", "500 taka"), ("500 ৳", "৫০০ টাকা"), ("৳2 lakh", "2,00,000 taka"), ("-৳500", "minus 500 taka"), ("৳30-৳40", "৳30 to ৳40"), ("૱500", "₹500"), ("௹௫௦௦", "₹500"), ("₨ 1,240", "Rs 1240"), ("₨2.5 lakh", "₹2,50,000"),
+                                      ("John 3:16", "John chapter 3 verse 16"), ("John 3:16", "John chapter three, verse sixteen"), ("John 3:16-18", "John chapter 3 verses 16 to 18"), ("1 John 4:8", "1 John chapter 4 verse 8"), ("यूहन्ना ३:१६", "यूहन्ना अध्याय 3 पद 16"), ("गीता 2.47", "गीता अध्याय 2 श्लोक 47"), ("Gita 2.50", "Gita chapter 2 verse 50"),
+                                      ("Quran 2:255", "Quran surah 2 ayat 255"), ("யோவான் 3:16", "யோவான் அதிகாரம் 3 வசனம் 16"), ("యోహాను 3:16", "యోహాను అధ్యాయం 3 వచనం 16"), ("ಗೀತೆ 2.47", "ಗೀತೆ ಅಧ್ಯಾಯ 2 ಶ್ಲೋಕ 47"), ("গীতা ২.৪৭", "গীতা অধ্যায় ২ শ্লোক ৪৭"),
+                                      ("3:16 PM", "15:16"), ("3.50", "3.5"), ("Rate 2.50", "Rate 2.5"), ("John 3.50", "John 3.5"), ("3:16-4:30", "3:16 to 4:30")])
+def test_signs_that_stand_for_words_and_verses(one, two):
+    assert same(one, two) and same(two, one)
+
+
+@pytest.mark.parametrize("one, two", [("ॐ", "O.M."), ("ॐ", "ੴ"), ("ॐ", "ओमकार"), ("Omega", "ॐ mega"), ("ॐ शांति", "शांति"), ("ੴ", "ਇੱਕ"), ("৳500", "₹500"), ("500 taka", "500 rupees"), ("₹500", "৫০০ টাকা"), ("₨500", "৳500"), ("৳500", "500"), ("৳500", "৳5,000"), ("৳500", "-৳500"), ("௹500", "$500"),
+                                      ("3:16", "chapter 3 verse 16"), ("Train 3:16", "Train chapter 3 verse 16"), ("Johnny 3:16", "Johnny chapter 3 verse 16"), ("John 3:16 PM", "John chapter 3 verse 16"), ("John 3:16", "John 3.16"), ("John 3:16", "John chapter 3 verse 17"), ("John 3:16", "John chapter 16 verse 3"), ("John 3:16", "Luke 3:16"),
+                                      ("John 3.5", "John chapter 3 verse 5"), ("गीता 2.47", "गीता 247"), ("Gita 2.5", "Gita chapter 2 verse 50"), ("दर 2.47", "दर अध्याय 2 श्लोक 47")])
+def test_signs_and_verses_are_never_mixed_up(one, two):
+    assert not same(one, two)
+
+
+def test_ideas_with_signs_and_verses_pass_every_gate_and_a_healthy_voice_reads_them_alike(tmp_path):
+    ideas, dropped = vet(SIGNS)
+    assert not dropped and [idea["area"] for idea in ideas] == [idea["area"] for idea in SIGNS] and not any("paper" in idea for idea in ideas)
+    for idea in ideas:
+        for language in idea.get("languages", LANGUAGES):
+            for sentence in details.CARRIERS[language]:
+                for one, two in idea["pairs"]:
+                    assert not changes(aloud(sentence.replace("[X]", two), language), aloud(sentence.replace("[X]", one), language), sentence.replace("[X]", " ")), (one, two)
+    agent, _ = run(tmp_path, ideas=ideas, languages=["hi-IN", "ta-IN", "te-IN", "bn-IN", "pa-IN"])
+    assert agent.why == "looked everywhere" and not agent.memory and not agent.unexplained
+    assert check({**SIGNS[1], "languages": ["hi-IN"]})[1] == "it uses letters of a language it does not name"
+
+
+def test_a_sign_or_a_verse_is_not_a_fault_because_of_how_it_is_written_down(tmp_path):
+    from types import SimpleNamespace
+    assert not changes("नोट कर लें ओम शांति", "नोट कर लें ॐ शांति", "नोट कर लें:  ।") and changes("नोट कर लें ओम शांति", "नोट कर लें शांति", "नोट कर लें:  ।")
+    assert changes("ਨੋਟ ਕਰੋ ੴ", "ਨੋਟ ਕਰੋ", "ਨੋਟ ਕਰੋ:  ।") and not changes("ਨੋਟ ਕਰੋ ੴ", "ਨੋਟ ਕਰੋ ਇੱਕ ਓਅੰਕਾਰ", "ਨੋਟ ਕਰੋ:  ।")
+    assert not changes("লিখে নিন ৫০০ টাকা", "লিখে নিন ৳৫০০", "লিখে নিন:  ।")
+    agent = EveryPair(Lab(FakeSarvam((), 1, says=aloud), voices(), Budget(1e9), tmp_path), "en-IN", "payment", 1, pairs=STARTERS)
+    agent.lab.natural = lambda script, usual, heard: 0.05
+    clip, message = SimpleNamespace(loose=True, mirror={"text": "Please note this: John chapter 3 verse 16."}), {"text": "Please note this: [X]."}
+    usual = "please note this john chapter three verse sixteen"
+    assert not agent.differ(usual, "please note this john three sixteen", clip, message) and not agent.differ(usual, "please note this john 3:16", clip, message)      # people say both
+    assert agent.differ(usual, "please note this john three sixty", clip, message) and agent.differ(usual, "please note this john three", clip, message)
+
+
 def test_an_area_that_no_paper_names_says_so():
     from offscript.areas import AREAS, EVERY, choose
     own = [name for name, row in EVERY.items() if not row["paper"]]

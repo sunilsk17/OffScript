@@ -524,6 +524,9 @@ class EveryPair(Every, Mirror):
     def differ(self, usual, other, clip, message):
         """A word that is gone is a fault. So are other words, if only the look of the text changed. Where "half" and "0.5" are both right, the judge has to say that nobody would read it that way."""
         found = pairs.changes(usual, other, message["text"].replace("[X]", " "))
+        if pairs.cites(clip.mirror["text"]):        # people say John chapter 3 verse 16 or John three sixteen, so only the numbers count
+            numbers = ["".join(c for change in found for c in change[side] if c.isdigit()) for side in (0, 1)]
+            found = [change for change in found if any(c.isdigit() for c in "".join(change))] if numbers[0] != numbers[1] else []
         if not found or clip.loose and all(new for _, new in found) and self.lab.natural(clip.mirror["text"], usual, other) >= UNNATURAL:
             return []
         return [Flag(mirror.DIFFERS, S2, f"'{a}' became '{b}'" if a and b else f"missing '{a}'" if a else f"extra '{b}'") for a, b in found]

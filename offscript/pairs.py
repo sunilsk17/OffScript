@@ -51,6 +51,41 @@ _READ = str.maketrans("abcdefghij", "0123456789")
 _token = lambda kind, *parts: f" {kind}q" + "q".join(str(part).translate(_CODE) for part in parts) + "q "
 
 
+# Signs that stand for a word, and references to a verse
+_ALONE = "(?<![\\w\u0900-\u0963\u0966-\u0dff]){}(?![\\w\u0900-\u0963\u0966-\u0dff])"      # a whole word. The vowel signs of Indian scripts belong to it
+_OM = re.compile("[ૐௐ]|" + _ALONE.format("(?:om|ओ(?:३|3|ऽ)?म्?|ओं|ઓમ્?|ઓં|ஓம்|ఓం|ఓమ్|ಓಂ|ಓಮ್|ഓം|ഓമ്|ওঁ|ওম্?|ਓਮ|ଓଁ|ଓଂ|ଓମ୍?)"), re.I)
+_ONKAR = re.compile(_ALONE.format("(?:ਇੱ?ਕ|ਏਕ|[इए]क|ikk?|ek) ?(?:ਓਅੰਕਾਰ|ਓਂਕਾਰ|ਓੰਕਾਰ|ओंकार|onkar|oankar)"), re.I)
+_AMOUNT = r"\d[\d,]*(?:\.\d+)?(?:\s*(?:k|cr|crores?|lakhs?|thousand|million)\b)?"
+BIBLE = "genesis|exodus|isaiah|matthew|mark|luke|john|romans|corinthians|ephesians|philippians|hebrews|james|revelation|यूहन्ना|मत्ती|मरकुस|लूका|योहान|मत्तय|யோவான்|மத்தேயு|லூக்கா|యోహాను|మత్తయి|లూకా|ಯೋಹಾನ|ಮತ್ತಾಯ|ಲೂಕ|യോഹന്നാൻ|മത്തായി|ലൂക്കോസ്|যোহন|মথি|લૂક|યોહાન|માથ્થી|ਯੂਹੰਨਾ|ਮੱਤੀ|ਲੂਕਾ|ଯୋହନ"
+# These are cited with a point as well: Gita 2.47. For the others a point stays a decimal.
+POINTED = ("g(?:i|ee)ta|qur['’]?an|koran|(?:भगवद् ?)?गीता|(?:क\u093c?|\u0958)ु(?:रान|रआन|राण)|(?:பகவத் ?)?கீதை|குர்ஆன்|குரான்|(?:భగవద్)?గీత|ఖురాన్|(?:ಭಗವದ್)?ಗೀತೆ|ಕುರಾನ್|(?:ഭഗവദ്)?ഗീത|ഖുർആൻ|(?:ভগবদ্)?গীতা|(?:কু|কো)রআন"
+           "|(?:ભગવદ્)?ગીતા|કુરાન|ਗੀਤਾ|ਕੁਰਾਨ|(?:ଭଗବଦ୍)?ଗୀତା|କୁରାନ")
+CHAPTER = "chapter|surah?|अध्याय|सूरह|सूरा|அதிகாரம்|அத்தியாயம்|అధ్యాయం|ಅಧ್ಯಾಯ|അദ്ധ്യായം|അധ്യായം|অধ্যা(?:\u09df|য\u09bc)|અધ્યાય|ਅਧਿਆਇ|ଅଧ୍ୟାୟ"
+VERSE = "verses?|sh?loka?|ayah|ayat|श्लोक|आयत|पद|वचन|வசனம்|ஸ்லோகம்|சுலோகம்|వచనం|శ్లోకం|ವಚನ|ಶ್ಲೋಕ|വാക്യം|ശ്ലോകം|শ্লোক|পদ|আ(?:\u09df|য\u09bc)াত|શ્લોક|ਸਲੋਕ|ਆਇਤ|ଶ୍ଳୋକ|ପଦ"
+_START = _ALONE.split("{}")[0]
+_NO_TIME = r"(?![:./]?\d)(?!\s?(?:[ap]\.?\s?m\b|hrs\b|o['’]?clock|बजे|वाजता|மணி|గంట|ಗಂಟೆ|മണി|টা|વાગ્યે|ਵਜੇ|ଟା))"      # John may also be a person who comes at 3:16 PM
+_CITED = re.compile(rf"({_START}(?:(?:{BIBLE})\s+\d{{1,3}}(?=:)|(?:{POINTED})\s+\d{{1,3}}(?=[:.])))[:.](\d{{1,3}}){_NO_TIME}", re.I)
+_IN_FULL = re.compile(rf"({_START}(?:{BIBLE}|{POINTED})),?\s+(?:{CHAPTER})\s+(\S+?),?\s+(?:{VERSE})\s+(?=\S)", re.I)
+
+
+def _signs(text):
+    """Every way to write Om, Ik Onkar and taka as one, and the older signs for rupees as ₹. In Bengal people call rupees taka as well, but ₹ and ৳ are never the same money."""
+    text = _ONKAR.sub("ੴ", _OM.sub("ॐ", re.sub("[₨૱௹]", "₹", text)))
+    text = re.sub(rf"({_AMOUNT})\s?৳", r"\1 টাকা", re.sub(rf"৳\s?({_AMOUNT})", r"\1 টাকা", text, flags=re.I), flags=re.I)
+    return re.sub(r"(?<=\d টাকা)\s?[-–]\s?(?=\d)", " to ", re.sub(r"\btaka\b", "টাকা", text, flags=re.I))
+
+
+def _cited(text):
+    """John 3:16 as John chapter 3 verse 16. Only the name of a book makes it one, so 3:16 stays a time and 2.47 a decimal."""
+    text = _CITED.sub(lambda m: re.sub(r"(\d+)$", lambda n: f"chapter {int(n[1])}", m[1]) + f" verse {int(m[2])}", text)
+    return _IN_FULL.sub(r"\1 chapter \2 verse ", text)
+
+
+def cites(text):
+    """Is there a verse of a book in it? People say John three sixteen as well, so there only the numbers can be compared."""
+    return bool(re.search(r"chapter \S+ verse \S", _cited(str(text))))
+
+
 def _number(text):
     value = f"{float(text.replace(',', '')):.4f}".rstrip("0").rstrip(".")
     return f" {value} "
@@ -131,7 +166,7 @@ def _shorthand(text):
 
 def meaning(text):
     """What the text says, in one fixed form. Two ways of writing the same thing come out the same."""
-    text = _joined(_shorthand(re.sub(r"(\d+)?\s?([¼½¾⅓⅔⅛])", _fraction, str(text)).lower()))
+    text = _joined(_shorthand(re.sub(r"(\d+)?\s?([¼½¾⅓⅔⅛])", _fraction, _cited(_signs(str(text)))).lower()))
     text = re.sub(r"\bhalf\b", "0.5", _in_words(re.sub(r"(\d+) and a half\b", r"\1.5", text)))
     text = re.sub(r"(?<![\d/])([1-9])/([2-9]|10)(?![\d/])", lambda m: f" {int(m[1]) / int(m[2]):.4g} " if int(m[1]) < int(m[2]) else m[0], text)
     text = re.sub(r"\b(\d\d?)\.(\d\d)(?= ?[ap]\.?m\b)", r"\1:\2", text)
@@ -205,8 +240,8 @@ def _known(have):
 
 
 def _fits(text, languages):
-    """Only Latin letters, digits and signs work in every sentence. Other letters need their own language."""
-    return all(c.isascii() or not c.isalpha() or c in "µμ" or any(re.match(f"[{LANGUAGES[code].letters}]", c) for code in languages) for c in unicodedata.normalize("NFC", text))
+    """Only Latin letters, digits and signs work in every sentence, and ॐ, which people know in every script. Other letters need their own language."""
+    return all(c.isascii() or not c.isalpha() or c in "µμॐ" or any(re.match(f"[{LANGUAGES[code].letters}]", c) for code in languages) for c in unicodedata.normalize("NFC", text))
 
 
 def check(row, have=(), patterns=(), papers=()):
@@ -333,12 +368,17 @@ def _words(text):
     return checks._numbers_as_digits(text)[0]
 
 
+# A recogniser writes Om or taka as a sign or as a word, whatever was said. As a word here, because a single letter that is gone counts as a slip.
+_heard = lambda text: _signs(text).replace("ॐ", " om ").replace("ੴ", " ikonkar ")
+
+
 def changes(usual, other, sentence):
     """What `other` says differently, as [(words in the usual version, words heard instead)]. `sentence` is the text around the detail.
 
     The two takes hold the same sentence, so its words are only spelled differently, never tested."""
     if not usual or not other:
         return []
+    usual, other = _heard(usual), _heard(other)
     a, b, around = _words(usual), _words(checks._respaced(other, usual)), facts.plain(sentence).split()
     if "".join(a) == "".join(b):
         return []
