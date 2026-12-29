@@ -345,3 +345,9 @@ table.grid .badge { padding: 2px 7px; font-size: 12px; } table.grid tbody th { w
 
 /* The part of the test an idea runs in, and the parts to tick */
 #parts-note { margin-top: 16px; } .runs-in { display: block; margin-top: 4px; color: var(--soft); } #parts label:has(:disabled) { opacity: .5; cursor: default; }
+
+/* The "how to use it" video, over the page */
+#how-open { white-space: nowrap; } #how-open .icon { margin-right: 6px; vertical-align: -4px; }
+#how { width: min(1100px, 94vw); padding: 14px; border: 0; border-radius: 20px; background: var(--card); } #how::backdrop { background: rgb(8 14 28 / .72); }
+#how-close { display: block; margin: 0 0 12px auto; } #how-film { display: block; width: 100%; max-height: 78vh; aspect-ratio: 16 / 9; border-radius: 12px; background: #0a111f; }
+#view-new > .head > :first-child { flex: 1 1 0; min-width: 0; } @media (max-width: 760px) { #view-new > .head > :first-child { flex: none; width: 100%; max-width: 100%; } }

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A test harness that pushes Indian-language AI voices to their limits, with evidence for every step.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai https://api.deepseek.com https://huggingface.co https://offscript.gsooraj15.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; media-src 'self' blob:; worker-src blob:; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ https://api.sarvam.ai https://api.deepseek.com https://huggingface.co https://offscript.gsooraj15.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="offscript-server" content="https://offscript.gsooraj15.workers.dev">
 <title>OffScript: push an Indian-language voice to its limits</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4431f'/%3E%3Cpath d='M8 13v6M13 9v14M18 12v8M23 6v20' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -33,8 +33,8 @@
 
 <main>
 <section id="view-new">
-  <h1>Test a voice</h1>
-  <p class="lead">Find the times a voice says something wrong, before your customers hear it. A test runs on the real model unless you pick the simulation.</p>
+  <div class="head"><div><h1>Test a voice</h1><p class="lead">Find the times a voice says something wrong, before your customers hear it. A test runs on the real model unless you pick the simulation.</p></div><div class="head-side"><button type="button" class="second" id="how-open"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg>How to use it</button></div></div>
+  <dialog id="how" aria-label="How to use OffScript"><button type="button" class="second" id="how-close">Close</button><video id="how-film" controls playsinline preload="none" src="demo/how-to-use.mp4"></video></dialog>
   <section aria-labelledby="kpi-title"><h2 id="kpi-title">Results so far</h2><div id="kpis" class="stats"></div><p id="kpi-about" class="soft"></p></section>
   <form id="start">
     <input type="hidden" name="goal" value="all">
@@ -286,6 +286,6 @@ sigh = "[SIGH]"</textarea></label>
 </section>
 <footer><p>A machine finding is a reason to listen, not a verdict. People who speak the language decide what is a real bug. Built for the Sarvam Year-End Hackathon 2026. Not an official Sarvam product. <a href="https://github.com/sunilsk17/OffScript">Code and method</a></p></footer>
 </main>
-<script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/server.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/suite.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/digest.js"></script><script src="live/library.js"></script><script src="live/insight.js"></script><script src="live/faults.js"></script><script src="live/analytics.js"></script><script src="live/report.js"></script><script src="live/learn.js"></script><script src="live/combine.js"></script>
+<script src="live/how.js"></script><script src="live/debug.js"></script><script src="live/store.js"></script><script src="live/trail.js"></script><script src="live/hypotheses.js"></script><script src="live/board.js"></script><script src="live/server.js"></script><script src="live/vault.js"></script><script src="live/config.js"></script><script src="live/suite.js"></script><script src="live/run.js"></script><script src="live/steps.js"></script><script src="live/evidence.js"></script><script src="live/digest.js"></script><script src="live/library.js"></script><script src="live/insight.js"></script><script src="live/faults.js"></script><script src="live/analytics.js"></script><script src="live/report.js"></script><script src="live/learn.js"></script><script src="live/combine.js"></script>
 </body>
 </html>
