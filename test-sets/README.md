@@ -25,6 +25,6 @@ pytest private/tests
 
 35 of the 36 tests of the pack pass. `test_a_check_can_listen_to_what_was_said_and_is_skipped_when_listening_is_off` fails.
 
-OffScript then loads `private/pack.py` by itself. The live page does not use these checks.
+OffScript then loads `private/pack.py` by itself. The live page uses one file from here, `fresh_21.json`: under New test, press **Add our newest checks** and all 73 checks are added to the list, already ticked. Each one runs only in the language it is written for. They need the team code or your own key, and a judge that listens, which the button switches on. A clip's transcript can hide or invent a fault, so listen before you call one a bug.
 
 A test on the real voice needs your own Sarvam key, and it costs money. The checks with a second account use two accounts of your own.

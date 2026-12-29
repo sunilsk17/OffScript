@@ -66,6 +66,8 @@ Say what you want to test in your own words, such as "our bank reads long accoun
 - **About the voice:** "a long code is said in full". A fault has to come back in fresh takes, and its cause has to predict new messages.
 - **About the service:** "text over the limit is refused". A fixed rule decides. It has to break twice, in fresh requests, because no two takes of a voice are alike.
 
+**Add our newest checks** puts 73 ready checks on the list: signs of faith and money, verses, names, notices in capitals, and two languages in one message, in nine languages. They need the team code or your own key.
+
 One run tests everything you tick, inside one spending limit. DeepSeek can write new ideas about the voice and the service if you add a key. It never sees what real runs found, unless you switch that on. The one exception is **Fix with AI**: it sends that one test, its requests and Sarvam's answers.
 
 Sometimes a test fails because its own request was wrong, for example an audio format or speaker the model does not take. Such a test is marked "Test needs fixing" and never counted as a pass or a finding. Open its details to see what Sarvam answered, get a fix (from a rule or from DeepSeek), check it, and run the test again. A fix can only change how the request is built, and it stays visible in the evidence.
