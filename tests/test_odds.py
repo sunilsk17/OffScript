@@ -176,6 +176,6 @@ def test_a_sign_that_may_be_misheard_is_followed_up_at_once(tmp_path):
 
 def test_added_words_are_traced_to_the_row_of_dots(tmp_path):
     for seed in range(3):
-        x = Limits(Lab(FakeSarvam(("filler",), seed, often=0.85), voices(), Budget(1e9), tmp_path / str(seed)), "hi-IN", seed=seed, max_clips=150, looks=16)
+        x = Limits(Lab(FakeSarvam(("filler",), seed, often=0.85), voices(), Budget(1e9), tmp_path / str(seed)), "hi-IN", seed=seed, max_clips=150, looks=30)      # as many as the page asks for
         x.run()
         assert [entry["when"] for entry in x.memory if entry["held"] and entry["ears"]] == [{"push": ["marks"]}]

@@ -218,6 +218,86 @@
      "not the north exit"
     ]
    }
+  ],
+  "term": [
+   {
+    "text": "The report says hypoglycemia, which is low sugar, not hyperglycemia, which is high sugar.",
+    "english": "The report says hypoglycemia, which is low sugar, not hyperglycemia, which is high sugar.",
+    "must": [
+     "hypoglycemia",
+     "hyperglycemia"
+    ],
+    "also": {
+     "hypoglycemia": [
+      "hypoglycaemia"
+     ],
+     "hyperglycemia": [
+      "hyperglycaemia"
+     ]
+    }
+   },
+   {
+    "text": "The patient has hypotension, not hypertension, and hypothyroidism, not hyperthyroidism.",
+    "english": "The patient has hypotension, not hypertension, and hypothyroidism, not hyperthyroidism.",
+    "must": [
+     "hypotension",
+     "hypertension",
+     "hypothyroidism",
+     "hyperthyroidism"
+    ]
+   },
+   {
+    "text": "Dysphagia is trouble with swallowing, and dysphasia is trouble with speech.",
+    "english": "Dysphagia is trouble with swallowing, and dysphasia is trouble with speech.",
+    "must": [
+     "Dysphagia",
+     "dysphasia"
+    ]
+   },
+   {
+    "text": "Abduction moves the arm away from the body, and adduction brings it back.",
+    "english": "Abduction moves the arm away from the body, and adduction brings it back.",
+    "must": [
+     "Abduction",
+     "adduction"
+    ]
+   },
+   {
+    "text": "The ureter comes down from the kidney, and the urethra leaves the bladder.",
+    "english": "The ureter comes down from the kidney, and the urethra leaves the bladder.",
+    "must": [
+     "ureter",
+     "urethra"
+    ]
+   },
+   {
+    "text": "The label says hydroxyzine, not hydralazine, so please check it with the pharmacist.",
+    "english": "The label says hydroxyzine, not hydralazine, so please check it with the pharmacist.",
+    "must": [
+     "hydroxyzine",
+     "hydralazine"
+    ]
+   },
+   {
+    "text": "Low potassium is hypokalemia, high potassium is hyperkalemia, and low sodium is hyponatremia.",
+    "english": "Low potassium is hypokalemia, high potassium is hyperkalemia, and low sodium is hyponatremia.",
+    "must": [
+     "hypokalemia",
+     "hyperkalemia",
+     "hyponatremia"
+    ],
+    "also": {
+     "hypokalemia": [
+      "hypokalaemia"
+     ],
+     "hyperkalemia": [
+      "hyperkalaemia"
+     ],
+     "hyponatremia": [
+      "hyponatraemia"
+     ]
+    }
+   }
   ]
  },
  "hi-IN": {
@@ -436,6 +516,151 @@
      "नीचे आइए"
     ]
    }
+  ],
+  "term": [
+   {
+    "text": "रिपोर्ट में हाइपोग्लाइसीमिया है, यानी शुगर कम है, हाइपरग्लाइसीमिया नहीं।",
+    "english": "The report says hypoglycemia, which means the sugar is low, not hyperglycemia.",
+    "must": [
+     "हाइपोग्लाइसीमिया",
+     "हाइपरग्लाइसीमिया"
+    ],
+    "also": {
+     "हाइपोग्लाइसीमिया": [
+      "हाइपोग्लाइसेमिया",
+      "हाइपोग्लायसेमिया",
+      "hypoglycemia"
+     ],
+     "हाइपरग्लाइसीमिया": [
+      "हाइपरग्लाइसेमिया",
+      "हाइपरग्लायसेमिया",
+      "hyperglycemia"
+     ]
+    }
+   },
+   {
+    "text": "मरीज़ को हाइपोटेंशन है, हाइपरटेंशन नहीं।",
+    "english": "The patient has hypotension, not hypertension.",
+    "must": [
+     "हाइपोटेंशन",
+     "हाइपरटेंशन"
+    ],
+    "also": {
+     "हाइपोटेंशन": [
+      "हाइपोटेन्शन",
+      "हाइपो टेंशन",
+      "hypotension"
+     ],
+     "हाइपरटेंशन": [
+      "हाइपरटेन्शन",
+      "हाइपर टेंशन",
+      "hypertension"
+     ]
+    }
+   },
+   {
+    "text": "आर्थराइटिस जोड़ों में होता है, और आर्टेराइटिस धमनियों में।",
+    "english": "Arthritis is in the joints, and arteritis is in the arteries.",
+    "must": [
+     "आर्थराइटिस",
+     "आर्टेराइटिस"
+    ],
+    "also": {
+     "आर्थराइटिस": [
+      "अर्थराइटिस",
+      "ऑर्थराइटिस",
+      "arthritis"
+     ],
+     "आर्टेराइटिस": [
+      "आर्टराइटिस",
+      "आर्टेराइटिस",
+      "arteritis"
+     ]
+    }
+   },
+   {
+    "text": "डॉक्टर ने हाइपोथायरॉइड लिखा है, हाइपरथायरॉइड नहीं।",
+    "english": "The doctor has written hypothyroid, not hyperthyroid.",
+    "must": [
+     "हाइपोथायरॉइड",
+     "हाइपरथायरॉइड"
+    ],
+    "also": {
+     "हाइपोथायरॉइड": [
+      "हाइपोथायराइड",
+      "हाइपोथाइरॉइड",
+      "हाइपोथायरॉयड",
+      "hypothyroid"
+     ],
+     "हाइपरथायरॉइड": [
+      "हाइपरथायराइड",
+      "हाइपरथाइरॉइड",
+      "हाइपरथायरॉयड",
+      "hyperthyroid"
+     ]
+    }
+   },
+   {
+    "text": "ब्रैडीकार्डिया में दिल धीरे धड़कता है, और टैकीकार्डिया में तेज़।",
+    "english": "In bradycardia the heart beats slowly, and in tachycardia fast.",
+    "must": [
+     "ब्रैडीकार्डिया",
+     "टैकीकार्डिया"
+    ],
+    "also": {
+     "ब्रैडीकार्डिया": [
+      "ब्रेडीकार्डिया",
+      "ब्रैडिकार्डिया",
+      "bradycardia"
+     ],
+     "टैकीकार्डिया": [
+      "टेकीकार्डिया",
+      "टैकिकार्डिया",
+      "tachycardia"
+     ]
+    }
+   },
+   {
+    "text": "कम पोटैशियम को हाइपोकैलीमिया कहते हैं, और ज़्यादा पोटैशियम को हाइपरकैलीमिया।",
+    "english": "Low potassium is called hypokalemia, and high potassium hyperkalemia.",
+    "must": [
+     "हाइपोकैलीमिया",
+     "हाइपरकैलीमिया"
+    ],
+    "also": {
+     "हाइपोकैलीमिया": [
+      "हाइपोकैलेमिया",
+      "हाइपोकेलेमिया",
+      "hypokalemia"
+     ],
+     "हाइपरकैलीमिया": [
+      "हाइपरकैलेमिया",
+      "हाइपरकेलेमिया",
+      "hyperkalemia"
+     ]
+    }
+   },
+   {
+    "text": "पर्ची पर हाइड्रॉक्सीज़ीन लिखा है, हाइड्रालाज़ीन नहीं, कृपया फ़ार्मासिस्ट से जाँच करवाएँ।",
+    "english": "The slip says hydroxyzine, not hydralazine. Please check it with the pharmacist.",
+    "must": [
+     "हाइड्रॉक्सीज़ीन",
+     "हाइड्रालाज़ीन"
+    ],
+    "also": {
+     "हाइड्रॉक्सीज़ीन": [
+      "हाइड्रोक्सीज़ीन",
+      "हाइड्रॉक्सीजीन",
+      "हाइड्रोक्सीजीन",
+      "hydroxyzine"
+     ],
+     "हाइड्रालाज़ीन": [
+      "हाइड्रालाजीन",
+      "हाइड्रैलाज़ीन",
+      "hydralazine"
+     ]
+    }
+   }
   ]
  },
  "ta-IN": {
@@ -653,6 +878,150 @@
      "மேலே செல்லுங்கள்",
      "கீழே வாருங்கள்"
     ]
+   }
+  ],
+  "term": [
+   {
+    "text": "அறிக்கையில் ஹைப்போகிளைசீமியா உள்ளது, அதாவது சர்க்கரை குறைவு, ஹைப்பர்கிளைசீமியா அல்ல.",
+    "english": "The report says hypoglycemia, which means the sugar is low, not hyperglycemia.",
+    "must": [
+     "ஹைப்போகிளைசீமியா",
+     "ஹைப்பர்கிளைசீமியா"
+    ],
+    "also": {
+     "ஹைப்போகிளைசீமியா": [
+      "ஹைப்போகிளைசிமியா",
+      "ஹைபோகிளைசீமியா",
+      "ஹைபோகிளைசிமியா",
+      "hypoglycemia"
+     ],
+     "ஹைப்பர்கிளைசீமியா": [
+      "ஹைப்பர்கிளைசிமியா",
+      "ஹைபர்கிளைசீமியா",
+      "ஹைபர்கிளைசிமியா",
+      "hyperglycemia"
+     ]
+    }
+   },
+   {
+    "text": "நோயாளிக்கு ஹைப்போடென்ஷன் உள்ளது, ஹைப்பர்டென்ஷன் அல்ல.",
+    "english": "The patient has hypotension, not hypertension.",
+    "must": [
+     "ஹைப்போடென்ஷன்",
+     "ஹைப்பர்டென்ஷன்"
+    ],
+    "also": {
+     "ஹைப்போடென்ஷன்": [
+      "ஹைபோடென்ஷன்",
+      "ஹைப்போடென்சன்",
+      "hypotension"
+     ],
+     "ஹைப்பர்டென்ஷன்": [
+      "ஹைபர்டென்ஷன்",
+      "ஹைப்பர்டென்சன்",
+      "hypertension"
+     ]
+    }
+   },
+   {
+    "text": "ஆர்த்ரைட்டிஸ் மூட்டுகளில் வரும், ஆர்ட்டரைட்டிஸ் தமனிகளில் வரும்.",
+    "english": "Arthritis is in the joints, and arteritis is in the arteries.",
+    "must": [
+     "ஆர்த்ரைட்டிஸ்",
+     "ஆர்ட்டரைட்டிஸ்"
+    ],
+    "also": {
+     "ஆர்த்ரைட்டிஸ்": [
+      "ஆர்த்ரைடிஸ்",
+      "ஆர்த்தரைட்டிஸ்",
+      "arthritis"
+     ],
+     "ஆர்ட்டரைட்டிஸ்": [
+      "ஆர்டரைட்டிஸ்",
+      "ஆர்ட்டரைடிஸ்",
+      "arteritis"
+     ]
+    }
+   },
+   {
+    "text": "மருத்துவர் ஹைப்போதைராய்டு என்று எழுதியுள்ளார், ஹைப்பர்தைராய்டு அல்ல.",
+    "english": "The doctor has written hypothyroid, not hyperthyroid.",
+    "must": [
+     "ஹைப்போதைராய்டு",
+     "ஹைப்பர்தைராய்டு"
+    ],
+    "also": {
+     "ஹைப்போதைராய்டு": [
+      "ஹைபோதைராய்டு",
+      "ஹைப்போதைராய்ட்",
+      "hypothyroid"
+     ],
+     "ஹைப்பர்தைராய்டு": [
+      "ஹைபர்தைராய்டு",
+      "ஹைப்பர்தைராய்ட்",
+      "hyperthyroid"
+     ]
+    }
+   },
+   {
+    "text": "பிராடிகார்டியா என்றால் இதயம் மெதுவாக துடிக்கும், டாக்கிகார்டியா என்றால் வேகமாக துடிக்கும்.",
+    "english": "Bradycardia means that the heart beats slowly, and tachycardia means that it beats fast.",
+    "must": [
+     "பிராடிகார்டியா",
+     "டாக்கிகார்டியா"
+    ],
+    "also": {
+     "பிராடிகார்டியா": [
+      "பிரேடிகார்டியா",
+      "பிராடிகார்டியோ",
+      "bradycardia"
+     ],
+     "டாக்கிகார்டியா": [
+      "டேக்கிகார்டியா",
+      "டாகிகார்டியா",
+      "tachycardia"
+     ]
+    }
+   },
+   {
+    "text": "குறைந்த பொட்டாசியம் ஹைப்போகலீமியா, அதிக பொட்டாசியம் ஹைப்பர்கலீமியா.",
+    "english": "Low potassium is hypokalemia, high potassium is hyperkalemia.",
+    "must": [
+     "ஹைப்போகலீமியா",
+     "ஹைப்பர்கலீமியா"
+    ],
+    "also": {
+     "ஹைப்போகலீமியா": [
+      "ஹைபோகலீமியா",
+      "ஹைப்போகலேமியா",
+      "hypokalemia"
+     ],
+     "ஹைப்பர்கலீமியா": [
+      "ஹைபர்கலீமியா",
+      "ஹைப்பர்கலேமியா",
+      "hyperkalemia"
+     ]
+    }
+   },
+   {
+    "text": "சீட்டில் ஹைட்ராக்ஸிசின் என்று உள்ளது, ஹைட்ராலசின் அல்ல, மருந்தாளரிடம் சரிபார்க்கவும்.",
+    "english": "The slip says hydroxyzine, not hydralazine. Please check with the pharmacist.",
+    "must": [
+     "ஹைட்ராக்ஸிசின்",
+     "ஹைட்ராலசின்"
+    ],
+    "also": {
+     "ஹைட்ராக்ஸிசின்": [
+      "ஹைட்ராக்சிசின்",
+      "ஹைட்ராக்ஸிஜின்",
+      "hydroxyzine"
+     ],
+     "ஹைட்ராலசின்": [
+      "ஹைட்ராலஸின்",
+      "ஹைட்ரலசின்",
+      "hydralazine"
+     ]
+    }
    }
   ]
  },

@@ -39,6 +39,7 @@ _ROWS = (   # id, name, paper, what may go wrong, an example of two ways to writ
 )
 _OURS = (   # the same, for areas that none of these papers names
     ("sacred", "Religious signs", None, "The sign is left out. Name the language, except for ॐ", "ॐ शांति / ओम शांति"),
+    ("medical", "Medical words", None, "A small change makes it another illness or drug", "HYPOGLYCEMIA / hypoglycemia"),
     ("verse", "Chapter and verse", None, "Read as a time or a decimal. Write the name of the book first, on both sides", "Gita 2.47 / Gita chapter 2 verse 47"),
 )
 _area = lambda row: {"id": row[0], "title": row[1], "paper": PAPERS.get(row[2]), "risk": row[3], "example": row[4]}

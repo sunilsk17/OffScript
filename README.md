@@ -51,7 +51,7 @@ Say what you want to test in your own words, such as "our bank reads long accoun
 
 | Test | What it asks |
 | --- | --- |
-| **Wild limits** | Eleven kinds of hard message: ₹9,990 next to ₹9,909, long codes, a "not" that matters, left and right, mixed languages, very long messages, two feelings at once and more |
+| **Wild limits** | Twelve kinds of hard message: ₹9,990 next to ₹9,909, long codes, a "not" that matters, left and right, hypoglycemia next to hyperglycemia, mixed languages, very long messages, two feelings at once and more |
 | **Feelings** | Ask for angry, sad or a whisper. Does it sound that way? |
 | **Dates and details** | Is 12/08 read as 12 August? Times, doses, percentages, lakh amounts, phone numbers, ranges and minus signs too |
 | **Mirror tests** | The same message, written two ways that look alike. Does it sound the same? |

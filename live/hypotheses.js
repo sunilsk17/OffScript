@@ -212,8 +212,8 @@ const Hypotheses = (() => {
   const tickedPairs = () => { const on = new Set(kept().ticked || []); return pairs().filter(idea => on.has(idea.id)); };
   const chosenPairs = () => { const on = tickedPairs(); return on.length ? on : pairs(); };      // nothing ticked means all of them, as for the checks
   function tickPairs(ids) { save(PAIRS, { ideas: kept().ideas, ticked: [...new Set(ids)] }); }
-  // Ticks the two-way ideas of one area, next to what is ticked already.
-  function tickArea(area) { tickPairs([...(kept().ticked || []), ...pairs().filter(idea => idea.area === area).map(idea => idea.id)]); draw(); setupReady(); }
+  // Ticks the two-way ideas of one area and nothing else, so only that is tested. The ideas themselves stay on the list.
+  function tickArea(area) { clear(); tickPairs(pairs().filter(idea => idea.area === area).map(idea => idea.id)); draw(); setupReady(); }
   // What was tried so far: in this browser, and by the whole team if this page may read the stored runs. The newest result of an idea counts.
   function triedPairs() {
     const data = Library.get(), live = isReal(), out = new Map(cache.pairs.map(row => [row.id, { ...row, by: "you" }]));

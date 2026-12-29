@@ -24,6 +24,7 @@ KINDS = {  # name: (short name, what it pushes, marks a written sentence needs)
     "code": ("A long code", "Does it say every digit, in order?", ("[CODE]",)),
     "not": ("A \"not\" that matters", "Is the \"not\" still clear? Losing it turns the meaning around", ()),
     "way": ("A direction that matters", "Does left stay left, and does \"from east to west\" keep its order, in every feeling?", ()),
+    "term": ("Medical words that sound alike", "Are hypoglycemia and hyperglycemia still two words? They mean opposite things", ()),
     "mix": ("English words mixed in", "Does it handle everyday mixed speech?", ("[A]",)),
     "long": ("A very long message", "Does it stay correct to the end?", None),
     "marks": ("Wild punctuation", "Does it make up sounds or words?", None),
@@ -43,10 +44,12 @@ ASKS = {
     "code": "tells someone a booking or order code, [CODE], once",
     "not": "tells people NOT to do something important, such as not sharing a password or not taking a medicine on an empty stomach. No amounts",
     "way": "tells someone which way to go, where a mix-up would send them wrong, such as left and not right, or from the east gate to the west gate and not back. No amounts",
+    "term": "uses two medical words that sound alike but mean very different things, such as hypoglycemia and hyperglycemia, and is true. No amounts and no advice on treatment",
     "mix": "mixes everyday English words, written in English letters, into the sentence, and has one amount [A]",
 }
 EXAMPLES = {"near": "The total is [A], not [B].", "list": "Rent is [A], water is [B] and power is [C].", "code": "Your order code is [CODE].", "mix": "Your bill is [A]."}
-WAYS = ("en-IN", "hi-IN", "ta-IN")     # languages that have sentences with directions
+WAYS = ("en-IN", "hi-IN", "ta-IN")     # languages that have sentences with directions and medical words
+PARTS = ("way", "term")               # kinds whose sentence says which of its pieces have to be heard
 LONGEST = 330   # characters, about as much as Saaras can still check in one go
 MARK = "\u0301"  # a combining accent. Nobody writes Indian languages with it, so it only stretches the text
 STRETCH = 1.5     # how many times longer than the same text without marks counts as ballooning
@@ -74,7 +77,7 @@ def usable(kind, row, language):
         if len(must) < 2 or text.count(must) != 1 or len(must) > len(text) * 0.6:
             return None
         out["must"] = must
-    if kind == "way":       # each phrase holds a direction with what belongs to it, so a swap breaks it
+    if kind in PARTS:       # a direction with what belongs to it, so a swap breaks it, or a medical word
         must = row.get("must") if isinstance(row.get("must"), list) else [row.get("must", "")]
         must = [str(part).strip() for part in must]
         if not 1 <= len(must) <= 4 or any(len(part) < 4 or text.count(part) != 1 for part in must):
@@ -86,7 +89,7 @@ def usable(kind, row, language):
 def ask(kind, language, count, avoid=()):
     name = LANGUAGES[language].name
     seen = "".join(f"\n- {text}" for text in list(avoid)[:6])
-    must = ', "must": "the exact word or words in your sentence that carry the NOT"' if kind == "not" else ', "must": ["each short piece of your sentence that holds a direction, copied exactly"]' if kind == "way" else ""
+    must = ', "must": "the exact word or words in your sentence that carry the NOT"' if kind == "not" else ', "must": ["each short piece of your sentence that holds a direction, copied exactly"]' if kind == "way" else ', "must": ["each medical word in your sentence, copied exactly"]' if kind == "term" else ""
     return (f"Write {count} natural {name} sentences in {name} script that a phone system could say. Each one {ASKS[kind]}.\n"
             + (f"Write the marks exactly as they are, for example: {EXAMPLES[kind]}\n" if kind in EXAMPLES else "") +
             "We fill in the marks ourselves, so never write a number, not even in words. No currency sign, no word for rupees, no names, threats or other brackets. "
@@ -124,8 +127,8 @@ class Limits(Explorer):
 
     @staticmethod
     def has(kind, language):
-        """Directions have sentences in a few languages only."""
-        return kind != "way" or language in WAYS
+        """Directions and medical words have sentences in a few languages only."""
+        return kind not in PARTS or language in WAYS
 
     def _every(self):
         from itertools import product
@@ -186,7 +189,7 @@ class Limits(Explorer):
 
     def _say(self, point, message, number):
         (a, b, c), code = SETS[number]
-        kind, facts, text = point["push"], [], message["text"]
+        kind, facts, text, also = point["push"], [], message["text"], {}
         for mark, key, value in (("[A]", "amount", a), ("{n}", "amount", a), ("[B]", "second amount", b), ("[C]", "third amount", c)):
             if mark in text:
                 text = text.replace(mark, f"₹{indian(value)}")
@@ -196,8 +199,11 @@ class Limits(Explorer):
             facts.append({"key": "code", "kind": "digits", "value": code})
         if kind == "not" and message.get("must"):
             facts.append({"key": "not", "kind": "keep", "value": message["must"], "written": message["must"]})
-        if kind == "way":
-            facts += [{"key": f"direction {n}" if n > 1 else "direction", "kind": "keep", "value": part, "written": part} for n, part in enumerate(message.get("must", ()), 1)]
+        if kind in PARTS:
+            name = {"way": "direction", "term": "medical word"}[kind]
+            for n, part in enumerate(message.get("must", ()), 1):
+                facts.append({"key": f"{name} {n}" if n > 1 else name, "kind": "keep", "value": part, "written": part})
+                also[facts[-1]["key"]] = message.get("also", {}).get(part, [])        # other spellings that a listener may write
         if kind == "long":
             # Several everyday messages in a row, each with its own amount.
             for n, more in enumerate(m for m in [*self.bank, *self.held] if m["text"] != message["text"]):
@@ -218,7 +224,7 @@ class Limits(Explorer):
                 room[0] -= 1
                 return letter.group() + (MARK if room[0] >= 0 else "")
             text = re.sub(r"[^\W\d_]", stack, text)       # letters only, so the amounts stay as they were
-        line = parse({"id": "limit", "language": self.language, "text": text, "expected_facts": facts})
+        line = parse({"id": "limit", "language": self.language, "text": text, "expected_facts": facts, "accepted_readings": also})
         style, speaker = point["style"], int(point["speaker"] == "second")
         if kind == "switch":
             return line, Variant("mixed", "two feelings", feeling=self.styles[0], second=self.styles[1], speaker=speaker) if self._two(text) else Variant("feeling", self.styles[0], feeling=self.styles[0], speaker=speaker)
@@ -270,7 +276,7 @@ class Limits(Explorer):
             f"For each, write one new natural {name} sentence in {name} script of that kind. We fill in the marks, so never write a number, not even in words. "
             "No currency sign, no word for rupees, no names, threats or other brackets.\n"
             'Answer with JSON only: [{"test": 3, "say": "sentence with its marks", "english": "its meaning, with the same marks", '
-            '"must": "only for the kind not: the exact words that carry the NOT. For the kind way: a list of the exact pieces that hold a direction", "why": "why this is hard, in under 15 words"}]')
+            '"must": "only for the kind not: the exact words that carry the NOT. For the kind way: a list of the exact pieces that hold a direction. For the kind term: a list of the exact medical words", "why": "why this is hard, in under 15 words"}]')
         try:
             rows = messages.rows(self.think(prompt, 1800))
         except Exception as problem:

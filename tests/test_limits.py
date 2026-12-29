@@ -11,7 +11,7 @@ from offscript.budget import Budget
 from offscript.fake import FakeSarvam, voices
 from offscript.lab import Lab
 from offscript.languages import LANGUAGES
-from offscript.limits import KINDS, READY, SETS, WAYS, WRITTEN, Limits, summary, usable
+from offscript.limits import KINDS, PARTS, READY, SETS, WAYS, WRITTEN, Limits, summary, usable
 from offscript.sweep import EveryLimit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "live"))
@@ -56,7 +56,7 @@ def test_every_language_has_wild_messages_that_pass_our_own_check():
     ready = json.loads(READY.read_text(encoding="utf8"))
     assert set(ready) == set(LANGUAGES)
     for language, kinds in ready.items():
-        assert ("way" in kinds) == (language in WAYS)
+        assert all((kind in kinds) == (language in WAYS) for kind in PARTS)
         for kind in (k for k in WRITTEN if k in kinds):
             assert len({row["text"] for row in kinds[kind]}) == 7
             assert all(usable(kind, {**row, "say": row["text"]}, language) for row in kinds[kind]), (language, kind)
@@ -82,14 +82,25 @@ def test_the_right_answers_are_put_in_by_code(tmp_path):
             assert SETS[0][1] in line.text
 
 
-def test_a_swapped_direction_is_noticed_in_every_feeling(tmp_path):
-    x = agent(tmp_path)
+@pytest.mark.parametrize("language", WAYS)
+@pytest.mark.parametrize("kind", PARTS)
+def test_a_lost_direction_or_medical_word_is_noticed_in_every_feeling(tmp_path, kind, language):
+    x = agent(tmp_path, language=language)
     x.prepare()
     for style in x.space["style"]:
-        for message in (m for side in x.books["way"] for m in side):
-            line, variant = x._say({"push": "way", "style": style, "speaker": "first"}, message, 0)
+        for message in (m for side in x.books[kind] for m in side):
+            line, variant = x._say({"push": kind, "style": style, "speaker": "first"}, message, 0)
             assert {r.status for r in facts.check(line, line.text)} == {"kept"} and (variant.feeling or "plain") == style
             assert "unclear" in {r.status for r in facts.check(line, line.text.replace(message["must"][-1], ""))}
+
+
+def test_the_opposite_illness_is_not_taken_for_the_right_one(tmp_path):
+    x = agent(tmp_path, language="en-IN")
+    x.prepare()
+    line, _ = x._say({"push": "term", "style": "plain", "speaker": "first"}, x.books["term"][0][0], 0)
+    status = lambda heard: [r.status for r in facts.check(line, heard)]
+    assert status(line.text.replace("hypoglycemia", "hypoglycaemia")) == ["kept", "kept"]
+    assert status(line.text.replace("hypoglycemia", "hyperglycemia")) == ["unclear", "kept"]
 
 
 def test_directions_are_only_tested_where_we_have_sentences(tmp_path):

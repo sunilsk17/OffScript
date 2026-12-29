@@ -229,7 +229,7 @@ def test_a_sign_or_a_verse_is_not_a_fault_because_of_how_it_is_written_down(tmp_
 def test_an_area_that_no_paper_names_says_so():
     from offscript.areas import AREAS, EVERY, choose
     own = [name for name, row in EVERY.items() if not row["paper"]]
-    assert own == ["sacred", "verse"] and not set(own) & set(AREAS) and choose(1, {}, "verse") == ["verse"] and set(own) <= set(choose(len(EVERY)))
+    assert own == ["sacred", "medical", "verse"] and not set(own) & set(AREAS) and choose(1, {}, "verse") == ["verse"] and set(own) <= set(choose(len(EVERY)))
     asked = []
     for area in ("verse", "date"):
         with pytest.raises(pairs.NoIdeas):

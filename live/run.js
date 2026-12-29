@@ -202,8 +202,8 @@ function drawLots() {
 // The settings text with the speakers this run has to use.
 const withCast = (text, cast) => Object.entries(cast || {}).reduce((out, [code, names]) => names.length ? withSpeakers(out, code, names) : out, text);
 
-const EXAMPLES = { "Directions with feelings": "Directions such as left, right, east and west in Hindi, in an angry voice, a sad voice and a whisper", "Bank alerts": "Our bank reads out amounts in lakh and long account codes in Hindi", "Clinic reminders": "A clinic reminds patients in Tamil about doses and what they must not do", "Delivery updates": "A delivery app says order codes and addresses in Kannada mixed with English words" };
-$("focus-examples").replaceChildren(...Object.entries(EXAMPLES).map(([name, text]) => button(name, () => { $("focus-text").value = text; if (name.startsWith("Directions")) Hypotheses.tickArea("place"); makePlan(); })));
+const EXAMPLES = { "Directions with feelings": "Directions such as left, right, east and west in Hindi, in an angry voice, a sad voice and a whisper", "Medical words": "A clinic says medical words such as hypoglycemia and hyperglycemia in Hindi, in an angry voice, a sad voice and a whisper", "Bank alerts": "Our bank reads out amounts in lakh and long account codes in Hindi", "Clinic reminders": "A clinic reminds patients in Tamil about doses and what they must not do", "Delivery updates": "A delivery app says order codes and addresses in Kannada mixed with English words" };
+$("focus-examples").replaceChildren(...Object.entries(EXAMPLES).map(([name, text]) => button(name, () => { $("focus-text").value = text; const area = { "Directions with feelings": "place", "Medical words": "medical" }[name]; if (area) Hypotheses.tickArea(area); makePlan(); })));
 function makePlan() {
   if (!ready || state?.going) return problem("focus-problem", ready ? "A run is going on. Wait for it to finish, or stop it." : "Still loading. Try again in a moment.");
   problem("focus-problem");
