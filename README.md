@@ -1,6 +1,6 @@
 # OffScript
 
-**We tested Sarvam's latest TTS model in 11 languages of India and found 95+ voice bugs, and counting. You can hear every one.**
+**We tested Sarvam's latest TTS model in 11 languages of India and found 110+ voice bugs, and counting. Each one is confirmed by human, and you can hear them all.**
 
 A loan reminder, a medicine dose or a one time code is only useful if the voice says it right. OffScript is **an agent harness, not a fixed list of tests**: it writes a hard message, listens to what the voice really said, and uses that to decide what to try next. When something breaks, it works out why and keeps the proof. Then people decide: **17 native speakers, in all 10 Indian languages we tested, checked the findings by ear.**
 
@@ -10,7 +10,7 @@ A loan reminder, a medicine dose or a one time code is only useful if the voice 
 
 | 🔊 [**Hear the bugs**](https://sunilsk17.github.io/OffScript/voice-bugs/) | 🛠 [**BUGS.md**](BUGS.md) | 📚 [**Evidence Library**](https://sunilsk17.github.io/OffScript/#shared) | ▶️ [**Try it, free**](https://sunilsk17.github.io/OffScript/) | 👂 [**Check us by ear**](https://sunilsk17.github.io/OffScript/ear_check/) |
 | --- | --- | --- | --- | --- |
-| Text, sound, transcript | 9 root patterns, each with a suggested fix | 103 real runs, open to all | No key, no sign-up | Listen, then decide |
+| Text, sound, transcript | 10 root patterns, each with a suggested fix | 103 real runs, open to all | No key, no sign-up | Listen, then decide |
 
 ## Watch it work
 
@@ -57,9 +57,21 @@ Click a number to hear it.
 
 The counts add up several voices and wordings of the same fault. "The voice said" is a transcript by Saaras, so play the clip too.
 
+### Where the new voice is worse than the old one
+
+*Hyperglycemia* means high blood sugar. *Hypoglycemia* means low. They need opposite treatment. We sent both words, and a few medicine names, to the new voice and to the older Bulbul v4 Flash:
+
+| Finding | We sent | The new voice said | New voice | Older voice |
+| --- | --- | --- | --- | --- |
+| [F101](https://sunilsk17.github.io/OffScript/voice-bugs/#F101) | रिपोर्ट में **hyperglycemia** लिखा है। | रिपोर्ट में **आपसलीमिया** लिखा है। | wrong in **26 of 26** takes, in ten Indian languages | right in **8 of 8**, in the four we compared |
+| [F102](https://sunilsk17.github.io/OffScript/voice-bugs/#F102) | रिपोर्ट में **hypoglycemia** लिखा है। | रिपोर्ट में **हाइपरग्लीमिया** लिखा है। (*hyper*, the opposite) | the opposite in 2 of 5, garbled in the other 3 | right in 2 of 2 |
+| [F105](https://sunilsk17.github.io/OffScript/voice-bugs/#F105) | The label says **prednisone**. | The label says, **Nendinum**. | wrong in 7 of 7 | right in 3 of 3 |
+
+A check like this, run before each release, shows what a new voice has lost. In Hindi, writing the word in Hindi letters was right in the few takes we tried.
+
 ## The patterns behind the bugs
 
-More than a hundred separate bugs are a long list. Nine groups are a plan. [**BUGS.md**](BUGS.md) lists each finding once, with what we sent, what was heard, what it should say, and in 60 cases a similar text that is right.
+More than a hundred separate bugs are a long list. Ten groups are a plan. [**BUGS.md**](BUGS.md) lists each finding once, with what we sent, what was heard, what it should say, and in 60 cases a similar text that is right.
 
 | Pattern | Findings | Critical | What would fix the group (our inference) |
 | --- | ---: | ---: | --- |
@@ -72,7 +84,7 @@ More than a hundred separate bugs are a long list. Nine groups are a plan. [**BU
 | [Units and short forms](BUGS.md#short) | 18 | 0 | Use the nearby words and the case to choose the full form |
 | [Indian signs, spellings and mixed languages](BUGS.md#native) | 9 | 0 | Add these signs, and use the ₹ number rules for ৳, ૱ and ௹ |
 | [Feeling tags, sound tags and words that show feeling](BUGS.md#tags) | 9 | 1 | Let developers switch tags off, and warn on unknown tags |
-| [Newest: medical words that are said as other words](BUGS.md#newest) | 11 | 4 | Not studied yet |
+| [Medical words said as other words](BUGS.md#medical) | 11 | 4 | Test medicine and condition names before each release, against the older voice |
 | **Total** | **111** | **36** |  |
 
 ### Why these bugs are easy to miss
@@ -136,7 +148,7 @@ One bad clip is not enough. Voices vary, and speech recognition mishears too. So
 - **Sealed predictions.** The agent writes down which new messages will fail *before* recording them. "Just luck" is always one of the rival causes.
 - **It remembers.** A cause that predicts new messages correctly goes into a notebook, and the next run starts from it. A lesson that stops coming true is retired.
 
-This is the full loop, and it runs in the app. Most of the published findings came from the wide sweeps, [1,479 checks in 40 files](test-sets/README.md), each with a rule for what must be true. The harness ran them, and rounds grew from what earlier ones broke, as in F58 above. The method in detail: [How OffScript works](docs/HOW_IT_WORKS.md).
+This is the full loop, and it runs in the app. Most of the published findings came from the wide sweeps, [1,500 checks in 41 files](test-sets/README.md), each with a rule for what must be true. The harness ran them, and rounds grew from what earlier ones broke, as in F58 above. The method in detail: [How OffScript works](docs/HOW_IT_WORKS.md).
 
 ### It counts the way India speaks
 
