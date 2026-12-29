@@ -158,7 +158,7 @@ const Insight = (() => {
   const soundsOf = run => new Set(cases(run).flatMap(test => test.clips.flatMap(clip => [clip.clip, clip.tone?.plain_clip, clip.feeling?.plain_clip, clip.mirror?.clip])).concat(of(run, "check").flatMap(item => [...(item.clips || []).map(clip => clip.clip), ...(item.evidence || []).map(step => step.clip)])).filter(Boolean));
   async function bundle(run) {
     const sounds = {};
-    for (const file of soundsOf(run)) {
+    for (const file of [...soundsOf(run)].sort()) {
       const bytes = await Store.sound(run.id, file);
       if (bytes) { let text = ""; for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768)); sounds[file] = btoa(text); }
     }
@@ -231,13 +231,19 @@ const Insight = (() => {
   // Loads a run of the team with its sound, and opens it. `row` needs its folder, its parts and its id.
   async function openStored(row, say) {
     if (state?.going) throw new Error("A run is still going. Stop it or let it finish first.");
-    const { run, sounds } = await Vault.fetchRun(row, say);
-    tidy(run).id = `shared:${row.id}`;
-    Store.borrow(run, sounds);
+    // Without the sounds, which can be many megabytes. Each one comes when somebody plays it, and the log comes on its own.
+    const lend = async one => {
+      const { run } = await Vault.fetchRun(one, say, false);
+      tidy(run).id = `shared:${one.id}`;
+      Store.borrow(run, {}, Vault.finder(one, soundsOf(run)));
+      return run;
+    };
+    const run = await lend(row);
     // The other parts of the same test
     const others = run.settings?.suite ? (await Vault.list()).filter(one => one.suite?.id === run.settings.suite.id && one.id !== row.id && !Store.isBorrowed(`shared:${one.id}`)) : [];
-    for (const other of others) { const part = await Vault.fetchRun(other, say); tidy(part.run).id = `shared:${other.id}`; Store.borrow(part.run, part.sounds); }
+    const parts = [run, ...await Promise.all(others.map(lend))];
     await openRun(run.id);
+    [row, ...others].forEach((one, n) => Vault.log(one).then(log => { parts[n].debug = log; }, error => Debug.add("warn", "store", `Could not read the log of ${one.folder}: ${error.message}`)));
   }
   async function shared() {
     const list = $("shared-list"), about = $("shared-about"), shut = text => { about.textContent = text; list.replaceChildren(); };
@@ -335,11 +341,12 @@ const Insight = (() => {
 
   let urls = [];
   async function player(run, clip) {
-    const bytes = await Store.sound(run.id, clip.clip);
-    if (!bytes) return make("p", { className: "soft", textContent: "The sound of this take is not stored." });
-    const src = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
-    urls.push(src);
-    return make("audio", { controls: true, src });
+    return drawSound(run.id, clip.clip, bytes => {
+      if (!bytes) return make("p", { className: "soft", textContent: "The sound of this take is not stored." });
+      const src = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
+      urls.push(src);
+      return make("audio", { controls: true, src });
+    });
   }
 
   const isOpen = run => Boolean(state?.homes.some(home => home.run.id === run.id));      // a part of a whole test counts too

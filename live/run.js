@@ -24,6 +24,14 @@ const percent = value => `${Math.round(value * 100)}%`;
 const saveFile = (text, name, type = "application/json") => make("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name }).click();
 const when = time => new Date(time).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 function problem(where, text) { $(where).textContent = text || ""; $(where).hidden = !text; }
+// Draws a sound of a run. One that still has to come from the team's store says so, and is drawn when it is here.
+async function drawSound(run, name, draw) {
+  const bytes = () => name ? Store.sound(run, name).catch(() => null) : null;
+  if (!name || !Store.isLate(run, name)) return draw(await bytes());
+  const box = make("div", {}, make("p", { className: "soft", role: "status", textContent: "Loading the sound…" }));
+  bytes().then(sound => box.replaceChildren(draw(sound)));
+  return box;
+}
 const button = (text, onclick, props = {}) => make("button", { type: "button", textContent: text, onclick, ...props });
 
 const NUMBERS = { exact: "detailed amount", round: "amount ending in 00", small: "amount under 100" };

@@ -200,22 +200,30 @@ const Vault = (() => {
 
   // Reading
 
+  // The summaries of all runs also sit together in one file, so a visitor reads that one and not a file for each run. A folder's seal changes when
+  // anything in it does, so only new and changed runs are read one by one. Whoever may write puts those in for the next visitor.
+  const LIST = "runs/_analytics/list.json", seen = new Map();
   const halves = new Map();      // folders whose upload never finished, so they have no summary. Asked for again only when something in them changes
   async function list(root = "runs") {
     let rows;
     try { rows = await (await ask(`/api/datasets/${where()}/tree/main/${root}?limit=1000`)).json(); }
     catch (error) { if (error.status === 404 && (await ask(`/api/datasets/${where()}`)).ok) return []; throw error; }     // nothing stored yet
     const runs = rows.filter(row => row.type === "directory" && !/\/_[^/]*$/.test(row.path) && !(row.oid && halves.get(row.path) === row.oid));
-    const found = await Promise.all(runs.map(async row => { try { return { folder: row.path, ...JSON.parse(await read(`${row.path}/summary.json`)) }; } catch (error) { if (error.status === 404) halves.set(row.path, row.oid); if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
+    const known = row => row.oid && seen.get(`${where()} ${row.path}`)?.seal === row.oid ? seen.get(`${where()} ${row.path}`).summary : null, note = (path, seal, summary) => seen.set(`${where()} ${path}`, { seal, summary });
+    if (root === "runs" && runs.some(row => !known(row))) for (const row of (await page(LIST).catch(() => null))?.rows || []) note(row.folder, row.seal, row.summary);
+    const lacking = runs.filter(row => !known(row)).length;
+    const found = await Promise.all(runs.map(async row => { try { if (!known(row)) note(row.path, row.oid, JSON.parse(await steady(() => read(`${row.path}/summary.json`)))); return { folder: row.path, ...seen.get(`${where()} ${row.path}`).summary }; } catch (error) { if (error.status === 404) halves.set(row.path, row.oid); if (error.status === 404 || error instanceof SyntaxError) return null; throw error; } }));
+    if (root === "runs" && lacking && canStore()) keep("Update the list of runs", { [LIST]: { offscript: "list of runs", version: 1, at: Date.now(), rows: runs.filter(known).map(row => ({ folder: row.path, seal: row.oid, summary: known(row) })) } }).catch(error => Debug.add("warn", "store", `The list of runs could not be updated: ${error.message}`));
     return found.filter(row => row?.offscript === "stored run" && row.version === 1).sort((a, b) => b.created - a.created);
   }
   async function fetchRun(row, say = () => {}, sound = true) {
-    const names = Object.entries(row.parts).filter(([kind]) => sound || kind === "run").flatMap(([kind, count]) => Array.from({ length: count }, (_, n) => [kind, `${row.folder}/${kind}-${number(n)}.json`])), got = {};
+    const names = Object.entries(row.parts).filter(([kind]) => sound === true || kind === (sound || "run")).flatMap(([kind, count]) => Array.from({ length: count }, (_, n) => [kind, `${row.folder}/${kind}-${number(n)}.json`])), got = {};
     let next = 0, done = 0;
     await Promise.all([0, 1, 2].map(async () => { while (next < names.length) { const [, path] = names[next++]; got[path] = JSON.parse(await steady(() => read(path))); say(++done, names.length); } }));
     const all = kind => names.filter(([which]) => which === kind).map(([, path]) => got[path]), clips = {};
     for (const [name, n, , text] of all("sounds").flat()) (clips[name] ||= [])[n] = Uint8Array.from(atob(text), c => c.charCodeAt(0));
     const sounds = Object.fromEntries(Object.entries(clips).map(([name, list]) => { const whole = new Uint8Array(list.reduce((sum, one) => sum + one.length, 0)); let at = 0; for (const one of list) { whole.set(one, at); at += one.length; } return [name, whole]; }));
+    if (sound === "debug") return { debug: JSON.parse(all("debug").join("") || "[]") };
     return { run: { ...JSON.parse(all("run").join("")), debug: sound ? JSON.parse(all("debug").join("")) : [] }, sounds };
   }
   // The folders of the runs, without opening any. `seal` changes when anything in a folder does.
@@ -237,13 +245,14 @@ const Vault = (() => {
   const lately = new Map();
   async function part(folder, n) {
     const path = `${folder}/sounds-${number(n)}.json`;
-    if (!lately.has(path)) { lately.set(path, steady(() => read(path)).then(JSON.parse)); lately.get(path).catch(() => lately.delete(path)); if (lately.size > 3) lately.delete(lately.keys().next().value); }
+    if (!lately.has(path)) { lately.set(path, steady(() => read(path)).then(JSON.parse)); lately.get(path).catch(() => lately.delete(path)); if (lately.size > 6) lately.delete(lately.keys().next().value); }
     return lately.get(path);
   }
-  async function clip(row, name) {
-    let low = 0, high = (row.parts?.sounds || 0) - 1;
+  // near: where it should be, from 0 to 1. Then the first try is usually right, or next to it.
+  async function clip(row, name, near) {
+    let low = 0, high = (row.parts?.sounds || 0) - 1, guess = near >= 0 ? Math.min(high, Math.floor(near * (high + 1))) : -1, tries = 0;
     while (low <= high) {
-      const at = (low + high) >> 1, rows = await part(row.folder, at), mine = rows.filter(one => one[0] === name);
+      const at = guess >= low && guess <= high ? guess : (low + high) >> 1, rows = await part(row.folder, at), mine = rows.filter(one => one[0] === name);
       if (mine.length) {
         const got = [], of = mine[0][2], take = list => { for (const one of list) if (one[0] === name) got[one[1]] = Uint8Array.from(atob(one[3]), c => c.charCodeAt(0)); };      // a long clip can go on in the next part
         take(mine);
@@ -252,9 +261,16 @@ const Vault = (() => {
         return got.filter(Boolean).length === of ? new Blob(got, { type: "audio/wav" }) : null;
       }
       if (name < rows[0][0]) high = at - 1; else low = at + 1;
+      guess = guess >= 0 && ++tries < 3 ? (name < rows[0][0] ? high : low) : -1;
     }
     return null;
   }
+  // Gets the sounds of a run one at a time, when somebody wants to hear them
+  function finder(row, names) {
+    const all = [...names].sort();
+    return async name => { const sound = await clip(row, name, all.indexOf(name) / all.length); return sound && new Uint8Array(await sound.arrayBuffer()); };
+  }
+  const log = async row => (await fetchRun({ ...row, parts: { debug: row.parts.debug } }, () => {}, "debug")).debug;
   // May this visitor read the stored runs?
   let public_;
   async function canRead() { await Server.ready(); return Boolean(token() || helped() || await (public_ ||= isOpen())); }
@@ -264,7 +280,7 @@ const Vault = (() => {
     try { const reply = await fetch(`${HUB}/api/datasets/${SHARED}`, { credentials: "omit" }); return reply.ok && (await reply.json()).private === false; } catch { return false; }
   }
 
-  // The private/ pack from the dataset, for the local agent to run (the same files the CLI syncs). {subpath: text}.
+  // The private/ pack from the dataset, for the local agent to run. Only what the engine loads: the folder also holds evidence of many megabytes. {subpath: text}.
   // Best-effort: {} when there is no access or nothing stored, so the app falls back to whatever this host ships.
   async function privatePack() {
     if (!token() && !helped()) return {};      // no way in, so do not even ask
@@ -272,7 +288,7 @@ const Vault = (() => {
     try { rows = await (await ask(`/api/datasets/${where()}/tree/main/private?recursive=true&limit=1000`)).json(); }
     catch { return {}; }
     const out = {};
-    await Promise.all(rows.filter(row => row.type === "file").map(async row => {
+    await Promise.all(rows.filter(row => /^private\/(pack|__init__)\.py$/.test(row.path)).map(async row => {
       try { out[row.path.replace(/^private\//, "")] = await read(row.path); } catch { /* skip a file we cannot read */ }
     }));
     return out;
@@ -289,5 +305,5 @@ const Vault = (() => {
     go.disabled = false;
     go.textContent = "Test the connection";
   }
-  return { check, test, store, auto, status, show, list, folders, page, keep, clip, canRead, fetchRun, isOpen, privatePack, canStore, isLive, where, hurry() { pause = 1; } };
+  return { check, test, store, auto, status, show, list, folders, page, keep, clip, finder, log, canRead, fetchRun, isOpen, privatePack, canStore, isLive, where, hurry() { pause = 1; } };
 })();

@@ -32,14 +32,15 @@ const Store = (() => {
   const has = async () => Boolean(await opened);
   const borrowed = new Map();      // runs from the team's store, opened to look at. They stay in memory and never mix with your own
   return {
-    borrow(run, sounds) { borrowed.set(run.id, { run, sounds }); },
+    borrow(run, sounds, find) { borrowed.set(run.id, { run, sounds, find }); },      // find: gets one sound from the team's store when somebody wants to hear it
+    isLate: (id, name) => Boolean(borrowed.get(id)?.find && !borrowed.get(id).sounds[name]),
     isBorrowed: id => borrowed.has(id),
     borrowed: () => [...borrowed.values()].map(one => settle(one.run)),
     async putRun(run) { if (borrowed.has(run.id)) return; if (!await has()) return memory.runs.set(run.id, run); return act("runs", "readwrite", s => s.put(run)); },
     async run(id) { if (borrowed.has(id)) return settle(borrowed.get(id).run); return settle(await has() ? await act("runs", "readonly", s => s.get(id)) : memory.runs.get(id)); },
     async runs() { const all = await has() ? await act("runs", "readonly", s => s.getAll()) : [...memory.runs.values()]; return all.map(settle).sort((a, b) => b.created - a.created); },
     async putSound(run, name, bytes) { if (borrowed.has(run)) { borrowed.get(run).sounds[name] = bytes; return; } if (!await has()) return memory.sounds.set(`${run}/${name}`, bytes); return act("sounds", "readwrite", s => s.put(bytes, `${run}/${name}`)); },
-    async sound(run, name) { if (borrowed.has(run)) return borrowed.get(run).sounds[name]; return await has() ? act("sounds", "readonly", s => s.get(`${run}/${name}`)) : memory.sounds.get(`${run}/${name}`); },
+    async sound(run, name) { if (borrowed.has(run)) { const { sounds, find } = borrowed.get(run); if (!sounds[name] && find) { const bytes = await find(name); if (bytes) sounds[name] = bytes; } return sounds[name]; } return await has() ? act("sounds", "readonly", s => s.get(`${run}/${name}`)) : memory.sounds.get(`${run}/${name}`); },
     async drop(id) {
       if (!await has()) { memory.runs.delete(id); return; }
       await act("runs", "readwrite", s => s.delete(id));

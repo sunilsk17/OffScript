@@ -21,13 +21,14 @@ const Evidence = (() => {
   // Sound
 
   async function player(name, label, test) {
-    const box = make("div", { className: "play" }, make("b", { textContent: label })), bytes = name && await Store.sound(homeOf(test).run.id, name).catch(() => null);
-    if (!bytes) { box.append(make("p", { className: "soft", textContent: "The sound is not stored in this browser. If you have the run as a saved file, open that instead." })); return box; }
+    return make("div", { className: "play" }, make("b", { textContent: label }), await drawSound(homeOf(test).run.id, name, bytes => audio(bytes, name)));
+  }
+  function audio(bytes, name) {
+    if (!bytes) return make("p", { className: "soft", textContent: "The sound is not stored in this browser. If you have the run as a saved file, open that instead." });
     const url = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })), node = make("audio", { controls: true, preload: "metadata", src: url });
     node.onplay = () => document.querySelectorAll("audio").forEach(other => { if (other !== node) other.pause(); });
     node.onerror = () => node.replaceWith(make("p", { className: "problem", textContent: "This browser could not play the clip. Save it and open it in another player." }), make("a", { href: url, download: name, textContent: "Save the clip" }));
-    box.append(node);
-    return box;
+    return node;
   }
   // The pretend voice only beeps, so the words can be read by the visitor's own device.
   function readAloud(text, spoken, test) {

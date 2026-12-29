@@ -342,6 +342,33 @@ const TESTS = {
     assert.equal(await Vault.clip(row, "not-there.wav"), null);
     assert.equal(await Vault.clip({ folder: "runs/b", parts: { sounds: 0 } }, "a.wav"), null);
   },
+  async "a stored run is read without its sounds, and a sound comes when it is played"() {
+    const code = Buffer.from("sound").toString("base64"), names = Array.from({ length: 48 }, (_, n) => `${String(n).padStart(3, "0")}.wav`), asked = [];
+    const files = path => { asked.push(path.split("/").at(-1)); const n = Number(/-(\d+)\.json/.exec(path)[1]) - 1; return path.includes("sounds-") ? names.slice(n * 3, n * 3 + 3).map(name => [name, 0, 1, code]) : path.includes("run-") ? '{"id":"r"}' : '[{"text":"log"}]'; };
+    const { Vault } = vault(files), row = { folder: "runs/a", parts: { sounds: 16, run: 1, debug: 1 } };
+    assert.equal((await Vault.fetchRun(row, () => {}, false)).run.id, "r");
+    assert.deepEqual(asked, ["run-001.json"]);
+    asked.length = 0;
+    const find = Vault.finder(row, new Set([...names].reverse()));
+    assert.equal(Buffer.from(await find("040.wav")).toString(), "sound");
+    assert.deepEqual(asked, ["sounds-014.json"], "the right file at the first try");
+    assert.equal(await find("nothing.wav"), null);
+    assert.deepEqual(plain(await Vault.log(row)), [{ text: "log" }]);
+  },
+  async "the list of runs comes from one file, and only new runs are read one by one"() {
+    const summary = (id, created) => ({ offscript: "stored run", version: 1, id, created, parts: {} }), asked = [];
+    const { Vault } = vault(url => {
+      if (url.includes("/tree/")) return ["a", "b", "c"].map(name => ({ type: "directory", path: `runs/${name}`, oid: `seal ${name}` }));
+      asked.push(url.split("/main/")[1]);
+      if (url.includes("list.json")) return { rows: [{ folder: "runs/a", seal: "seal a", summary: summary("a", 1) }, { folder: "runs/b", seal: "an old seal", summary: summary("old", 2) }] };
+      return summary(url.split("/").at(-2), 3);
+    });
+    assert.deepEqual(plain((await Vault.list()).map(row => row.id)).sort(), ["a", "b", "c"]);
+    assert.deepEqual(asked.sort(), ["runs/_analytics/list.json", "runs/b/summary.json", "runs/c/summary.json"]);
+    asked.length = 0;
+    await Vault.list();
+    assert.deepEqual(asked, [], "nothing is read twice");
+  },
 
   // The server
   async "only the team can search for papers, and gets clean text"() {
@@ -397,7 +424,7 @@ function library(hub) {
 // The real vault, with a pretend Hugging Face
 function vault(give) {
   const field = { value: "", checked: false }, elements = new Proxy({}, { get: () => field });
-  return load(["live/vault.js"], { $: () => ({ elements }), addEventListener() {}, Server: { may: () => ({ results: true }), code: () => "", url: "https://x", ready: async () => {} }, Debug: { add() {} }, fetch: async url => ({ ok: true, status: 200, text: async () => JSON.stringify(give(url)) }), crypto: {}, location: { hash: "" } }, "Vault");
+  return load(["live/vault.js"], { $: () => ({ elements }), addEventListener() {}, Server: { may: () => ({ results: true }), code: () => "", url: "https://x", ready: async () => {} }, Debug: { add() {} }, fetch: async url => ({ ok: true, status: 200, text: async () => JSON.stringify(give(url)), json: async () => give(url) }), crypto: {}, location: { hash: "" } }, "Vault");
 }
 
 let failed = 0;

@@ -26,12 +26,12 @@ const Steps = (() => {
       take.steps?.facts?.length ? [make("h3", { textContent: "Details that must survive" }), make("ul", {}, take.steps.facts.map(f => make("li", { textContent: `${cap(f.key)}: ${f.written || f.value}` })))] : make("p", { className: "soft", textContent: take.steps ? "No amount or code here. The whole meaning has to survive." : OLD })] }) },
     voice: { name: "Voice", who: () => modelName(state.meta.model), time: () => took(take.steps?.speak?.took ?? take.wait), body() {
       const request = take.steps?.speak?.request;
-      return { does: "What we sent, and the sound that came back.", parts: [sounds.clip ? sound(sounds.clip) : make("p", { className: "soft", textContent: "This clip is not stored here." }),
+      return { does: "What we sent, and the sound that came back.", parts: [sounds.clip ? sound(sounds.clip) : make("p", { className: "soft", textContent: sounds.late ? "Loading the sound…" : "This clip is not stored here." }),
         make("p", { textContent: `Request ID: ${take.request_id || "none"}. ${take.warnings.length ? `The service warned: ${take.warnings.join("; ")}` : "The service gave no warning."}` }), request ? [make("h3", { textContent: "The exact request" }), pre(request)] : make("p", { className: "soft", textContent: OLD })],
         again: request && { step: "speak", given: { request }, sound: true, say: data => { worker.postMessage({ type: "loop_clip", name: data.clip }); wanted = make("div"); return [make("p", { textContent: "A fresh take of the same request. Takes always differ a little, so compare the sound and the numbers." }), wanted, compare(data.before, data.measures, ["This take", "Fresh take"]), make("p", { className: "soft", textContent: `Request ID: ${data.request_id || "none"}. ${data.warnings.length ? "Warning: " + data.warnings.join("; ") : "No warning."}` })]; } } };
     } },
     sound: { name: "Sound picture", who: () => "Waveform and pitch", body() {
-      if (!sounds.clip) return { does: "The same clip, as something you can look at.", parts: [make("p", { textContent: "This clip is not stored here, so there is nothing to draw." })] };
+      if (!sounds.clip) return { does: "The same clip, as something you can look at.", parts: [make("p", { textContent: sounds.late ? "Loading the sound…" : "This clip is not stored here, so there is nothing to draw." })] };
       const box = make("div", {}, "Drawing…");
       worker.postMessage({ type: "picture", sound: sounds.clip, plain: sounds.plain });
       wanted = box;
@@ -67,7 +67,7 @@ const Steps = (() => {
   const heardIn = () => check.runs[check.run].filter(entry => entry.op === "listen");
   const spoken = () => sentIn().filter(entry => ["speak", "stream"].includes(entry.op));
   const judged = () => (check.item.judge?.judgements || []).find(said => said.run === check.run + 1) || (check.item.judge?.judgements || [])[check.run];
-  const player = name => check.clips[name] ? sound(check.clips[name]) : make("p", { className: "soft", textContent: "This clip is not stored here." });
+  const player = name => check.clips[name] ? sound(check.clips[name]) : make("p", { className: "soft", textContent: check.late ? "Loading the sound…" : "This clip is not stored here." });
   const shownText = entry => String(entry.request?.text ?? "").replace(/[\u200b-\u200f\u2060\ufeff]/g, c => `[U+${c.charCodeAt(0).toString(16).toUpperCase()}]`);
   const CHECK_STEPS = {
     message: { name: "What we sent", who: () => "The request", body: () => ({ does: "The exact text sent to the voice. Invisible characters are shown as [U+…].",
@@ -102,7 +102,9 @@ const Steps = (() => {
     const here = check = { id, item, runs, run: Math.min(Number(which) || 0, runs.length - 1), clips: {} };
     test = take = null;
     now = CHECK_STEPS[step] ? step : "message";
-    for (const entry of item.evidence || []) if (entry.clip) here.clips[entry.clip] = await Store.sound(state.checkHome.run.id, entry.clip).catch(() => null);
+    const from = state.checkHome.run.id, names = (item.evidence || []).map(entry => entry.clip).filter(Boolean), fill = async () => { for (const name of names) here.clips[name] = await Store.sound(from, name).catch(() => null); };
+    here.late = names.some(name => Store.isLate(from, name));
+    if (here.late) fill().then(() => { here.late = false; if (here === check) draw(); }); else await fill();
     if (here !== check) return;
     const link = (run, code) => { location.hash = `check/${id}/${run}/${now}/${code || ""}`; };
     $("evidence").replaceChildren(found.results.length > 1 ? languagePicker(found.results, item.language, code => link(0, code)) : "");
@@ -128,7 +130,9 @@ const Steps = (() => {
     now = STEPS[step] ? step : "voice";
     const here = take;
     const from = test.home.run.id;
-    sounds = { clip: await Store.sound(from, take.clip).catch(() => null), plain: take.tone?.plain_clip ? await Store.sound(from, take.tone.plain_clip).catch(() => null) : null };
+    const plain = take.tone?.plain_clip, get = async () => ({ clip: await Store.sound(from, here.clip).catch(() => null), plain: plain ? await Store.sound(from, plain).catch(() => null) : null });
+    sounds = {};
+    if ([here.clip, plain].some(name => name && Store.isLate(from, name))) { sounds = { late: true }; get().then(got => { if (here === take) { sounds = got; draw(); } }); } else sounds = await get();
     if (here !== take) return;
     $("evidence").replaceChildren(Evidence.slot(test, take));
     $("test-title").textContent = spokenAs(test.point);

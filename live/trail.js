@@ -6,8 +6,7 @@ const Trail = (() => {
   const outcome = step => step.response?.error ? (step.response.status >= 400 && step.response.status < 500 ? `refused (${step.response.status})` : `no answer${step.response.status ? ` (${step.response.status})` : ""}, ${step.response.error}`) : step.response?.status != null ? String(step.response.status) : "answered";
 
   async function play(run, name) {
-    const bytes = name ? await Store.sound(run, name).catch(() => null) : null;
-    return bytes ? make("audio", { controls: true, src: URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })) }) : make("p", { className: "soft", textContent: name ? "The sound is not stored." : "No sound in this request." });
+    return drawSound(run, name, bytes => bytes ? make("audio", { controls: true, src: URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })) }) : make("p", { className: "soft", textContent: name ? "The sound is not stored." : "No sound in this request." }));
   }
 
   const find = async id => state?.run.id === id ? state.run : await Store.run(id);
